@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- `docs/RELEASE_CHECKLIST.md` for version, root-file, README and GitHub metadata updates; candidate data sources documented in `docs/DATASETS.md`; `npm run route`.
+
 ## [0.5.0] — 2026-12-28
 
 ### Added

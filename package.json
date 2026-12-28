@@ -30,6 +30,7 @@
     "facts": "node skills/not-just-x/scripts/facts.mjs",
     "voice": "node skills/not-just-x/scripts/voice.mjs",
     "paper": "node skills/not-just-x/scripts/paper.mjs",
-    "update": "node skills/not-just-x/scripts/update.mjs"
+    "update": "node skills/not-just-x/scripts/update.mjs",
+    "route": "node skills/not-just-x/scripts/route.mjs"
   }
 }

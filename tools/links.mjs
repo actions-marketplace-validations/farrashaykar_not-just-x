@@ -6,7 +6,7 @@ import { dirname, join, relative, resolve } from "node:path";
 const ROOT = join(import.meta.dirname, "..");
 const readmes = readdirSync(ROOT).filter((f) => /^README(?:\.[\w-]+)?\.md$/.test(f)).sort();
 const walkMd = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => { const p = join(dir, e.name); return e.isDirectory() ? walkMd(p) : e.name.endsWith(".md") ? [relative(ROOT, p).split("\\").join("/")] : []; });
-const files = [...readmes, "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/ROADMAP.md", "docs/ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/FAQ.md", "docs/MCP.md", "docs/DATASETS.md", "docs/MODELS.md", "data/README.md", "evals/README.md", "evals/compare/README.md", "evals/detectors/README.md", "experiments/README.md", "experiments/classifier/README.md", "experiments/retrieval/README.md", "skills/not-just-x/SKILL.md", ...walkMd(join(ROOT, "skills/not-just-x/references"))];
+const files = [...readmes, "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/ROADMAP.md", "docs/ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/FAQ.md", "docs/MCP.md", "docs/DATASETS.md", "docs/MODELS.md", "docs/RELEASE_CHECKLIST.md", "data/README.md", "evals/README.md", "evals/compare/README.md", "evals/detectors/README.md", "experiments/README.md", "experiments/classifier/README.md", "experiments/retrieval/README.md", "skills/not-just-x/SKILL.md", ...walkMd(join(ROOT, "skills/not-just-x/references"))];
 let bad = 0;
 for (const rel of files) {
   const file = join(ROOT, rel);

@@ -18,6 +18,8 @@ Thanks for helping improve the skill. The best contributions are small, testable
 4. If you changed `skills/not-just-x/SKILL.md`, `references/`, or rule files, add or update examples and tests for them.
 5. Keep commit messages short and specific: what changed and why, e.g. `Add UI error rule for vague 'Something went wrong'`.
 
+For releases, follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) so version files, README translations, docs and GitHub metadata move together.
+
 ## Rule guidelines
 
 - A rule must name the reason a reader can check: a fact, a limit, a person, or a cut.

@@ -52,3 +52,17 @@ Filtered reasons: empty, replacement character, link, handle, email, phone, plac
 ## Current gaps
 
 See the last section of [data/README.md](../data/README.md): human casual Indonesian from the last ten years, human Indonesian academic/career/code texts, Mandarin Chinese human and machine texts, newer machine habits, and a validated Indonesian detector.
+
+## Candidate sources for the next data round (checked 28 December 2026)
+
+These are leads, not accepted data. Check licence, privacy and ToS again before downloading and run everything through `tools/social-curate.mjs`.
+
+| Source | Licence | Fit and risks |
+|---|---|---|
+| Indonesian Wikimedia discussion pages (`id.wikipedia`, `id.wiktionary` dumps or API) | CC-BY-SA-4.0 | Strong licence and direct download; real informal discussion. Strip signatures, handles, pings and links; skip User talk; audit personal comments; avoid duplicating `talk-id` (use 2022-2026, other talk namespaces and Wiktionary) |
+| Mozilla Data Collective Indonesian podcast transcripts (Homostoria, Hari Minggoean) | CC-BY-SA-4.0 | Consented, compensated, natural casual Indonesian with code-switching. Free account plus request access; strip speaker metadata, ads and personal stories |
+| Karya Bahasa Indonesia Spontaneous Speech sample | CC-BY-4.0 | Strong consent and compensation; only 50 free JSON transcripts (full corpus paid); filter names, ads and personal data |
+| Ubuntu IRC public logs | Public domain (English) | Direct daily logs 2016-2026; casual technical chat. Strip nicknames, bots and links; support messages can disclose personal details |
+| Tatoeba Indonesian sentences | CC-BY-2.0-FR | Clean small supplement; example sentences, not conversation |
+
+Screened out: Stack Exchange (no Indonesian site and current dump terms), scraped Mastodon/Bluesky/X/Reddit corpora, GitHub comments (not CC licensed), and customer-chat corpora with unconsented data or NC/ND licences.
