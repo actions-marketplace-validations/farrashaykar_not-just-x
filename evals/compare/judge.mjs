@@ -6,9 +6,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { RESULTS, arg, armsFor, claude, hasFact, hash, loadArms, loadTasks, saved } from "./run.mjs";
+import { EDITOR, RESULTS, arg, armsFor, claude, hasFact, hash, loadArms, loadTasks, saved } from "./run.mjs";
 
-export const JUDGE = process.env.NJX_JUDGE ?? "claude-opus-5-6", POINTS = ["natural", "clear", "fits", "meaning"];
+export const JUDGE = EDITOR, POINTS = ["natural", "clear", "fits", "meaning"];
 const OUT = join(RESULTS, arg("dir", "compare"), "judge"), ANCHORS = readFileSync(join(import.meta.dirname, "README.md"), "utf8").match(/### Anchors\n([\s\S]*?)\n###/)[1].trim();
 const NAMES = { en: "English", id: "Indonesian" };
 

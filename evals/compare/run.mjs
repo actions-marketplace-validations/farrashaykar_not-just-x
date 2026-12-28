@@ -13,7 +13,17 @@ import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
-export const EDITOR = process.env.NJX_EDITOR ?? "claude-sonnet-5-6", TOOLS = "Skill,Read,Write,Edit,Glob,Grep";
+// The editor and the judge are whichever model OpenCode uses by default, so changing the default model changes the comparison too.
+export function opencodeDefaultModel() {
+  const files = [process.env.OPENCODE_CONFIG, join(homedir(), ".config", "opencode", "opencode.json"), join(homedir(), ".config", "opencode", "opencode.jsonc")].filter(Boolean);
+  for (const f of files) {
+    if (!existsSync(f)) continue;
+    try { const model = JSON.parse(readFileSync(f, "utf8")).model; if (model) return model; } catch {}
+  }
+  return null;
+}
+const CONFIG_MODEL = opencodeDefaultModel();
+export const EDITOR = CONFIG_MODEL ?? "claude-sonnet-5-6", TOOLS = "Skill,Read,Write,Edit,Glob,Grep";
 export const arg = (name, fallback) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? fallback : process.argv[i + 1]; };
 const HERE = import.meta.dirname, OWN = join(HERE, "../../skills/not-just-x"), PINS = JSON.parse(readFileSync(join(HERE, "peers.json"), "utf8"));
 export const RESULTS = join(HERE, "../results"), OUT = join(RESULTS, arg("dir", "compare")), FROZEN = join(OUT, "not-just-x");
@@ -86,13 +96,17 @@ const claudeCall = (prompt, args, cwd = tmpdir(), minutes = 12) => new Promise((
   p.stdin.end(prompt);
 });
 
-// ---- OpenCode runner: the same editor and judge models through OpenCode and the Vercel AI Gateway, for machines without a Claude Code login.
-//   NJX_RUNNER=opencode node evals/compare/run.mjs ...    (the judge and the fact check go straight to the Gateway; edits run in `opencode run`)
-//   NJX_EDITOR=deepseek-v4-1-flash-1214-fast-max NJX_JUDGE=kimi-k3-1-pro-max ...    route to Token Pass models at maximum effort
-export const RUNNER = process.env.NJX_RUNNER === "opencode" ? "opencode" : "claude";
-const MODELS = { "claude-sonnet-5-6": "anthropic/claude-sonnet-5.6", "claude-opus-5-6": "anthropic/claude-opus-5.6", "claude-sonnet-5-5": "anthropic/claude-sonnet-5.5", "claude-opus-5-5": "anthropic/claude-opus-5.5", "claude-haiku-5-5": "anthropic/claude-haiku-5.5", "deepseek-v4-1-flash-1214-fast-max": "deepseek/deepseek-v4.1-flash-1214-fast#max", "kimi-k3-1-pro-max": "moonshotai/kimi-k3.1-pro#max" };
+// ---- OpenCode runner: edits run in `opencode run` with the default model, and judge calls use the same model through OpenCode or the Vercel
+// AI Gateway when the default model is a `vercel/` model, for machines without a Claude Code login.
+export const RUNNER = process.env.NJX_RUNNER === "claude" ? "claude" : CONFIG_MODEL ? "opencode" : "claude";
 const flag = (args, name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
-const modelSpec = (name) => { const [id, variant] = String(MODELS[name] ?? name).split("#"); return { id, variant }; };
+// The default model is written as provider/model (for example vercel/deepseek/...). OpenCode takes the whole selector; the Gateway takes the part
+// after `vercel/`.
+const modelSpec = (name) => {
+  const [selector, variant] = String(name).split("#");
+  const id = selector.startsWith("vercel/") ? selector.slice("vercel/".length) : selector;
+  return { selector, id, variant };
+};
 let gatewayKey;
 function vercelKey() {
   if (gatewayKey) return gatewayKey;
@@ -118,7 +132,7 @@ async function gateway(prompt, args, minutes) {
 }
 // An edit run through OpenCode: `opencode run` in the temp folder, with shell, web, subagents and every skill except the arm's own switched off, then translated to the event shape the rest of this file reads.
 function opencodeCall(prompt, args, cwd, minutes) {
-  const spec = modelSpec(flag(args, "--model") ?? (RUNNER === "opencode" ? EDITOR : "claude-sonnet-5-6")), model = spec.id, selector = `vercel/${model}${spec.variant ? `#${spec.variant}` : ""}`, started = Date.now(), skills = existsSync(join(cwd, ".claude/skills")) ? readdirSync(join(cwd, ".claude/skills")) : [];
+  const spec = modelSpec(flag(args, "--model") ?? EDITOR), selector = spec.selector + (spec.variant ? `#${spec.variant}` : ""), started = Date.now(), skills = existsSync(join(cwd, ".claude/skills")) ? readdirSync(join(cwd, ".claude/skills")) : [];
   writeFileSync(join(cwd, "opencode.json"), JSON.stringify({
     $schema: "https://opencode.ai/config.json",
     permissions: [
@@ -155,9 +169,40 @@ function opencodeCall(prompt, args, cwd, minutes) {
     p.stdin.end(prompt);
   });
 }
+// A judge or fact-check call through `opencode run` itself, for default models that do not go through the Vercel Gateway. Tools are denied; the
+// answer must be one JSON object matching the schema in the prompt.
+function opencodeJson(prompt, args, minutes) {
+  const spec = modelSpec(flag(args, "--model") ?? EDITOR), selector = spec.selector + (spec.variant ? `#${spec.variant}` : ""), system = flag(args, "--system-prompt"), schema = flag(args, "--json-schema"), started = Date.now();
+  const cwd = mkdtempSync(join(tmpdir(), "njx-judge-"));
+  writeFileSync(join(cwd, "opencode.json"), JSON.stringify({ $schema: "https://opencode.ai/config.json", permissions: [{ action: "*", resource: "*", effect: "deny" }] }));
+  const ocEnv = Object.fromEntries(Object.entries(env).filter(([k]) => !/^OPENCODE_(SESSION_ID|TERMINAL|ROOT)/.test(k)));
+  const full = `${system ? `${system}\n\n` : ""}${prompt}\n\nReply with one JSON object only, with no markdown fence and no text before or after. It must match this JSON Schema:\n${schema}`;
+  return new Promise((done) => {
+    const p = spawn("opencode", ["run", "-m", selector, "--format", "json", "--auto", "--archived"], { cwd, env: ocEnv, shell: true, stdio: ["pipe", "pipe", "pipe"] });
+    let out = "", err = "", late = false; const stop = setTimeout(() => { late = true; p.kill(); }, minutes * 60000);
+    p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d)); p.on("error", (e) => (err += e.message)); p.stdin.on("error", () => {});
+    p.on("close", () => {
+      clearTimeout(stop);
+      let cost = 0, inT = 0, outT = 0, cR = 0, cW = 0, steps = 0, answer = "", sawError = null;
+      for (const l of out.split(/\r?\n/).filter(Boolean)) {
+        let o; try { o = JSON.parse(l); } catch { continue; }
+        if (o.type === "step_finish") { const t = o.part.tokens ?? {}; steps++; cost += o.part.cost ?? 0; inT += t.input ?? 0; outT += t.output ?? 0; cR += t.cache?.read ?? 0; cW += t.cache?.write ?? 0; }
+        else if (o.type === "text" && o.part?.text) answer = o.part.text;
+        else if (o.type === "error") sawError = String(o.error?.message ?? JSON.stringify(o)).slice(0, 200);
+      }
+      let structured; try { structured = JSON.parse(answer); } catch { const m = answer.match(/\{[\s\S]*\}/); if (m) try { structured = JSON.parse(m[0]); } catch {} }
+      const end = { type: "result", subtype: "success", is_error: false, result: answer, structured_output: structured, duration_ms: Date.now() - started, total_cost_usd: cost, num_turns: steps, usage: { input_tokens: inT, output_tokens: outT, cache_creation_input_tokens: cW, cache_read_input_tokens: cR } };
+      const broken = late ? `stopped after ${minutes} minutes` : sawError ? sawError : !steps ? String(err || "no result").slice(0, 200) : null;
+      try { rmSync(cwd, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {}
+      done({ raw: out, events: [end], end, broken });
+    });
+    p.stdin.end(full);
+  });
+}
 export function claude(prompt, args, cwd = tmpdir(), minutes = 12) {
   if (RUNNER !== "opencode") return claudeCall(prompt, args, cwd, minutes);
-  return flag(args, "--json-schema") ? gateway(prompt, args, minutes) : opencodeCall(prompt, args, cwd, minutes);
+  if (!flag(args, "--json-schema")) return opencodeCall(prompt, args, cwd, minutes);
+  return modelSpec(flag(args, "--model") ?? EDITOR).selector.startsWith("vercel/") ? gateway(prompt, args, minutes) : opencodeJson(prompt, args, minutes);
 }
 
 // Stops the whole comparison if a run could see anything besides its own skill
