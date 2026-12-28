@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lets a model that does not know the arms judge every version of a draft: two readings in opposite order, and one fact check.
+// Lets a model that does not know the arms judge every version of a draft: three readings in different order, and one fact check.
 //   node evals/compare/judge.mjs [--tasks en/career] [--jobs 2] [--dir compare] [--leak]
 // A task is judged once all its arms are finished. --leak also asks the judge to guess the arms, which tests whether the reading was blind.
 // Points, ranks and quotes that do not fit the texts are refused, and that part is asked again at the next start.
@@ -81,14 +81,14 @@ export function judged(task, arms) {
   texts.forEach((t, i) => { const g = groups.find((x) => x.text === t.text); g ? g.arms.push(arms[i].name) : groups.push({ text: t.text, arms: [arms[i].name] }); });
   return { file, groups, runs, data: old?.key === key ? old : { task: task.id, key, judge: JUDGE, cut: arms.filter((_, i) => texts[i].cut).map((a) => a.name) } };
 }
-export const PARTS = ["first", "second", "facts"], complete = (d) => PARTS.every((p) => d?.[p]?.arms);
+export const PARTS = ["first", "second", "third", "facts"], complete = (d) => PARTS.every((p) => d?.[p]?.arms);
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const all = loadArms(), queue = []; let cost = 0, done = 0, broken = 0, inRow = 0, stop = false;
   for (const task of loadTasks()) {
     const arms = armsFor(task.lang, all), j = judged(task, arms); if (j.waiting) { console.log(`${task.id}: waits for ${j.waiting.join(", ")}`); continue; }
     const mixed = (salt) => [...j.groups].sort((a, b) => (hash(task.id, salt, a.text) < hash(task.id, salt, b.text) ? -1 : 1)), one = mixed("reading");
-    const jobs = { first: () => reading(task, one), second: () => reading(task, [...one].reverse()), facts: () => facts(task, mixed("facts")), ...(process.argv.includes("--leak") && { leak: () => leak(task, mixed("leak"), arms) }) };
+    const jobs = { first: () => reading(task, one), second: () => reading(task, [...one].reverse()), third: () => reading(task, mixed("reading-3")), facts: () => facts(task, mixed("facts")), ...(process.argv.includes("--leak") && { leak: () => leak(task, mixed("leak"), arms) }) };
     for (const [part, go] of Object.entries(jobs)) if (!j.data[part] || j.data[part].unfinished) queue.push([task, j, part, go]);
   }
   await Promise.all(Array.from({ length: Number(arg("jobs", "2")) }, async () => {

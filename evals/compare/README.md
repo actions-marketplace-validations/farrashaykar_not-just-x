@@ -81,7 +81,7 @@ Intervals are 95% bootstrap intervals over tasks. Twelve tasks per language are 
 ### Keeping the judge blind
 
 - The judge sees the request, the draft and the versions under letters. It sees no names of skills and no messages of the editor.
-- Every draft is judged twice. The second order is the reverse of the first.
+- Every draft is judged three times: one order, its reverse, and a third mixed order. The report shows how often the readings agree.
 - Identical versions are shown once and get the same points.
 - The script straightens quotes, removes a code fence around the whole text, cuts labels and change lists before or after it, and turns `[fill in: ...]`
   into `[...]`. The report counts how often it had to cut.

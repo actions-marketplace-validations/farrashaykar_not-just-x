@@ -8,7 +8,7 @@ import { inspect } from "../../skills/not-just-x/scripts/slop.mjs";
 import { PARTS, POINTS, blind, complete, judged } from "./judge.mjs";
 import { EDITOR, arg, armsFor, loadArms, loadTasks, outdated, saved, styleWords } from "./run.mjs";
 
-const US = "not-just-x", NAMES = { en: "English", id: "Indonesian" }, MODE = { casual: "content", clean: "general" };
+const US = "not-just-x", NAMES = { en: "English", id: "Indonesian" }, MODE = { casual: "content", clean: "general" }, READS = ["first", "second", "third"];
 const words = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [], mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : null);
 const f = (x, d = 1) => (x == null ? "-" : x.toFixed(d)), pct = (x) => (x == null ? "-" : `${Math.round(100 * x)}%`);
 
@@ -34,8 +34,8 @@ for (const task of tasks) {
   if (j.waiting || !complete(j.data)) { open.push(`${task.id} (${j.waiting ? `runs: ${j.waiting.join(", ")}` : `judge: ${PARTS.filter((p) => !j.data[p]?.arms).join(", ")}`})`); continue; }
   judgements.push({ ...j.data, task }); rows.push({ task, arm: "(draft)", ...habits(task, task.draft) });
   mine.forEach((a, i) => {
-    const r = j.runs[i], one = j.data.first.arms[a.name], two = j.data.second.arms[a.name];
-    rows.push({ task, arm: a.name, run: r, ...habits(task, blind(r.text, task.draft).text), ...Object.fromEntries([...POINTS, "rank"].map((p) => [p, (one[p] + two[p]) / 2])), fact: j.data.facts.arms[a.name], moved: task.domain === "clean" ? changedWords(task.draft, r.text) : null, why: [one.why, two.why] });
+    const r = j.runs[i], ones = READS.map((p) => j.data[p].arms[a.name]);
+    rows.push({ task, arm: a.name, run: r, ...habits(task, blind(r.text, task.draft).text), ...Object.fromEntries([...POINTS, "rank"].map((p) => [p, mean(ones.map((o) => o[p]))])), fact: j.data.facts.arms[a.name], moved: task.domain === "clean" ? changedWords(task.draft, r.text) : null, why: ones.map((o) => o.why) });
   });
 }
 
@@ -53,9 +53,9 @@ for (const lang of ["en", "id"].filter((l) => judgements.some((j) => j.task.lang
   const domains = [...new Set(judgements.filter((j) => j.task.lang === lang).map((j) => j.task.domain))];
   say(`## ${NAMES[lang]}`, "", `${n} ${n === 1 ? "task" : "tasks"}, ${mine.length} versions each. Rank 1 is best. ${n < 5 ? "Too few tasks for intervals." : "In brackets: 95% interval over tasks."}`, "");
   table(["Arm", "Version", "Mean rank", ...["Natural", "Clear", "Fits", "Keeps the meaning"]], by.map((a) => [a.name, release(a), f(mean(pick(lang, a.name, "rank"))) + range(pick(lang, a.name, "rank")), ...POINTS.map((p) => f(mean(pick(lang, a.name, p))) + range(pick(lang, a.name, p)))]));
-  say(`How often ${US} was placed higher, in ${2 * n} readings:`, "");
+  say(`How often ${US} was placed higher, in ${READS.length * n} readings:`, "");
   table(["Against", "Higher", "Same place", "Lower", "Difference in rank"], by.filter((a) => a.name !== US).map((a) => {
-    const pairs = judgements.filter((j) => j.task.lang === lang).flatMap((j) => ["first", "second"].map((p) => j[p].arms[a.name].rank - j[p].arms[US].rank)), diff = rows.filter((r) => r.task.lang === lang && r.arm === US).map((r) => rows.find((x) => x.task === r.task && x.arm === a.name).rank - r.rank);
+    const pairs = judgements.filter((j) => j.task.lang === lang).flatMap((j) => READS.map((p) => j[p].arms[a.name].rank - j[p].arms[US].rank)), diff = rows.filter((r) => r.task.lang === lang && r.arm === US).map((r) => rows.find((x) => x.task === r.task && x.arm === a.name).rank - r.rank);
     return [a.name, pairs.filter((d) => d > 0).length, pairs.filter((d) => d === 0).length, pairs.filter((d) => d < 0).length, f(mean(diff)) + range(diff)];
   }));
   say("Facts, and harm on the human text:", "");
@@ -87,9 +87,10 @@ for (const lang of ["en", "id"].filter((l) => judgements.some((j) => j.task.lang
 if (!losses && judgements.length) say("On no measure is another arm ahead.", "");
 
 // ---- Can the judge be trusted? ----
-const pairs = judgements.flatMap((j) => { const names = Object.keys(j.first.arms); return names.flatMap((a, i) => names.slice(i + 1).map((b) => [Math.sign(j.first.arms[a].rank - j.first.arms[b].rank), Math.sign(j.second.arms[a].rank - j.second.arms[b].rank)])); }).filter(([x, y]) => x && y), leaks = judgements.map((j) => j.leak).filter((l) => l?.of);
+const pairSigns = judgements.flatMap((j) => { const names = Object.keys(j.first.arms); return names.flatMap((a, i) => names.slice(i + 1).map((b) => READS.map((p) => Math.sign(j[p].arms[a].rank - j[p].arms[b].rank)))); });
+const agree = pairSigns.flatMap((signs) => { const nz = signs.filter(Boolean); return nz.slice(0, -1).flatMap((x, i) => nz.slice(i + 1).map((y) => x === y)); }), allThree = pairSigns.filter((s) => s.every(Boolean)), leaks = judgements.map((j) => j.leak).filter((l) => l?.of);
 const cut = judgements.flatMap((j) => j.cut), refused = judgements.flatMap((j) => Object.values(j.facts.arms)).reduce((s, a) => s + a.refused, 0);
-say("## The judge", "", `- Of the pairs that both readings put in an order, ${pct(pairs.length ? pairs.filter(([x, y]) => x === y).length / pairs.length : null)} have the same order twice. Chance is 50%.`);
+say("## The judge", "", `- Across the three readings, ${pct(agree.length ? agree.filter(Boolean).length / agree.length : null)} of reading pairs put two versions in the same order. Chance is 50%.${allThree.length ? ` All three readings agree on ${pct(allThree.filter((s) => s[0] === s[1] && s[1] === s[2]).length / allThree.length)} of the pairs they all ranked.` : ""}`);
 if (leaks.length) say(`- Asked to name the tool behind each version, the judge was right ${leaks.reduce((s, l) => s + l.right, 0)} times out of ${leaks.reduce((s, l) => s + l.of, 0)}. Guessing gives about ${f(leaks.reduce((s, l) => s + l.chance, 0))}.`);
 say(`- Labels or change lists were cut from ${cut.length} versions${cut.length ? ` (${[...new Set(cut)].map((a) => `${a} ${cut.filter((x) => x === a).length}`).join(", ")})` : ""}.`, `- ${refused} quotes of the fact check were not in the text and were dropped.`, "");
 

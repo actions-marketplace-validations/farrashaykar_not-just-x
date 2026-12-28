@@ -1,8 +1,8 @@
 # Roadmap
 
-**Direction:** `not-just-x` is an **anti-slop & humanizer skill for every medium**, in English and Indonesian. It detects
-machine-made habits, transforms text while keeping voice and facts, and guards numbers, names, quotes, citations and register.
-It is not only a prose writing skill.
+**Direction:** `not-just-x` is an **anti-slop & humanizer skill for every medium**, in English and Indonesian, with Mandarin Chinese
+in beta (reference, rules and README, no corpus yet). It detects machine-made habits, transforms text while keeping voice and facts,
+and guards numbers, names, quotes, citations and register. It is not only a prose writing skill.
 
 Three pillars: **Detect** · **Transform** · **Guard**.
 
@@ -13,11 +13,11 @@ tasks exist.
 
 | Phase | Focus | Status |
 |---|---|---|
-| 0 | Rebrand, README visuals, repo hygiene, release v0.2.0 | Done |
-| 1 | Harden the five existing mediums + evaluation reliability | Next |
-| 2 | New mediums: UI/UX, Docs, Prompts | Beta: references + behaviour cases, eval tasks next |
-| 3 | New mediums: Data, Education, Formal | Beta: references + behaviour cases, eval tasks next |
-| 4 | Productisation, ecosystem, multilingual | Ongoing |
+| 0 | Rebrand, README visuals, repo hygiene, releases v0.2.0 and v0.3.0 | Done |
+| 1 | Harden the five existing mediums + evaluation reliability | In progress |
+| 2 | New mediums: UI/UX, Docs, Prompts | Beta: references, behaviour cases and practice tasks |
+| 3 | New mediums: Data, Education, Formal | Beta: references, behaviour cases and practice tasks |
+| 4 | Productisation, ecosystem, multilingual | Ongoing: MCP server, EN/ID/ZH |
 
 ---
 
@@ -72,10 +72,11 @@ charts, and knows what is ready vs planned.
 - **Voice engine**: short samples, rhythm/length metrics, JSON output.
 - **Register**: explicit matrix for formal / neutral / relaxed / slang / chat in EN and ID; more rows in `register.md`.
 - **Eval reliability**:
-  - Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
-  - Judge protocol: at least two readings (already opposite order), record judge model, allow more repeats, report agreement.
-  - Freeze a **new held-out test set** not used for tuning; never tune on `evals/compare/tasks/`.
-  - Keep practice results out of README and `RESULTS.md`.
+  - [x] Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
+  - [x] Judge protocol: three readings (an order, its reverse and a mixed order), record judge model, report agreement in `report.mjs`.
+  - [x] OpenCode default-model runner for the trigger and behaviour suites, without Claude Code quota, with resumable results and `--model`/`--judge` overrides for model comparisons.
+  - [ ] Freeze a **new held-out test set** not used for tuning; never tune on `evals/compare/tasks/`. Old tasks move to `practice/`.
+  - [ ] Keep practice results out of README and `RESULTS.md`.
 
 **Definition of done:** every existing medium has its own examples, rules where mechanical, behaviour tests and at least two practice
 tasks per language; all tests pass; practice ranking stays top-group in both languages.
@@ -135,8 +136,9 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 
 | Priority | Data | Status / source |
 |---|---|---|
-| P0 | Human Indonesian product/service reviews | Done: `data/texts/indonlu-id.jsonl` (280, MIT) |
+| P0 | Human Indonesian product/service reviews | Done: `data/texts/indonlu-id.jsonl` (800, MIT) |
 | P1 | Human Indonesian casual, 2016–2026 | Curate licence-clear; target 300–500 texts |
+| P2 | Mandarin Chinese human and machine texts | No corpus yet; rules use default weights |
 | P1 | Human Indonesian academic, career, code | Open theses/articles with clear licences, code docs; target 100–200 each |
 | P1 | Human English UI/UX, docs, prompts | Public docs repositories (MIT/CC), attributed StackExchange data |
 | P2 | Validated Indonesian AI-text detector | Find open detector with 5% FPR threshold |
@@ -162,7 +164,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 - Minimal visual set: banner (`banner.svg`), social preview (`social-preview.svg`), a real terminal capture
   (`demo.png`) and Markdown tables for benchmarks. No decorative chart or diagram SVGs.
 - `tools/visuals.mjs` generates the banner and social preview; CI runs `node tools/visuals.mjs --check`.
-- Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID, Claude Code plugin, version, PRs welcome.
+- Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID/ZH, Claude Code plugin, version, PRs welcome.
 - README prose avoids dash-bullet lists and em dashes; use short paragraphs and tables instead.
 
 ---
@@ -175,7 +177,8 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | P0 | Add accepted fact wording to all practice tasks; rerun report | 1 d |
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | 3–5 d |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | 5–8 d |
-| P1 | New held-out test set + official comparison + detector rerun | 3–5 d |
+| P1 | New held-out test set + official comparison + detector rerun | In progress: new drafts staged, old tasks move to practice |
+| P1 | Multi-model trigger and behaviour matrix with coding-portal, Claude Code and default OpenCode models | 2–3 d |
 | P2 | Add `data.md`, `education.md`, `formal.md` | 1–2 w |
 | P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |
 | P3 | CLI package/MCP/GitHub Action/release automation | 1 w |

@@ -9,7 +9,7 @@ This page summarises the published measurements. Details and method live next to
 - Date: 28 December 2026
 - Editor: `claude-sonnet-5-6`; judge: `claude-opus-5-6`
 - Tasks: 24 held-out drafts (12 English, 12 Indonesian)
-- Arms: plain prompt, not-just-x and the peer skills pinned in `evals/compare/peers.json`
+- Arms: plain prompt, not-just-x and the six peer skills in that run; `evals/compare/peers.json` now also pins `petergyang/no-ai-slop`, which will appear in the next official run
 
 ### Mean rank (rank 1 is best)
 
