@@ -26,15 +26,15 @@ did not finish.
 |---|---|---|---|---|---|
 | `claude-sonnet-5-6` | Claude Code | 10/10 | 10/10 | 20/20 | After the trigger description change; before it also 20/20 |
 | `vercel/deepseek/deepseek-v4.1-flash-1214` | OpenCode, Vercel Token Pass | 10/10 | 10/10 | 20/20 | After the description change. Before it: 16/20, with quiet misses on cv-to-pdf-id, posting-schedule-id, statistics-id and regex-emails |
-| `coding-portal/kimi-k3` | OpenCode, Coding Portal | 10/10 | 6/9 counted | 16/19 counted | Before the description change; quiet misses on cv-to-pdf-id, posting-schedule-id and regex-emails; one run hit a provider error |
+| `coding-portal/kimi-k3` | OpenCode, Coding Portal | 10/10 | 6/9 counted | 16/19 counted | Before the description change; quiet misses on cv-to-pdf-id, posting-schedule-id and regex-emails; one run hit a provider error. After the change those four quiet cases passed in a retest; a full retest then stopped early on provider errors (2 positive runs passed, 4 incomplete) |
 | `openrouter/recursive/flint-v1.1:free` | OpenCode, OpenRouter | 4/6 counted | 5/9 counted | 9/15 counted | Five cases hit the 4-minute timeout; positive misses flag-only-caption-id and code-comments; quiet misses translate, summarise-paper, posting-schedule-id and regex-emails |
 | `openrouter/particle-ai/particle-1:free` | OpenCode, OpenRouter | 8/8 counted | 10/10 counted | 18/18 counted | Two of 20 cases ended on provider errors (code-comments, thesis-abstract-id); every completed case passed |
 | `openrouter/prime-intellect/intellect-4:free` | OpenCode, OpenRouter | - | - | - | Provider errors stopped the batch before any case completed |
 | `coding-portal/deepseek-v4-pro` | OpenCode, Coding Portal | 2/2 completed | - | - | Provider errors stopped the batch after two positive cases |
 
-The trigger description change was verified on the default OpenCode model (16/20 to 20/20) and on Claude Code (20/20 before and after). The Kimi
-run above predates that change; retest Kimi with the current [SKILL.md](../skills/not-just-x/SKILL.md) before comparing. The OpenRouter free runs
-already used the current description.
+The trigger description change was verified on the default OpenCode model (16/20 to 20/20), on Claude Code (20/20 before and after) and on the
+four quiet cases that had failed on Kimi (4/4 after; a full Kimi retest stopped on provider errors). The OpenRouter free runs already used the
+current description.
 
 ## Behaviour suite (1 run per case, without a baseline arm)
 
