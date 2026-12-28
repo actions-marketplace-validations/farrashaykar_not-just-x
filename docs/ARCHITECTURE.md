@@ -58,7 +58,8 @@ data/texts + data/cache
 tools/measure.mjs ──► skills/not-just-x/rules/weights.json
         │            docs/evidence.md
         ▼
-evals/compare (blind two-pass judge + fact check + leak test)
+evals/compare (blind three-reading judge + fact check + leak test)
+evals/run.mjs (trigger and behaviour suites; OpenCode default model or Claude Code)
 evals/detectors (open AI-text detector calibration and before/after)
         │
         ▼
@@ -77,11 +78,13 @@ README and docs/BENCHMARKS.md tables
 ## Evaluation code
 
 - `evals/compare/run.mjs` — runs each arm in an isolated temp folder with only its skill, using Claude Code or OpenCode's default
-  model (same model for editor and judge when configured).
-- `evals/compare/judge.mjs` — blinds versions, asks two opposite-order readings and a fact check, checks quotes, and optionally a
-  leak test.
-- `evals/compare/report.mjs` — mean ranks, bootstrap intervals, pair comparisons, domain breakdown and failure reasons.
-- `evals/run.mjs` — behaviour/trigger/script checks with a saved baseline.
+  model (same model for editor and judge unless `--model`/`--judge` names another provider model).
+- `evals/compare/judge.mjs` — blinds versions, asks three readings (an order, its reverse and a mixed order) and a fact check,
+  checks quotes, and optionally a leak test.
+- `evals/compare/report.mjs` — mean ranks, bootstrap intervals, pair comparisons, reading agreement, domain breakdown and failure
+  reasons.
+- `evals/run.mjs` — trigger and behaviour checks through the OpenCode default model (resumable per case, `--model`/`--judge`
+  overrides) or Claude Code `claude plugin eval` with a saved baseline. Results across models are in [MODELS.md](MODELS.md).
 - `evals/detectors/` — calibration and before/after scoring scripts.
 
 ## Tool integrations

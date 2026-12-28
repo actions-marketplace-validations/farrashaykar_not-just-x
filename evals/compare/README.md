@@ -106,7 +106,7 @@ Intervals are 95% bootstrap intervals over tasks. Twelve tasks per language are 
 ```
 node evals/compare/run.mjs --list                 what is done and what is left
 node evals/compare/run.mjs --jobs 2               all edits
-node evals/compare/judge.mjs --leak               two readings, one fact check and the leak test per task
+node evals/compare/judge.mjs --leak               three readings, one fact check and the leak test per task
 node evals/compare/report.mjs                     writes RESULTS.md once everything is finished
 ```
 
