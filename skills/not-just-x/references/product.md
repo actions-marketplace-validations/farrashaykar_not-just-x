@@ -43,6 +43,8 @@ The text opens with one or two sentences on what it is and who it suits. Then co
 paket, cara pakai, pengiriman, retur. Say each fact once. Leave out a line you have no fact
 for, and ask. Keep a list as a list: remove the emoji or bold labels, not the bullets. Do not turn specs, colours, care and shipping into prose. Do
 not add Markdown bold labels ("**Detail:**", "**Perawatan:**"): a marketplace description shows the asterisks literally; use plain labels or none.
+Keep the seller's separate groups: colours, price, care and shipping each stay in their own labelled group, and each colour gets its own line; do
+not merge everything into one flat list.
 
 A list of facts is correct and sells nothing. Give the buyer one moment in which the thing is of use, taken from the facts: a guarantee against rust means
 it can stay on the balcony, "dilipat seukuran buku" means it fits a school bag. If a limit concerns them, say what to do about it: "Measure your
@@ -119,6 +121,21 @@ What can people do now, who gets it, when, and what must they do? For a fix, nam
 > per location. [fill in: how many clinics use it?]
 
 "Trusted by countless practices" had no number, so it became a question for the user.
+
+## Example, English product description
+
+**Before**
+
+> Meet the Trail 20, a versatile everyday backpack that delivers 20 litres of storage and effortless organisation for your commute. Designed
+> with comfort in mind, it features a padded back panel and weighs just 620 grams. Built to handle the weather, it is water-resistant, though
+> it is not waterproof. At just 55 euros, the Trail 20 is the smart choice for smarter commutes.
+
+**After**
+
+> For the commute with a laptop and lunch: the Trail 20 holds 20 litres and weighs 620 grams, with a padded back panel that stays comfortable
+> on a long walk. It is water-resistant, but not waterproof, so bring a cover in heavy rain. It costs 55 euros.
+
+The buyer's morning comes first, the facts follow in spoken sentences, and the limit stays. "Versatile" and "effortless" carried nothing.
 
 ## Example, Indonesian shop listing
 

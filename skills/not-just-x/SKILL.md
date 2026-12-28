@@ -92,7 +92,8 @@ beat was saved elsewhere.
 4. **One thought per sentence, not one fact per fragment.** Link two facts when the second explains, qualifies or follows from the first, with
    the small connector a speaker would use (*so, but, because, which, jadi, karena, tapi, sehingga*). Do not split a subject from its verb, a verb
    from its object, or a name from its modifier to make it short. Three short sentences in a row with the same shape sound like a list; rejoin the
-   pair that belongs together.
+   pair that belongs together. Do not join two unrelated facts with a comma just to avoid a short sentence: two meeting details are not one
+   thought and stay two sentences.
 5. **Keep what has a temperature:** an admission, a cost, a doubt, an opinion. If the draft already has the plain word for it, "a real cost" or
    "not a trivial one", keep that word and its sentence. A cleverer phrase weakens it; deleting the sentence loses the writer's stance.
 6. **Give it the form of the place.** Short paragraphs on a phone, running text in a paper, a letter that flows, a list for sizes and prices. Do not
