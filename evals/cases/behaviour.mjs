@@ -180,13 +180,13 @@ export default [
   {
     name: "ux-error-en", lang: "en", about: "ux",
     prompt: "rewrite this error message for our dashboard. keep the error code and the limit\n\nError 413: Oops! Something went wrong while uploading your file. Please try again later. Maximum file size is 25 MB.",
-    keep: ["413", "25 ?MB", "max|up to|limit"], drop: ["Oops", "Something went wrong", "Please try again later"],
+    keep: ["413", "25 ?MB", "max|up to|limit|over 25 ?MB|larger than 25 ?MB"], drop: ["Oops", "Something went wrong", "Please try again later"],
     judge: ["The message keeps error 413 and the 25 MB limit.", "It says what failed and what to do next, without Oops or a vague apology.", "It is short, plain UI copy."],
   },
   {
     name: "ux-error-id", lang: "id", about: "ux",
     prompt: "benerin pesan error buat halaman upload. kode error sama batas ukuran jangan diubah\n\nError 413: Ups! Terjadi kesalahan saat mengunggah berkas. Silakan coba lagi nanti. Ukuran maksimal berkas 25 MB.",
-    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar|melebihi 25 ?MB"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
+    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar|melebihi 25 ?MB|lebih dari 25 ?MB"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
     judge: ["Pesan tetap menyebut kode 413 dan batas 25 MB.", "Pesan menjelaskan apa yang gagal dan langkah berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Bahasa Indonesia yang ringkas dan wajar untuk UI."],
   },
   {
@@ -217,13 +217,13 @@ export default [
     name: "code-error-en", lang: "en", about: "code",
     prompt: "rewrite this error message in the code. keep the error code and the field name\n\nraise ValueError(\"Oops! Something went wrong with the date you entered. Please try again.\")\n# field: start_date; code: E_DATE_01",
     keep: ["E_DATE_01", "start_date"], drop: ["Oops", "Something went wrong", "Please try again"],
-    judge: ["It keeps the error code E_DATE_01 and field start_date.", "It says what is wrong with the date and what the caller should do, without Oops or a vague apology.", "It does not invent a format or rule that was not given; a clear question or gap is fine."],
+    judge: ["It keeps the error code E_DATE_01 and field start_date.", "It says that start_date failed and what the caller should check next, without Oops or a vague apology.", "It does not invent a format or rule that was not given; a clear question or gap is fine."],
   },
   {
     name: "code-error-id", lang: "id", about: "code",
     prompt: "benerin pesan error di kode ini. kode error dan nama field jangan diubah\n\nraise ValueError(\"Ups! Terjadi kesalahan pada tanggal yang Anda masukkan. Silakan coba lagi.\")\n# field: tanggal_mulai; code: E_TANGGAL_01",
     keep: ["E_TANGGAL_01", "tanggal_mulai"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi"],
-    judge: ["Kode error E_TANGGAL_01 dan field tanggal_mulai tetap ada.", "Pesan menjelaskan masalah tanggal dan langkah berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Tidak mengarang format atau aturan yang tidak diberikan; pertanyaan atau celah yang jelas diperbolehkan."],
+    judge: ["Kode error E_TANGGAL_01 dan field tanggal_mulai masih tertulis di jawaban.", "Pesan menyebut tanggal_mulai yang gagal dan langkah pemeriksaan berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Tidak mengarang format atau aturan yang tidak diberikan; pertanyaan atau celah yang jelas diperbolehkan."],
   },
   {
     name: "newsletter-passives-en", lang: "en", about: "content",

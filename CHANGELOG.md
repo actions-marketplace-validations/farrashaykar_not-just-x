@@ -15,7 +15,8 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 
 ### Fixed
 - Tightened the `SKILL.md` trigger description: it no longer opens with an absolute load instruction, and it names concrete exclusions (statistical-test questions, scheduling or posting plans, Word-to-PDF conversion, code and regexes that only have to work). Tested with the OpenCode default model: trigger suite 16/20 to 20/20; `claude-sonnet-5-6` stayed at 20/20 before the change.
-- Behaviour case fixes: `marketplace-en` pattern casing, `ux-error-id` wording, `prompt-tighten-en` judge wording, and removed semantic `drop` patterns from `data-causal-en/id` that failed on honest negations ("doesn't prove...", "belum membuktikan...").
+- Behaviour case fixes: `marketplace-en` pattern casing, `ux-error-id` wording, `prompt-tighten-en` judge wording, error-message judge wordings, and removed semantic `drop` patterns from `data-causal-en/id` that failed on honest negations ("doesn't prove...", "belum membuktikan...").
+- OpenCode judge parser now accepts numeric or positional check ids, misspelled ids and object-shaped check maps, so a readable judgement is not thrown away as "no usable answer".
 
 ## [0.3.0] — 2026-12-28
 

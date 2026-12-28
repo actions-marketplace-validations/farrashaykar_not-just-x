@@ -48,7 +48,11 @@ test("keep patterns and judge checks become named graders", () => {
   const c = { drop: ["game.?changer"], judge: ["It keeps the date."] };
   assert.deepEqual(judgeList(c).map((x) => x.id), ["drop", "judge-1"]);
   assert.match(judgePrompt(c, "answer"), /<answer>\nanswer\n<\/answer>/);
+  assert.match(judgePrompt(c, "answer"), /id "judge-1"/);
   assert.deepEqual(judgeGraders(c, { checks: [{ id: "drop", pass: true, why: "clean" }, { id: "judge-1", pass: false, why: "no date" }] }).map((g) => [g.name, g.passed, g.explanation]), [["drop", true, "clean"], ["judge-1", false, "no date"]]);
+  assert.deepEqual(judgeGraders(c, { checks: [{ id: "1", pass: true, why: "clean" }, { id: "2", pass: false, why: "no date" }] }).map((g) => [g.name, g.passed, g.explanation]), [["drop", true, "clean"], ["judge-1", false, "no date"]]);
+  assert.deepEqual(judgeGraders(c, { checks: [{ id: "drop", pass: true, why: "clean" }, { id: "judge1", pass: false, why: "no date" }] }).map((g) => [g.name, g.passed]), [["drop", true], ["judge-1", false]]);
+  assert.deepEqual(judgeGraders(c, { checks: { drop: { pass: true, why: "clean" }, "judge-1": { pass: false, why: "no date" } } }).map((g) => [g.name, g.passed]), [["drop", true], ["judge-1", false]]);
   assert.match(judgeGraders(c, { checks: [{ id: "drop", pass: true, why: "clean" }] })[1].explanation, /grader threw/);
   assert.equal(judgeGraders(c, { checks: [{ id: "drop", passed: "PASS", reason: "x" }, { id: "judge-1", verdict: "fail", explanation: "no" }] }).map((g) => `${g.passed}:${g.explanation}`).join("|"), "true:x|false:no");
   assert.match(judgeGraders(c, { checks: [{ id: "drop", pass: "maybe", why: "x" }, { id: "judge-1", pass: true, why: "ok" }] })[0].explanation, /grader threw/);
