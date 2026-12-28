@@ -173,7 +173,7 @@ node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" draft.md --mode content            
 
 The first call lists what sounds machine-made and keeps a copy of the original. The second compares: score before and after, patterns that are
 left or new, and every number, name, quote, link, hedge or citation that changed. For pasted text, save the original and your version in a
-temporary folder and pass both files. Modes: `general`, `content`, `product`, `career`, `academic`, `code`. If your agent does not fill in
+temporary folder and pass both files. Modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`. If your agent does not fill in
 `${CLAUDE_SKILL_DIR}`, use the folder this file is in.
 
 - Every line under "Facts" needs a reason, or you put the original back.

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Points at the sentences that read as machine-made, says why, and gives a slop score from 0 to 100.
 //   node slop.mjs draft.md                      report for a person
-//   node slop.mjs draft.md --mode academic      general (default), content, product, career, academic, code
+//   node slop.mjs draft.md --mode academic      general (default), content, product, career, academic, code, ux, docs, prompt
 //   node slop.mjs draft.md --json               the same as JSON
 //   node slop.mjs before.md after.md            both scores side by side
 //   cat draft.md | node slop.mjs -              reads standard input
@@ -15,7 +15,7 @@ import shared from "../rules/shared.mjs";
 import en from "../rules/en.mjs";
 import id from "../rules/id.mjs";
 
-export const MODES = ["general", "content", "product", "career", "academic", "code"];
+export const MODES = ["general", "content", "product", "career", "academic", "code", "ux", "docs", "prompt"];
 export const RULES = [...shared, ...en, ...id];
 const WEIGHTS = join(import.meta.dirname, "../rules/weights.json");
 const SLASH = new Set([".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".java", ".c", ".h", ".cc", ".cpp", ".cs", ".go", ".rs", ".swift", ".kt", ".php", ".dart", ".scala", ".css", ".scss"]);

@@ -103,6 +103,20 @@ export default [
     examples: [["It is fast, simple, and secure. Teams plan, build, and ship together. You get clarity, focus, and control.", "It is fast and needs no server. Teams that used it shipped weekly."]],
     fine: ["We grow rice, corn and beans."],
   },
+  {
+    id: "ux-vague-error", strength: 2, onlyIn: ["ux"],
+    why: "A vague error says nothing about what failed or what to do.", fix: "Name what failed, with the known cause or value, and the next step.",
+    find: /\b(?:oops|ups|something went wrong|terjadi kesalahan|terjadi error|unknown error|kesalahan tidak diketahui)\b/gi,
+    examples: [["Oops! Something went wrong. Please try again later.", "Couldn't upload the file: it is larger than 25 MB. Choose a smaller file."], ["Ups! Terjadi kesalahan. Silakan coba lagi nanti.", "Gagal mengunggah berkas: ukurannya melebihi batas 25 MB."]],
+    fine: ["Couldn't upload the file: it is larger than 25 MB.", "Gagal menyimpan: stok tersisa 3, diminta 5."],
+  },
+  {
+    id: "ux-generic-retry", strength: 1, onlyIn: ["ux"],
+    why: "A retry nudge hides what happened and often repeats the same failure.", fix: "Say what to change or fix, or when a retry will actually work.",
+    find: /\b(?:please )?try again(?: later)?\b|\bsilakan coba lagi(?: nanti)?\b|\bmohon coba lagi\b/gi,
+    examples: [["Upload failed. Please try again later.", "Upload failed: the limit is 25 MB. Choose a smaller file."], ["Gagal. Silakan coba lagi nanti.", "Gagal mengunggah: batas ukuran 25 MB. Pilih berkas yang lebih kecil."]],
+    fine: ["Connection lost. Retry when you are back online.", "Coba lagi setelah pukul 10.00."],
+  },
 ];
 
 // Reports a kind of word only when it is dense: at least "rate" per 100 words and at least "least" of them

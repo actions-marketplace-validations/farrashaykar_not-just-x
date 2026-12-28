@@ -45,7 +45,7 @@ function banner() {
   <rect x="70" y="58" width="46" height="5" rx="2.5" fill="#a78bfa"/>
   <text x="70" y="150" class="white bold" style="font-size:82px;letter-spacing:-2px">not-just-x</text>
   <text x="73" y="200" style="font-size:27px;fill:#e9d5ff">Anti-slop &amp; humanizer for every medium</text>
-  <text x="73" y="233" style="font-size:17px;fill:#a5b4fc">English + Indonesian · 92 rules · blind evals · open data · zero dependencies</text>
+  <text x="73" y="233" style="font-size:17px;fill:#a5b4fc">English + Indonesian · 94 rules · blind evals · open data · zero dependencies</text>
   <g>
     <rect x="73" y="256" width="84" height="30" rx="15" fill="#ffffff" fill-opacity="0.10" stroke="#c4b5fd" stroke-opacity="0.45"/>
     <text x="115" y="276" text-anchor="middle" style="font-size:13px;fill:#ede9fe">Detect</text>
@@ -166,7 +166,7 @@ function architecture() {
   ${text(44, 72, "A small skill folder: plain-language references, deterministic rules, and a guard that checks the result against the input.", "sub")}
   ${box(40, 104, 330, 112, "1 · Input", ["draft · notes · code · UI string", "prompt · data story · document"])}
   ${box(415, 104, 330, 112, "2 · Decide", ["check · edit · retell · write · transform", "load language + medium reference"], { fill: "#faf5ff", stroke: "#c4b5fd" })}
-  ${box(790, 104, 330, 112, "3 · Detect", ["92 rules + weights (EN / ID / shared)", "findings with reasons · 0–100 score"])}
+  ${box(790, 104, 330, 112, "3 · Detect", ["94 rules + weights (EN / ID / shared)", "findings with reasons · 0–100 score"])}
   ${arrow(372, 160, 411, 160)}${arrow(747, 160, 786, 160)}
   ${box(790, 280, 330, 112, "4 · Transform", ["plain words, the writer's voice", "keep beats, line breaks and register"], { fill: "#faf5ff", stroke: "#c4b5fd" })}
   ${box(415, 280, 330, 112, "5 · Guard", ["facts · hedges · citations · units · names", "voice profile · register · safety"])}
@@ -227,7 +227,7 @@ function socialPreview() {
   <rect x="72" y="70" width="52" height="6" rx="3" fill="#a78bfa"/>
   <text x="72" y="190" style="font-size:104px;font-weight:800;letter-spacing:-3px;fill:#ffffff">not-just-x</text>
   <text x="75" y="255" style="font-size:34px;fill:#e9d5ff">Anti-slop &amp; humanizer for every medium</text>
-  <text x="75" y="298" style="font-size:19px;fill:#a5b4fc">English + Indonesian · 92 rules · blind evals · open data · zero dependencies</text>
+  <text x="75" y="298" style="font-size:19px;fill:#a5b4fc">English + Indonesian · 94 rules · blind evals · open data · zero dependencies</text>
   <g>
     <rect x="75" y="330" width="88" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#c4b5fd" stroke-opacity="0.45"/>
     <text x="119" y="352" text-anchor="middle" style="font-size:14px;fill:#ede9fe">Detect</text>

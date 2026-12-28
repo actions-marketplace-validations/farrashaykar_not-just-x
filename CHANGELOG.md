@@ -10,6 +10,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - 10 new bilingual behaviour cases: UI error messages, profile preservation, marketplace listings, code error messages, newsletter passives.
 - `check.mjs --json` structured output and a test for it.
 - Beta medium references: `ux.md` (UI/UX and conversational microcopy), `docs.md` (technical docs, API reference, ADRs, runbooks, postmortems, changelogs), `prompt.md` (system prompts, agent/tool instructions, RAG, structured outputs), plus bilingual prompt behaviour cases.
+- Two deterministic UI rules (`ux-vague-error`, `ux-generic-retry`) and new modes `ux`, `docs`, `prompt` for `slop.mjs`/`check.mjs`.
 
 ## [0.2.0] — 2026-12-28
 
