@@ -26,8 +26,8 @@ tasks exist.
 - [x] Reposition metadata: `SKILL.md` frontmatter, `plugin.json`, `marketplace.json`, README, LinkedIn copy.
 - [x] README overhaul: banner, badges, before/after demo, benchmark chart, detector chart, architecture diagram, coverage map,
       quickstart, install, data/evidence, roadmap, limits and ethics.
-- [x] `tools/visuals.mjs`: zero-dependency SVG generator from `docs/assets/data/benchmarks.json`; `--check` mode for CI.
-- [x] `banner.png` and `social-preview.png` for GitHub/LinkedIn preview.
+- [x] `tools/visuals.mjs`: zero-dependency SVG generator for the banner and social preview, with `--check` mode for CI.
+- [x] `banner.png`, `social-preview.png` and a real terminal capture `demo.png`.
 - [x] Repo hygiene: `package.json`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CITATION.cff`, `docs/ROADMAP.md`,
       `docs/ARCHITECTURE.md`, `docs/BENCHMARKS.md`, `docs/FAQ.md`, issue templates, PR template.
 - [x] CI runs tests plus visual consistency check.
@@ -157,12 +157,11 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 
 ## README and visual system
 
-- Generated SVGs from `docs/assets/data/benchmarks.json` via `tools/visuals.mjs`:
-  `banner.svg`, `demo.svg`, `chart-benchmark.svg`, `chart-detectors.svg`, `architecture.svg`, `domain-coverage.svg`,
-  `social-preview.svg`.
-- Export PNGs for GitHub/LinkedIn (`banner.png`, `social-preview.png`).
+- Minimal visual set: banner (`banner.svg`), social preview (`social-preview.svg`), a real terminal capture
+  (`demo.png`) and Markdown tables for benchmarks. No decorative chart or diagram SVGs.
+- `tools/visuals.mjs` generates the banner and social preview; CI runs `node tools/visuals.mjs --check`.
 - Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID, Claude Code plugin, version, PRs welcome.
-- Every new benchmark changes the JSON, regenerates charts and runs `node tools/visuals.mjs --check` in CI.
+- README prose avoids dash-bullet lists and em dashes; use short paragraphs and tables instead.
 
 ---
 

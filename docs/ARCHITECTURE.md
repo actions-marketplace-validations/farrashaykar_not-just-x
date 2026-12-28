@@ -57,7 +57,7 @@ evals/compare (blind two-pass judge + fact check + leak test)
 evals/detectors (open AI-text detector calibration and before/after)
         │
         ▼
-docs/assets/data/benchmarks.json ──► tools/visuals.mjs ──► docs/assets/*.svg
+README and docs/BENCHMARKS.md tables
 ```
 
 - **Tracked shareable data** lives in `data/texts/`; restricted data is downloaded to `data/cache/` (git-ignored).
@@ -66,8 +66,8 @@ docs/assets/data/benchmarks.json ──► tools/visuals.mjs ──► docs/asse
   run void.
 - **Detectors** are calibrated on 200 human + 200 machine texts per language at 5% false alarms. Vanguard is held out. Detector
   scores are secondary evidence, not authorship proof.
-- **Visuals** are regenerated from `docs/assets/data/benchmarks.json` by `tools/visuals.mjs` so README charts match the published
-  results.
+- **Visuals** stay small: `tools/visuals.mjs` generates the banner and social-preview SVGs, `docs/assets/demo.png` is a real
+  terminal capture, and benchmark numbers live in Markdown tables in README and docs/BENCHMARKS.md.
 
 ## Evaluation code
 

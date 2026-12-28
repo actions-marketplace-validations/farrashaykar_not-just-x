@@ -44,8 +44,8 @@ valuable contribution.
 ### Where do the benchmark numbers come from?
 
 From [evals/compare/RESULTS.md](../evals/compare/RESULTS.md) (24 held-out drafts, blind judge) and
-[evals/detectors/README.md](../evals/detectors/README.md) (7 open detectors). Charts are generated from
-`docs/assets/data/benchmarks.json` by `tools/visuals.mjs`.
+[evals/detectors/README.md](../evals/detectors/README.md) (7 open detectors). They appear as tables in README and
+[docs/BENCHMARKS.md](BENCHMARKS.md). `tools/visuals.mjs` generates only the banner and social preview; the terminal demo is a real capture.
 
 ### Is this affiliated with a vendor or detector maker?
 

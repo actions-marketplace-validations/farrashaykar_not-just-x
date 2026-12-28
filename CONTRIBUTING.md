@@ -14,7 +14,7 @@ Thanks for helping improve the skill. The best contributions are small, testable
 
 1. Run `npm test` (or `node --test tests/*.test.mjs`). All tests must pass.
 2. If you changed rules or weights, run `node tools/measure.mjs --write` and check the diff in `docs/evidence.md`.
-3. If you changed `docs/assets/data/benchmarks.json` or `tools/visuals.mjs`, run `npm run visuals` and commit the regenerated SVGs.
+3. If you changed `tools/visuals.mjs` or the banner/social-preview copy, run `npm run visuals` and commit the regenerated SVGs.
 4. If you changed `skills/not-just-x/SKILL.md`, `references/`, or rule files, add or update examples and tests for them.
 5. Keep commit messages short and specific: what changed and why, e.g. `Add UI error rule for vague 'Something went wrong'`.
 

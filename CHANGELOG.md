@@ -4,6 +4,13 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 
 ## [Unreleased]
 
+### Changed
+- README rewritten as short paragraphs and tables, with no dash-bullet lists and no em dashes; generated chart/diagram SVGs removed from the page.
+- Visual assets reduced to the banner, social preview and a real terminal capture (`docs/assets/demo.png`).
+
+### Removed
+- Generated card demo, bar charts, architecture diagram and coverage map SVGs; benchmark numbers now live in Markdown tables.
+
 ### Added
 - Accepted fact wordings (`::`) on every practice task so a word search can verify facts before the judge is asked.
 - Hardening sections and second-pass checklists for Content, Product, Career, Academic and Code references (captions/threads/newsletters, marketplace vs own page, ATS/profile/privacy, Indonesian academic register, API/CLI/test/migration/review writing).
@@ -11,6 +18,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - `check.mjs --json` structured output and a test for it.
 - Beta medium references: `ux.md` (UI/UX and conversational microcopy), `docs.md` (technical docs, API reference, ADRs, runbooks, postmortems, changelogs), `prompt.md` (system prompts, agent/tool instructions, RAG, structured outputs), plus bilingual prompt behaviour cases.
 - Two deterministic UI rules (`ux-vague-error`, `ux-generic-retry`) and new modes `ux`, `docs`, `prompt` for `slop.mjs`/`check.mjs`.
+- Six beta practice tasks for UI/UX, Docs and Prompts (English and Indonesian) with accepted fact wordings.
 
 ## [0.2.0] — 2026-12-28
 

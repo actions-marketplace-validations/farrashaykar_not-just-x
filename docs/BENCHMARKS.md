@@ -56,12 +56,12 @@ date; they do not prove who wrote it, and the skill does not promise a pass rate
 - Held-out AUC: English 0.796, Indonesian 0.913.
 - 94 rules: 15 shared, 44 English, 35 Indonesian.
 
-## How to refresh the charts
+## How to refresh the visuals
 
 ```
 node tools/measure.mjs --write                  # if data or weights changed
-node tools/visuals.mjs                          # regenerate docs/assets/*.svg
+node tools/visuals.mjs                          # regenerate banner and social preview SVGs
 node tools/visuals.mjs --check                  # CI check
 ```
 
-Update `docs/assets/data/benchmarks.json` when official results change, then regenerate and commit the SVGs.
+Update the benchmark tables in README and this file when official results change. `docs/assets/demo.png` is a real terminal capture of `check.mjs`; replace it only with output from an actual run.
