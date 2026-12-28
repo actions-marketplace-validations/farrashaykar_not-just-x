@@ -171,7 +171,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 
 | Priority | Item | Effort |
 |---|---|---|
-| P0 | Tag/release v0.2.0, verify remote README renders, upload social preview | 0.5 d |
+| P0 | Tag/release v0.3.0, verify remote README renders, upload social preview | Done |
 | P0 | Add accepted fact wording to all practice tasks; rerun report | 1 d |
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | 3–5 d |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | 5–8 d |

@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.3.0] — 2026-12-28
 
 ### Changed
 - README rewritten as short paragraphs and tables, with no dash-bullet lists and no em dashes; generated chart/diagram SVGs removed from the page.

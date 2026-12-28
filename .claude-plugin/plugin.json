@@ -1,6 +1,6 @@
 {
   "name": "not-just-x",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Anti-slop and humanizer skill for every medium, in English and Indonesian. Detects machine habits with reasons, rewrites while keeping voice and register, and guards facts, numbers, quotes and hedges.",
   "author": { "name": "Farras Haykar" },
   "license": "MIT",
