@@ -15,7 +15,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { inspect } from "../../skills/not-just-x/scripts/slop.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -40,10 +40,10 @@ const DEFAULT_CUT = 0.5;
 const DEFAULT_RULE_CUT = 50;
 const DEV_MOD = 5; // one fifth of training keys (~20%) are dev
 const GRID = [
-  { lambda: 1e-5, lr: 0.1, epochs: 80 },
-  { lambda: 1e-4, lr: 0.1, epochs: 80 },
-  { lambda: 1e-3, lr: 0.1, epochs: 80 },
-  { lambda: 1e-2, lr: 0.1, epochs: 80 },
+  { lambda: 1e-5, lr: 0.1, epochs: 40 },
+  { lambda: 1e-4, lr: 0.1, epochs: 40 },
+  { lambda: 1e-3, lr: 0.1, epochs: 40 },
+  { lambda: 1e-2, lr: 0.1, epochs: 40 },
 ];
 
 // Matched-genre sanity groups. Only reasonably comparable genres are included.
@@ -79,10 +79,43 @@ const MATCHED = {
   ],
 };
 
+// Simple textual audit, reported alongside the model. These cues are not removed from "raw";
+// most are removed by plainText(). They are not used as model features directly.
+const PLACEHOLDER_WORDS =
+  "nama|name|kota|city|tanggal|date|perusahaan|company|topik|topic|insert|isi|lengkap|alamat|address|usia|age|pekerjaan|jabatan|position|posisi|nim|ipk|email|e-mail|telepon|phone|nomor|number|school|universitas|university|department|departemen|orang|penerima|dosen|program studi|aplikasi|surel|whatsapp|instagram|linkedin";
+export const ARTEFACTS = {
+  markdownBold: { label: "Markdown bold", re: /\*\*[^*\n]+\*\*/ },
+  markdownHeading: { label: "Markdown heading", re: /^#{1,6}\s+/m },
+  markdownRule: { label: "Markdown horizontal rule", re: /^\s*(?:-{3,}|\*{3,}|_{3,})\s*$/m },
+  bracketPlaceholder: {
+    label: "Bracketed fill-in placeholder",
+    re: new RegExp(`\\[(?=[^\\]]*(?:${PLACEHOLDER_WORDS}))[^\\]]{1,50}\\]`, "i"),
+  },
+  metaWrapperStart: {
+    label: "Meta/opening wrapper cue at start",
+    re: /^(?:berikut|ini|oke|okay|here'?s|sure|tentu(?: saja)?|baik|maaf|this is|below is|i can|saya tidak|aku tidak|sebagai ai|as an ai)\b/i,
+  },
+  bareUrl: { label: "Bare URL", re: /\b(?:https?:\/\/|www\.)\S+/i },
+  emoji: { label: "Emoji", re: /\p{Extended_Pictographic}/u },
+};
+
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const round = (x, digits = 4) => Number(x.toFixed(digits));
 const pctText = (x) => `${(100 * x).toFixed(1)}%`;
 const pctCell = (x) => `${(100 * x).toFixed(1)}%`;
+
+export function auditArtefacts(rowsToAudit) {
+  const out = { definitions: {}, human: {}, ai: {} };
+  for (const [id, spec] of Object.entries(ARTEFACTS)) {
+    out.definitions[id] = spec.label;
+    for (const label of ["human", "ai"]) {
+      const subset = rowsToAudit.filter((row) => row.label === label);
+      const hits = subset.filter((row) => spec.re.test(row.text)).length;
+      out[label][id] = { hits, n: subset.length, share: hits / subset.length };
+    }
+  }
+  return out;
+}
 
 const sha8 = (value) => createHash("sha256").update(value).digest("hex").slice(0, 8);
 
@@ -90,7 +123,7 @@ export function splitOf(t) {
   return parseInt(sha8(String(t.pair ?? t.title ?? t.id)), 16) % 10 < 6 ? "train" : "test";
 }
 
-const isDevKey = (key) => parseInt(sha8(`dev|${key}`), 16) % DEV_MOD === 0;
+export const isDevKey = (key) => parseInt(sha8(`dev|${key}`), 16) % DEV_MOD === 0;
 
 // ---------------------------------------------------------------------------
 // Data loading
@@ -207,7 +240,7 @@ export function hashBucket(term) {
   return (h >>> 0) & HASH_MASK;
 }
 
-function fitIdf(trainRows, extract) {
+export function fitIdf(trainRows, extract) {
   const n = trainRows.length;
   const df = new Uint32Array(HASH_SIZE);
   const bucketTerms = new Uint16Array(HASH_SIZE);
@@ -260,7 +293,7 @@ function vectorize(text, idf, extract) {
   return { idx, val };
 }
 
-function vectorizeRows(rows, idf, extract) {
+export function vectorizeRows(rows, idf, extract) {
   return rows.map((row) => vectorize(row.text, idf, extract));
 }
 
@@ -325,7 +358,7 @@ export function fitLogistic(rows, vectors, { lr, epochs, lambda }) {
   return { w, bias };
 }
 
-function scoreVectors(vectors, model) {
+export function scoreVectors(vectors, model) {
   return vectors.map((vec) => {
     let z = model.bias;
     for (let k = 0; k < vec.idx.length; k++) z += model.w[vec.idx[k]] * vec.val[k];
@@ -449,10 +482,7 @@ function topFeatures(model, vocab, k = 12) {
 // Experiment
 // ---------------------------------------------------------------------------
 
-function selectConfig(fitRows, devRows, extract, log) {
-  const idf = fitIdf(fitRows, extract);
-  const fitVectors = vectorizeRows(fitRows, idf.idf, extract);
-  const devVectors = vectorizeRows(devRows, idf.idf, extract);
+function selectConfig(fitRows, fitVectors, devRows, devVectors, log) {
   const devLabels = devRows.map((row) => (row.label === "ai" ? 1 : 0));
   const candidates = [];
   let best = null;
@@ -464,6 +494,7 @@ function selectConfig(fitRows, devRows, extract, log) {
     const devAI = devScores.filter((_, i) => devLabels[i] === 1);
     const devAuc = auc(devHuman, devAI);
     const devLogLoss = balancedLogLoss(devLabels, devScores);
+    const devHumanCut = operatingCut(devHuman);
     const result = {
       ...cfg,
       devAuc: round(devAuc),
@@ -480,6 +511,10 @@ function selectConfig(fitRows, devRows, extract, log) {
         devAucRaw: devAuc,
         devLogLossRaw: devLogLoss,
         config: cfg,
+        devHumanCut,
+        devHumanCount: devHuman.length,
+        devHumanFprAtCut:
+          devHuman.filter((score) => score > devHumanCut).length / devHuman.length,
       };
     }
   }
@@ -489,31 +524,67 @@ function selectConfig(fitRows, devRows, extract, log) {
         .map((c) => `lambda=${c.lambda} auc=${c.devAuc.toFixed(3)} logloss=${c.devLogLoss.toFixed(3)}`)
         .join(" | "),
   );
-  const { devAucRaw, devLogLossRaw, config, ...chosen } = best;
-  return { config, chosen, candidates };
+  const {
+    devAucRaw,
+    devLogLossRaw,
+    config,
+    devHumanCut,
+    devHumanCount,
+    devHumanFprAtCut,
+    ...chosen
+  } = best;
+  return {
+    config,
+    chosen,
+    candidates,
+    calibration: {
+      source: "held-out dev humans (20% of training keys) scored by the dev model fitted on the other 80%",
+      nHuman: devHumanCount,
+      cut: devHumanCut,
+      trainFprAtCut: devHumanFprAtCut,
+    },
+  };
 }
 
-function runVariant({ label, plain, langRows, trainRows, testRows, ruleTestScores, ruleTrainHumanScores, ruleCut, log }) {
+function runVariant({ label, plain, langRows, trainRows, testRows, ruleTestScores, ruleCut, log }) {
   const started = Date.now();
   const extract = makeExtractor({ plain });
-  const devRows = trainRows.filter((row) => isDevKey(row.key));
-  const fitRows = trainRows.filter((row) => !isDevKey(row.key));
-  const selection = selectConfig(fitRows, devRows, extract, log);
-  const { config, candidates } = selection;
-
-  // Refit IDF on the full training split, then fit the final model.
+  // Vectorise once with IDF fitted on all 60% training rows (unsupervised; no test rows).
+  // Dev selection then only fits model weights on the 80% fit slice, never using dev labels
+  // for gradients, so test rows stay untouched until the final evaluation.
   const idf = fitIdf(trainRows, extract);
   const trainVectors = vectorizeRows(trainRows, idf.idf, extract);
   const testVectors = vectorizeRows(testRows, idf.idf, extract);
+  const devRows = [];
+  const devVectors = [];
+  const fitRows = [];
+  const fitVectors = [];
+  for (let i = 0; i < trainRows.length; i++) {
+    if (isDevKey(trainRows[i].key)) {
+      devRows.push(trainRows[i]);
+      devVectors.push(trainVectors[i]);
+    } else {
+      fitRows.push(trainRows[i]);
+      fitVectors.push(trainVectors[i]);
+    }
+  }
+  const selection = selectConfig(fitRows, fitVectors, devRows, devVectors, log);
+  const { config, candidates } = selection;
+
+  // Final model: selected weights refit on all training rows.
   const model = fitLogistic(trainRows, trainVectors, config);
   const trainScores = scoreVectors(trainVectors, model);
   const testScores = scoreVectors(testVectors, model);
 
+  // In-sample train-human cut is recorded only as a diagnostic. The operating cut comes from
+  // held-out dev humans, because an in-sample cut on a high-dimensional fitted model collapses
+  // toward zero and does not control test FPR.
   const trainHumanScores = [];
   for (let i = 0; i < trainRows.length; i++) {
     if (trainRows[i].label === "human") trainHumanScores.push(trainScores[i]);
   }
-  const cut = operatingCut(trainHumanScores);
+  const inSampleTrainHumanCut = operatingCut(trainHumanScores);
+  const cut = selection.calibration.cut;
   const humanTest = [];
   const aiTest = [];
   for (let i = 0; i < testRows.length; i++) {
@@ -597,6 +668,20 @@ function runVariant({ label, plain, langRows, trainRows, testRows, ruleTestScore
     config,
     selected: selection.chosen,
     candidates,
+    calibration: {
+      ...selection.calibration,
+      inSampleTrainHumanCut: round(inSampleTrainHumanCut),
+      inSampleTrainHumanFpr: round(
+        trainHumanScores.filter((score) => score > inSampleTrainHumanCut).length /
+          trainHumanScores.length,
+      ),
+      inSampleTrainHumanTestFpr: round(
+        humanTest.filter((score) => score > inSampleTrainHumanCut).length / humanTest.length,
+      ),
+      inSampleTrainHumanTestTpr: round(
+        aiTest.filter((score) => score > inSampleTrainHumanCut).length / aiTest.length,
+      ),
+    },
     modelStats: {
       vocabSize: idf.vocabSize,
       collidingTerms: idf.collidingTerms,
@@ -610,13 +695,8 @@ function runVariant({ label, plain, langRows, trainRows, testRows, ruleTestScore
     paired,
     topFeatures: { aiLeaning: top.aiLeaning, humanLeaning: top.humanLeaning },
     _testScores: testScores,
-    _trainHumanScores: trainHumanScores,
     _cut: cut,
   };
-}
-
-function chooseRuleCut(trainHumanScores) {
-  return operatingCut(trainHumanScores);
 }
 
 function main() {
@@ -650,11 +730,12 @@ function main() {
         "Held-out comparison of hashed TF-IDF logistic regression against the slop rule score; style/habit experiment, not authorship attribution.",
       data: "data/texts/*.jsonl only (en/id, label human/ai, non-empty text)",
       split: "parseInt(sha256(String(t.pair ?? t.title ?? t.id)).slice(0,8),16) % 10 < 6 => train, else test (same as tools/measure.mjs)",
-      devSplit: `train keys with parseInt(sha256("dev|" + key).slice(0,8),16) % ${DEV_MOD} === 0`,
+      devSplit: `train keys with parseInt(sha256("dev|" + key).slice(0,8),16) % ${DEV_MOD} === 0; dev rows are excluded from gradient fitting during selection and calibration, then the final model is refit on all train rows`,
+      idfFit: "fitted on all 60% train rows only (unsupervised), reused for dev selection and final fit",
       ruleMode: "inspect(text, {mode: MODE[genre] ?? 'general'}).score with MODE copied from tools/measure.mjs",
       targetFpr: TARGET_FPR,
       rulePositiveCut: "score >= 50 for accuracy; score > train-human 95th-percentile cut for TPR/FPR at 5%",
-      classifierPositiveCut: "probability >= 0.5 for accuracy; probability > train-human 95th-percentile cut for TPR/FPR at 5%",
+      classifierPositiveCut: "probability >= 0.5 for accuracy; probability > held-out dev-human 95th-percentile cut for TPR/FPR at 5% (in-sample train-human cut is also recorded as a diagnostic)",
       features:
         "lowercased word unigrams + character 3-5 grams; FNV-1a hashed into 2^20 buckets; sublinear TF-IDF fitted on training split; L2-normalized",
       model:
@@ -671,7 +752,6 @@ function main() {
         const groups = [...byText.values()].filter((n) => n > 1);
         return { groups: groups.length, rows: groups.reduce((s, n) => s + n, 0) };
       })(),
-      runtimeSeconds: null,
     },
     languages: {},
   };
@@ -684,7 +764,7 @@ function main() {
       .filter((row) => row.label === "human")
       .map((row) => row.ruleScore);
     const ruleTestScores = testRows.map((row) => row.ruleScore);
-    const ruleCut = chooseRuleCut(ruleTrainHumanScores);
+    const ruleCut = operatingCut(ruleTrainHumanScores);
     const ruleHumanTest = [];
     const ruleAITest = [];
     for (let i = 0; i < testRows.length; i++) {
@@ -717,26 +797,14 @@ function main() {
         trainRows,
         testRows,
         ruleTestScores,
-        ruleTrainHumanScores,
         ruleCut,
         log: console.log,
       });
       variants.push(variant);
     }
 
-    // Attach rule comparisons to the raw variant's matched groups and build clean JSON records.
     const raw = variants[0];
     const plain = variants[1];
-    for (const key of Object.keys(raw.matched)) {
-      raw.matched[key] = { ...raw.matched[key], rule: raw.matched[key].rule ?? null };
-    }
-    // Matched rule metrics are the same for raw and plain (rule is always run on raw text).
-    // runVariant already evaluated them from ruleTestScores; keep one copy.
-    for (const variant of variants) {
-      for (const key of Object.keys(variant.matched)) {
-        variant.matched[key].rule = raw.matched[key].rule;
-      }
-    }
 
     // Coverage of matched groups and of test rows by genre.
     const matchedHumanGenres = new Set(MATCHED[lang].flatMap((g) => g.humanGenres));
@@ -761,12 +829,15 @@ function main() {
       config: variant.config,
       selected: variant.selected,
       candidates: variant.candidates,
+      calibration: variant.calibration,
       modelStats: variant.modelStats,
       overall: variant.overall,
       matched: variant.matched,
       paired: variant.paired,
       topFeatures: variant.topFeatures,
     });
+
+    const artefacts = auditArtefacts(testRows);
 
     result.languages[lang] = {
       counts: {
@@ -775,6 +846,7 @@ function main() {
         test: { human: count(testRows, "human"), ai: count(testRows, "ai") },
         mixedLabelKeys: mixedKeys,
       },
+      artefacts,
       rule: {
         overall: ruleOverall,
         trainHumanCut: ruleCut,
@@ -817,11 +889,22 @@ function main() {
     console.log("  AI-leaning raw features : " + raw.topFeatures.aiLeaning.slice(0, 8).map((f) => `${f.display}(${f.weight})`).join(", "));
     console.log("  Human-leaning raw feats : " + raw.topFeatures.humanLeaning.slice(0, 8).map((f) => `${f.display}(${f.weight})`).join(", "));
     console.log("  AI-leaning plain features: " + plain.topFeatures.aiLeaning.slice(0, 8).map((f) => `${f.display}(${f.weight})`).join(", "));
+    console.log(
+      "  Artefact audit (test human / AI): " +
+        Object.keys(ARTEFACTS)
+          .map(
+            (id) =>
+              `${id} ${pctText(artefacts.human[id].share)}/${pctText(artefacts.ai[id].share)}`,
+          )
+          .join(" | "),
+    );
   }
 
-  result.meta.runtimeSeconds = round((Date.now() - t0) / 1000, 1);
   writeFileSync(join(HERE, "results.json"), `${JSON.stringify(result, null, 2)}\n`);
-  console.log(`\nWrote ${join("experiments", "classifier", "results.json")} in ${result.meta.runtimeSeconds}s total.`);
+  console.log(
+    `\nWrote ${join("experiments", "classifier", "results.json")} in ${((Date.now() - t0) / 1000).toFixed(1)}s total.`,
+  );
 }
 
-main();
+const isMain = process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url;
+if (isMain) main();

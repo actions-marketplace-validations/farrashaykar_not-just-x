@@ -8,6 +8,7 @@
 //   node experiments/retrieval/run.mjs --refs "C:/.../refactor-v2/references"
 //   node experiments/retrieval/run.mjs --refs <dir> --no-write --misses
 
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -39,16 +40,24 @@ const WRITE = !flag("no-write");
 const OUT_FILE = resolve(process.cwd(), arg("out", DEFAULT_OUT));
 const SHOW_MISSES = flag("misses");
 const JSON_ONLY = flag("json-only");
+const USE_EXPANSION = !flag("no-expansion");
 
-// BM25 parameters. Weights are applied to term frequencies before BM25 saturation:
-// title and "Use when" are repeated conceptually, body text is counted once.
+// Field-weighted BM25. Weights multiply term frequencies conceptually before
+// BM25 saturation. Domain cores contribute scope metadata from their sub files;
+// sub retrieval relies mostly on title + "Use when" with a light body term.
 const BM25 = {
   k1: numberArg("k1", 1.2),
   b: numberArg("b", 0.75),
   titleWeight: numberArg("title-weight", 4),
   whenWeight: numberArg("when-weight", 4),
-  bodyWeight: numberArg("body-weight", 1),
+  domainScopeWeight: numberArg("scope-weight", 4),
+  domainBodyWeight: numberArg("domain-body-weight", 0.25),
+  subBodyWeight: numberArg("sub-body-weight", 0.1),
 };
+// When a draft is available, rank request and draft separately and blend their
+// max-normalised scores: request 60% (stated intent), draft 40% (context).
+const REQUEST_WEIGHT = numberArg("request-weight", 0.6);
+const DRAFT_WEIGHT = numberArg("draft-weight", 0.4);
 const BM25_METHOD = "bm25";
 const BASELINE_METHOD = "baseline";
 const METHODS = [BM25_METHOD, BASELINE_METHOD];
@@ -119,14 +128,14 @@ export const PRACTICE_SUB_LABELS = {
 
 // Extra coverage: behaviour cases whose prompt names an obvious medium from the
 // requested eight domains. Not used for tuning; kept deliberately conservative.
-const BEHAVIOUR_LABELS = {
+export const BEHAVIOUR_LABELS = {
   "write-from-notes-en": { domain: "content", sub: "caption", why: "LinkedIn post" },
   "write-from-notes-id": { domain: "content", sub: "caption", why: "Instagram caption" },
   "quote-en": { domain: "content", sub: "long-form", why: "newsletter excerpt" },
   "quote-id": { domain: "content", sub: "long-form", why: "buletin RW excerpt" },
   "second-language-en": { domain: "content", sub: "email", why: "email to a supplier" },
   "newsletter-passives-en": { domain: "content", sub: "long-form", why: "neighbourhood newsletter" },
-  "newsletter-passives-id": { domain: "content", sub: "long-form", why: "paragraf pengumuman warga / newsletter" },
+  "newsletter-passives-id": { domain: "content", sub: "long-form", why: "paragraf pengumuman warga / newsletter", exclude: "ambiguous: the Indonesian prompt calls it 'pengumuman warga' (community announcement), which formal/notices also covers; English twin is included" },
 
   "code-comments-en": { domain: "code", sub: "comments", why: "code comments" },
   "commit-message-id": { domain: "code", sub: "commits-pr", why: "commit message" },
@@ -299,6 +308,7 @@ he her here hers herself him himself his how i if in into is isn it its itself j
 of off on once only or other our ours ourselves out over own same she should shouldn so some such than that the their theirs
 them themselves then there these they this those through to too under until up very was wasn we were weren what when where
 which while who whom why will with won would wouldn you your yours yourself yourselves please let lets
+like unlike whether less ve
 ada adalah agar akan aku anda apa apabila apakah atas atau ataupun bagaimana bagi bahwa beberapa begini begitu belum
 berapa bersama bisa boleh bukan buat cuma dalam dan dapat dari daripada demi demikian dengan di dia dong dulu engkau gue
 gw hanya harus hendak hingga ini itu jadi juga justru kalau kalo kapan karena ke kenapa kita lagi lah lain lalu lebih
@@ -317,8 +327,10 @@ const TASK_WORDS = new Set(`
 ask asks add change check clean correct edit edits fix fixes help improve keep keeps look looks make makes need needs
 polish read reads rewrite sound sounds tighten want wants write writes wrote writing written humanize humanise
 try tries give gives tell tells say says said use used uses using work works worked working get gets got text texts
-draft drafts teks draf kalimat kata tulis tulisin tuliskan baca bacain cek periksa lihat kasih beri ubah sunting
+draft drafts teks draf kalimat kata tulis tulisin tuliskan baca bacain cek periksa lihat kasih beri ubah diubah sunting
 rapikan rapiin benerin betulin perbaiki bikin bikinin bikinlah go goes going
+ai chatgpt gpt llm robot bot template templates wordy generic buzzwords stiff corporate
+buatan dibuat dibaca dibikin ringkas ringkasin dikit know knows knew direct directly
 `.trim().split(/\s+/));
 
 // Light English plural folding only; enough to match post/posts, release/releases,
@@ -357,8 +369,8 @@ const PHRASE_EXPANSIONS = [
   { phrases: ["linkedin about", "about linkedin", "linkedin profile", "profil linkedin", "ringkasan linkedin", "linkedin ringkasan", "bagian about", "about section", "tentang saya"], add: "about profile summary" },
   { phrases: ["surat lamaran", "lamaran kerja", "email lamaran", "application email", "cover letter"], add: "cover letter application" },
   { phrases: ["surat resmi", "surat dinas", "surat undangan", "formal letter", "official letter"], add: "formal letters surat resmi" },
-  { phrases: ["latar belakang"], add: "introduction background paper" },
-  { phrases: ["bab kesimpulan", "kesimpulan skripsi"], add: "conclusion discussion paper thesis" },
+  { phrases: ["latar belakang"], add: "introduction background" },
+  { phrases: ["bab kesimpulan", "kesimpulan skripsi"], add: "conclusion discussion thesis" },
   { phrases: ["umpan balik", "student feedback", "feedback on a student"], add: "feedback student" },
   { phrases: ["sop pengarsipan", "standar operasional", "prosedur operasional", "prosedur kerja"], add: "SOP policy procedure guidelines" },
   { phrases: ["system prompt", "prompt sistem"], add: "system prompt" },
@@ -378,15 +390,20 @@ const PHRASE_EXPANSIONS = [
   { phrases: ["ringkasan laporan", "laporan penjualan", "ringkasan dashboard", "dashboard summary", "laporan manajemen", "ringkasan eksekutif", "sales report", "sales summary"], add: "dashboard summary report executive" },
   { phrases: ["klaim sebab", "hubungan sebab", "sebab akibat", "causal claim", "overclaim"], add: "causal cause claim correlation" },
   { phrases: ["chart caption", "chart title", "alt text", "chart text"], add: "chart caption alt text title" },
-  { phrases: ["pemilik warung", "pemilik toko", "small shop owner"], add: "small shop owner seller" },
+  { phrases: ["caption ig", "caption instagram", "instagram caption", "ig caption", "postingan instagram", "instagram post"], add: "social post caption" },
+];
+
+// Complaint phrases mention a medium only to reject it ("mirip iklan", "like an ad").
+const SUPPRESS_TOKEN_EXPANSION = [
+  { phrases: ["mirip iklan", "seperti iklan", "kayak iklan", "kaya iklan", "like an ad", "sounds like an ad", "reads like an ad"], tokens: ["iklan"] },
 ];
 
 const TOKEN_EXPANSIONS = new Map(Object.entries({
   // Indonesian medium vocabulary -> English reference vocabulary
   abstrak: "abstract",
-  skripsi: "thesis paper",
-  tesis: "thesis paper",
-  disertasi: "thesis paper",
+  skripsi: "thesis",
+  tesis: "thesis",
+  disertasi: "thesis",
   makalah: "paper",
   jurnal: "journal paper",
   sitasi: "citation",
@@ -464,7 +481,9 @@ const TOKEN_EXPANSIONS = new Map(Object.entries({
   tokopedia: "marketplace shop listing",
   shopee: "marketplace shop listing",
   marketplace: "marketplace shop listing",
-  "long-form": "long form",
+  instagram: "social post caption",
+  ig: "instagram social post caption",
+  alat: "tool",
 }));
 
 function flatForPhrases(text) {
@@ -478,7 +497,12 @@ export function expandQuery(text) {
   for (const rule of PHRASE_EXPANSIONS) {
     if (rule.phrases.some((p) => flat.includes(` ${p} `))) extra.push(rule.add);
   }
+  const suppressed = new Set();
+  for (const rule of SUPPRESS_TOKEN_EXPANSION) {
+    if (rule.phrases.some((p) => flat.includes(` ${p} `))) for (const t of rule.tokens) suppressed.add(t);
+  }
   for (const m of String(text ?? "").normalize("NFKC").toLowerCase().matchAll(WORD_RE)) {
+    if (suppressed.has(m[0])) continue;
     const add = TOKEN_EXPANSIONS.get(m[0]);
     if (add) extra.push(add);
   }
@@ -538,10 +562,13 @@ function buildBm25(docs, fieldsFor, { k1, b }) {
 }
 
 export function buildIndexes(refs, params) {
-  const domainBodyWeight = params.domainBodyWeight ?? params.bodyWeight ?? 1;
-  const subBodyWeight = params.subBodyWeight ?? params.bodyWeight ?? 1;
+  const domainBodyWeight = params.domainBodyWeight ?? 0.25;
+  const domainScopeWeight = params.domainScopeWeight ?? 4;
+  const subBodyWeight = params.subBodyWeight ?? 0.1;
+  const scopeFor = (d) => (refs.subsByDomain.get(d.id) ?? []).map((s) => `${s.title} ${s.when}`).join(" ; ");
   const domainIndex = buildBm25(refs.domainDocs, (d) => [
     { text: d.title, weight: params.titleWeight },
+    { text: domainScopeWeight > 0 ? scopeFor(d) : "", weight: domainScopeWeight },
     { text: d.body, weight: domainBodyWeight },
   ], params);
 
@@ -591,11 +618,12 @@ function baselineScore(meta, tokens) {
   return score;
 }
 
-export function makeRanker(method, refs, built) {
+export function makeRanker(method, refs, built, { expansion = USE_EXPANSION } = {}) {
+  const queryTokens = expansion ? expandQuery : tokenize;
   if (method === BM25_METHOD) {
     return {
       rank(query) {
-        const tokens = expandQuery(query);
+        const tokens = queryTokens(query);
         const domains = sortScored(built.domainIndex.scoreTokens(tokens)).map(({ doc, score }) => ({
           id: doc.id, title: doc.title, score,
         }));
@@ -609,21 +637,50 @@ export function makeRanker(method, refs, built) {
     };
   }
   if (method === BASELINE_METHOD) {
+    const titleById = new Map(refs.domainDocs.map((d) => [d.id, d.title]));
+    const subTitleByKey = new Map(refs.subDocs.map((s) => [s.key, s.title]));
     return {
       rank(query) {
-        const tokens = expandQuery(query);
-        const titleById = new Map(refs.domainDocs.map((d) => [d.id, d.title]));
+        const tokens = queryTokens(query);
         const domains = built.domainMeta
           .map((meta) => ({ id: meta.id, title: titleById.get(meta.id) ?? meta.id, score: baselineScore(meta, tokens) }))
           .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
         const subs = built.subMeta
-          .map((meta) => ({ key: meta.key, domain: meta.domain, sub: meta.sub, score: baselineScore(meta, tokens) }))
+          .map((meta) => ({
+            key: meta.key, domain: meta.domain, sub: meta.sub, title: subTitleByKey.get(meta.key) ?? meta.sub,
+            score: baselineScore(meta, tokens),
+          }))
           .sort((a, b) => b.score - a.score || a.key.localeCompare(b.key));
         return { domains, subs };
       },
     };
   }
   throw new Error(`Unknown method: ${method}`);
+}
+
+// Rank request and draft independently, scale each list by its own top score,
+// and add the weighted scores. Keeps document metadata (domain, sub) intact so
+// the two-stage sub router can still filter by the predicted domain.
+export function blendRanked(a, b, alpha = REQUEST_WEIGHT, beta = DRAFT_WEIGHT) {
+  const combine = (listA, listB, keyOf) => {
+    const maxA = Math.max(0, ...listA.map((x) => x.score));
+    const maxB = Math.max(0, ...listB.map((x) => x.score));
+    const merged = new Map();
+    for (const x of listA) {
+      merged.set(keyOf(x), { ...x, score: maxA > 0 ? (alpha * x.score) / maxA : 0 });
+    }
+    for (const x of listB) {
+      const k = keyOf(x);
+      const prev = merged.get(k);
+      const add = maxB > 0 ? (beta * x.score) / maxB : 0;
+      merged.set(k, { ...(prev ?? x), score: (prev?.score ?? 0) + add });
+    }
+    return [...merged.values()].sort((x, y) => y.score - x.score || keyOf(x).localeCompare(keyOf(y)));
+  };
+  return {
+    domains: combine(a.domains, b.domains, (x) => x.id),
+    subs: combine(a.subs, b.subs, (x) => x.key),
+  };
 }
 
 // ---- Datasets ----
@@ -695,9 +752,14 @@ function attachLabels(practiceItems, refs, { subLabels }) {
 function buildBehaviourSet(cases, refs) {
   const byName = new Map(cases.map((c) => [c.name, c]));
   const labelled = [];
+  const excluded = [];
   for (const [name, label] of Object.entries(BEHAVIOUR_LABELS)) {
     const c = byName.get(name);
     if (!c) throw new Error(`behaviour.mjs case not found: ${name}`);
+    if (label.exclude) {
+      excluded.push({ name, domain: label.domain, sub: label.sub, reason: label.exclude });
+      continue;
+    }
     if (!refs.domains.has(label.domain)) continue;
     let sub = label.sub;
     if (refs.subDocs.length && !refs.subDocs.some((s) => s.key === `${label.domain}/${sub}`)) {
@@ -715,7 +777,7 @@ function buildBehaviourSet(cases, refs) {
       about: c.about,
     });
   }
-  return labelled;
+  return { labelled, excluded };
 }
 
 // ---- Evaluation ----
@@ -855,7 +917,7 @@ async function main() {
   const allPractice = loadPractices();
   const { inScope, outOfScope } = attachLabels(allPractice, refs, { subLabels: PRACTICE_SUB_LABELS });
   const behaviourCases = await loadBehaviourCases();
-  const behaviour = buildBehaviourSet(behaviourCases, refs);
+  const { labelled: behaviour, excluded: behaviourExcluded } = buildBehaviourSet(behaviourCases, refs);
 
   // Casual is a register label, not one of the 11 domains. As a sensitivity
   // check only, all six casual practice drafts are social posts/captions, so
@@ -869,6 +931,21 @@ async function main() {
   const details = { practice: {}, behaviour: {}, casualSensitivity: {}, outOfScope: {} };
   const datasets = { practice: {}, behaviour: {}, casualSensitivity: {}, outOfScope: {} };
 
+  const practiceModes = [
+    { name: "request", run: (ranker, item) => ranker.rank(item.request) },
+    {
+      name: "request+draft",
+      run: (ranker, item) => blendRanked(
+        ranker.rank(item.request),
+        ranker.rank(item.draft),
+        REQUEST_WEIGHT,
+        DRAFT_WEIGHT,
+      ),
+    },
+  ];
+  const casualModes = practiceModes;
+  const behaviourModes = [{ name: "prompt", run: (ranker, item) => ranker.rank(item.query) }];
+
   function evaluateSet(setName, items, modes) {
     for (const method of METHODS) {
       const ranker = rankers[method];
@@ -877,25 +954,13 @@ async function main() {
       for (const mode of modes) {
         const rows = [];
         for (const item of items) {
-          const query = mode.query(item);
-          if (!query) throw new Error(`Empty query for ${item.id} (${mode.name})`);
-          rows.push(rowFromRanked(ranker.rank(query), item, { dataset: setName, mode: mode.name }));
+          rows.push(rowFromRanked(mode.run(ranker, item), item, { dataset: setName, mode: mode.name }));
         }
         details[setName][method][mode.name] = rows;
         datasets[setName][method][mode.name] = roundedSummary(summarize(rows));
       }
     }
   }
-
-  const practiceModes = [
-    { name: "request", query: (item) => item.request },
-    { name: "request+draft", query: (item) => `${item.request}\n\n${item.draft}` },
-  ];
-  const casualModes = [
-    { name: "request", query: (item) => item.request },
-    { name: "request+draft", query: (item) => `${item.request}\n\n${item.draft}` },
-  ];
-  const behaviourModes = [{ name: "prompt", query: (item) => item.query }];
 
   evaluateSet("practice", inScope, practiceModes);
   evaluateSet("behaviour", behaviour, behaviourModes);
@@ -906,7 +971,7 @@ async function main() {
     details.outOfScope[method] = {};
     for (const mode of practiceModes) {
       details.outOfScope[method][mode.name] = outOfScope.map((item) => {
-        const ranked = rankers[method].rank(mode.query(item));
+        const ranked = mode.run(rankers[method], item);
         return {
           id: item.id, lang: item.lang, label: item.domain, mode: mode.name,
           topDomains: ranked.domains.slice(0, 3).map((d) => ({ id: d.id, score: round(d.score, 4) })),
@@ -915,24 +980,25 @@ async function main() {
     }
   }
 
-  // Stable latency benchmark: every distinct evaluated ranking query, repeated.
-  const benchmarkQueries = [
-    ...inScope.flatMap((item) => practiceModes.map((m) => m.query(item))),
-    ...behaviour.map((item) => item.query),
-    ...casualAsContent.flatMap((item) => casualModes.map((m) => m.query(item))),
-  ];
+  // Stable latency benchmark: every evaluated router call, repeated. A
+  // request+draft call includes two rankings plus score blending.
+  const benchmarkOps = [];
+  for (const [items, modes] of [[inScope, practiceModes], [behaviour, behaviourModes], [casualAsContent, casualModes]]) {
+    for (const mode of modes) {
+      for (const item of items) benchmarkOps.push({ run: (ranker) => mode.run(ranker, item) });
+    }
+  }
   const LATENCY_REPEATS = 40;
   const avgQueryMs = {};
   const p95QueryMs = {};
   for (const method of METHODS) {
     const perCall = [];
     const ranker = rankers[method];
-    // Warm up once.
-    for (const q of benchmarkQueries) ranker.rank(q);
+    for (const op of benchmarkOps) op.run(ranker); // warm up once
     for (let rep = 0; rep < LATENCY_REPEATS; rep++) {
-      for (const q of benchmarkQueries) {
+      for (const op of benchmarkOps) {
         const t0 = performance.now();
-        ranker.rank(q);
+        op.run(ranker);
         perCall.push(performance.now() - t0);
       }
     }
@@ -941,12 +1007,19 @@ async function main() {
     p95QueryMs[method] = round(perCall[Math.floor(perCall.length * 0.95)] ?? null, 5);
   }
 
+  const hash = createHash("sha256");
+  for (const rel of ["manifest.json", ...refs.indexedFiles].filter((f) => existsSync(join(REFS_DIR, f)))) {
+    hash.update(rel.replaceAll("\\", "/")).update("\0").update(readFileSync(join(REFS_DIR, rel))).update("\0");
+  }
+  const refsHash = hash.digest("hex").slice(0, 16);
+
   const meta = {
     generatedAt: new Date().toISOString(),
     node: process.version,
     refsDir: REFS_DIR.replaceAll("\\", "/"),
     refsDisplay: displayPath(REFS_DIR),
     refsLayout: refs.layout,
+    refsHash,
     manifestVersion: refs.manifestVersion,
     indexed: {
       domains: refs.domainDocs.length,
@@ -957,8 +1030,22 @@ async function main() {
       chars: [...refs.domainDocs, ...refs.subDocs].reduce((a, d) => a + d.rawLength, 0),
     },
     method: {
-      bm25: { ...BM25, tokenizer: "Unicode letters/numbers, lowercase NFKC, min length 2, unique query terms", fields: { domain: ["title×titleWeight", "body×bodyWeight"], sub: ["title×titleWeight", "when×whenWeight", "body×bodyWeight"] } },
-      baseline: { scoring: "distinct query terms present in title (+2) or when metadata (+1); no idf, tf, or body", domainWhen: "sub titles + sub whens from manifest (or H2-H4 headings in flat layout)" },
+      bm25: {
+        ...BM25,
+        expansion: USE_EXPANSION,
+        queryBlend: { request: REQUEST_WEIGHT, draft: DRAFT_WEIGHT },
+        tokenizer: "Unicode letters/numbers, lowercase NFKC, min length 2, unique query terms; EN/ID stopwords + generic task-word filter; light English plural folding",
+        fields: {
+          domain: ["title * titleWeight", "sub titles+whens * domainScopeWeight", "core body * domainBodyWeight"],
+          sub: ["title * titleWeight", "Use when * whenWeight", "body * subBodyWeight"],
+        },
+      },
+      baseline: {
+        expansion: USE_EXPANSION,
+        scoring: "distinct query terms present in title (+2) or when metadata (+1); no idf, tf, body or saturation",
+        domainWhen: "sub titles + sub whens from manifest (or H2-H4 headings in flat layout)",
+        queryBlend: { request: REQUEST_WEIGHT, draft: DRAFT_WEIGHT },
+      },
     },
     counts: {
       practiceTotal: allPractice.length,
@@ -968,6 +1055,7 @@ async function main() {
       casualSensitivity: casualAsContent.length,
       behaviourLabelled: behaviour.length,
       behaviourAvailable: behaviourCases.length,
+      behaviourExcluded,
     },
   };
 
@@ -984,7 +1072,7 @@ async function main() {
       },
       queryLatencyMs: {
         repeats: LATENCY_REPEATS,
-        queries: benchmarkQueries.length,
+        queries: benchmarkOps.length,
         bm25: { average: avgQueryMs[BM25_METHOD], p95: p95QueryMs[BM25_METHOD] },
         baseline: { average: avgQueryMs[BASELINE_METHOD], p95: p95QueryMs[BASELINE_METHOD] },
       },
@@ -1007,7 +1095,7 @@ async function main() {
   console.log(`refs: ${displayPath(REFS_DIR)} (${refs.layout} layout; ${refs.domainDocs.length} domains, ${refs.subDocs.length} subs, ${refs.indexedFiles.length} files)`);
   console.log(`practice: ${inScope.length} in scope, ${outOfScope.length} skipped (${[...new Set(outOfScope.map((x) => x.domain))].join(", ") || "none"}); casual sensitivity: ${casualAsContent.length}; behaviour obvious-medium: ${behaviour.length}`);
   console.log(`index build: ${buildMsMedian.toFixed(2)} ms median (min ${buildMsMin.toFixed(2)}, max ${buildMsMax.toFixed(2)}; plus ${loadMs.toFixed(2)} ms file load, cold ${(loadMs + buildSamples[0]).toFixed(2)} ms)`);
-  console.log(`query latency: BM25 ${avgQueryMs[BM25_METHOD].toFixed(3)} ms avg (p95 ${p95QueryMs[BM25_METHOD].toFixed(3)}), baseline ${avgQueryMs[BASELINE_METHOD].toFixed(3)} ms avg (p95 ${p95QueryMs[BASELINE_METHOD].toFixed(3)}); ${benchmarkQueries.length} queries × ${LATENCY_REPEATS} reps`);
+  console.log(`query latency: BM25 ${avgQueryMs[BM25_METHOD].toFixed(3)} ms avg (p95 ${p95QueryMs[BM25_METHOD].toFixed(3)}), baseline ${avgQueryMs[BASELINE_METHOD].toFixed(3)} ms avg (p95 ${p95QueryMs[BASELINE_METHOD].toFixed(3)}); ${benchmarkOps.length} router calls × ${LATENCY_REPEATS} reps`);
 
   printTable("Practice — request only (main set)", tableRowsFromMode(datasets.practice, "request"));
   printTable("Practice — request + draft", tableRowsFromMode(datasets.practice, "request+draft"));
@@ -1051,7 +1139,7 @@ async function main() {
     }
   }
 
-  console.log(`\nwrote ${displayPath(OUT_FILE)}`);
+  console.log(WRITE ? `\nwrote ${displayPath(OUT_FILE)}` : "\nresults not written (--no-write)");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

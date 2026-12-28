@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { routeQuery } from "../skills/not-just-x/scripts/route.mjs";
+
+const ROOT = join(import.meta.dirname, "..");
+const route = (q, opts) => routeQuery(q, opts);
+test("routeQuery suggests the expected domain and sub-medium for clear requests", () => {
+  const cases = [
+    ["bikinin caption instagram dari catatan ini, santai aja", "content", "caption"],
+    ["rapihin ringkasan dashboard penjualan buat direksi", "data", "dashboard"],
+    ["perbaiki surat lamaran kerja yang kaku", "career", "cover-letter"],
+    ["make the error message in this upload form clearer", "ux", "errors"],
+    ["tighten this system prompt and keep the JSON keys", "prompt", "system"],
+    ["buat pengumuman kantor tentang libur 17 Desember", "formal", "notices"],
+  ];
+  for (const [q, dom, sub] of cases) {
+    const r = route(q);
+    assert.equal(r.needsReview, false, q);
+    assert.ok(r.domains.some((d) => d.id === dom), `${q} -> ${r.domains.map((d) => d.id)}`);
+    assert.ok(r.subs.some((s) => s.key === `${dom}/${sub}`), `${q} -> ${r.subs.map((s) => s.key)}`);
+    assert.ok(r.chosen && existsSync(join(ROOT, "skills/not-just-x", r.chosen.core.replace(/^references\//, "references/"))));
+    assert.ok(existsSync(join(ROOT, "skills/not-just-x", r.subs[0].file.replace(/^references\//, "references/"))));
+  }
+});
+test("routeQuery reports review, check-only and register-only flags instead of forcing a domain", () => {
+  const none = route("zzzz");
+  assert.equal(none.needsReview, true);
+  assert.equal(none.chosen, null);
+  assert.equal(route("ini kerasa AI ga? tandain aja, jangan diubah dulu").checkOnly, true);
+  assert.equal(route("bikin lebih santai").registerOnly, true);
+});
+test("route CLI returns JSON and reads a draft file", () => {
+  const r = spawnSync(process.execPath, [join(ROOT, "skills/not-just-x/scripts/route.mjs"), "rapihin cover letter ini", "--json", "--top", "2"], { encoding: "utf8" });
+  assert.equal(r.status, 0);
+  const j = JSON.parse(r.stdout);
+  assert.equal(j.domains.length, 2);
+  assert.equal(j.chosen.core, "references/mediums/career/core.md");
+});

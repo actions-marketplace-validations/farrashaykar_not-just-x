@@ -125,7 +125,8 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 - **Packaging**: `package.json` scripts; CLI flag cleanup and config file still planned.
 - **CI integrations**: GitHub Action for changed docs/UI strings; pre-commit hook example.
 - **Docs site / playground**: static page or GitHub Pages generated from same assets.
-- **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
+- **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; `skills/not-just-x/VERSION` and `scripts/update.mjs` (`npm run update`) let copied folders check or apply updates; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
+- **Routing helper**: optional `scripts/route.mjs` (BM25 over the reference manifest, aliases stored with the references) suggests a domain core and sub-medium; `experiments/` keeps its evaluation and the classifier experiment (not applied while genre confounds dominate).
 - **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
 - **Community**: rule-proposal and data templates, labels (`rule`, `false-positive`, `domain`, `data`, `bug`).
 - **Multilingual expansion** beyond EN/ID/ZH after those are proven.
@@ -177,7 +178,9 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | P0 | Add accepted fact wording to all practice tasks; rerun report | Done |
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | Done |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | Done |
-| P1 | New held-out test set + official comparison + detector rerun | In progress: new tasks in place, old tasks in practice; official comparison pending |
+| P1 | New held-out test set + official comparison + detector rerun | Done: held-out set, official comparison and RESULTS.md; detector rerun pending (CPU only) |
+| P1 | Core + sub-medium references, `manifest.json`, `route.mjs` retrieval helper, classifier experiment | Done: 0.4.0 refactor, 0.5.0 routing helper; classifier stays in `experiments/` |
+| P1 | Update script + README/FAQ auto-update guidance + repo metadata sync | Done: `VERSION`, `scripts/update.mjs`, `tools/repo-meta.mjs` |
 | P1 | Multi-model trigger and behaviour matrix across Claude Code and OpenCode with several models | Done for first matrix: [MODELS.md](MODELS.md) |
 | P2 | Add `data.md`, `education.md`, `formal.md` | Done |
 | P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |

@@ -35,12 +35,15 @@ skills/not-just-x/
 │   ├── id.mjs                   35 Indonesian rules
 │   ├── zh.mjs                   11 Mandarin Chinese rules
 │   └── weights.json             fitted weights + bias for the 0–100 score
+├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
     ├── slop.mjs                 findings + score
     ├── check.mjs                before/after comparison + fact diff
     ├── facts.mjs                numbers, names, quotes, hedges changed
     ├── voice.mjs                voice profile from samples
-    └── paper.mjs                citation, p-value and percentage checks
+    ├── paper.mjs                citation, p-value and percentage checks
+    ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
+    └── update.mjs               checks GitHub for a newer release and updates a copied skill folder
 ```
 
 ### Request flow
@@ -90,12 +93,14 @@ README and docs/BENCHMARKS.md tables
 - `evals/run.mjs` — trigger and behaviour checks through the OpenCode default model (resumable per case, `--model`/`--judge`
   overrides) or Claude Code `claude plugin eval` with a saved baseline. Results across models are in [MODELS.md](MODELS.md).
 - `evals/detectors/` — calibration and before/after scoring scripts.
+- `experiments/` — reproducible classifier and reference-retrieval experiments; retrieval is applied as the optional
+  `scripts/route.mjs` helper, while the classifier stays an experiment because genre confounds limit it.
 
 ## Tool integrations
 
-`tools/mcp-server.mjs` exposes `score_text`, `check_edit`, `facts_diff`, `voice_profile` and `paper_check` to MCP clients over
-newline-delimited JSON-RPC on standard input and output. It imports the same script exports as the CLI, changes no files and makes no
-network calls. See [MCP.md](MCP.md).
+`tools/mcp-server.mjs` exposes `score_text`, `check_edit`, `facts_diff`, `voice_profile`, `paper_check` and `route_text` to MCP
+clients over newline-delimited JSON-RPC on standard input and output. It imports the same script exports as the CLI, changes no files
+and makes no network calls. See [MCP.md](MCP.md).
 
 ## Zero-dependency rule
 

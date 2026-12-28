@@ -2,6 +2,16 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.5.0] — 2026-12-28
+
+### Added
+- Optional reference routing helper `skills/not-just-x/scripts/route.mjs` (zero dependencies, BM25 over `references/manifest.json` titles, `Use when`, aliases and bodies; `--json`, `--draft`, `--top`; reports `needsReview`, `checkOnly`, `registerOnly`). Bilingual routing vocabulary now lives in `manifest.json` `aliases`.
+- `experiments/` with reproducible classifier and reference-retrieval experiments, scripts and results. Retrieval was applied as the optional router; the classifier stays an experiment because genre and source confounds make it unreliable as an authorship detector.
+- Root README structure updated in all six languages (agents, experiments, tools), script examples include `route.mjs`, and data evidence notes the core + sub-medium layout and 190+ tests.
+
+### Fixed
+- `[Rr]elawan` keep pattern in the newsletter passives case; skill guidance for feedback with empty praise, concrete next steps, quotation spelling and formal notice passives.
+
 ## [0.4.0] — 2026-12-28
 
 ### Added

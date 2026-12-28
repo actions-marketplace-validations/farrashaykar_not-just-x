@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
   <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="バージョン 0.4.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="バージョン 0.5.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -55,17 +55,17 @@
 
 | メディア | 状態 | 内容 | リファレンス |
 |---|---|---|---|
-| **コンテンツ** | 対応済み | 投稿、キャプション、スレッド、ニュースレター、メール、記事、広告 | [content.md](skills/not-just-x/references/mediums/content/core.md) |
-| **プロダクト** | 対応済み | ランディングページ、ショップ出品、価格、FAQ、UI 文言、サポート返信 | [product.md](skills/not-just-x/references/mediums/product/core.md) |
-| **キャリア** | 対応済み | CV、カバーレター、surat lamaran、プロフィール、レビュー、面接 | [career.md](skills/not-just-x/references/mediums/career/core.md) |
-| **学術** | 対応済み | 論文、学位論文、要旨、引用、図、AI 利用の開示 | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
-| **コード** | 対応済み | コメント、コミット、PR、レビュー、README、エラー、ログ、変更メモ | [code.md](skills/not-just-x/references/mediums/code/core.md) |
-| **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
-| **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
-| **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
-| **データ** | ベータ | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [data.md](skills/not-just-x/references/mediums/data/core.md) |
-| **教育** | ベータ | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [education.md](skills/not-just-x/references/mediums/education/core.md) |
-| **フォーマル** | ベータ | 正式な手紙、告知、SOP、方針、通知 | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
+| **コンテンツ** | 対応済み | 投稿、キャプション、スレッド、ニュースレター、メール、記事、広告 | [content core](skills/not-just-x/references/mediums/content/core.md) |
+| **プロダクト** | 対応済み | ランディングページ、ショップ出品、価格、FAQ、UI 文言、サポート返信 | [product core](skills/not-just-x/references/mediums/product/core.md) |
+| **キャリア** | 対応済み | CV、カバーレター、surat lamaran、プロフィール、レビュー、面接 | [career core](skills/not-just-x/references/mediums/career/core.md) |
+| **学術** | 対応済み | 論文、学位論文、要旨、引用、図、AI 利用の開示 | [academic core](skills/not-just-x/references/mediums/academic/core.md) |
+| **コード** | 対応済み | コメント、コミット、PR、レビュー、README、エラー、ログ、変更メモ | [code core](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux core](skills/not-just-x/references/mediums/ux/core.md) |
+| **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs core](skills/not-just-x/references/mediums/docs/core.md) |
+| **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) |
+| **データ** | ベータ | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [data core](skills/not-just-x/references/mediums/data/core.md) |
+| **教育** | ベータ | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [education core](skills/not-just-x/references/mediums/education/core.md) |
+| **フォーマル** | ベータ | 正式な手紙、告知、SOP、方針、通知 | [formal core](skills/not-just-x/references/mediums/formal/core.md) |
 
 英語、インドネシア語、中国語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/language/english.md)、[indonesian.md](skills/not-just-x/references/language/indonesian.md)、[chinese.md](skills/not-just-x/references/language/chinese.md)、[register.md](skills/not-just-x/references/language/register.md)、[voice.md](skills/not-just-x/references/language/voice.md) です。
 
@@ -91,6 +91,7 @@ node skills/not-just-x/scripts/check.mjs draft.md
 node skills/not-just-x/scripts/facts.mjs before.md after.md
 node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
 すべて手元のコンピュータで動きます。ネットワークを使うのは `paper.mjs --lookup`（DOI を送る）と `scripts/update.mjs`（GitHub の新しいリリースを確認する）だけです。自分の言葉で頼むこともできます:
@@ -148,7 +149,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,379 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 150 件以上あり、CI で Linux、Windows、macOS 上で動きます。
+ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。リファレンスは共通 core、言語ファイル、11 ドメインと 36 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 190 件以上あり、CI で Linux、Windows、macOS 上で動きます。
 
 ## ロードマップ
 
@@ -183,7 +184,9 @@ humanize these three prompts without making them vague
 | [docs](docs/ROADMAP.md) | ロードマップ、アーキテクチャ、ベンチマーク、根拠、FAQ、素材 |
 | [evals](evals/README.md) | 振る舞いと起動のケース、ほかのスキルとの比較、検出ツールのベンチマーク |
 | [tests](tests) | モデルなしのテスト。各ルールが自分の例を持っています |
-| [tools](tools) | データ取得、生成、計測、ビジュアル生成 |
+| [tools](tools) | データ取得、生成、計測、リポジトリ metadata、ルーティング、更新、ビジュアル生成 |
+| [agents](agents/social-data-curator.md) | ライセンスが明確なソーシャルメディアデータを収集・整理する subagent の手順 |
+| [experiments](experiments/README.md) | 分類器と参照検索の実験。実行スクリプトと結果つき |
 
 ## コントリビュート
 

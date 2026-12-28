@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
   <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="versi 0.4.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="versi 0.5.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
@@ -55,17 +55,17 @@ Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens,
 
 | Medium | Status | Cakupan | Referensi |
 |---|---|---|---|
-| **Konten** | Siap | Postingan, caption, thread, newsletter, email, artikel, iklan | [content.md](skills/not-just-x/references/mediums/content/core.md) |
-| **Produk** | Siap | Landing page, listing toko, harga, FAQ, teks antarmuka, balasan support | [product.md](skills/not-just-x/references/mediums/product/core.md) |
-| **Karier** | Siap | CV, cover letter, surat lamaran, profil, review, wawancara | [career.md](skills/not-just-x/references/mediums/career/core.md) |
-| **Akademik** | Siap | Paper, tesis, abstrak, sitasi, gambar, disclosure AI | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
-| **Kode** | Siap | Komentar, commit, pull request, review, README, error, log, catatan perubahan | [code.md](skills/not-just-x/references/mediums/code/core.md) |
-| **UI/UX** | Beta | Microcopy, error, state kosong/memuat/sukses, onboarding, notifikasi, aksesibilitas | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
-| **Dokumentasi** | Beta | Docs teknis, API reference, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
-| **Prompt** | Beta | System prompt, instruksi agent, deskripsi tool, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
-| **Data** | Beta | Narasi dashboard, caption grafik, cerita metrik, kamus data | [data.md](skills/not-just-x/references/mediums/data/core.md) |
-| **Pendidikan** | Beta | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [education.md](skills/not-just-x/references/mediums/education/core.md) |
-| **Formal** | Beta | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
+| **Konten** | Siap | Postingan, caption, thread, newsletter, email, artikel, iklan | [content core](skills/not-just-x/references/mediums/content/core.md) |
+| **Produk** | Siap | Landing page, listing toko, harga, FAQ, teks antarmuka, balasan support | [product core](skills/not-just-x/references/mediums/product/core.md) |
+| **Karier** | Siap | CV, cover letter, surat lamaran, profil, review, wawancara | [career core](skills/not-just-x/references/mediums/career/core.md) |
+| **Akademik** | Siap | Paper, tesis, abstrak, sitasi, gambar, disclosure AI | [academic core](skills/not-just-x/references/mediums/academic/core.md) |
+| **Kode** | Siap | Komentar, commit, pull request, review, README, error, log, catatan perubahan | [code core](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | Beta | Microcopy, error, state kosong/memuat/sukses, onboarding, notifikasi, aksesibilitas | [ux core](skills/not-just-x/references/mediums/ux/core.md) |
+| **Dokumentasi** | Beta | Docs teknis, API reference, ADR, runbook, postmortem, changelog | [docs core](skills/not-just-x/references/mediums/docs/core.md) |
+| **Prompt** | Beta | System prompt, instruksi agent, deskripsi tool, sitasi RAG, kontrak output | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) |
+| **Data** | Beta | Narasi dashboard, caption grafik, cerita metrik, kamus data | [data core](skills/not-just-x/references/mediums/data/core.md) |
+| **Pendidikan** | Beta | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [education core](skills/not-just-x/references/mediums/education/core.md) |
+| **Formal** | Beta | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [formal core](skills/not-just-x/references/mediums/formal/core.md) |
 
 Bahasa Inggris, Indonesia, dan Mandarin punya file referensi sendiri: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), dan [voice.md](skills/not-just-x/references/language/voice.md).
 
@@ -91,6 +91,7 @@ node skills/not-just-x/scripts/check.mjs draft.md
 node skills/not-just-x/scripts/facts.mjs before.md after.md
 node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
 Semuanya berjalan di komputer kamu. Hanya `paper.mjs --lookup` (mengirim DOI) dan `scripts/update.mjs` (mengecek rilis baru di GitHub) yang memakai jaringan. Kamu juga bisa bertanya dengan kata-katamu sendiri:
@@ -148,7 +149,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,379 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi, review IndoNLU yang dikurasi, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.919 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 150+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 36 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.919 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 190+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
 
 ## Rencana pengembangan
 
@@ -183,7 +184,9 @@ Kalau kampus atau jurnalmu meminta kamu menyatakan penggunaan AI, katakan saja. 
 | [docs](docs/ROADMAP.md) | Roadmap, arsitektur, benchmark, bukti, FAQ, dan aset |
 | [evals](evals/README.md) | Kasus perilaku dan trigger, perbandingan dengan skill lain, benchmark detektor |
 | [tests](tests) | Cek tanpa model; tiap aturan membawa contohnya sendiri |
-| [tools](tools) | Pengambilan data, generasi, pengukuran, dan pembuatan visual |
+| [tools](tools) | Pengambilan data, generasi, pengukuran, metadata repositori, routing, update, dan pembuatan visual |
+| [agents](agents/social-data-curator.md) | Alur subagent untuk mengumpulkan dan mengurasi data media sosial yang lisensinya jelas |
+| [experiments](experiments/README.md) | Eksperimen classifier dan retrieval referensi, lengkap dengan script dan hasil |
 
 ## Berkontribusi
 

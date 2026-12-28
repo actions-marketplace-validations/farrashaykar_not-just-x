@@ -11,11 +11,11 @@ const run = (messages) => {
   return r.stdout.trim().split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
 };
 
-test("MCP initialize and tools/list expose the five tools", () => {
+test("MCP initialize and tools/list expose the six tools", () => {
   const [init, list] = run([{ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } }, { jsonrpc: "2.0", id: 2, method: "tools/list" }]);
   assert.equal(init.result.protocolVersion, "2024-11-05");
   assert.match(init.result.serverInfo.name, /not-just-x/);
-  assert.deepEqual(list.result.tools.map((t) => t.name).sort(), ["check_edit", "facts_diff", "paper_check", "score_text", "voice_profile"]);
+  assert.deepEqual(list.result.tools.map((t) => t.name).sort(), ["check_edit", "facts_diff", "paper_check", "route_text", "score_text", "voice_profile"]);
   for (const t of list.result.tools) assert.equal(t.inputSchema.type, "object");
 });
 
@@ -31,6 +31,13 @@ test("MCP score_text and check_edit return useful structured results", () => {
   assert.equal(edited.before.score > edited.after.score, true);
 });
 
+test("MCP route_text suggests a reference domain and sub without editing", () => {
+  const [res] = run([{ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "route_text", arguments: { text: "bikinin caption instagram dari catatan ini", top: 2 } } }]);
+  const out = JSON.parse(res.result.content[0].text);
+  assert.equal(out.chosen.domain, "content");
+  assert.equal(out.subs[0].key, "content/caption");
+  assert.equal(out.subs.length, 2);
+});
 test("MCP reports unknown methods, unknown tools and invalid parameters as JSON-RPC errors", () => {
   const out = run([
     { jsonrpc: "2.0", id: 1, method: "nope" },

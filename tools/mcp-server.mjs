@@ -1,20 +1,22 @@
 #!/usr/bin/env node
 // Minimal zero-dependency MCP server over stdio (newline-delimited JSON-RPC 2.0) for not-just-x.
-// Tools: score_text, check_edit, facts_diff, voice_profile, paper_check. Run: node tools/mcp-server.mjs
+// Tools: score_text, check_edit, facts_diff, voice_profile, paper_check, route_text. Run: node tools/mcp-server.mjs
 import { createInterface } from "node:readline";
 import { pathToFileURL } from "node:url";
 import { inspect, report, MODES } from "../skills/not-just-x/scripts/slop.mjs";
 import { compare } from "../skills/not-just-x/scripts/facts.mjs";
 import { profile, differences } from "../skills/not-just-x/scripts/voice.mjs";
 import { check } from "../skills/not-just-x/scripts/paper.mjs";
+import { routeQuery } from "../skills/not-just-x/scripts/route.mjs";
 
-const VERSION = "0.4.0";
+const VERSION = "0.5.0";
 const TOOLS = [
   { name: "score_text", description: "Score text for machine-made habits (0-100) and list findings with reasons. Read-only; changes nothing.", inputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string", enum: MODES, description: "General, medium or code mode." } }, required: ["text"], additionalProperties: false } },
   { name: "check_edit", description: "Compare a draft and an edited version: slop score and findings before and after, plus changed facts.", inputSchema: { type: "object", properties: { before: { type: "string" }, after: { type: "string" }, mode: { type: "string", enum: MODES } }, required: ["before", "after"], additionalProperties: false } },
   { name: "facts_diff", description: "Compare two texts for changed numbers, units, dates, names, quotes, links, citations and hedges.", inputSchema: { type: "object", properties: { before: { type: "string" }, after: { type: "string" } }, required: ["before", "after"], additionalProperties: false } },
   { name: "voice_profile", description: "Measure a writer's voice from samples and compare a draft to it when given.", inputSchema: { type: "object", properties: { samples: { type: "array", items: { type: "string" }, minItems: 1 }, draft: { type: "string" } }, required: ["samples"], additionalProperties: false } },
   { name: "paper_check", description: "Offline checks on a paper or thesis: citations against references, p-values, percentages and the abstract against the body. No network.", inputSchema: { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false } },
+  { name: "route_text", description: "Suggest which reference domain core and sub-medium fit a request or draft using a small BM25 index over the reference manifest. A suggestion, not a gate; read-only and offline.", inputSchema: { type: "object", properties: { text: { type: "string" }, draft: { type: "string" }, top: { type: "integer", minimum: 1, maximum: 5 } }, required: ["text"], additionalProperties: false } },
 ];
 
 const brief = (r) => ({ language: r.language, mode: r.mode, words: r.words, score: r.score, findings: r.findings });
@@ -49,6 +51,11 @@ function callTool(name, args = {}) {
     return result;
   }
   if (name === "paper_check") return check(requireString(args, "text"));
+  if (name === "route_text") {
+    const text = requireString(args, "text"), opts = { top: Number.isInteger(args.top) ? Math.min(5, Math.max(1, args.top)) : 3 };
+    if (typeof args.draft === "string") opts.drafts = [args.draft];
+    return routeQuery(text, opts);
+  }
   throw { code: -32601, message: `Unknown tool: ${name}` };
 }
 

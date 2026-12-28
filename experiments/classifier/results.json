@@ -1,0 +1,1865 @@
+{
+  "meta": {
+    "description": "Held-out comparison of hashed TF-IDF logistic regression against the slop rule score; style/habit experiment, not authorship attribution.",
+    "data": "data/texts/*.jsonl only (en/id, label human/ai, non-empty text)",
+    "split": "parseInt(sha256(String(t.pair ?? t.title ?? t.id)).slice(0,8),16) % 10 < 6 => train, else test (same as tools/measure.mjs)",
+    "devSplit": "train keys with parseInt(sha256(\"dev|\" + key).slice(0,8),16) % 5 === 0; dev rows are excluded from gradient fitting during selection and calibration, then the final model is refit on all train rows",
+    "idfFit": "fitted on all 60% train rows only (unsupervised), reused for dev selection and final fit",
+    "ruleMode": "inspect(text, {mode: MODE[genre] ?? 'general'}).score with MODE copied from tools/measure.mjs",
+    "targetFpr": 0.05,
+    "rulePositiveCut": "score >= 50 for accuracy; score > train-human 95th-percentile cut for TPR/FPR at 5%",
+    "classifierPositiveCut": "probability >= 0.5 for accuracy; probability > held-out dev-human 95th-percentile cut for TPR/FPR at 5% (in-sample train-human cut is also recorded as a diagnostic)",
+    "features": "lowercased word unigrams + character 3-5 grams; FNV-1a hashed into 2^20 buckets; sublinear TF-IDF fitted on training split; L2-normalized",
+    "model": "class-balanced logistic regression, L2 penalty, full-batch deterministic AdaGrad in fixed key order; lambda selected on dev",
+    "grid": [
+      {
+        "lambda": 0.00001,
+        "lr": 0.1,
+        "epochs": 40
+      },
+      {
+        "lambda": 0.0001,
+        "lr": 0.1,
+        "epochs": 40
+      },
+      {
+        "lambda": 0.001,
+        "lr": 0.1,
+        "epochs": 40
+      },
+      {
+        "lambda": 0.01,
+        "lr": 0.1,
+        "epochs": 40
+      }
+    ],
+    "validRows": 4260,
+    "excludedRows": [],
+    "duplicateText": {
+      "groups": 2,
+      "rows": 4
+    }
+  },
+  "languages": {
+    "en": {
+      "counts": {
+        "total": {
+          "human": 1057,
+          "ai": 1592
+        },
+        "train": {
+          "human": 632,
+          "ai": 982
+        },
+        "test": {
+          "human": 425,
+          "ai": 610
+        },
+        "mixedLabelKeys": 0
+      },
+      "artefacts": {
+        "definitions": {
+          "markdownBold": "Markdown bold",
+          "markdownHeading": "Markdown heading",
+          "markdownRule": "Markdown horizontal rule",
+          "bracketPlaceholder": "Bracketed fill-in placeholder",
+          "metaWrapperStart": "Meta/opening wrapper cue at start",
+          "bareUrl": "Bare URL",
+          "emoji": "Emoji"
+        },
+        "human": {
+          "markdownBold": {
+            "hits": 0,
+            "n": 425,
+            "share": 0
+          },
+          "markdownHeading": {
+            "hits": 0,
+            "n": 425,
+            "share": 0
+          },
+          "markdownRule": {
+            "hits": 0,
+            "n": 425,
+            "share": 0
+          },
+          "bracketPlaceholder": {
+            "hits": 0,
+            "n": 425,
+            "share": 0
+          },
+          "metaWrapperStart": {
+            "hits": 4,
+            "n": 425,
+            "share": 0.009411764705882352
+          },
+          "bareUrl": {
+            "hits": 4,
+            "n": 425,
+            "share": 0.009411764705882352
+          },
+          "emoji": {
+            "hits": 1,
+            "n": 425,
+            "share": 0.002352941176470588
+          }
+        },
+        "ai": {
+          "markdownBold": {
+            "hits": 48,
+            "n": 610,
+            "share": 0.07868852459016394
+          },
+          "markdownHeading": {
+            "hits": 27,
+            "n": 610,
+            "share": 0.04426229508196721
+          },
+          "markdownRule": {
+            "hits": 4,
+            "n": 610,
+            "share": 0.006557377049180328
+          },
+          "bracketPlaceholder": {
+            "hits": 19,
+            "n": 610,
+            "share": 0.03114754098360656
+          },
+          "metaWrapperStart": {
+            "hits": 6,
+            "n": 610,
+            "share": 0.009836065573770493
+          },
+          "bareUrl": {
+            "hits": 57,
+            "n": 610,
+            "share": 0.09344262295081968
+          },
+          "emoji": {
+            "hits": 13,
+            "n": 610,
+            "share": 0.021311475409836064
+          }
+        }
+      },
+      "rule": {
+        "overall": {
+          "nHuman": 425,
+          "nAI": 610,
+          "auc": 0.788433944069431,
+          "accuracy": 0.6946859903381642,
+          "tprAt5Fpr": 0.5245901639344263,
+          "fprAt5Fpr": 0.06823529411764706,
+          "cut": 51,
+          "accuracyAtCut": 0.6917874396135266
+        },
+        "trainHumanCut": 51,
+        "matched": {
+          "news": {
+            "note": "WikiNews vs generated news article; small AI side",
+            "humanGenres": [
+              "news-wikinews"
+            ],
+            "aiGenres": [
+              "news_article"
+            ],
+            "classifier": {
+              "nHuman": 36,
+              "nAI": 7,
+              "auc": 1,
+              "accuracy": 1,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0,
+              "cut": 0.6124639443955369,
+              "accuracyAtCut": 1
+            },
+            "rule": {
+              "nHuman": 36,
+              "nAI": 7,
+              "auc": 0.8373015873015873,
+              "accuracy": 0.8604651162790697,
+              "tprAt5Fpr": 0.2857142857142857,
+              "fprAt5Fpr": 0.027777777777777776,
+              "cut": 51,
+              "accuracyAtCut": 0.8604651162790697
+            }
+          },
+          "essays": {
+            "note": "student/formal essays vs generated academic/application essays",
+            "humanGenres": [
+              "essay-college",
+              "essay-hewlett",
+              "essay-toefl"
+            ],
+            "aiGenres": [
+              "academic_essay",
+              "application_essay"
+            ],
+            "classifier": {
+              "nHuman": 120,
+              "nAI": 38,
+              "auc": 1,
+              "accuracy": 0.9810126582278481,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0.008333333333333333,
+              "cut": 0.6124639443955369,
+              "accuracyAtCut": 0.9936708860759493
+            },
+            "rule": {
+              "nHuman": 120,
+              "nAI": 38,
+              "auc": 0.9830043859649122,
+              "accuracy": 0.9240506329113924,
+              "tprAt5Fpr": 0.8947368421052632,
+              "fprAt5Fpr": 0.058333333333333334,
+              "cut": 51,
+              "accuracyAtCut": 0.930379746835443
+            }
+          }
+        },
+        "paired": null
+      },
+      "coverage": {
+        "testHumanInMatchedGenres": 156,
+        "testAIInMatchedGenres": 45,
+        "testHumanTotal": 425,
+        "testAITotal": 610,
+        "testAIGenres": {
+          "academic_essay": 22,
+          "ai_paraphrase": 15,
+          "ai_raw": 269,
+          "application_essay": 16,
+          "blog_post": 18,
+          "business_email": 4,
+          "casual": 19,
+          "discussion_board": 12,
+          "linkedin": 213,
+          "marketing_copy": 15,
+          "news_article": 7
+        },
+        "testHumanGenres": {
+          "academic-arxiv": 60,
+          "classics-gutenberg": 32,
+          "docs": 14,
+          "encyclopedia-wikipedia": 55,
+          "essay-college": 32,
+          "essay-hewlett": 48,
+          "essay-toefl": 40,
+          "jabarian": 21,
+          "news-wikinews": 36,
+          "old_testset": 3,
+          "qa-stackexchange": 56,
+          "speech": 28
+        }
+      },
+      "raw": {
+        "config": {
+          "lambda": 0.00001,
+          "lr": 0.1,
+          "epochs": 40
+        },
+        "selected": {
+          "lambda": 0.00001,
+          "lr": 0.1,
+          "epochs": 40,
+          "devAuc": 0.9707,
+          "devLogLoss": 0.2925
+        },
+        "candidates": [
+          {
+            "lambda": 0.00001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9707,
+            "devLogLoss": 0.2925
+          },
+          {
+            "lambda": 0.0001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9675,
+            "devLogLoss": 0.3373
+          },
+          {
+            "lambda": 0.001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9431,
+            "devLogLoss": 0.4896
+          },
+          {
+            "lambda": 0.01,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9092,
+            "devLogLoss": 0.6485
+          }
+        ],
+        "calibration": {
+          "source": "held-out dev humans (20% of training keys) scored by the dev model fitted on the other 80%",
+          "nHuman": 132,
+          "cut": 0.6124639443955369,
+          "trainFprAtCut": 0.045454545454545456,
+          "inSampleTrainHumanCut": 0.0801,
+          "inSampleTrainHumanFpr": 0.0491,
+          "inSampleTrainHumanTestFpr": 0.8141,
+          "inSampleTrainHumanTestTpr": 1
+        },
+        "modelStats": {
+          "vocabSize": 371749,
+          "collidingTerms": 58446,
+          "distinctBuckets": 313303,
+          "nonzeroWeights": 313303,
+          "hashBits": 20,
+          "bias": 0.0691
+        },
+        "overall": {
+          "classifier": {
+            "nHuman": 425,
+            "nAI": 610,
+            "auc": 0.9805400192864031,
+            "accuracy": 0.9304347826086956,
+            "tprAt5Fpr": 0.8803278688524591,
+            "fprAt5Fpr": 0.03058823529411765,
+            "cut": 0.6124639443955369,
+            "accuracyAtCut": 0.9169082125603865
+          },
+          "rule": null
+        },
+        "matched": {
+          "news": {
+            "note": "WikiNews vs generated news article; small AI side",
+            "humanGenres": [
+              "news-wikinews"
+            ],
+            "aiGenres": [
+              "news_article"
+            ],
+            "classifier": {
+              "nHuman": 36,
+              "nAI": 7,
+              "auc": 1,
+              "accuracy": 1,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0,
+              "cut": 0.6124639443955369,
+              "accuracyAtCut": 1
+            },
+            "rule": {
+              "nHuman": 36,
+              "nAI": 7,
+              "auc": 0.8373015873015873,
+              "accuracy": 0.8604651162790697,
+              "tprAt5Fpr": 0.2857142857142857,
+              "fprAt5Fpr": 0.027777777777777776,
+              "cut": 51,
+              "accuracyAtCut": 0.8604651162790697
+            }
+          },
+          "essays": {
+            "note": "student/formal essays vs generated academic/application essays",
+            "humanGenres": [
+              "essay-college",
+              "essay-hewlett",
+              "essay-toefl"
+            ],
+            "aiGenres": [
+              "academic_essay",
+              "application_essay"
+            ],
+            "classifier": {
+              "nHuman": 120,
+              "nAI": 38,
+              "auc": 1,
+              "accuracy": 0.9810126582278481,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0.008333333333333333,
+              "cut": 0.6124639443955369,
+              "accuracyAtCut": 0.9936708860759493
+            },
+            "rule": {
+              "nHuman": 120,
+              "nAI": 38,
+              "auc": 0.9830043859649122,
+              "accuracy": 0.9240506329113924,
+              "tprAt5Fpr": 0.8947368421052632,
+              "fprAt5Fpr": 0.058333333333333334,
+              "cut": 51,
+              "accuracyAtCut": 0.930379746835443
+            }
+          }
+        },
+        "paired": null,
+        "topFeatures": {
+          "aiLeaning": [
+            {
+              "bucket": 731125,
+              "weight": 0.5621,
+              "term": "w:fairy",
+              "display": "w:fairy",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 271308,
+              "weight": 0.5545,
+              "term": "c:n mab",
+              "display": "c:\"n mab\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 649517,
+              "weight": 0.5545,
+              "term": "c:iry q",
+              "display": "c:\"iry q\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 813676,
+              "weight": 0.5545,
+              "term": "c: mab ",
+              "display": "c:\" mab \"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1017355,
+              "weight": 0.5545,
+              "term": "w:mab",
+              "display": "w:mab",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 979626,
+              "weight": 0.53,
+              "term": "c:wn be",
+              "display": "c:\"wn be\"",
+              "trainDocs": 10,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 94980,
+              "weight": 0.5212,
+              "term": "w:hey",
+              "display": "w:hey",
+              "trainDocs": 14,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 626276,
+              "weight": 0.5117,
+              "term": "c:\"hey",
+              "display": "c:\"\\\"hey\"",
+              "trainDocs": 5,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 80130,
+              "weight": 0.5092,
+              "term": "w:figured",
+              "display": "w:figured",
+              "trainDocs": 4,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 166856,
+              "weight": 0.5057,
+              "term": "c:nonlo",
+              "display": "c:\"nonlo\"",
+              "trainDocs": 3,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 351521,
+              "weight": 0.5057,
+              "term": "c:onloc",
+              "display": "c:\"onloc\"",
+              "trainDocs": 3,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 134926,
+              "weight": 0.5044,
+              "term": "c:pot. ",
+              "display": "c:\"pot. \"",
+              "trainDocs": 5,
+              "collidingTerms": 0
+            }
+          ],
+          "humanLeaning": [
+            {
+              "bucket": 10297,
+              "weight": -0.5765,
+              "term": "c:dk m",
+              "display": "c:\"dk m\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 691949,
+              "weight": -0.5765,
+              "term": "c:sdk m",
+              "display": "c:\"sdk m\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 779796,
+              "weight": -0.5765,
+              "term": "c:dk me",
+              "display": "c:\"dk me\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 107786,
+              "weight": -0.5606,
+              "term": "c: sdk ",
+              "display": "c:\" sdk \"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 395301,
+              "weight": -0.5606,
+              "term": "c: sdk",
+              "display": "c:\" sdk\"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 677933,
+              "weight": -0.5606,
+              "term": "c:sdk ",
+              "display": "c:\"sdk \"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 165012,
+              "weight": -0.5555,
+              "term": "c:ceshi",
+              "display": "c:\"ceshi\"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 318395,
+              "weight": -0.5528,
+              "term": "c: aws",
+              "display": "c:\" aws\"",
+              "trainDocs": 8,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 734794,
+              "weight": -0.5528,
+              "term": "c: aws ",
+              "display": "c:\" aws \"",
+              "trainDocs": 8,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 157964,
+              "weight": -0.546,
+              "term": "c:we pr",
+              "display": "c:\"we pr\"",
+              "trainDocs": 32,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 396497,
+              "weight": -0.532,
+              "term": "c: cat ",
+              "display": "c:\" cat \"",
+              "trainDocs": 7,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1042192,
+              "weight": -0.532,
+              "term": "c:eship",
+              "display": "c:\"eship\"",
+              "trainDocs": 4,
+              "collidingTerms": 0
+            }
+          ]
+        }
+      },
+      "plain": {
+        "config": {
+          "lambda": 0.00001,
+          "lr": 0.1,
+          "epochs": 40
+        },
+        "selected": {
+          "lambda": 0.00001,
+          "lr": 0.1,
+          "epochs": 40,
+          "devAuc": 0.9694,
+          "devLogLoss": 0.2962
+        },
+        "candidates": [
+          {
+            "lambda": 0.00001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9694,
+            "devLogLoss": 0.2962
+          },
+          {
+            "lambda": 0.0001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9659,
+            "devLogLoss": 0.3409
+          },
+          {
+            "lambda": 0.001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9424,
+            "devLogLoss": 0.4921
+          },
+          {
+            "lambda": 0.01,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9073,
+            "devLogLoss": 0.6493
+          }
+        ],
+        "calibration": {
+          "source": "held-out dev humans (20% of training keys) scored by the dev model fitted on the other 80%",
+          "nHuman": 132,
+          "cut": 0.628425115769462,
+          "trainFprAtCut": 0.045454545454545456,
+          "inSampleTrainHumanCut": 0.0827,
+          "inSampleTrainHumanFpr": 0.0491,
+          "inSampleTrainHumanTestFpr": 0.8094,
+          "inSampleTrainHumanTestTpr": 1
+        },
+        "modelStats": {
+          "vocabSize": 353292,
+          "collidingTerms": 53045,
+          "distinctBuckets": 300247,
+          "nonzeroWeights": 300247,
+          "hashBits": 20,
+          "bias": 0.0723
+        },
+        "overall": {
+          "classifier": {
+            "nHuman": 425,
+            "nAI": 610,
+            "auc": 0.9797839922854388,
+            "accuracy": 0.9304347826086956,
+            "tprAt5Fpr": 0.8688524590163934,
+            "fprAt5Fpr": 0.02823529411764706,
+            "cut": 0.628425115769462,
+            "accuracyAtCut": 0.9111111111111111
+          },
+          "rule": null
+        },
+        "matched": {
+          "news": {
+            "note": "WikiNews vs generated news article; small AI side",
+            "humanGenres": [
+              "news-wikinews"
+            ],
+            "aiGenres": [
+              "news_article"
+            ],
+            "classifier": {
+              "nHuman": 36,
+              "nAI": 7,
+              "auc": 1,
+              "accuracy": 1,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0,
+              "cut": 0.628425115769462,
+              "accuracyAtCut": 1
+            },
+            "rule": {
+              "nHuman": 36,
+              "nAI": 7,
+              "auc": 0.8373015873015873,
+              "accuracy": 0.8604651162790697,
+              "tprAt5Fpr": 0.2857142857142857,
+              "fprAt5Fpr": 0.027777777777777776,
+              "cut": 51,
+              "accuracyAtCut": 0.8604651162790697
+            }
+          },
+          "essays": {
+            "note": "student/formal essays vs generated academic/application essays",
+            "humanGenres": [
+              "essay-college",
+              "essay-hewlett",
+              "essay-toefl"
+            ],
+            "aiGenres": [
+              "academic_essay",
+              "application_essay"
+            ],
+            "classifier": {
+              "nHuman": 120,
+              "nAI": 38,
+              "auc": 1,
+              "accuracy": 0.9810126582278481,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0.008333333333333333,
+              "cut": 0.628425115769462,
+              "accuracyAtCut": 0.9936708860759493
+            },
+            "rule": {
+              "nHuman": 120,
+              "nAI": 38,
+              "auc": 0.9830043859649122,
+              "accuracy": 0.9240506329113924,
+              "tprAt5Fpr": 0.8947368421052632,
+              "fprAt5Fpr": 0.058333333333333334,
+              "cut": 51,
+              "accuracyAtCut": 0.930379746835443
+            }
+          }
+        },
+        "paired": null,
+        "topFeatures": {
+          "aiLeaning": [
+            {
+              "bucket": 731125,
+              "weight": 0.5598,
+              "term": "w:fairy",
+              "display": "w:fairy",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 271308,
+              "weight": 0.5517,
+              "term": "c:n mab",
+              "display": "c:\"n mab\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 649517,
+              "weight": 0.5517,
+              "term": "c:iry q",
+              "display": "c:\"iry q\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 813676,
+              "weight": 0.5517,
+              "term": "c: mab ",
+              "display": "c:\" mab \"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1017355,
+              "weight": 0.5517,
+              "term": "w:mab",
+              "display": "w:mab",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 979626,
+              "weight": 0.5311,
+              "term": "c:wn be",
+              "display": "c:\"wn be\"",
+              "trainDocs": 10,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 94980,
+              "weight": 0.5187,
+              "term": "w:hey",
+              "display": "w:hey",
+              "trainDocs": 14,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 626276,
+              "weight": 0.5104,
+              "term": "c:\"hey",
+              "display": "c:\"\\\"hey\"",
+              "trainDocs": 5,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 77659,
+              "weight": 0.5097,
+              "term": "w:na",
+              "display": "w:na",
+              "trainDocs": 2,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 547261,
+              "weight": 0.5072,
+              "term": "c:um en",
+              "display": "c:\"um en\"",
+              "trainDocs": 8,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 275336,
+              "weight": 0.5068,
+              "term": "c:0 lbs",
+              "display": "c:\"0 lbs\"",
+              "trainDocs": 3,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 686313,
+              "weight": 0.5068,
+              "term": "w:lbs",
+              "display": "w:lbs",
+              "trainDocs": 3,
+              "collidingTerms": 0
+            }
+          ],
+          "humanLeaning": [
+            {
+              "bucket": 10297,
+              "weight": -0.5872,
+              "term": "c:dk m",
+              "display": "c:\"dk m\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 691949,
+              "weight": -0.5872,
+              "term": "c:sdk m",
+              "display": "c:\"sdk m\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 779796,
+              "weight": -0.5872,
+              "term": "c:dk me",
+              "display": "c:\"dk me\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 107786,
+              "weight": -0.5706,
+              "term": "c: sdk ",
+              "display": "c:\" sdk \"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 395301,
+              "weight": -0.5706,
+              "term": "c: sdk",
+              "display": "c:\" sdk\"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 677933,
+              "weight": -0.5706,
+              "term": "c:sdk ",
+              "display": "c:\"sdk \"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 165012,
+              "weight": -0.5651,
+              "term": "c:ceshi",
+              "display": "c:\"ceshi\"",
+              "trainDocs": 2,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 318395,
+              "weight": -0.5587,
+              "term": "c: aws",
+              "display": "c:\" aws\"",
+              "trainDocs": 8,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 734794,
+              "weight": -0.5587,
+              "term": "c: aws ",
+              "display": "c:\" aws \"",
+              "trainDocs": 8,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 157964,
+              "weight": -0.5509,
+              "term": "c:we pr",
+              "display": "c:\"we pr\"",
+              "trainDocs": 32,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 99341,
+              "weight": -0.5434,
+              "term": "c:ntice",
+              "display": "c:\"ntice\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 222989,
+              "weight": -0.5434,
+              "term": "c:prent",
+              "display": "c:\"prent\"",
+              "trainDocs": 1,
+              "collidingTerms": 0
+            }
+          ]
+        }
+      }
+    },
+    "id": {
+      "counts": {
+        "total": {
+          "human": 1379,
+          "ai": 232
+        },
+        "train": {
+          "human": 812,
+          "ai": 126
+        },
+        "test": {
+          "human": 567,
+          "ai": 106
+        },
+        "mixedLabelKeys": 37
+      },
+      "artefacts": {
+        "definitions": {
+          "markdownBold": "Markdown bold",
+          "markdownHeading": "Markdown heading",
+          "markdownRule": "Markdown horizontal rule",
+          "bracketPlaceholder": "Bracketed fill-in placeholder",
+          "metaWrapperStart": "Meta/opening wrapper cue at start",
+          "bareUrl": "Bare URL",
+          "emoji": "Emoji"
+        },
+        "human": {
+          "markdownBold": {
+            "hits": 0,
+            "n": 567,
+            "share": 0
+          },
+          "markdownHeading": {
+            "hits": 1,
+            "n": 567,
+            "share": 0.001763668430335097
+          },
+          "markdownRule": {
+            "hits": 0,
+            "n": 567,
+            "share": 0
+          },
+          "bracketPlaceholder": {
+            "hits": 2,
+            "n": 567,
+            "share": 0.003527336860670194
+          },
+          "metaWrapperStart": {
+            "hits": 7,
+            "n": 567,
+            "share": 0.012345679012345678
+          },
+          "bareUrl": {
+            "hits": 10,
+            "n": 567,
+            "share": 0.01763668430335097
+          },
+          "emoji": {
+            "hits": 3,
+            "n": 567,
+            "share": 0.005291005291005291
+          }
+        },
+        "ai": {
+          "markdownBold": {
+            "hits": 85,
+            "n": 106,
+            "share": 0.8018867924528302
+          },
+          "markdownHeading": {
+            "hits": 33,
+            "n": 106,
+            "share": 0.3113207547169811
+          },
+          "markdownRule": {
+            "hits": 52,
+            "n": 106,
+            "share": 0.49056603773584906
+          },
+          "bracketPlaceholder": {
+            "hits": 30,
+            "n": 106,
+            "share": 0.2830188679245283
+          },
+          "metaWrapperStart": {
+            "hits": 18,
+            "n": 106,
+            "share": 0.16981132075471697
+          },
+          "bareUrl": {
+            "hits": 1,
+            "n": 106,
+            "share": 0.009433962264150943
+          },
+          "emoji": {
+            "hits": 34,
+            "n": 106,
+            "share": 0.32075471698113206
+          }
+        }
+      },
+      "rule": {
+        "overall": {
+          "nHuman": 567,
+          "nAI": 106,
+          "auc": 0.8978985724268743,
+          "accuracy": 0.9182763744427934,
+          "tprAt5Fpr": 0.7169811320754716,
+          "fprAt5Fpr": 0.0564373897707231,
+          "cut": 36,
+          "accuracyAtCut": 0.9078751857355126
+        },
+        "trainHumanCut": 36,
+        "matched": {
+          "journalism": {
+            "note": "Global Voices vs generated journalism; exact genre label",
+            "humanGenres": [
+              "journalism"
+            ],
+            "aiGenres": [
+              "journalism"
+            ],
+            "classifier": {
+              "nHuman": 150,
+              "nAI": 32,
+              "auc": 0.996875,
+              "accuracy": 0.9835164835164835,
+              "tprAt5Fpr": 0.96875,
+              "fprAt5Fpr": 0.04666666666666667,
+              "cut": 0.41329881816741254,
+              "accuracyAtCut": 0.9560439560439561
+            },
+            "rule": {
+              "nHuman": 150,
+              "nAI": 32,
+              "auc": 0.8226041666666667,
+              "accuracy": 0.8626373626373627,
+              "tprAt5Fpr": 0.59375,
+              "fprAt5Fpr": 0.12666666666666668,
+              "cut": 36,
+              "accuracyAtCut": 0.8241758241758241
+            }
+          },
+          "casual": {
+            "note": "old personal blogs vs generated casual posts; small human side",
+            "humanGenres": [
+              "casual"
+            ],
+            "aiGenres": [
+              "casual"
+            ],
+            "classifier": {
+              "nHuman": 10,
+              "nAI": 25,
+              "auc": 1,
+              "accuracy": 1,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0.3,
+              "cut": 0.41329881816741254,
+              "accuracyAtCut": 0.9142857142857143
+            },
+            "rule": {
+              "nHuman": 10,
+              "nAI": 25,
+              "auc": 0.782,
+              "accuracy": 0.6571428571428571,
+              "tprAt5Fpr": 0.64,
+              "fprAt5Fpr": 0.2,
+              "cut": 36,
+              "accuracyAtCut": 0.6857142857142857
+            }
+          }
+        },
+        "paired": {
+          "note": "same title/key appears with both human and AI rows (split keeps a key on one side); all journalism",
+          "classifier": {
+            "nHuman": 16,
+            "nAI": 32,
+            "auc": 0.994140625,
+            "accuracy": 0.9375,
+            "tprAt5Fpr": 0.96875,
+            "fprAt5Fpr": 0.0625,
+            "cut": 0.41329881816741254,
+            "accuracyAtCut": 0.9583333333333334
+          },
+          "rule": {
+            "nHuman": 16,
+            "nAI": 32,
+            "auc": 0.7861328125,
+            "accuracy": 0.625,
+            "tprAt5Fpr": 0.59375,
+            "fprAt5Fpr": 0.25,
+            "cut": 36,
+            "accuracyAtCut": 0.6458333333333334
+          }
+        }
+      },
+      "coverage": {
+        "testHumanInMatchedGenres": 160,
+        "testAIInMatchedGenres": 57,
+        "testHumanTotal": 567,
+        "testAITotal": 106,
+        "testAIGenres": {
+          "academic": 8,
+          "caption": 10,
+          "career": 9,
+          "casual": 25,
+          "email": 8,
+          "journalism": 32,
+          "product copy": 6,
+          "readme": 3,
+          "social post": 5
+        },
+        "testHumanGenres": {
+          "casual": 10,
+          "discussion": 44,
+          "encyclopedia": 47,
+          "journalism": 150,
+          "product": 316
+        }
+      },
+      "raw": {
+        "config": {
+          "lambda": 0.001,
+          "lr": 0.1,
+          "epochs": 40
+        },
+        "selected": {
+          "lambda": 0.001,
+          "lr": 0.1,
+          "epochs": 40,
+          "devAuc": 1,
+          "devLogLoss": 0.3432
+        },
+        "candidates": [
+          {
+            "lambda": 0.00001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9994,
+            "devLogLoss": 0.2406
+          },
+          {
+            "lambda": 0.0001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9997,
+            "devLogLoss": 0.2325
+          },
+          {
+            "lambda": 0.001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 1,
+            "devLogLoss": 0.3432
+          },
+          {
+            "lambda": 0.01,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9924,
+            "devLogLoss": 0.5695
+          }
+        ],
+        "calibration": {
+          "source": "held-out dev humans (20% of training keys) scored by the dev model fitted on the other 80%",
+          "nHuman": 165,
+          "cut": 0.41329881816741254,
+          "trainFprAtCut": 0.048484848484848485,
+          "inSampleTrainHumanCut": 0.3547,
+          "inSampleTrainHumanFpr": 0.0493,
+          "inSampleTrainHumanTestFpr": 0.1605,
+          "inSampleTrainHumanTestTpr": 1
+        },
+        "modelStats": {
+          "vocabSize": 246918,
+          "collidingTerms": 26959,
+          "distinctBuckets": 219959,
+          "nonzeroWeights": 219959,
+          "hashBits": 20,
+          "bias": -0.4229
+        },
+        "overall": {
+          "classifier": {
+            "nHuman": 567,
+            "nAI": 106,
+            "auc": 0.9991680809290873,
+            "accuracy": 0.9925705794947994,
+            "tprAt5Fpr": 0.9905660377358491,
+            "fprAt5Fpr": 0.031746031746031744,
+            "cut": 0.41329881816741254,
+            "accuracyAtCut": 0.9717682020802377
+          },
+          "rule": null
+        },
+        "matched": {
+          "journalism": {
+            "note": "Global Voices vs generated journalism; exact genre label",
+            "humanGenres": [
+              "journalism"
+            ],
+            "aiGenres": [
+              "journalism"
+            ],
+            "classifier": {
+              "nHuman": 150,
+              "nAI": 32,
+              "auc": 0.996875,
+              "accuracy": 0.9835164835164835,
+              "tprAt5Fpr": 0.96875,
+              "fprAt5Fpr": 0.04666666666666667,
+              "cut": 0.41329881816741254,
+              "accuracyAtCut": 0.9560439560439561
+            },
+            "rule": {
+              "nHuman": 150,
+              "nAI": 32,
+              "auc": 0.8226041666666667,
+              "accuracy": 0.8626373626373627,
+              "tprAt5Fpr": 0.59375,
+              "fprAt5Fpr": 0.12666666666666668,
+              "cut": 36,
+              "accuracyAtCut": 0.8241758241758241
+            }
+          },
+          "casual": {
+            "note": "old personal blogs vs generated casual posts; small human side",
+            "humanGenres": [
+              "casual"
+            ],
+            "aiGenres": [
+              "casual"
+            ],
+            "classifier": {
+              "nHuman": 10,
+              "nAI": 25,
+              "auc": 1,
+              "accuracy": 1,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0.3,
+              "cut": 0.41329881816741254,
+              "accuracyAtCut": 0.9142857142857143
+            },
+            "rule": {
+              "nHuman": 10,
+              "nAI": 25,
+              "auc": 0.782,
+              "accuracy": 0.6571428571428571,
+              "tprAt5Fpr": 0.64,
+              "fprAt5Fpr": 0.2,
+              "cut": 36,
+              "accuracyAtCut": 0.6857142857142857
+            }
+          }
+        },
+        "paired": {
+          "note": "same title/key appears with both human and AI rows (split keeps a key on one side); all journalism",
+          "classifier": {
+            "nHuman": 16,
+            "nAI": 32,
+            "auc": 0.994140625,
+            "accuracy": 0.9375,
+            "tprAt5Fpr": 0.96875,
+            "fprAt5Fpr": 0.0625,
+            "cut": 0.41329881816741254,
+            "accuracyAtCut": 0.9583333333333334
+          },
+          "rule": {
+            "nHuman": 16,
+            "nAI": 32,
+            "auc": 0.7861328125,
+            "accuracy": 0.625,
+            "tprAt5Fpr": 0.59375,
+            "fprAt5Fpr": 0.25,
+            "cut": 36,
+            "accuracyAtCut": 0.6458333333333334
+          }
+        },
+        "topFeatures": {
+          "aiLeaning": [
+            {
+              "bucket": 539581,
+              "weight": 0.6446,
+              "term": "c:\n\n*",
+              "display": "c:\"\\n\\n*\"",
+              "trainDocs": 83,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 934699,
+              "weight": 0.6179,
+              "term": "c:**\n",
+              "display": "c:\"**\\n\"",
+              "trainDocs": 60,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 229334,
+              "weight": 0.608,
+              "term": "c:\n**",
+              "display": "c:\"\\n**\"",
+              "trainDocs": 66,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 394439,
+              "weight": 0.6066,
+              "term": "c:\n\n**",
+              "display": "c:\"\\n\\n**\"",
+              "trainDocs": 66,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1035247,
+              "weight": 0.5862,
+              "term": "c:** ",
+              "display": "c:\"** \"",
+              "trainDocs": 64,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 108582,
+              "weight": 0.5387,
+              "term": "c:---",
+              "display": "c:\"---\"",
+              "trainDocs": 69,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 210178,
+              "weight": 0.5347,
+              "term": "c: **",
+              "display": "c:\" **\"",
+              "trainDocs": 43,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 308152,
+              "weight": 0.5282,
+              "term": "c:\n\n-",
+              "display": "c:\"\\n\\n-\"",
+              "trainDocs": 70,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 29034,
+              "weight": 0.528,
+              "term": "c: ng",
+              "display": "c:\" ng\"",
+              "trainDocs": 71,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 259459,
+              "weight": 0.5112,
+              "term": "c:\n\n---",
+              "display": "c:\"\\n\\n---\"",
+              "trainDocs": 65,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 322337,
+              "weight": 0.5112,
+              "term": "c:\n--",
+              "display": "c:\"\\n--\"",
+              "trainDocs": 65,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 599779,
+              "weight": 0.5112,
+              "term": "c:\n\n--",
+              "display": "c:\"\\n\\n--\"",
+              "trainDocs": 65,
+              "collidingTerms": 0
+            }
+          ],
+          "humanLeaning": [
+            {
+              "bucket": 153817,
+              "weight": -0.7003,
+              "term": "w:nya",
+              "display": "w:nya",
+              "trainDocs": 237,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 424702,
+              "weight": -0.6933,
+              "term": "c: nya ",
+              "display": "c:\" nya \"",
+              "trainDocs": 230,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 685340,
+              "weight": -0.6841,
+              "term": "c: nya",
+              "display": "c:\" nya\"",
+              "trainDocs": 329,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 702757,
+              "weight": -0.6721,
+              "term": "c: , ",
+              "display": "c:\" , \"",
+              "trainDocs": 196,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 299182,
+              "weight": -0.6593,
+              "term": "c: . ",
+              "display": "c:\" . \"",
+              "trainDocs": 197,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1045547,
+              "weight": -0.6567,
+              "term": "c: ny",
+              "display": "c:\" ny\"",
+              "trainDocs": 341,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 714442,
+              "weight": -0.574,
+              "term": "c:kamar",
+              "display": "c:\"kamar\"",
+              "trainDocs": 117,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 308269,
+              "weight": -0.558,
+              "term": "c:kama",
+              "display": "c:\"kama\"",
+              "trainDocs": 135,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 314925,
+              "weight": -0.5432,
+              "term": "w:kamar",
+              "display": "w:kamar",
+              "trainDocs": 104,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 15214,
+              "weight": -0.5425,
+              "term": "c:amar",
+              "display": "c:\"amar\"",
+              "trainDocs": 139,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 81555,
+              "weight": -0.5281,
+              "term": "c:amar ",
+              "display": "c:\"amar \"",
+              "trainDocs": 104,
+              "collidingTerms": 2
+            },
+            {
+              "bucket": 729114,
+              "weight": -0.5202,
+              "term": "c: kama",
+              "display": "c:\" kama\"",
+              "trainDocs": 96,
+              "collidingTerms": 0
+            }
+          ]
+        }
+      },
+      "plain": {
+        "config": {
+          "lambda": 0.001,
+          "lr": 0.1,
+          "epochs": 40
+        },
+        "selected": {
+          "lambda": 0.001,
+          "lr": 0.1,
+          "epochs": 40,
+          "devAuc": 1,
+          "devLogLoss": 0.3548
+        },
+        "candidates": [
+          {
+            "lambda": 0.00001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9991,
+            "devLogLoss": 0.2566
+          },
+          {
+            "lambda": 0.0001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9994,
+            "devLogLoss": 0.247
+          },
+          {
+            "lambda": 0.001,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 1,
+            "devLogLoss": 0.3548
+          },
+          {
+            "lambda": 0.01,
+            "lr": 0.1,
+            "epochs": 40,
+            "devAuc": 0.9912,
+            "devLogLoss": 0.5723
+          }
+        ],
+        "calibration": {
+          "source": "held-out dev humans (20% of training keys) scored by the dev model fitted on the other 80%",
+          "nHuman": 165,
+          "cut": 0.41664456663825056,
+          "trainFprAtCut": 0.048484848484848485,
+          "inSampleTrainHumanCut": 0.3695,
+          "inSampleTrainHumanFpr": 0.0493,
+          "inSampleTrainHumanTestFpr": 0.1481,
+          "inSampleTrainHumanTestTpr": 1
+        },
+        "modelStats": {
+          "vocabSize": 218153,
+          "collidingTerms": 21060,
+          "distinctBuckets": 197093,
+          "nonzeroWeights": 197093,
+          "hashBits": 20,
+          "bias": -0.4344
+        },
+        "overall": {
+          "classifier": {
+            "nHuman": 567,
+            "nAI": 106,
+            "auc": 0.9986522911051213,
+            "accuracy": 0.9910846953937593,
+            "tprAt5Fpr": 0.9905660377358491,
+            "fprAt5Fpr": 0.04409171075837742,
+            "cut": 0.41664456663825056,
+            "accuracyAtCut": 0.9613670133729569
+          },
+          "rule": null
+        },
+        "matched": {
+          "journalism": {
+            "note": "Global Voices vs generated journalism; exact genre label",
+            "humanGenres": [
+              "journalism"
+            ],
+            "aiGenres": [
+              "journalism"
+            ],
+            "classifier": {
+              "nHuman": 150,
+              "nAI": 32,
+              "auc": 0.9945833333333334,
+              "accuracy": 0.9835164835164835,
+              "tprAt5Fpr": 0.96875,
+              "fprAt5Fpr": 0.06666666666666667,
+              "cut": 0.41664456663825056,
+              "accuracyAtCut": 0.9395604395604396
+            },
+            "rule": {
+              "nHuman": 150,
+              "nAI": 32,
+              "auc": 0.8226041666666667,
+              "accuracy": 0.8626373626373627,
+              "tprAt5Fpr": 0.59375,
+              "fprAt5Fpr": 0.12666666666666668,
+              "cut": 36,
+              "accuracyAtCut": 0.8241758241758241
+            }
+          },
+          "casual": {
+            "note": "old personal blogs vs generated casual posts; small human side",
+            "humanGenres": [
+              "casual"
+            ],
+            "aiGenres": [
+              "casual"
+            ],
+            "classifier": {
+              "nHuman": 10,
+              "nAI": 25,
+              "auc": 1,
+              "accuracy": 0.9714285714285714,
+              "tprAt5Fpr": 1,
+              "fprAt5Fpr": 0.5,
+              "cut": 0.41664456663825056,
+              "accuracyAtCut": 0.8571428571428571
+            },
+            "rule": {
+              "nHuman": 10,
+              "nAI": 25,
+              "auc": 0.782,
+              "accuracy": 0.6571428571428571,
+              "tprAt5Fpr": 0.64,
+              "fprAt5Fpr": 0.2,
+              "cut": 36,
+              "accuracyAtCut": 0.6857142857142857
+            }
+          }
+        },
+        "paired": {
+          "note": "same title/key appears with both human and AI rows (split keeps a key on one side); all journalism",
+          "classifier": {
+            "nHuman": 16,
+            "nAI": 32,
+            "auc": 0.9921875,
+            "accuracy": 0.9375,
+            "tprAt5Fpr": 0.96875,
+            "fprAt5Fpr": 0.125,
+            "cut": 0.41664456663825056,
+            "accuracyAtCut": 0.9375
+          },
+          "rule": {
+            "nHuman": 16,
+            "nAI": 32,
+            "auc": 0.7861328125,
+            "accuracy": 0.625,
+            "tprAt5Fpr": 0.59375,
+            "fprAt5Fpr": 0.25,
+            "cut": 36,
+            "accuracyAtCut": 0.6458333333333334
+          }
+        },
+        "topFeatures": {
+          "aiLeaning": [
+            {
+              "bucket": 29034,
+              "weight": 0.5454,
+              "term": "c: ng",
+              "display": "c:\" ng\"",
+              "trainDocs": 73,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 103614,
+              "weight": 0.5036,
+              "term": "w:nggak",
+              "display": "w:nggak",
+              "trainDocs": 37,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 794308,
+              "weight": 0.4675,
+              "term": "c: ngga",
+              "display": "c:\" ngga\"",
+              "trainDocs": 40,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 630694,
+              "weight": 0.4645,
+              "term": "c: [n",
+              "display": "c:\" [n\"",
+              "trainDocs": 27,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 281733,
+              "weight": 0.4525,
+              "term": "c: ngg",
+              "display": "c:\" ngg\"",
+              "trainDocs": 42,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 209123,
+              "weight": 0.4351,
+              "term": "c: [na",
+              "display": "c:\" [na\"",
+              "trainDocs": 25,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 805454,
+              "weight": 0.4351,
+              "term": "c: [nam",
+              "display": "c:\" [nam\"",
+              "trainDocs": 25,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 278366,
+              "weight": 0.4343,
+              "term": "c:[nam",
+              "display": "c:\"[nam\"",
+              "trainDocs": 25,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1008073,
+              "weight": 0.4343,
+              "term": "c:[na",
+              "display": "c:\"[na\"",
+              "trainDocs": 25,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 760233,
+              "weight": 0.4326,
+              "term": "c:aikan",
+              "display": "c:\"aikan\"",
+              "trainDocs": 102,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 933890,
+              "weight": 0.4268,
+              "term": "w:gue",
+              "display": "w:gue",
+              "trainDocs": 27,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 271771,
+              "weight": 0.4224,
+              "term": "c:aika",
+              "display": "c:\"aika\"",
+              "trainDocs": 105,
+              "collidingTerms": 0
+            }
+          ],
+          "humanLeaning": [
+            {
+              "bucket": 153817,
+              "weight": -0.7066,
+              "term": "w:nya",
+              "display": "w:nya",
+              "trainDocs": 237,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 424702,
+              "weight": -0.6996,
+              "term": "c: nya ",
+              "display": "c:\" nya \"",
+              "trainDocs": 230,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 685340,
+              "weight": -0.6877,
+              "term": "c: nya",
+              "display": "c:\" nya\"",
+              "trainDocs": 329,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 702757,
+              "weight": -0.6789,
+              "term": "c: , ",
+              "display": "c:\" , \"",
+              "trainDocs": 196,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 299182,
+              "weight": -0.6674,
+              "term": "c: . ",
+              "display": "c:\" . \"",
+              "trainDocs": 204,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 1045547,
+              "weight": -0.6602,
+              "term": "c: ny",
+              "display": "c:\" ny\"",
+              "trainDocs": 341,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 714442,
+              "weight": -0.5803,
+              "term": "c:kamar",
+              "display": "c:\"kamar\"",
+              "trainDocs": 117,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 308269,
+              "weight": -0.5639,
+              "term": "c:kama",
+              "display": "c:\"kama\"",
+              "trainDocs": 135,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 314925,
+              "weight": -0.5503,
+              "term": "w:kamar",
+              "display": "w:kamar",
+              "trainDocs": 104,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 15214,
+              "weight": -0.5466,
+              "term": "c:amar",
+              "display": "c:\"amar\"",
+              "trainDocs": 139,
+              "collidingTerms": 0
+            },
+            {
+              "bucket": 81555,
+              "weight": -0.5304,
+              "term": "c:amar ",
+              "display": "c:\"amar \"",
+              "trainDocs": 106,
+              "collidingTerms": 1
+            },
+            {
+              "bucket": 729114,
+              "weight": -0.5237,
+              "term": "c: kama",
+              "display": "c:\" kama\"",
+              "trainDocs": 97,
+              "collidingTerms": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

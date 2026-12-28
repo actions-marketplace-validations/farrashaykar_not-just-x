@@ -22,6 +22,13 @@ for disclosure, the skill keeps that note and offers wording.
 Yes. `skills/not-just-x` is a folder with `SKILL.md`, Markdown references and Node scripts. Copy it to the skills folder of any
 agent that reads skills; the scripts can also be run directly with Node 20+.
 
+### How does it choose a medium?
+
+The skill reads `references/core.md`, the domain core and the matching sub-medium listed in `references/manifest.json`. When Node is
+available, `node skills/not-just-x/scripts/route.mjs "<request or draft>"` suggests a domain and sub-medium with a small BM25 index
+over titles, `Use when` lines and aliases. It flags `needsReview` when the medium cue is weak and notes check-only or register-only
+requests; the result is a suggestion, not a gate, and the model still reads the chosen files.
+
 ### How do I keep it updated?
 
 In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run

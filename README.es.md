@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="versión 0.4.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="versión 0.5.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -55,17 +55,17 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 | Medio | Estado | Qué cubre | Referencia |
 |---|---|---|---|
-| **Contenido** | Listo | Posts, captions, hilos, newsletters, email, artículos, anuncios | [content.md](skills/not-just-x/references/mediums/content/core.md) |
-| **Producto** | Listo | Landing pages, fichas de tienda, precios, FAQ, textos de interfaz, respuestas de soporte | [product.md](skills/not-just-x/references/mediums/product/core.md) |
-| **Carrera** | Listo | CV, cartas de presentación, surat lamaran, perfiles, reseñas, entrevistas | [career.md](skills/not-just-x/references/mediums/career/core.md) |
-| **Académico** | Listo | Papers, tesis, resúmenes, citas, figuras, declaración de uso de IA | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
-| **Código** | Listo | Comentarios, commits, pull requests, revisiones, README, errores, logs, notas de cambios | [code.md](skills/not-just-x/references/mediums/code/core.md) |
-| **UI/UX** | Beta | Microcopy, errores, estados vacío/carga/éxito, onboarding, notificaciones, accesibilidad | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
-| **Docs** | Beta | Documentación técnica, referencia de API, ADR, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
-| **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
-| **Datos** | Beta | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [data.md](skills/not-just-x/references/mediums/data/core.md) |
-| **Educación** | Beta | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [education.md](skills/not-just-x/references/mediums/education/core.md) |
-| **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
+| **Contenido** | Listo | Posts, captions, hilos, newsletters, email, artículos, anuncios | [content core](skills/not-just-x/references/mediums/content/core.md) |
+| **Producto** | Listo | Landing pages, fichas de tienda, precios, FAQ, textos de interfaz, respuestas de soporte | [product core](skills/not-just-x/references/mediums/product/core.md) |
+| **Carrera** | Listo | CV, cartas de presentación, surat lamaran, perfiles, reseñas, entrevistas | [career core](skills/not-just-x/references/mediums/career/core.md) |
+| **Académico** | Listo | Papers, tesis, resúmenes, citas, figuras, declaración de uso de IA | [academic core](skills/not-just-x/references/mediums/academic/core.md) |
+| **Código** | Listo | Comentarios, commits, pull requests, revisiones, README, errores, logs, notas de cambios | [code core](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | Beta | Microcopy, errores, estados vacío/carga/éxito, onboarding, notificaciones, accesibilidad | [ux core](skills/not-just-x/references/mediums/ux/core.md) |
+| **Docs** | Beta | Documentación técnica, referencia de API, ADR, runbooks, postmortems, changelogs | [docs core](skills/not-just-x/references/mediums/docs/core.md) |
+| **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) |
+| **Datos** | Beta | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [data core](skills/not-just-x/references/mediums/data/core.md) |
+| **Educación** | Beta | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [education core](skills/not-just-x/references/mediums/education/core.md) |
+| **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal core](skills/not-just-x/references/mediums/formal/core.md) |
 
 El inglés, el indonesio y el chino mandarín tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) y [voice.md](skills/not-just-x/references/language/voice.md).
 
@@ -91,6 +91,7 @@ node skills/not-just-x/scripts/check.mjs draft.md
 node skills/not-just-x/scripts/facts.mjs before.md after.md
 node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
 Todo se ejecuta en tu computadora. Solo `paper.mjs --lookup` (envía el DOI) y `scripts/update.mjs` (busca una versión nueva en GitHub) usan la red. También puedes pedirlo con tus propias palabras:
@@ -148,7 +149,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,379 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 150+ pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 36 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 190+ pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 
@@ -183,7 +184,9 @@ Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca
 | [docs](docs/ROADMAP.md) | Hoja de ruta, arquitectura, benchmarks, evidencia, FAQ y recursos |
 | [evals](evals/README.md) | Casos de comportamiento y activación, comparación con otras skills, benchmark de detectores |
 | [tests](tests) | Pruebas sin modelo; cada regla trae sus propios ejemplos |
-| [tools](tools) | Obtención de datos, generación, medición y generación de visuales |
+| [tools](tools) | Obtención de datos, generación, medición, metadatos del repositorio, routing, actualizaciones y visuales |
+| [agents](agents/social-data-curator.md) | Flujo de subagente para recopilar y curar datos de redes sociales con licencia clara |
+| [experiments](experiments/README.md) | Experimentos de clasificador y recuperación de referencias, con scripts y resultados |
 
 ## Contribuir
 

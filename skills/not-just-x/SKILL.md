@@ -53,6 +53,8 @@ Then read the files that fit, and only those:
 
 Ask a question only if the answer changes the result and nobody but the user can give it. Otherwise choose, and say what you chose.
 
+If the medium is unclear and Node is available, `node "${CLAUDE_SKILL_DIR}/scripts/route.mjs" "<the request or draft>"` ranks the likely domain core and sub file from `references/manifest.json`. Treat it as a suggestion, not a gate, and read the chosen files before editing.
+
 ## 2. Protect before you polish
 
 - **Facts stay.** Numbers, units, dates, names, prices, quotes, links, code and citations stay exactly as they are. If one looks wrong or out of
