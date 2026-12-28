@@ -20,6 +20,7 @@ export function summary(cases) {
   for (const c of cases) {
     const i = INFO.get(c.name); if (!i) continue;
     for (const [arm, runs] of Object.entries(c.arms)) for (const r of runs) {
+      if (!r) continue;
       if (unfinished(r)) { broken++; other.push(`${c.name} (${arm}) did not finish and is not counted: ${String(r.error ?? r.graders.find((g) => /grader threw/.test(g.explanation ?? ""))?.explanation ?? "nothing was graded").slice(0, 120)}`); continue; }
       const checks = r.graders.filter((g) => g.name !== "used"), row = ((rows[i.lang] ??= {})[i.about] ??= {}), t = (row[arm] ??= { runs: 0, clean: 0, checks: 0, passed: 0, cost: 0 });
       t.runs++; t.cost += r.costUsd ?? 0; t.checks += checks.length; t.passed += checks.filter((g) => g.passed).length; if (checks.every((g) => g.passed)) t.clean++;
@@ -41,7 +42,7 @@ export function summary(cases) {
 // Pass rate of every check with the skill: { "case / check": [passed, runs] }
 export function rates(cases) {
   const out = {};
-  for (const c of cases) for (const r of (INFO.has(c.name) && c.arms.with) || []) if (!unfinished(r)) for (const g of r.graders) { const k = `${c.name} / ${g.name === "used" ? "the skill started" : say(c.name, g.name)}`; out[k] ??= [0, 0]; out[k][1]++; if (g.passed) out[k][0]++; }
+  for (const c of cases) for (const r of (INFO.has(c.name) && c.arms.with) || []) if (r && !unfinished(r)) for (const g of r.graders) { const k = `${c.name} / ${g.name === "used" ? "the skill started" : say(c.name, g.name)}`; out[k] ??= [0, 0]; out[k][1]++; if (g.passed) out[k][0]++; }
   return out;
 }
 // Worse means a drop of more than half of the runs. One unlucky run out of three is noise, two are not
@@ -50,7 +51,7 @@ export function steady(cases) {
   const all = Object.values(rates(cases)).filter(([, n]) => n > 1); return { same: all.filter(([p, n]) => p === 0 || p === n).length, of: all.length };
 }
 export function cost(cases) {
-  const out = {}; for (const c of cases) if (INFO.has(c.name)) for (const [arm, runs] of Object.entries(c.arms)) for (const r of runs) if (!unfinished(r)) { const t = (out[arm] ??= { usd: 0, seconds: 0, n: 0 }); t.usd += r.costUsd ?? 0; t.seconds += r.durationSeconds ?? 0; t.n++; }
+  const out = {}; for (const c of cases) if (INFO.has(c.name)) for (const [arm, runs] of Object.entries(c.arms)) for (const r of runs) if (r && !unfinished(r)) { const t = (out[arm] ??= { usd: 0, seconds: 0, n: 0 }); t.usd += r.costUsd ?? 0; t.seconds += r.durationSeconds ?? 0; t.n++; }
   return out;
 }
 
@@ -65,5 +66,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const [arm, t] of Object.entries(cost(cases))) console.log(`${arm === "with" ? "With" : "Without"} the skill: $${(t.usd / t.n).toFixed(3)} and ${Math.round(t.seconds / t.n)} seconds per task`);
   if (opt("save")) writeFileSync(opt("save"), JSON.stringify(rates(cases), null, 1) + "\n");
   if (opt("against")) { const bad = worse(JSON.parse(readFileSync(opt("against"), "utf8")), rates(cases)); console.log(bad.length ? "\nWorse than the baseline:" : "\nNothing is worse than the baseline."); for (const b of bad) console.log(`- ${b.check}: ${b.before.join("/")} before, ${b.now.join("/")} now`); if (bad.length) process.exitCode = 1; }
-  console.log(`\nClaude Code ${runs[0].claudeVersion}, $${runs.reduce((a, r) => a + (r.costUsd ?? 0), 0).toFixed(2)}, ${Math.round(runs.reduce((a, r) => a + (r.durationSeconds ?? 0), 0) / 60)} minutes`);
+  const harness = runs[0].runner === "opencode" ? `OpenCode ${runs[0].model} (judge ${runs[0].judgeModel})` : `Claude Code ${runs[0].claudeVersion}`;
+  console.log(`\n${harness}, $${runs.reduce((a, r) => a + (r.costUsd ?? 0), 0).toFixed(2)}, ${Math.round(runs.reduce((a, r) => a + (r.durationSeconds ?? 0), 0) / 60)} minutes`);
 }

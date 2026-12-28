@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { rates, steady, summary, worse } from "../evals/summary.mjs";
-import { folders } from "../evals/run.mjs";
+import { evalCases, folders, globMatch, judgeGraders, judgeList, judgePrompt, patternGraders, skillState } from "../evals/run.mjs";
 import behaviour from "../evals/cases/behaviour.mjs";
 import trigger from "../evals/cases/trigger.mjs";
 
@@ -25,6 +25,33 @@ test("both languages have cases for every purpose", () => {
 test("every pattern in the cases is valid and every case has a check", () => {
   for (const c of behaviour) { for (const p of [...(c.keep ?? []), ...(c.drop ?? [])]) new RegExp(p); assert.ok((c.judge ?? []).length + (c.keep ?? []).length, c.name); }
   assert.equal(Object.keys(folders()).length, behaviour.length + trigger.length);
+});
+test("the opencode runner selects cases the same way the folders are named", () => {
+  assert.deepEqual(evalCases({ set: "trigger" }).length, trigger.length);
+  assert.deepEqual(evalCases({ set: "behaviour", lang: "id" }).length, behaviour.filter((c) => c.lang === "id").length);
+  assert.deepEqual(evalCases({ pattern: "hedges-*" }).map((c) => c.name), ["hedges-en", "hedges-id"]);
+  assert.equal(evalCases({ pattern: "trigger-yes-readme-*" })[0].name, "trigger-yes-readme-sounds-generated");
+  assert.equal(evalCases({ pattern: "readme-sounds-generated" }).length, 1);
+  assert.ok(globMatch("hedges-?", "hedges-a") && !globMatch("hedges-?", "hedges-id"));
+  assert.ok(!globMatch("a.b", "axb"));
+});
+test("skill calls are found and failed skill calls are told apart", () => {
+  const call = { type: "assistant", message: { content: [{ type: "tool_use", id: "t1", name: "Skill", input: { skill: "not-just-x" } }, { type: "tool_use", id: "t2", name: "Read", input: { file_path: "x" } }] } };
+  const ok = { type: "user", message: { content: [{ type: "tool_result", tool_use_id: "t1", is_error: false }] } };
+  const bad = { type: "user", message: { content: [{ type: "tool_result", tool_use_id: "t1", is_error: true }] } };
+  assert.deepEqual(skillState([call, ok]), { called: 1, loaded: 1, failed: 0 });
+  assert.deepEqual(skillState([call, bad]), { called: 1, loaded: 0, failed: 1 });
+  assert.deepEqual(skillState([{ type: "assistant", message: { content: [{ type: "tool_use", id: "t3", name: "Skill", input: { skill: "other" } }] } }]).called, 0);
+});
+test("keep patterns and judge checks become named graders", () => {
+  assert.deepEqual(patternGraders("We sold 15 seats in October.", ["\\b15\\b", "November"]).map((g) => [g.name, g.passed]), [["keep-1", true], ["keep-2", false]]);
+  const c = { drop: ["game.?changer"], judge: ["It keeps the date."] };
+  assert.deepEqual(judgeList(c).map((x) => x.id), ["drop", "judge-1"]);
+  assert.match(judgePrompt(c, "answer"), /<answer>\nanswer\n<\/answer>/);
+  assert.deepEqual(judgeGraders(c, { checks: [{ id: "drop", pass: true, why: "clean" }, { id: "judge-1", pass: false, why: "no date" }] }).map((g) => [g.name, g.passed, g.explanation]), [["drop", true, "clean"], ["judge-1", false, "no date"]]);
+  assert.match(judgeGraders(c, { checks: [{ id: "drop", pass: true, why: "clean" }] })[1].explanation, /grader threw/);
+  assert.equal(judgeGraders(c, { checks: [{ id: "drop", passed: "PASS", reason: "x" }, { id: "judge-1", verdict: "fail", explanation: "no" }] }).map((g) => `${g.passed}:${g.explanation}`).join("|"), "true:x|false:no");
+  assert.match(judgeGraders(c, { checks: [{ id: "drop", pass: "maybe", why: "x" }, { id: "judge-1", pass: true, why: "ok" }] })[0].explanation, /grader threw/);
 });
 test("a check that got worse is found, one unlucky run is not", () => {
   const cases = (...passed) => [{ name, arms: { with: passed.map((p) => run([{ name: "judge-1", passed: p }])) } }], good = rates(cases(true, true, true));

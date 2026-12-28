@@ -1,6 +1,19 @@
 {
-  "read": "2026-12-27",
+  "read": "2026-12-28",
   "peers": [
+    {
+      "name": "no-ai-slop",
+      "repo": "petergyang/no-ai-slop",
+      "commit": "000650b156983f5159695b441477f4e63b25dc85",
+      "version": "1.0.6",
+      "licence": "MIT",
+      "stars": 14444,
+      "languages": ["en", "id"],
+      "skills": { "no-ai-slop": "skills/no-ai-slop" },
+      "start": {},
+      "about": "removes 20+ named AI slop patterns while keeping the writer's voice, with an edit and a detect mode, made for English",
+      "source": "README, How to install: npx skills add petergyang/no-ai-slop --skill no-ai-slop. The skill folder is skills/no-ai-slop."
+    },
     {
       "name": "humanizer",
       "repo": "blader/humanizer",

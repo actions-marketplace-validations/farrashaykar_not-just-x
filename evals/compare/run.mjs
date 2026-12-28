@@ -66,7 +66,7 @@ async function download({ repo, commit }, file) {
 }
 export const styleWords = async () => new Set(readFileSync(join(await download(PINS.words, PINS.words.file), "excess_words.csv"), "utf8").split("\n").map((l) => l.match(/^\d+,"([^"]+)","style"/)?.[1]).filter(Boolean));
 
-const versionOf = (dir) => hash(...list(dir).flatMap((f) => [f.slice(dir.length), readFileSync(f)]));
+export const versionOf = (dir) => hash(...list(dir).flatMap((f) => [f.slice(dir.length), readFileSync(f)]));
 export const outdated = () => existsSync(FROZEN) && versionOf(FROZEN) !== versionOf(OWN);
 export function loadArms() {
   const folder = existsSync(FROZEN) ? FROZEN : OWN;
@@ -131,7 +131,7 @@ async function gateway(prompt, args, minutes) {
   return { raw: text, events: [end], end, broken: null };
 }
 // An edit run through OpenCode: `opencode run` in the temp folder, with shell, web, subagents and every skill except the arm's own switched off, then translated to the event shape the rest of this file reads.
-function opencodeCall(prompt, args, cwd, minutes) {
+export function opencodeCall(prompt, args, cwd, minutes) {
   const spec = modelSpec(flag(args, "--model") ?? EDITOR), selector = spec.selector + (spec.variant ? `#${spec.variant}` : ""), started = Date.now(), skills = existsSync(join(cwd, ".claude/skills")) ? readdirSync(join(cwd, ".claude/skills")) : [];
   writeFileSync(join(cwd, "opencode.json"), JSON.stringify({
     $schema: "https://opencode.ai/config.json",
@@ -149,7 +149,8 @@ function opencodeCall(prompt, args, cwd, minutes) {
     p.on("close", () => {
       clearTimeout(stop);
       const events = [{ type: "system", subtype: "init", claude_code_version: "opencode", skills, mcp_servers: [], plugins: [] }];
-      let cost = 0, inT = 0, outT = 0, cR = 0, cW = 0, steps = 0, answer = "", sawError = null, forbidden = new Set();
+      let cost = 0, inT = 0, outT = 0, cR = 0, cW = 0, steps = 0, sawError = null, forbidden = new Set(), lastTextMsg = null;
+      const texts = new Map();
       for (const l of out.split(/\r?\n/).filter(Boolean)) {
         let o; try { o = JSON.parse(l); } catch { continue; }
         if (o.type === "tool_use") {
@@ -159,9 +160,12 @@ function opencodeCall(prompt, args, cwd, minutes) {
           if (st.status === "error") events.push({ type: "user", message: { content: [{ type: "tool_result", tool_use_id: o.part.id, is_error: true }] } });
         } else if (o.type === "step_finish") {
           const t = o.part.tokens ?? {}; steps++; cost += o.part.cost ?? 0; inT += t.input ?? 0; outT += t.output ?? 0; cR += t.cache?.read ?? 0; cW += t.cache?.write ?? 0;
-        } else if (o.type === "text" && o.part?.text) answer = o.part.text;
-        else if (o.type === "error") sawError = String(o.error?.message ?? JSON.stringify(o)).slice(0, 200);
+        } else if (o.type === "text" && o.part?.text) {
+          const msg = o.part.messageID ?? "0"; if (!texts.has(msg)) texts.set(msg, new Map()); texts.get(msg).set(o.part.id ?? "0", o.part.text); lastTextMsg = msg;
+        } else if (o.type === "error") sawError = String(o.error?.message ?? JSON.stringify(o)).slice(0, 200);
       }
+      // The answer is the text of the last message that had one, joined when a message carried several text parts.
+      const answer = lastTextMsg ? [...texts.get(lastTextMsg).values()].join("\n\n") : "";
       const end = { type: "result", subtype: "success", is_error: false, result: answer, duration_ms: Date.now() - started, total_cost_usd: cost, num_turns: steps, usage: { input_tokens: inT, output_tokens: outT, cache_creation_input_tokens: cW, cache_read_input_tokens: cR } };
       const broken = late ? `stopped after ${minutes} minutes` : forbidden.size ? `used forbidden tool: ${[...forbidden].join(", ")}` : sawError ? sawError : !steps ? String(err || "no result").slice(0, 200) : null;
       done({ raw: out, events, end, broken });
@@ -203,6 +207,18 @@ export function claude(prompt, args, cwd = tmpdir(), minutes = 12) {
   if (RUNNER !== "opencode") return claudeCall(prompt, args, cwd, minutes);
   if (!flag(args, "--json-schema")) return opencodeCall(prompt, args, cwd, minutes);
   return modelSpec(flag(args, "--model") ?? EDITOR).selector.startsWith("vercel/") ? gateway(prompt, args, minutes) : opencodeJson(prompt, args, minutes);
+}
+// A single judge or classifier call with the default model, through the Gateway for `vercel/` models and through `opencode run` otherwise.
+// Returns the parsed JSON answer and its cost, or `broken` with a short reason.
+export async function askModel(prompt, { model = EDITOR, system = "", schema, minutes = 5 } = {}) {
+  const args = ["--model", model, "--system-prompt", system, "--tools", "", "--setting-sources", "", "--json-schema", JSON.stringify(schema)];
+  try {
+    const r = modelSpec(model).selector.startsWith("vercel/") ? await gateway(prompt, args, minutes) : await opencodeJson(prompt, args, minutes);
+    if (r.broken) return { broken: r.broken };
+    let answer = r.end?.structured_output;
+    if (!answer) { try { answer = JSON.parse(r.end?.result ?? ""); } catch {} }
+    return answer ? { answer, cost: r.end?.total_cost_usd ?? 0 } : { broken: "no readable answer" };
+  } catch (e) { return { broken: String(e.message ?? e).slice(0, 200) }; }
 }
 
 // Stops the whole comparison if a run could see anything besides its own skill

@@ -7,6 +7,8 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ### Added
 - Mandarin Chinese support: `references/chinese.md`, 11 Mandarin rules (`rules/zh.mjs`), Han script detection and sentence splitting, `README.zh.md` and language switchers across all six READMEs.
 - Rule total is now 109: 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese.
+- OpenCode runner for the behaviour and trigger evaluations (`evals/run.mjs`): uses the default model from `opencode.json` for edits and grading, keeps per-case results for resuming, and accepts `--model`, `--judge`, `--name`, `--no-baseline`. `--runner claude` keeps the `claude plugin eval` path.
+- `petergyang/no-ai-slop` (MIT, 1.0.6) added to `evals/compare/peers.json` with a pinned commit and a row in the comparison README.
 
 ## [0.3.0] — 2026-12-28
 

@@ -1,8 +1,8 @@
 # Comparison with other skills
 
-The same 24 drafts are edited by not-just-x, by six other skills and by the model without any skill. A judge then reads all versions of a
+The same 24 drafts are edited by not-just-x, by seven other skills and by the model without any skill. A judge then reads all versions of a
 draft without knowing who made them. This page fixes the method. It was written before the first full run, and no arm is dropped after it.
-The numbers of the 28 December 2026 run are in [RESULTS.md](RESULTS.md).
+The numbers of the 28 December 2026 run are in [RESULTS.md](RESULTS.md); that run used the six peers listed before no-ai-slop was added.
 
 If you maintain one of these skills and think your arm is started wrongly, open an issue. The settings are in [peers.json](peers.json).
 
@@ -12,6 +12,7 @@ If you maintain one of these skills and think your arm is started wrongly, open 
 |---|---|---|
 | plain | both | the request alone, no skill |
 | not-just-x | both | `skills/not-just-x` of this repo |
+| [no-ai-slop](https://github.com/petergyang/no-ai-slop) | both | made for English |
 | [humanizer](https://github.com/blader/humanizer) | both | made for English |
 | [stop-slop](https://github.com/hardikpandya/stop-slop) | both | made for English |
 | [anti-slop](https://github.com/miqdadbadjuber/anti-slop) | both | core and copywriting skill |
@@ -20,9 +21,9 @@ If you maintain one of these skills and think your arm is started wrongly, open 
 | [humanizer-id](https://github.com/apissaj/humanizer-id) | Indonesian | made for academic and professional texts |
 
 `peers.json` pins each skill to a commit and records its version, licence, stars and the place in its own documentation that says how to
-start it. All six use the MIT licence. Their files are downloaded when needed and are not part of this repo.
+start it. All seven use the MIT licence. Their files are downloaded when needed and are not part of this repo.
 
-Four skills are made for English and say so, or show only English. Their Indonesian results show what a user gets who tries them anyway.
+Five skills are made for English and say so, or show only English. Their Indonesian results show what a user gets who tries them anyway.
 
 ## How an arm runs
 
