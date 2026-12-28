@@ -86,8 +86,9 @@ beat was saved elsewhere.
    address to the reader and its wish. Write sentences a person would say aloud, not notes for a report.
 3. **Talk to that person** where the draft reports about talking. "Thank you, council" instead of "we are grateful to the council for its support".
    "Message me" instead of "do not hesitate to reach out". Rewrite official grammar too, not only listed clichés: "The tank was installed on 12
-   September" or "paid for in full by a council grant" is press-office English. A newsletter says "We put the tank in on 12 September", or "a
-   council grant paid the whole £1,850".
+   September" or "paid for in full by a council grant" is press-office English. A newsletter says "We installed the tank on 12 September", or "a
+   council grant paid the whole £1,850". Keep the verb that carries the fact ("installed" stays "installed"); change the grammar around it, not the
+   fact word itself.
 4. **One thought per sentence, not one fact per fragment.** Link two facts when the second explains, qualifies or follows from the first, with
    the small connector a speaker would use (*so, but, because, which, jadi, karena, tapi, sehingga*). Do not split a subject from its verb, a verb
    from its object, or a name from its modifier to make it short. Three short sentences in a row with the same shape sound like a list; rejoin the
@@ -130,7 +131,9 @@ Nobody hears a bad sentence before it is written down. So an edit takes two roun
 1. **Quote the three sentences** a stranger would most likely call stiff, clumsy or machine-made. There are always three. Check the lines you did
    not touch too: the most generic phrase is often the one the draft already had ("passionate about results", "It was installed"). For each,
    think of two other ways to say it and take the one the writer would say aloud. If the draft had it better, take that; if the sentence carries
-   a real preference or detail, rephrase the phrase, do not delete the sentence.
+   a real preference or detail, rephrase the phrase, do not delete the sentence. Unchanged is right only if the line already sounds spoken: a
+   stiff sentence that carries a point you want ("a policy that works in an ordinary week can look very different when the queue is at its
+   fullest") needs a shorter, plainer rewrite, not a copy.
 2. **Look for what editing breaks:**
    - a small fact that fell out: the time after the date, the place, "durable", "clean and folded", a modifier such as "liquefied" or "diverse"
    - a whole sentence or paragraph that fell out: compare with the draft line by line. A sentence that said what the writer likes, wants, felt,

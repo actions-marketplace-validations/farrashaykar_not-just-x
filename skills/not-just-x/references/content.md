@@ -51,7 +51,7 @@ Hashtags in a new text: none to three, spelled right, about the topic. In an edi
 |---|---|
 | Post, thread | The first two lines decide. Each part of a thread must make sense when it is shared alone |
 | Caption for an image or video | Add what the picture cannot show. Do not describe the picture |
-| Shop or event caption | What, price, where, until when, how to order. One reason to care. Then stop |
+| Shop or event caption | What, price, where, until when, how to order. One reason to care. Then stop. Say a limit once: if the caption already says "satu kelas paling banyak 6 orang", a second "Tempatnya terbatas, yuk amankan kursimu!" only repeats it; end with a plain "Kalau mau ikut, daftar lewat DM". When the user says it sounds like an ad, cut sales nudges such as "Siapa tahu berikutnya giliran kamu..." |
 | Email | The request or the news in the first sentence. One request per email, with a date. The subject line says the content: "Pesanan 2281 terlambat 4 hari" |
 | Difficult email | Say what happened, what you do now, and what the other person can expect. One apology, no excuses. Do not promise what the notes do not promise |
 | Newsletter, article | A heading tells the finding, not the topic. Cut the introduction until it hurts. Sources next to the claims, linked. A club, shop or team that writes to its own people says "we" and "you" from the first line and thanks people directly. Rewrite press-release passives ("It was installed", "paid for in full by a grant") as what we did and who paid. Keep a real question the reader asks ("Jahit rok sendiri, mulai dari nol...?") as the opening; cut a staged question the next line answers |

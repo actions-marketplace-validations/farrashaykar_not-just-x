@@ -50,7 +50,9 @@ This is what makes many Indonesian texts by models feel foreign even when every 
 ## How it sounds when somebody tells it
 
 People tie facts together with small words where one follows from the other: *jadi, soalnya, makanya, ternyata, padahal, sampai, begitu, kalau*. In
-formal text the same work is done by *karena, sehingga, padahal, sejak, meskipun*.
+formal text the same work is done by *karena, sehingga, padahal, sejak, meskipun*. Use a causal connector only when the draft already says the
+two facts cause or follow each other; do not turn two facts placed side by side into cause and effect ("kuncinya ketinggalan di mobil pickup"
+stays without adding "soalnya").
 
 | Written about | Told |
 |---|---|

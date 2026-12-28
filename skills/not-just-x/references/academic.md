@@ -34,7 +34,9 @@ one: "may possibly suggest" becomes "may suggest". "Significant" means a test re
 or anecdotes.
 
 Template frames in Indonesian papers go too: "X merupakan salah satu alternatif ...", "Kesenjangan inilah yang melatarbelakangi ...", "Dalam
-rangka ...". State the finding or the gap directly. When a sentence names two variables or two groups, "variabel ini" or "keduanya" must point to
+rangka ...". State the finding or the gap directly. Rewrite recommendation scaffolding ("Dengan demikian, dalam penelitian ini X merupakan faktor
+yang perlu diperhatikan dalam upaya menjaga ...") as a plain recommendation that keeps the scope once: "Karena itu, jarak ke septic tank perlu
+diperhatikan untuk menjaga kualitas air sumur." When a sentence names two variables or two groups, "variabel ini" or "keduanya" must point to
 one clear noun; repeat the noun rather than leave the reader checking.
 
 Edits do their damage in known places:

@@ -48,7 +48,8 @@ it can stay on the balcony, "dilipat seukuran buku" means it fits a school bag. 
 window before you order." Do not go beyond what the facts allow.
 
 **What the seller promises is part of the offer:** "clean and folded", "we take full responsibility", "bersih, rapi, dan terjaga kualitasnya". Every
-quality the seller lists is kept, even when the phrase sounds plain or hard to measure; make it plainer, never delete it. A guarantee is a reason to
+quality the seller lists is kept, even when the phrase sounds plain or hard to measure; make it plainer, never delete it. Keep the seller's modal
+commitment too ("kami siap merawat", "siap membantu", "kami ganti"): dropping "siap" softens the promise. A guarantee is a reason to
 buy, so give it a place where it is seen, in the seller's own terms. Keep a durable part, a material and a small promise ("durable rubber strap")
 word for word.
 
@@ -66,7 +67,9 @@ Stock slogans ("Easier on your eyes at night") are template copy: replace them w
 buyer asks ("Sering lupa bawa tas belanja?", "Punya cucian menumpuk?") can open a listing; keep it at the top, answer it with the product, and do
 not move it to the closing. A staged ad question ("On a limited data plan?") or a call-out that says nothing only this reader would recognise
 ("Freelancers, ...") goes. Open with what it does for the buyer, not with a dictionary definition ("The Pella 2 is a 400-lumen bike light that
-weighs...") or a pile of specs. A draft written in ad-speak keeps its facts, not its ad-speak: "delivers 400 lumens of bright, reliable visibility"
+weighs...") or a pile of specs. A description that reads like a spec sheet in sentences does not sell either: lead with the buyer's moment and
+the one fact that matters most for it, then fold the rest of the numbers into two or three spoken sentences instead of keeping the spec-sheet
+order ("puts out X lumens and weighs Y grams. On medium mode it runs..."). A draft written in ad-speak keeps its facts, not its ad-speak: "delivers 400 lumens of bright, reliable visibility"
 becomes "puts out 400 lumens", "mounts easily" becomes "mounts on handlebars from 22 to 35 mm", and "the smart choice for safer, brighter rides"
 goes; the price sits in a plain sentence ("It costs 39 euros.") without a slogan. Words like "reliable visibility", "brighter, safer ride" and
 "mounts easily" are stock phrases to cut even when they are in the draft.
