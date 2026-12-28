@@ -120,7 +120,8 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 ## Phase 4 — Productisation and ecosystem
 
 - **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`.
-- **Packaging**: `package.json` scripts; optional MCP server exposing `check`, `facts`, `score`, `voice`.
+- **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile` and `paper_check`; see [MCP.md](MCP.md).
+- **Packaging**: `package.json` scripts; CLI flag cleanup and config file still planned.
 - **CI integrations**: GitHub Action for changed docs/UI strings; pre-commit hook example.
 - **Docs site / playground**: static page or GitHub Pages generated from same assets.
 - **Release process**: semver tags, changelog, plugin version bump, GitHub Releases.

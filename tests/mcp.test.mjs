@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const SERVER = join(import.meta.dirname, "../tools/mcp-server.mjs");
+const run = (messages) => {
+  const input = messages.map((m) => JSON.stringify(m)).join("\n") + "\n";
+  const r = spawnSync(process.execPath, [SERVER], { input, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  return r.stdout.trim().split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+};
+
+test("MCP initialize and tools/list expose the five tools", () => {
+  const [init, list] = run([{ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2024-11-05" } }, { jsonrpc: "2.0", id: 2, method: "tools/list" }]);
+  assert.equal(init.result.protocolVersion, "2024-11-05");
+  assert.match(init.result.serverInfo.name, /not-just-x/);
+  assert.deepEqual(list.result.tools.map((t) => t.name).sort(), ["check_edit", "facts_diff", "paper_check", "score_text", "voice_profile"]);
+  for (const t of list.result.tools) assert.equal(t.inputSchema.type, "object");
+});
+
+test("MCP score_text and check_edit return useful structured results", () => {
+  const before = "It's not just a shop, it's a movement. We sold 40 loaves on Monday.";
+  const [score, check] = run([{ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "score_text", arguments: { text: before } } }, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "check_edit", arguments: { before, after: "We sold 40 loaves on Monday." } } }]);
+  const scored = JSON.parse(score.result.content[0].text), edited = JSON.parse(check.result.content[0].text);
+  assert.equal(score.result.isError, false);
+  assert.ok(scored.brief.score > 0);
+  assert.ok(scored.brief.findings.some((f) => f.rule === "en-contrast-frame"));
+  assert.equal(edited.after.findings.length, 0);
+  assert.equal(edited.facts.changed, 0);
+  assert.equal(edited.before.score > edited.after.score, true);
+});
+
+test("MCP reports unknown methods, unknown tools and invalid parameters as JSON-RPC errors", () => {
+  const out = run([
+    { jsonrpc: "2.0", id: 1, method: "nope" },
+    { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "missing", arguments: {} } },
+    { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "score_text", arguments: {} } },
+    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", mode: "wrong" } } }
+  ]);
+  assert.equal(out[0].error.code, -32601);
+  assert.equal(out[1].error.code, -32601);
+  assert.equal(out[2].error.code, -32602);
+  assert.equal(out[3].error.code, -32602);
+});

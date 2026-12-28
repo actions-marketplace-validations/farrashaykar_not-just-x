@@ -82,6 +82,12 @@ README and docs/BENCHMARKS.md tables
 - `evals/run.mjs` — behaviour/trigger/script checks with a saved baseline.
 - `evals/detectors/` — calibration and before/after scoring scripts.
 
+## Tool integrations
+
+`tools/mcp-server.mjs` exposes `score_text`, `check_edit`, `facts_diff`, `voice_profile` and `paper_check` to MCP clients over
+newline-delimited JSON-RPC on standard input and output. It imports the same script exports as the CLI, changes no files and makes no
+network calls. See [MCP.md](MCP.md).
+
 ## Zero-dependency rule
 
 Runtime scripts use only Node built-ins (`fs`, `path`, `url`, `crypto`, `child_process` in eval only). This keeps installation to

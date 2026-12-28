@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const readmes = readdirSync(ROOT).filter((f) => /^README(?:\.[\w-]+)?\.md$/.test(f)).sort();
-const files = [...readmes, "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/ROADMAP.md", "docs/ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/FAQ.md", "data/README.md", "evals/README.md", "evals/compare/README.md", "evals/detectors/README.md", "skills/not-just-x/SKILL.md", ...readdirSync(join(ROOT, "skills/not-just-x/references")).filter((f) => f.endsWith(".md")).map((f) => `skills/not-just-x/references/${f}`)];
+const files = [...readmes, "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/ROADMAP.md", "docs/ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/FAQ.md", "docs/MCP.md", "data/README.md", "evals/README.md", "evals/compare/README.md", "evals/detectors/README.md", "skills/not-just-x/SKILL.md", ...readdirSync(join(ROOT, "skills/not-just-x/references")).filter((f) => f.endsWith(".md")).map((f) => `skills/not-just-x/references/${f}`)];
 let bad = 0;
 for (const rel of files) {
   const file = join(ROOT, rel);
