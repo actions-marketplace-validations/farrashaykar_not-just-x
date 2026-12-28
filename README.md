@@ -53,9 +53,9 @@ Everything runs on your computer. Only `--lookup` uses the network, and it sends
 
 ## How well it works
 
-The comparison on 24 held-out drafts (12 English, 12 Indonesian) put six skills around the same draft and a judge that did not know which
-version came from which skill ranked every version twice. On the 28 December 2026 run (editor `claude-sonnet-5-6`, judge
-`claude-opus-5-6`):
+The comparison on 24 held-out drafts (12 English, 12 Indonesian) had a plain prompt, not-just-x and the other writing skills (four more in
+English, six in Indonesian) edit the same draft, and a judge that did not know which version came from which arm ranked every version twice.
+On the 28 December 2026 run (editor `claude-sonnet-5-6`, judge `claude-opus-5-6`):
 
 - **Facts:** 100% of listed facts kept in both languages; 0.0 statements added per text; 0.1 changed statements per text in English and
   0.0 in Indonesian.
