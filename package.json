@@ -14,6 +14,7 @@
     "measure:write": "node tools/measure.mjs --write",
     "visuals": "node tools/visuals.mjs",
     "visuals:check": "node tools/visuals.mjs --check",
+    "links": "node tools/links.mjs",
     "slop": "node skills/not-just-x/scripts/slop.mjs",
     "check": "node skills/not-just-x/scripts/check.mjs",
     "facts": "node skills/not-just-x/scripts/facts.mjs",

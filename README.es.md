@@ -1,0 +1,185 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="not-just-x: anti-slop y humanizer para todos los medios" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licencia: MIT"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 o superior"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
+  <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inglés e indonesio"></a>
+  <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0f172a.svg" alt="versión 0.2.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <strong>Español</strong> &middot; <a href="README.ja.md">日本語</a>
+</p>
+
+# not-just-x
+
+Una skill anti-slop y humanizer para todos los medios, en inglés e indonesio.
+
+Encuentra los hábitos que hacen que un texto suene hecho por una máquina, explica por qué y lo reescribe para que se lea como lo escribiría una persona cuidadosa. Los hechos quedan intactos. Funciona con prosa, captions, páginas de producto, documentos de carrera, papers, comentarios de código y textos de desarrollo, cadenas de UI, documentación, prompts y narraciones de datos. Una carpeta de skill, referencias en Markdown, pequeños scripts de Node y cero dependencias.
+
+El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
+
+## Míralo en una edición real
+
+<img src="docs/assets/demo.png" alt="Salida real de terminal de check.mjs: puntaje de slop de 92 a 0, palabras de 41 a 25, sin patrones conocidos, un hecho por revisar y un hueco para completar." width="100%">
+
+**Antes**
+
+> Failure isn't the opposite of success, it's part of it. Last year I launched a course that sold just 7 seats. It taught me the real value of listening to your audience. Most creators skip this step. Don't be most creators.
+
+**Después**
+
+> Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
+
+El hueco del final es intencional. El borrador no dice qué le contó la audiencia, así que la skill pregunta en lugar de inventarlo.
+
+## Qué hace
+
+**Detecta.** Marca las frases débiles con razones y da un puntaje de slop de 0 a 100. Cada punto se puede rastrear hasta una regla y una frase.
+
+**Transforma.** Revisa, edita, escribe desde notas o vuelve a contar frases con forma de máquina, conservando las buenas líneas del autor, sus chistes, despedidas, saltos de párrafo y registro.
+
+**Protege.** Compara números, unidades, fechas, nombres, citas, enlaces, referencias y matices antes y después. Los hechos que faltan se convierten en huecos `[fill in: ...]`, no en invenciones.
+
+**Ajusta y revisa.** Crea un perfil de voz a partir de dos o tres muestras, revisa citas y valores p en papers, y trata el inglés y el indonesio por separado en lugar de traducir uno del otro.
+
+## Qué cubre
+
+| Medio | Estado | Qué cubre | Referencia |
+|---|---|---|---|
+| **Contenido** | Listo | Posts, captions, hilos, newsletters, email, artículos, anuncios | [content.md](skills/not-just-x/references/content.md) |
+| **Producto** | Listo | Landing pages, fichas de tienda, precios, FAQ, textos de interfaz, respuestas de soporte | [product.md](skills/not-just-x/references/product.md) |
+| **Carrera** | Listo | CV, cartas de presentación, surat lamaran, perfiles, reseñas, entrevistas | [career.md](skills/not-just-x/references/career.md) |
+| **Académico** | Listo | Papers, tesis, resúmenes, citas, figuras, declaración de uso de IA | [academic.md](skills/not-just-x/references/academic.md) |
+| **Código** | Listo | Comentarios, commits, pull requests, revisiones, README, errores, logs, notas de cambios | [code.md](skills/not-just-x/references/code.md) |
+| **UI/UX** | Beta | Microcopy, errores, estados vacío/carga/éxito, onboarding, notificaciones, accesibilidad | [ux.md](skills/not-just-x/references/ux.md) |
+| **Docs** | Beta | Documentación técnica, referencia de API, ADR, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/docs.md) |
+| **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt.md](skills/not-just-x/references/prompt.md) |
+| **Datos** | Planificado | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [roadmap](docs/ROADMAP.md) |
+| **Educación** | Planificado | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [roadmap](docs/ROADMAP.md) |
+| **Formal** | Planificado | Surat resmi, anuncios, SOP, políticas, avisos | [roadmap](docs/ROADMAP.md) |
+
+El inglés y el indonesio tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) y [voice.md](skills/not-just-x/references/voice.md).
+
+## Instalación
+
+Plugin de Claude Code:
+
+```
+claude plugin marketplace add farrashaykar/not-just-x
+claude plugin install not-just-x@not-just-x
+```
+
+Para otros agentes, copia la carpeta [`skills/not-just-x`](skills/not-just-x) a la carpeta de skills de tu agente, por ejemplo `.claude/skills/`, `.opencode/skills/` o `.agents/skills/`. La skill es solo `SKILL.md`, referencias Markdown y scripts de Node, así que cualquier agente que lea skills puede usarla. Los scripts necesitan Node 20 o superior y ningún paquete. Sin Node, la skill sigue funcionando con sus archivos de referencia.
+
+Los scripts también se pueden ejecutar directamente:
+
+```
+node skills/not-just-x/scripts/slop.mjs draft.md
+node skills/not-just-x/scripts/check.mjs --start draft.md
+node skills/not-just-x/scripts/check.mjs draft.md
+node skills/not-just-x/scripts/facts.mjs before.md after.md
+node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
+node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+```
+
+Todo se ejecuta en tu computadora. Solo `paper.mjs --lookup` usa la red, y únicamente envía DOI. También puedes pedirlo con tus propias palabras:
+
+```
+this sounds like ChatGPT, fix it but keep the numbers
+rapihin caption ini dong, jangan kaku, tetep pake gue
+does this read as AI? don't change it, just tell me where
+rewrite this error message and keep the error code
+humanize these three prompts without making them vague
+```
+
+## Cómo funciona
+
+La skill primero decide si quieres una revisión, una edición, un texto nuevo a partir de notas o un ajuste de voz. Carga la referencia del idioma y del medio que corresponde, usa reglas deterministas cuando Node está disponible y luego hace una segunda pasada para revisar lo que la edición puede romper: un hecho o matiz perdido, un chiste o despedida eliminada, párrafos fusionados, palabras más planas, un cambio de registro o una seguidilla de frases cortas y rígidas. Más detalle en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Qué tan bien funciona
+
+La comparación usó 24 borradores reservados, 12 en inglés y 12 en indonesio. Un prompt simple, not-just-x y las otras skills de escritura editaron cada borrador, y un juez que no sabía qué brazo había hecho cada versión las ordenó dos veces. Esta es la corrida del 28 de diciembre de 2026 con editor `claude-sonnet-5-6` y juez `claude-opus-5-6`.
+
+| Brazo en inglés | Puesto medio | Brazo en indonesio | Puesto medio |
+|---|---|---|---|
+| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
+| stop-slop | 3.5 | humanizer-id | 4.1 |
+| **not-just-x** | **3.6** | anti-slop | 4.3 |
+| plain | 3.8 | **not-just-x** | **4.5** |
+| humanizer | 4.2 | plain | 4.8 |
+| | | humanizer | 5.0 |
+| | | humanizer-indonesia | 5.5 |
+
+`not-just-x` conservó el 100% de los hechos listados en ambos idiomas, con 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas en inglés, 0.0 en indonesio. Sus mejores puntajes fueron claridad (4.9/5 en inglés, 4.8/5 en indonesio) y significado (4.8/5 en inglés, 5.0/5 en indonesio). Las tablas completas, intervalos y razones del juez están en [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Un resumen está en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+La skill ha cambiado desde esa corrida mediante ajustes en un practice set separado, que nunca cuenta como resultado.
+
+### Detectores
+
+Los detectores son una medida secundaria, no una prueba de autoría. En los 84 textos en inglés de la comparación, la proporción por encima de cada umbral se movió así:
+
+| Detector | Antes | Después de not-just-x |
+|---|---|---|
+| desklib | 41.7% | 25.0% |
+| tropa-mini | 50.0% | 41.7% |
+| greyscope | 91.7% | 83.3% |
+| vanguard (held out) | 83.3% | 83.3% |
+
+La calibración en inglés con 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsos positivos (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector en indonesio alcanzó el umbral del 50%. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
+
+## Datos y evidencia
+
+Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 859 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
+
+Las reglas son 94: 15 compartidas, 44 de inglés y 35 de indonesio. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.913 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 150+ pruebas y corre en Linux, Windows y macOS con CI.
+
+## Hoja de ruta
+
+| Fase | Enfoque | Estado |
+|---|---|---|
+| 0 | Rebranding, visuales del README, higiene del repo, release | Hecho |
+| 1 | Fortalecer Content, Product, Career, Academic, Code y la fiabilidad de la evaluación | En curso |
+| 2 | Nuevos medios: UI/UX, Docs, Prompts | Beta |
+| 3 | Nuevos medios: Data, Education, Formal | Planificado |
+| 4 | Paquete CLI, GitHub Action, servidor MCP, multilingüe | Continuo |
+
+El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Lo que no puede hacer
+
+| Límite | Qué significa |
+|---|---|
+| No prueba quién escribió un texto | El puntaje cuenta hábitos. Las personas también tienen algunos, y el texto de máquina cuidadoso tiene pocos. No lo uses para acusar a un estudiante o postulante. |
+| No garantiza pasar un detector de IA | Probamos detectores y publicamos lo que encontramos, pero no ajustamos la skill a ellos. |
+| No conoce tu historia | Si falta un detalle, pregunta o deja un hueco. Notas escasas producen un texto corto. |
+| No reemplaza tu lectura | Compara los hechos tú mismo antes de publicar algo importante. |
+| Está menos probado en texto casual | Tenemos pocos textos casuales humanos con licencia que permita compartirlos. Mira [data/README.md](data/README.md). |
+
+Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca borra esa nota.
+
+## En este repositorio
+
+| Carpeta | Qué contiene |
+|---|---|
+| [skills/not-just-x](skills/not-just-x/SKILL.md) | La skill: instrucciones, referencias por idioma y medio, reglas, scripts |
+| [data](data/README.md) | Textos humanos y de máquina en ambos idiomas, con la licencia de cada fuente |
+| [docs](docs/ROADMAP.md) | Hoja de ruta, arquitectura, benchmarks, evidencia, FAQ y recursos |
+| [evals](evals/README.md) | Casos de comportamiento y activación, comparación con otras skills, benchmark de detectores |
+| [tests](tests) | Pruebas sin modelo; cada regla trae sus propios ejemplos |
+| [tools](tools) | Obtención de datos, generación, medición y generación de visuales |
+
+## Contribuir
+
+Los reportes de falsos positivos ayudan más: envía la frase y por qué está bien. Se aceptan ideas de reglas, ejemplos nuevos, datos con licencia clara y referencias de nuevos medios. Lee primero [CONTRIBUTING.md](CONTRIBUTING.md). Los reportes de seguridad van por [SECURITY.md](SECURITY.md).
+
+## Licencia y créditos
+
+El código y las instrucciones están bajo la [licencia MIT](LICENSE). Los textos de `data/` conservan la licencia de su fuente. [CREDITS.md](CREDITS.md) nombra las skills, papers y datasets de los que aprendió este trabajo. Los metadatos de cita están en [CITATION.cff](CITATION.cff).

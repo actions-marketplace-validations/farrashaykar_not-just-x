@@ -42,8 +42,9 @@ Thanks for helping improve the skill. The best contributions are small, testable
 
 ## README translations
 
-README.md is English and README.id.md is Bahasa Indonesia. Keep the language switcher at the top of each file, and update every
-translation when links, commands or status change. New translations use `README.<lang>.md` next to README.md.
+README.md is English, README.id.md is Bahasa Indonesia, README.ms.md is Bahasa Melayu, README.es.md is Español and
+README.ja.md is Japanese. Keep the language switcher at the top of each file, and update every translation when links,
+commands or status change. New translations use `README.<lang>.md` next to README.md. Run `npm run links` before pushing.
 
 ## Style
 

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <strong>Bahasa Indonesia</strong>
+  <a href="README.md">English</a> &middot; <strong>Bahasa Indonesia</strong> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
 </p>
 
 # not-just-x

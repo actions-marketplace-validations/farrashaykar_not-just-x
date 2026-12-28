@@ -1,0 +1,185 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="not-just-x: あらゆるメディアのための anti-slop と humanizer" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="ライセンス: MIT"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
+  <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="英語とインドネシア語"></a>
+  <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0f172a.svg" alt="バージョン 0.2.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <strong>日本語</strong>
+</p>
+
+# not-just-x
+
+あらゆるメディアのための anti-slop / humanizer スキル。英語とインドネシア語に対応しています。
+
+テキストを機械が書いたように感じさせる癖を見つけ、その理由を説明し、注意深い人が書いたように読めるよう書き直します。事実はそのまま残します。文章、キャプション、製品ページ、キャリア文書、論文、コードコメントや開発者向けテキスト、UI 文言、ドキュメント、プロンプト、データの語りに対応します。スキルは 1 つのフォルダ、Markdown のリファレンス、小さな Node スクリプト、依存パッケージなしで動きます。
+
+名前はどのモデルも好むあの一文から来ています。「It's not just X, it's Y.」
+
+## 実際の編集例
+
+<img src="docs/assets/demo.png" alt="check.mjs の実際のターミナル出力。slop スコアが 92 から 0、語数が 41 から 25 になり、既知のパターンは残らず、確認する事実が 1 つ、ユーザーが埋めるべき空欄が 1 つ表示されている。" width="100%">
+
+**Before**
+
+> Failure isn't the opposite of success, it's part of it. Last year I launched a course that sold just 7 seats. It taught me the real value of listening to your audience. Most creators skip this step. Don't be most creators.
+
+**After**
+
+> Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
+
+最後の空欄は意図したものです。元の下書きには読者から何を聞いたか書かれていないので、スキルは作り話をせず質問として残します。
+
+## できること
+
+**検出。** 弱い文に理由を付けて印を付け、0 から 100 の slop スコアを出します。点はすべてルールと文にたどれます。
+
+**変換。** チェック、編集、メモからの執筆、または機械的な文の語り直しを行います。書き手の良い一文、冗談、締めくくり、段落の区切り、レジスターは残します。
+
+**保護。** 数字、単位、日付、名前、引用、リンク、出典、 hedge を編集の前後で比較します。抜けた事実は作り話にせず `[fill in: ...]` の空欄にします。
+
+**声の調整と確認。** 2 つか 3 つのサンプルから声のプロフィールを作り、論文の引用や p 値を確認し、英語とインドネシア語は相互翻訳ではなく別々に扱います。
+
+## 対応メディア
+
+| メディア | 状態 | 内容 | リファレンス |
+|---|---|---|---|
+| **コンテンツ** | 対応済み | 投稿、キャプション、スレッド、ニュースレター、メール、記事、広告 | [content.md](skills/not-just-x/references/content.md) |
+| **プロダクト** | 対応済み | ランディングページ、ショップ出品、価格、FAQ、UI 文言、サポート返信 | [product.md](skills/not-just-x/references/product.md) |
+| **キャリア** | 対応済み | CV、カバーレター、surat lamaran、プロフィール、レビュー、面接 | [career.md](skills/not-just-x/references/career.md) |
+| **学術** | 対応済み | 論文、学位論文、要旨、引用、図、AI 利用の開示 | [academic.md](skills/not-just-x/references/academic.md) |
+| **コード** | 対応済み | コメント、コミット、PR、レビュー、README、エラー、ログ、変更メモ | [code.md](skills/not-just-x/references/code.md) |
+| **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux.md](skills/not-just-x/references/ux.md) |
+| **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs.md](skills/not-just-x/references/docs.md) |
+| **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt.md](skills/not-just-x/references/prompt.md) |
+| **データ** | 予定 | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [roadmap](docs/ROADMAP.md) |
+| **教育** | 予定 | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [roadmap](docs/ROADMAP.md) |
+| **フォーマル** | 予定 | 正式な手紙、告知、SOP、方針、通知 | [roadmap](docs/ROADMAP.md) |
+
+英語とインドネシア語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/english.md)、[indonesian.md](skills/not-just-x/references/indonesian.md)、[register.md](skills/not-just-x/references/register.md)、[voice.md](skills/not-just-x/references/voice.md) です。
+
+## インストール
+
+Claude Code プラグイン:
+
+```
+claude plugin marketplace add farrashaykar/not-just-x
+claude plugin install not-just-x@not-just-x
+```
+
+ほかのエージェントでは、[`skills/not-just-x`](skills/not-just-x) フォルダをエージェントのスキル置き場にコピーします。たとえば `.claude/skills/`、`.opencode/skills/`、`.agents/skills/` です。スキルは `SKILL.md`、Markdown のリファレンス、Node スクリプトだけなので、スキルを読めるエージェントなら使えます。スクリプトには Node 20 以上が必要で、追加パッケージは不要です。Node がなくてもリファレンスファイルで使えます。
+
+スクリプトは直接実行もできます:
+
+```
+node skills/not-just-x/scripts/slop.mjs draft.md
+node skills/not-just-x/scripts/check.mjs --start draft.md
+node skills/not-just-x/scripts/check.mjs draft.md
+node skills/not-just-x/scripts/facts.mjs before.md after.md
+node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
+node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+```
+
+すべて手元のコンピュータで動きます。ネットワークを使うのは `paper.mjs --lookup` だけで、送るのも DOI だけです。自分の言葉で頼むこともできます:
+
+```
+this sounds like ChatGPT, fix it but keep the numbers
+rapihin caption ini dong, jangan kaku, tetep pake gue
+does this read as AI? don't change it, just tell me where
+rewrite this error message and keep the error code
+humanize these three prompts without making them vague
+```
+
+## 仕組み
+
+まず、チェック、編集、メモからの執筆、声の照合のどれを求められているかを決めます。対応する言語とメディアのリファレンスを読み込み、Node があれば決定的なルールを使い、そのあと編集で壊れやすいものを二巡目で確認します。事実や限定語が抜けていないか、冗談や締めくくりが消えていないか、段落が結合されていないか、言葉が平板になっていないか、レジスターがずれていないか、短く硬い文が続いていないかです。詳しくは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
+
+## 評価結果
+
+比較には保持された 24 本の下書きを使いました。英語 12 本、インドネシア語 12 本です。素のプロンプト、not-just-x、ほかのライティングスキルがそれぞれ同じ下書きを編集し、どの arm が作ったか知らない審査役が各版を 2 回順位付けしました。これは 2026 年 12 月 28 日の実行で、編集者は `claude-sonnet-5-6`、審査役は `claude-opus-5-6` です。
+
+| 英語 arm | 平均順位 | インドネシア語 arm | 平均順位 |
+|---|---|---|---|
+| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
+| stop-slop | 3.5 | humanizer-id | 4.1 |
+| **not-just-x** | **3.6** | anti-slop | 4.3 |
+| plain | 3.8 | **not-just-x** | **4.5** |
+| humanizer | 4.2 | plain | 4.8 |
+| | | humanizer | 5.0 |
+| | | humanizer-indonesia | 5.5 |
+
+`not-just-x` は両言語とも記載された事実を 100% 残し、テキストあたり 0.0 件の追加、変更は英語で 0.1 件、インドネシア語で 0.0 件でした。もっとも強かったのは明瞭さ（英語 4.9/5、インドネシア語 4.8/5）と意味（英語 4.8/5、インドネシア語 5.0/5）です。完全な表、区間、審査役の理由は [evals/compare/RESULTS.md](evals/compare/RESULTS.md)、要約は [docs/BENCHMARKS.md](docs/BENCHMARKS.md) にあります。
+
+その実行のあと、別の practice set で調整しながらスキルは変わっています。practice の数字は結果として公表しません。
+
+### 検出ツール
+
+検出ツールのスコアは副次的な指標で、誰が書いたかの証明ではありません。比較に使った英語 84 本では、しきい値を超える割合が次のように動きました。
+
+| 検出ツール | 編集前 | not-just-x の編集後 |
+|---|---|---|
+| desklib | 41.7% | 25.0% |
+| tropa-mini | 50.0% | 41.7% |
+| greyscope | 91.7% | 83.3% |
+| vanguard（held out） | 83.3% | 83.3% |
+
+英語のキャリブレーションは人間 200 本と機械 200 本で行い、誤検出 5% で greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届きませんでした。完全な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
+
+## データと根拠
+
+`data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 859 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
+
+ルールは 94 個で、共有 15、英語 44、インドネシア語 35 です。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.913 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 150 件以上あり、CI で Linux、Windows、macOS 上で動きます。
+
+## ロードマップ
+
+| フェーズ | 内容 | 状態 |
+|---|---|---|
+| 0 | リブランド、README のビジュアル、リポジトリ整備、リリース | 完了 |
+| 1 | Content、Product、Career、Academic、Code と評価の信頼性を強化 | 進行中 |
+| 2 | 新しいメディア: UI/UX、Docs、Prompts | ベータ |
+| 3 | 新しいメディア: Data、Education、Formal | 予定 |
+| 4 | CLI パッケージ、GitHub Action、MCP サーバー、多言語化 | 継続中 |
+
+項目ごとの計画は [docs/ROADMAP.md](docs/ROADMAP.md) にあります。
+
+## できないこと
+
+| 限界 | 意味 |
+|---|---|
+| 誰が書いたかは証明できない | スコアが数えるのは癖です。人間にもある癖で、丁寧な機械文には少ないだけです。学生や応募者を責める証拠にはしないでください。 |
+| AI 検出ツールの通過は保証しない | 検出ツールで試した結果は公開しますが、ツールに合わせた調整はしません。 |
+| あなたの話は知らない | 詳細がなければ質問するか空欄を残します。メモが薄ければ短いテキストになります。 |
+| あなたの読解の代わりにはならない | 大事なものを出す前に、事実を自分で比べてください。 |
+| カジュアルな文章では証拠が少ない | 共有できるライセンスの人間のカジュアル文がまだ少ないためです。[data/README.md](data/README.md) を参照してください。 |
+
+大学やジャーナルが AI 利用の申告を求める場合は、申告してください。このスキルはその注記を消しません。
+
+## このリポジトリの構成
+
+| フォルダ | 内容 |
+|---|---|
+| [skills/not-just-x](skills/not-just-x/SKILL.md) | スキル本体。指示、言語とメディア別のリファレンス、ルール、スクリプト |
+| [data](data/README.md) | 両言語の人間と機械のテキスト、出典ごとのライセンス |
+| [docs](docs/ROADMAP.md) | ロードマップ、アーキテクチャ、ベンチマーク、根拠、FAQ、素材 |
+| [evals](evals/README.md) | 振る舞いと起動のケース、ほかのスキルとの比較、検出ツールのベンチマーク |
+| [tests](tests) | モデルなしのテスト。各ルールが自分の例を持っています |
+| [tools](tools) | データ取得、生成、計測、ビジュアル生成 |
+
+## コントリビュート
+
+誤検出の報告がいちばん役に立ちます。文と、なぜそれが問題ないかを送ってください。ルールの提案、新しい例、ライセンスが明確なデータ、新しいメディアのリファレンスを歓迎します。まず [CONTRIBUTING.md](CONTRIBUTING.md) を読んでください。セキュリティの報告は [SECURITY.md](SECURITY.md) へ。
+
+## ライセンスとクレジット
+
+コードと指示は [MIT ライセンス](LICENSE) です。`data/` のテキストはそれぞれの出典のライセンスを保ちます。[CREDITS.md](CREDITS.md) に、このプロジェクトが学んだスキル、論文、データセットを挙げています。引用メタデータは [CITATION.cff](CITATION.cff) にあります。

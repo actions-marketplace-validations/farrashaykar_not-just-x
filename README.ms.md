@@ -1,0 +1,185 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="not-just-x: anti-slop dan humanizer untuk semua medium" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lesen: MIT"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baharu"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
+  <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inggeris dan Indonesia"></a>
+  <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0f172a.svg" alt="versi 0.2.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
+</p>
+
+# not-just-x
+
+Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggeris dan Indonesia.
+
+Ia mencari kebiasaan yang membuat teks terdengar seperti buatan mesin, menerangkan sebabnya, dan menulis semula supaya bunyinya seperti tulisan orang yang teliti. Fakta kekal. Ia berfungsi untuk prosa, caption, halaman produk, dokumen kerjaya, kertas akademik, komen kod dan teks pembangun, string UI, dokumentasi, prompt serta naratif data. Satu folder skill, rujukan Markdown biasa, skrip Node kecil, tanpa dependensi.
+
+Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's Y."
+
+## Lihat pada suntingan sebenar
+
+<img src="docs/assets/demo.png" alt="Keluaran terminal sebenar check.mjs yang menunjukkan skor slop 92 menjadi 0, perkataan 41 menjadi 25, tiada corak tinggal, satu fakta untuk diperiksa dan satu jurang untuk diisi pengguna." width="100%">
+
+**Sebelum**
+
+> Failure isn't the opposite of success, it's part of it. Last year I launched a course that sold just 7 seats. It taught me the real value of listening to your audience. Most creators skip this step. Don't be most creators.
+
+**Selepas**
+
+> Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
+
+Jurang di hujung memang disengajakan. Draf tidak menyatakan apa yang diberitahu audiens, jadi skill ini bertanya dan bukannya mengarang.
+
+## Apa yang dilakukannya
+
+**Mengesan.** Ia menanda ayat lemah dengan sebab dan memberi skor slop 0 hingga 100. Setiap mata boleh dijejak kepada peraturan dan ayatnya.
+
+**Mengubah.** Ia menyemak, menyunting, menulis daripada nota atau menceritakan semula ayat berbentuk mesin sambil mengekalkan baris bagus penulis, jenaka, penutup, pemisah perenggan dan register.
+
+**Menjaga.** Ia membandingkan nombor, unit, tarikh, nama, petikan, pautan, sitasi dan hedge sebelum dan selepas. Fakta yang hilang menjadi jurang `[fill in: ...]`, bukan rekaan.
+
+**Memadankan dan menyemak.** Ia membina profil suara daripada dua atau tiga sampel, menyemak sitasi dan nilai p untuk kertas akademik, serta mengendalikan bahasa Inggeris dan Indonesia secara berasingan, bukan diterjemah daripada satu sama lain.
+
+## Apa yang ditangani
+
+| Medium | Status | Liputan | Rujukan |
+|---|---|---|---|
+| **Kandungan** | Sedia | Pos, caption, thread, newsletter, e-mel, artikel, iklan | [content.md](skills/not-just-x/references/content.md) |
+| **Produk** | Sedia | Landing page, penyenaraian kedai, harga, FAQ, teks antara muka, balasan sokongan | [product.md](skills/not-just-x/references/product.md) |
+| **Kerjaya** | Sedia | CV, surat permohonan, surat lamaran, profil, ulasan, temu duga | [career.md](skills/not-just-x/references/career.md) |
+| **Akademik** | Sedia | Kertas, tesis, abstrak, sitasi, rajah, pendedahan penggunaan AI | [academic.md](skills/not-just-x/references/academic.md) |
+| **Kod** | Sedia | Komen, commit, pull request, ulasan, README, ralat, log, nota perubahan | [code.md](skills/not-just-x/references/code.md) |
+| **UI/UX** | Beta | Microcopy, ralat, keadaan kosong/memuat/berjaya, onboarding, pemberitahuan, kebolehcapaian | [ux.md](skills/not-just-x/references/ux.md) |
+| **Dokumentasi** | Beta | Dokumentasi teknikal, rujukan API, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/docs.md) |
+| **Prompt** | Beta | System prompt, arahan ejen, penerangan alat, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/prompt.md) |
+| **Data** | Dirancang | Naratif papan pemuka, caption graf, cerita metrik, kamus data | [roadmap](docs/ROADMAP.md) |
+| **Pendidikan** | Dirancang | Maklum balas, rubrik, rancangan pelajaran, penerangan, soalan kuiz | [roadmap](docs/ROADMAP.md) |
+| **Formal** | Dirancang | Surat rasmi, pengumuman, SOP, dasar, notis | [roadmap](docs/ROADMAP.md) |
+
+Bahasa Inggeris dan Indonesia mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) dan [voice.md](skills/not-just-x/references/voice.md).
+
+## Pemasangan
+
+Plugin Claude Code:
+
+```
+claude plugin marketplace add farrashaykar/not-just-x
+claude plugin install not-just-x@not-just-x
+```
+
+Untuk ejen lain, salin folder [`skills/not-just-x`](skills/not-just-x) ke folder skill ejen anda, contohnya `.claude/skills/`, `.opencode/skills/` atau `.agents/skills/`. Skill ini hanya `SKILL.md`, rujukan Markdown dan skrip Node, jadi mana-mana ejen yang membaca skill boleh menggunakannya. Skrip memerlukan Node 20 atau lebih baharu tanpa pakej tambahan. Tanpa Node, skill masih boleh digunakan melalui fail rujukannya.
+
+Skrip juga boleh dijalankan terus:
+
+```
+node skills/not-just-x/scripts/slop.mjs draft.md
+node skills/not-just-x/scripts/check.mjs --start draft.md
+node skills/not-just-x/scripts/check.mjs draft.md
+node skills/not-just-x/scripts/facts.mjs before.md after.md
+node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
+node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+```
+
+Semuanya berjalan di komputer anda. Hanya `paper.mjs --lookup` menggunakan rangkaian, dan ia hanya menghantar DOI. Anda juga boleh bertanya dengan cara anda sendiri:
+
+```
+this sounds like ChatGPT, fix it but keep the numbers
+rapihin caption ini dong, jangan kaku, tetep pake gue
+does this read as AI? don't change it, just tell me where
+rewrite this error message and keep the error code
+humanize these three prompts without making them vague
+```
+
+## Cara ia berfungsi
+
+Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks baharu daripada nota atau padanan suara. Ia memuatkan rujukan bahasa dan medium yang sesuai, menggunakan peraturan deterministik jika Node tersedia, kemudian membuat pas kedua untuk perkara yang rosak akibat suntingan: fakta atau qualifier yang hilang, jenaka atau penutup yang terpadam, perenggan yang digabung, perkataan yang menjadi tawar, peralihan register atau deretan ayat pendek yang kaku. Butiran lanjut ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Seberapa baik ia berfungsi
+
+Perbandingan menggunakan 24 draf held-out, 12 bahasa Inggeris dan 12 bahasa Indonesia. Prompt biasa, not-just-x dan skill penulisan lain menyunting setiap draf, dan hakim yang tidak tahu arm mana menghasilkan versi mana memberi kedudukan setiap versi dua kali. Ini larian 28 Disember 2026 dengan editor `claude-sonnet-5-6` dan hakim `claude-opus-5-6`.
+
+| Arm Inggeris | Purata kedudukan | Arm Indonesia | Purata kedudukan |
+|---|---|---|---|
+| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
+| stop-slop | 3.5 | humanizer-id | 4.1 |
+| **not-just-x** | **3.6** | anti-slop | 4.3 |
+| plain | 3.8 | **not-just-x** | **4.5** |
+| humanizer | 4.2 | plain | 4.8 |
+| | | humanizer | 5.0 |
+| | | humanizer-indonesia | 5.5 |
+
+`not-just-x` mengekalkan 100% fakta tersenarai dalam kedua-dua bahasa, dengan 0.0 pernyataan ditambah setiap teks dan 0.1 pernyataan diubah dalam bahasa Inggeris, 0.0 dalam bahasa Indonesia. Skor terkuatnya ialah kejelasan (4.9/5 Inggeris, 4.8/5 Indonesia) dan makna (4.8/5 Inggeris, 5.0/5 Indonesia). Jadual penuh, selang dan sebab hakim ada di [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Ringkasan ada di [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+Skill ini telah berubah sejak larian itu melalui penalaan pada practice set berasingan, yang tidak pernah dikira sebagai keputusan rasmi.
+
+### Pengesan
+
+Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks bahasa Inggeris dalam perbandingan, bahagian melebihi ambang berubah seperti ini:
+
+| Pengesan | Sebelum | Selepas not-just-x |
+|---|---|---|
+| desklib | 41.7% | 25.0% |
+| tropa-mini | 50.0% | 41.7% |
+| greyscope | 91.7% | 83.3% |
+| vanguard (held out) | 83.3% | 83.3% |
+
+Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati greyscope 96.0% pada 5% amaran palsu (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) dan fast-detectgpt 12.0% (0.533, tidak digunakan dalam sebelum/selepas). Tiada pengesan bahasa Indonesia yang mencapai ambang 50%. Jadual penuh dan hadnya ada di [evals/detectors/README.md](evals/detectors/README.md).
+
+## Data dan bukti
+
+Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 859 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan, ulasan IndoNLU yang dikurasi dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
+
+Bilangan peraturannya 94, terdiri daripada 15 dikongsi, 44 bahasa Inggeris dan 35 bahasa Indonesia. Pada teks held-out skor mencapai AUC 0.796 dalam bahasa Inggeris dan 0.913 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 150+ ujian dan berjalan di Linux, Windows serta macOS melalui CI.
+
+## Peta jalan
+
+| Fasa | Fokus | Status |
+|---|---|---|
+| 0 | Rebrand, visual README, kebersihan repo, rilis | Selesai |
+| 1 | Kuatkan Content, Product, Career, Academic, Code dan kebolehpercayaan penilaian | Sedang berjalan |
+| 2 | Medium baharu: UI/UX, Docs, Prompts | Beta |
+| 3 | Medium baharu: Data, Education, Formal | Dirancang |
+| 4 | Pakej CLI, GitHub Action, pelayan MCP, berbilang bahasa | Berterusan |
+
+Pelan terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Apa yang tidak boleh dilakukannya
+
+| Had | Maksudnya |
+|---|---|
+| Tidak membuktikan siapa yang menulis teks | Skor mengira kebiasaan. Manusia juga mempunyai sebahagian kebiasaan ini, dan teks mesin yang kemas mempunyai sedikit. Jangan gunakannya untuk menuduh pelajar atau pemohon. |
+| Tidak menjamin lulus pengesan AI | Kami menguji pengesan dan menerbitkan apa yang ditemui, tetapi kami tidak menyetel skill untuk pengesan. |
+| Tidak tahu cerita anda | Jika butiran tiada, ia bertanya atau meninggalkan jurang. Nota tipis menghasilkan teks pendek. |
+| Tidak menggantikan bacaan anda | Bandingkan faktanya sendiri sebelum sesuatu yang penting diterbitkan. |
+| Kurang terbukti dalam teks kasual | Teks kasual manusia yang lesennya boleh dikongsi masih sedikit. Lihat [data/README.md](data/README.md). |
+
+Jika kampus atau jurnal anda meminta anda menyatakan penggunaan AI, nyatakan. Skill ini tidak pernah memadam nota seperti itu.
+
+## Dalam repositori ini
+
+| Folder | Kandungannya |
+|---|---|
+| [skills/not-just-x](skills/not-just-x/SKILL.md) | Skill: arahan, rujukan mengikut bahasa dan medium, peraturan, skrip |
+| [data](data/README.md) | Teks manusia dan mesin dalam kedua-dua bahasa, dengan lesen setiap sumber |
+| [docs](docs/ROADMAP.md) | Peta jalan, seni bina, penanda aras, bukti, FAQ dan aset |
+| [evals](evals/README.md) | Kes tingkah laku dan pencetus, perbandingan dengan skill lain, penanda aras pengesan |
+| [tests](tests) | Semakan tanpa model; setiap peraturan membawa contohnya sendiri |
+| [tools](tools) | Pengambilan data, penjanaan, pengukuran dan penjanaan visual |
+
+## Menyumbang
+
+Laporan amaran palsu paling membantu: hantar ayat itu dan sebab ia sudah cukup baik. Idea peraturan, contoh baharu, data dengan lesen jelas dan rujukan medium baharu amat dialu-alukan. Baca [CONTRIBUTING.md](CONTRIBUTING.md) dahulu. Laporan keselamatan melalui [SECURITY.md](SECURITY.md).
+
+## Lesen dan kredit
+
+Kod dan arahan berada di bawah [lesen MIT](LICENSE). Teks dalam `data/` mengekalkan lesen sumbernya. [CREDITS.md](CREDITS.md) menyenaraikan skill, kertas dan set data yang menjadi sumber pembelajaran projek ini. Metadata sitasi ada di [CITATION.cff](CITATION.cff).
