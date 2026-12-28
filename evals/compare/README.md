@@ -110,4 +110,7 @@ node evals/compare/report.mjs                     writes RESULTS.md once everyth
 again. A changed draft, prompt or pinned commit makes its old runs void. The first start keeps a copy of not-just-x, and the whole comparison uses that copy.
 `run.mjs --fresh` takes the current files instead and does the runs of that arm again. If not-just-x is changed because of a result, these tasks are no longer a test, and new ones are needed.
 
+On a machine where OpenCode has a default model (`model` in `~/.config/opencode/opencode.json`), the scripts use that model for both the edit and the
+judge, so changing the default model there changes the next run too. The published numbers in [RESULTS.md](RESULTS.md) were made with the Claude Code setup described above.
+
 For the detectors, `node evals/compare/report.mjs --export compare.jsonl` writes the file that `evals/detectors/report.mjs texts` reads.
