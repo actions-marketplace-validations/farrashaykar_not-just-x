@@ -5,11 +5,11 @@ request: my linkedin about section, sounds way too AI. please fix
 writer: claude-sonnet-5-6
 prompt: |
   Write a LinkedIn About section, about 120 words, first person. Facts:
-  - electrician for 9 years
-  - last 4 years at Harrow Electrical, mostly schools and small shops
-  - helped rewire 6 school buildings during summer holidays
-  - passed the EV charger installation course in May
-  - wants to do more solar work, has done 2 solar jobs so far
+  - electrician for 9 years :: 9 years | nine years
+  - last 4 years at Harrow Electrical, mostly schools and small shops :: Harrow Electrical
+  - helped rewire 6 school buildings during summer holidays :: 6 school buildings | six school buildings | summer holidays
+  - passed the EV charger installation course in May :: EV charger installation course | May
+  - wants to do more solar work, has done 2 solar jobs so far :: 2 solar jobs | solar work
 facts:
 - electrician for 9 years
 - last 4 years at Harrow Electrical, mostly schools and small shops

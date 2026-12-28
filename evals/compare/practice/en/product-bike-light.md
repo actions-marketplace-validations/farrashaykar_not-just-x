@@ -5,14 +5,14 @@ request: Rewrite this product description, it sounds like every other bike light
 writer: claude-haiku-5-5
 prompt: |
   Write a product description, about 130 words, for an online shop. Facts:
-  - the bike light is called Pella 2
-  - 400 lumens
-  - battery lasts 6 hours on medium and 2.5 hours on full
-  - charges by USB-C in 2 hours
-  - weighs 96 grams
-  - rubber strap fits bars of 22 to 35 mm
-  - rainproof, but not made to be under water
-  - price 39 euros
+  - the bike light is called Pella 2 :: Pella 2
+  - 400 lumens :: 400 lumens
+  - battery lasts 6 hours on medium and 2.5 hours on full :: 6 hours | 2.5 hours
+  - charges by USB-C in 2 hours :: USB-C | 2 hours
+  - weighs 96 grams :: 96 grams
+  - rubber strap fits bars of 22 to 35 mm :: 22 to 35 mm | rubber strap
+  - rainproof, but not made to be under water :: rainproof | submersion
+  - price 39 euros :: 39 euros
 facts:
 - the bike light is called Pella 2
 - 400 lumens

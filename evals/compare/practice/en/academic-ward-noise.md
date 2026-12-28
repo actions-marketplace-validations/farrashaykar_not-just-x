@@ -5,12 +5,12 @@ request: Please edit this introduction for a nursing journal. A reviewer said it
 writer: claude-opus-5-6
 prompt: |
   Write the introduction of a journal article, about 200 words. Facts:
-  - topic: night noise on hospital wards and patients' sleep
-  - the WHO guideline value for wards at night is 30 dB (Berglund et al., 1999)
-  - measured levels are often above 45 dB (Hallam & Price, 2016)
-  - earplugs may improve sleep, but the trials were small (Okoro, 2019)
-  - few studies measured noise and sleep in the same patients
-  - this study measured both in 58 patients on two wards
+  - topic: night noise on hospital wards and patients' sleep :: hospital wards at night | night-time noise
+  - the WHO guideline value for wards at night is 30 dB (Berglund et al., 1999) :: 30 dB
+  - measured levels are often above 45 dB (Hallam & Price, 2016) :: 45 dB
+  - earplugs may improve sleep, but the trials were small (Okoro, 2019) :: earplugs | trials to date have been small | trials were small | Okoro, 2019
+  - few studies measured noise and sleep in the same patients :: same patients | paired data
+  - this study measured both in 58 patients on two wards :: 58 patients | two hospital wards
 facts:
 - topic: night noise on hospital wards and patients' sleep
 - the WHO guideline value for wards at night is 30 dB (Berglund et al., 1999)

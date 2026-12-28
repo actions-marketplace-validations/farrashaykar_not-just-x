@@ -5,12 +5,12 @@ request: This is for our neighbourhood newsletter. It reads like a press release
 writer: claude-opus-5-6
 prompt: |
   Write a newsletter item, about 160 words, for a community garden. Facts:
-  - the garden on Orchard Lane has 34 plots
-  - a water tank of 5,000 litres was installed on 12 September
-  - it cost 1,850 pounds, paid by a council grant
-  - volunteers dug the trench over two weekends
-  - the tap by the gate still leaks
-  - the next work day is Saturday 7 November at 10
+  - the garden on Orchard Lane has 34 plots :: 34 plots
+  - a water tank of 5,000 litres was installed on 12 September :: 5,000-litre | 5,000 litres | installed on 12 September | went in on 12 September | 12 September
+  - it cost 1,850 pounds, paid by a council grant :: £1,850 | 1,850 pounds | council grant
+  - volunteers dug the trench over two weekends :: dug the trench | two weekends
+  - the tap by the gate still leaks :: tap by the gate | still leaks
+  - the next work day is Saturday 7 November at 10 :: 7 November | Saturday 7 November | 10am
 facts:
 - the garden on Orchard Lane has 34 plots
 - a water tank of 5,000 litres was installed on 12 September

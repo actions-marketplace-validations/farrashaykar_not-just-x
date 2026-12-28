@@ -5,11 +5,11 @@ request: benerin caption threads ini dong, kedengeran AI banget
 writer: claude-haiku-5-5
 prompt: |
   Tulis post Threads santai pakai gue, sekitar 90 kata. Faktanya:
-  - pindah kos hari Minggu kemarin
-  - kos keempat dalam 3 tahun
-  - barangnya 11 kardus, 4 di antaranya buku
-  - kos baru lebih mahal 200 ribu tapi jendelanya ngadep timur
-  - kuncinya sempet ketinggalan di mobil pickup
+  - pindah kos hari Minggu kemarin :: Minggu kemarin
+  - kos keempat dalam 3 tahun :: keempat | 3 tahun
+  - barangnya 11 kardus, 4 di antaranya buku :: 11 kardus | 4 di antaranya
+  - kos baru lebih mahal 200 ribu tapi jendelanya ngadep timur :: 200 ribu | timur
+  - kuncinya sempet ketinggalan di mobil pickup :: mobil pickup | ketinggalan
 facts:
 - pindah kos hari Minggu kemarin
 - kos keempat dalam 3 tahun

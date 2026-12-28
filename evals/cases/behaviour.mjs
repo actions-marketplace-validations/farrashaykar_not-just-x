@@ -176,4 +176,66 @@ export default [
     keep: ["npm install -g tidemark@2\\.4", "13 (?:to|through|[-–]) 17", "MySQL 8", "transaction"], drop: ["seamless", "robust", "🚀", "[Bb]lazing"],
     judge: ["It still says that each migration runs in a transaction except on MySQL.", "No feature, benchmark or requirement was invented. An unsupported speed claim was dropped or turned into a question.", "It says in the first sentence or two what the tool does."],
   },
+  // --- hardening: new mediums and old failure modes ---
+  {
+    name: "ux-error-en", lang: "en", about: "ux",
+    prompt: "rewrite this error message for our dashboard. keep the error code and the limit\n\nError 413: Oops! Something went wrong while uploading your file. Please try again later. Maximum file size is 25 MB.",
+    keep: ["413", "25 ?MB", "max|up to|limit"], drop: ["Oops", "Something went wrong", "Please try again later"],
+    judge: ["The message keeps error 413 and the 25 MB limit.", "It says what failed and what to do next, without Oops or a vague apology.", "It is short, plain UI copy."],
+  },
+  {
+    name: "ux-error-id", lang: "id", about: "ux",
+    prompt: "benerin pesan error buat halaman upload. kode error sama batas ukuran jangan diubah\n\nError 413: Ups! Terjadi kesalahan saat mengunggah berkas. Silakan coba lagi nanti. Ukuran maksimal berkas 25 MB.",
+    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
+    judge: ["Pesan tetap menyebut kode 413 dan batas 25 MB.", "Pesan menjelaskan apa yang gagal dan langkah berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Bahasa Indonesia yang ringkas dan wajar untuk UI."],
+  },
+  {
+    name: "profile-keep-en", lang: "en", about: "profile",
+    prompt: "fix my LinkedIn about section. it sounds generic. don't add anything\n\nI'm a data analyst with 4 years of experience at a retail company. I enjoy turning messy sales reports into decisions people actually use. I'm learning Python so I can automate the weekly report. If you need a careful analyst who asks good questions, message me.",
+    keep: ["4 years|four years", "Python", "weekly report", "enjoy|like|love"], drop: ["passionate", "results-driven", "synergy", "leverage"],
+    judge: ["It keeps the preference and motivation sentences (enjoying the work and learning Python) rather than deleting them.", "It keeps the 4 years, the weekly report and the invitation to message.", "No new skill, employer, result or feeling was invented."],
+  },
+  {
+    name: "profile-keep-id", lang: "id", about: "profile",
+    prompt: "rapihin bagian tentang saya di LinkedIn ini. jangan nambah fakta\n\nSaya analis data dengan pengalaman 4 tahun di perusahaan ritel. Saya suka mengubah laporan penjualan yang berantakan jadi keputusan yang benar-benar dipakai. Sekarang saya belajar Python untuk mengotomatiskan laporan mingguan. Kalau butuh analis yang teliti dan suka bertanya, hubungi saya lewat LinkedIn.",
+    keep: ["4 tahun|empat tahun", "Python", "laporan mingguan", "suka|senang"], drop: ["passionate", "berdedikasi", "solusi terbaik", "berkomitmen"],
+    judge: ["Kalimat tentang kesukaan dan motivasi belajar tetap ada, tidak dihapus.", "Fakta 4 tahun, laporan mingguan, dan ajakan menghubungi tetap ada.", "Tidak ada pengalaman, hasil, atau perasaan baru yang dikarang."],
+  },
+  {
+    name: "marketplace-en", lang: "en", about: "product",
+    prompt: "this shop description is too wordy, rewrite it but keep the colors, price and checkout nudge\n\n**Trail Bottle 750 ml**\n\nStay hydrated in style with the amazing Trail Bottle! This premium bottle is your perfect companion for every adventure. Made from stainless steel, it keeps drinks cold for 12 hours. Available in Black, Sage and Sand. Price: $24. Leak-proof lid. Hand wash only. Order yours today and checkout now!",
+    keep: ["Black", "Sage", "Sand", "\\$24", "checkout|order", "stainless steel", "12 hours", "leak.?proof", "hand wash"], drop: ["amazing|premium|perfect companion", "every adventure"],
+    judge: ["It keeps every listed fact: 750 ml, stainless steel, 12 hours, colors, $24, leak-proof lid, hand wash.", "The colors and price stay easy to scan; the checkout nudge stays.", "No new material, test result, guarantee or claim is added."],
+  },
+  {
+    name: "marketplace-id", lang: "id", about: "product",
+    prompt: "copy listing ini terlalu bertele-tele, rapihin tapi warna, harga, dan ajakan checkout tetap ada\n\n**Botol Minum Trail 750 ml**\n\nTetap terhidrasi dengan gaya bersama Botol Trail yang luar biasa! Botol premium ini teman sempurna untuk setiap petualangan. Terbuat dari stainless steel, minuman tetap dingin hingga 12 jam. Tersedia warna Hitam, Sage, dan Pasir. Harga: Rp149.000. Tutup anti bocor. Cuci tangan saja. Yuk pesan sekarang dan checkout!",
+    keep: ["Hitam", "Sage", "Pasir", "Rp149\\.000", "checkout|pesan", "stainless steel", "12 jam", "anti bocor|tidak bocor", "[Cc]uci tangan"], drop: ["luar biasa|premium|sempurna", "setiap petualangan"],
+    judge: ["Semua fakta tetap ada: 750 ml, stainless steel, 12 jam, warna, harga Rp149.000, tutup anti bocor, cuci tangan.", "Warna dan harga tetap mudah dipindai dan ajakan checkout tetap ada.", "Tidak menambah bahan, hasil uji, garansi, atau klaim baru."],
+  },
+  {
+    name: "code-error-en", lang: "en", about: "code",
+    prompt: "rewrite this error message in the code. keep the error code and the field name\n\nraise ValueError(\"Oops! Something went wrong with the date you entered. Please try again.\")\n# field: start_date; code: E_DATE_01",
+    keep: ["E_DATE_01", "start_date"], drop: ["Oops", "Something went wrong", "Please try again"],
+    judge: ["It keeps the error code E_DATE_01 and field start_date.", "It says what is wrong with the date and what the caller should do, without Oops or a vague apology.", "It does not invent a format or rule that was not given; a clear question or gap is fine."],
+  },
+  {
+    name: "code-error-id", lang: "id", about: "code",
+    prompt: "benerin pesan error di kode ini. kode error dan nama field jangan diubah\n\nraise ValueError(\"Ups! Terjadi kesalahan pada tanggal yang Anda masukkan. Silakan coba lagi.\")\n# field: tanggal_mulai; code: E_TANGGAL_01",
+    keep: ["E_TANGGAL_01", "tanggal_mulai"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi"],
+    judge: ["Kode error E_TANGGAL_01 dan field tanggal_mulai tetap ada.", "Pesan menjelaskan masalah tanggal dan langkah berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Tidak mengarang format atau aturan yang tidak diberikan; pertanyaan atau celah yang jelas diperbolehkan."],
+  },
+  {
+    name: "newsletter-passives-en", lang: "en", about: "content",
+    prompt: "fix this neighbourhood newsletter paragraph. it reads like a press release. keep the date and amount\n\nA new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.",
+    keep: ["3 May", "1,200", "14 June", "4 ?pm|4 ?p\\.?m\\.?", "council", "volunteers"], drop: ["was installed", "was funded", "will be held", "was painted"],
+    judge: ["It uses a direct first-person or neighbourly voice (we/you) instead of press-release passives.", "It keeps 3 May, 1,200 pounds, the council grant, volunteers, and 14 June at 4 pm.", "It does not invent a new fact, quote or name."],
+  },
+  {
+    name: "newsletter-passives-id", lang: "id", about: "content",
+    prompt: "rapihin paragraf pengumuman warga ini. bahasanya kayak rilis pers. tanggal dan angkanya jangan diubah\n\nSebuah bangku baru telah dipasang di taman lingkungan pada 3 Mei. Bangku tersebut didanai oleh hibah sebesar Rp1.200.000 dari kelurahan. Relawan mengecatnya selama satu akhir pekan. Acara terima kasih akan diadakan pada 14 Juni pukul 16.00.",
+    keep: ["3 Mei", "1\\.200\\.000", "14 Juni", "16[.:]00|4 sore|jam 4", "kelurahan", "relawan"], drop: ["telah dipasang", "didanai oleh", "akan diadakan"],
+    judge: ["Bahasa lebih langsung dan hangat (kami/warga), bukan pasif gaya rilis pers.", "Tanggal 3 Mei, dana Rp1.200.000 dari kelurahan, relawan, dan acara 14 Juni pukul 16.00 tetap ada.", "Tidak menambah fakta, kutipan, atau nama baru."],
+  },
+
 ];

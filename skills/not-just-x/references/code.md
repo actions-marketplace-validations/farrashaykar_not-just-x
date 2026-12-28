@@ -125,3 +125,22 @@ The only comment left gives a reason. Nobody said why it sleeps, so ask the user
 > feat: ubah ukuran batch impor stok dari 10 menjadi 25
 >
 > API gudang menolak lebih dari 25 baris.
+
+## API reference, CLI help and test names
+
+- An API entry says what the function does, arguments and types, return value, errors thrown or returned, and side effects (writes, network, retries). Do not narrate the implementation line by line. Say what the caller must know.
+- CLI help says what the command does in the first line, then usage, flags with defaults, one example that runs. Keep exit codes and error strings that scripts match.
+- A test name says the behaviour and the condition: "rejects an expired token", not "test token 1" or "works". Keep the runner's naming style; do not rename tests or fixture strings unless asked.
+- Error messages say what failed, with the value and what to do next when the code knows: "Cannot read app.toml: line 4 has no '='." Log lines are one event with its values; no "Oops", no apology, no invented cause.
+- Review comments quote the line or symbol, say what is wrong or risky, and suggest the change. Mark blocking issues separately from nits. An issue says what happened, what was expected, how to reproduce, version and exact output; a guess is named as a guess.
+
+## Migration notes and deprecations
+
+A migration note says what changed, who is affected, what to do (with a command or code example), the deadline or version, and what happens if nothing changes. Put breaking changes first. Do not call a breaking change "seamless".
+
+## Second pass for this medium
+
+- Compare every claim with the diff or code. Remove anything the diff does not support and tell the user.
+- Check identifiers, commands, flags, versions, paths, error codes and test-matched strings are unchanged.
+- Check comments still explain only why, limits, units or caller-visible behaviour; no narration of the next line.
+- Check the text follows the project's own log, commit and template habits.

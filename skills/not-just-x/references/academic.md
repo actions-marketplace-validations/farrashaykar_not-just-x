@@ -145,3 +145,17 @@ the original where you cannot justify the change. Asking whether the meaning bro
 
 After the text, say whether the edit was light or structural, which claims you removed, softened or moved, and which rules nobody checked.
 Ask the two or three questions that matter most, and offer the disclosure.
+
+## Indonesian and English register notes
+
+- In Indonesian papers, passive verbs ("dilakukan", "dianalisis") are normal and often preferred when the actor is unknown or unimportant. Keep them; do not add "kami" or "peneliti" unless the draft uses it. In English, past tense for what this study did or found; present tense for what is generally true.
+- Keep the scope phrase once where it limits the claim: "dalam penelitian ini", "pada sampel ini", "di satu universitas". Do not spread it across every sentence or cut it to save words.
+- Rewrite template frames ("Dalam rangka ...", "X merupakan salah satu alternatif ...", "Kesenjangan inilah yang melatarbelakangi ...") as the direct finding. Keep the recommendation plain and scoped: "Karena itu, jarak ke septic tank perlu diperhatikan untuk menjaga kualitas air sumur."
+- Never strengthen a hedge: *cenderung, diduga, mengindikasikan, dapat* and *may, might, could, suggest* stay. Check numerals, decimal commas and units after every edit.
+
+## Second pass for this medium
+
+- Sentence by sentence: did the claim, certainty, sample, date or cause change?
+- Is every citation still on the claim it supports, with no citation moved to the end of a list?
+- Are all numbers, p-values, percentages, decimal marks and units unchanged?
+- Does the conclusion stay within the data and sample, and is the AI-use note kept if it was there?

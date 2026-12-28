@@ -5,11 +5,11 @@ request: make this instagram caption sound like me and not like a chatbot
 writer: claude-haiku-5-5
 prompt: |
   Write an Instagram caption, about 80 words, casual, first person. Facts:
-  - third sourdough attempt this month
-  - baked 50 minutes at 230 degrees
-  - the bottom burned, the middle was good
-  - the starter is called Kevin
-  - my flatmate ate half of it before it cooled
+  - third sourdough attempt this month :: third sourdough attempt | third attempt
+  - baked 50 minutes at 230 degrees :: 50 minutes at 230 | 50 minutes
+  - the bottom burned, the middle was good :: bottom burned | middle was honestly good | middle was good
+  - the starter is called Kevin :: Kevin
+  - my flatmate ate half of it before it cooled :: flatmate ate half | ate half of it | zero regrets
 facts:
 - third sourdough attempt this month
 - baked 50 minutes at 230 degrees

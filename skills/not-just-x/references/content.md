@@ -84,3 +84,18 @@ it goes into the gap as a question. The rest was a lesson for everyone.
 > Warung Kopi Tiga Saudara sekarang ada di Depok. Buka tiap hari dari jam 7 pagi. Kopi susunya 15 ribu. [isi: alamat atau patokan]
 
 It is short because the draft held four facts. A better caption needs a fifth, such as who the three siblings are. Ask.
+
+## Personal captions, threads and updates
+
+- In a caption or personal post, keep the writer's line breaks and punchlines. One-line paragraphs are rhythm; do not merge them into a denser block to look tidy.
+- Keep one joke, one emoji and one sign-off if the draft uses them; add none the writer did not use. Do not invent a feeling, a memory or a reaction to sound human.
+- A thread is not a table of contents. The first line says the concrete thing; each part makes sense alone. Cut "a thread 🧵", "let that sink in" and numbered filler unless the writer's own format uses them.
+- A newsletter to neighbours, members or a small team says "we" and "you" from the first line, thanks people directly, and rewrites "It was installed" or "paid for in full by a grant" as "We installed it" / "a grant paid for it". Keep names, dates, amounts and deadlines exactly.
+- A difficult email says what happened, what happens now, what the reader must do and by when. Apologise once; do not promise dates, refunds or causes the draft does not give.
+
+## Second pass for this medium
+
+- Check the opening can only belong to this text. If any event or product could sit there, find the specific one.
+- Check every request, date, link, price and condition is still there.
+- Check a joke, playful tag or sign-off lost in the edit; put it back on its own line in the writer's words.
+- Check any hashtags the writer had: keep them in an edit, add none the writer did not use.

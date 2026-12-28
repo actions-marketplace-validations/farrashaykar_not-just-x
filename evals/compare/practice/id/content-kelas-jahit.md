@@ -5,12 +5,12 @@ request: Tolong perbaiki caption Instagram kelas jahit saya. Rasanya kaku dan mi
 writer: claude-sonnet-5-6
 prompt: |
   Tulis caption Instagram, sekitar 130 kata, untuk kelas menjahit rumahan. Faktanya:
-  - kelas jahit Bu Endah di Cimahi
-  - mulai Sabtu 9 Januari, empat kali pertemuan
-  - satu kelas paling banyak 6 orang
-  - biaya Rp350.000 sudah termasuk kain
-  - mesin disediakan 4, yang punya mesin sendiri boleh bawa
-  - angkatan lalu 5 dari 6 peserta selesai bikin rok
+  - kelas jahit Bu Endah di Cimahi :: Bu Endah | Cimahi
+  - mulai Sabtu 9 Januari, empat kali pertemuan :: 9 Januari | empat kali
+  - satu kelas paling banyak 6 orang :: 6 orang
+  - biaya Rp350.000 sudah termasuk kain :: Rp350.000 | 350.000
+  - mesin disediakan 4, yang punya mesin sendiri boleh bawa :: 4 mesin | mesin sendiri
+  - angkatan lalu 5 dari 6 peserta selesai bikin rok :: 5 dari 6
 facts:
 - kelas jahit Bu Endah di Cimahi
 - mulai Sabtu 9 Januari, empat kali pertemuan

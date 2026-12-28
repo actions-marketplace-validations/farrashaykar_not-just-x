@@ -112,3 +112,18 @@ the original" is the employer or job from the posting, or something you made up.
 The script does not know that "led" is more than "helped", so compare the verbs yourself.
 
 After the text, list the open questions, the requirements the user does not meet, and any gap in the dates.
+
+## Profiles, CVs and privacy
+
+**CV and ATS.** One column, standard headings ("Experience", "Education", "Skills"), no tables, text boxes, icons or headers/footers. Dates and job titles match the draft. Use the posting's exact term only where it truthfully names what the person did. Never hide keywords in white text or tell the user to "beat the ATS".
+
+**About / LinkedIn profile.** First person: what the person does, two or three concrete facts, what they want next. Keep the draft's paragraph breaks and any sentence about what they enjoy or want to learn; rephrase the generic phrase, do not delete the sentence. A direct close is fine: "If you're working on solar or EV projects, send me a message."
+
+**Privacy and fairness.** Do not add a full home address, NIK, religion, marital status, photo, referee phone number or salary history unless the employer formally asks and the user agrees. Do not add a referee's contact details without their consent. Keep gaps in dates visible and explain them in the user's own words.
+
+## Second pass for this medium
+
+- Compare every employer, title, date, number, qualifier and verb with the draft; nothing was upgraded or invented.
+- Check a formal letter or surat lamaran still has the right opening, closing and pronouns.
+- Check the profile or CV still says what the person enjoys or wants next, not only duties.
+- Check the ask is clear and the contact method is one the user gave.

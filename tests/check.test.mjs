@@ -23,3 +23,10 @@ test("unchanged sentences are counted", () => {
   const a = "We bake bread every day. The shop opens at seven. My sister runs the till. The oven came from Bandung.", b = "We bake bread every day. We open at seven. My sister runs the till! The oven is from Bandung.";
   assert.match(run(file("f.md", a), file("g.md", b)).stdout, /2 of 4 sentences are unchanged/);
 });
+test("--json gives the same comparison as structured data", () => {
+  const a = file("h.md", "It's not just a shop, it's a movement. We sold 40 loaves on Monday."), b = file("i.md", "We sold 40 loaves on Monday.");
+  const j = JSON.parse(run(a, b, "--json").stdout);
+  assert.equal(j.before.score > j.after.score, true);
+  assert.equal(j.facts.changed, 0);
+  assert.equal(j.after.findings.length, 0);
+});

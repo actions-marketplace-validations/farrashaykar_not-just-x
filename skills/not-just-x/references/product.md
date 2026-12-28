@@ -156,3 +156,17 @@ The buyer's morning comes first, the facts follow in spoken sentences, and the l
 > [isi: isi paket dan pilihan warna]
 
 *Sebelum kehabisan* went, because the notes say nothing about stock.
+
+## Marketplace listing or your own page
+
+- Marketplace buyers scan on a phone. Keep the seller's grouped layout: title, opening hook, benefit bullets or specs, colours, price, care, shipping, closing CTA. Remove emoji or bold labels only where they are layout, not the seller's voice; keep bullets as bullets.
+- Your own landing page is not a marketplace listing: lead with what the buyer can do and who it is for, then proof, how it works, price, limits and one button. No row of three icon cards or empty adjectives.
+- For every claim, ask what the reader can check: a number, a material, a warranty, a measurement or a source. If the draft has only the adjective, cut it or leave `[fill in: ...]`.
+- Keep a drawback, a fee and an exception where the draft gives it. Hiding a limit creates returns and complaints.
+
+## Second pass for this medium
+
+- Is the first sentence a buyer's situation, a real question or a concrete fact, not "X is a ..." or a pile of specs?
+- Are promises, modal words ("siap", "kami jamin"), guarantees, grouped lists and the closing CTA intact?
+- Are prices, units, variants, limits and shipping terms unchanged?
+- Would the seller recognise their own voice, and would a buyer know what to do next?

@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Accepted fact wordings (`::`) on every practice task so a word search can verify facts before the judge is asked.
+- Hardening sections and second-pass checklists for Content, Product, Career, Academic and Code references (captions/threads/newsletters, marketplace vs own page, ATS/profile/privacy, Indonesian academic register, API/CLI/test/migration/review writing).
+- 10 new bilingual behaviour cases: UI error messages, profile preservation, marketplace listings, code error messages, newsletter passives.
+- `check.mjs --json` structured output and a test for it.
+
 ## [0.2.0] — 2026-12-28
 
 ### Changed

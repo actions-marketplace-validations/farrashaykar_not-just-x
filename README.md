@@ -148,7 +148,7 @@ excluded from before/after). No Indonesian detector reached the 50% bar. Full ta
   [data/README.md](data/README.md) for every source and licence.
 - Rule evidence: 92 rules (13 shared, 44 English, 35 Indonesian). On held-out texts: AUC **0.796** English, **0.913**
   Indonesian. Full per-rule tables: [docs/evidence.md](docs/evidence.md).
-- Tests: **150** rule, script, fact and evaluation tests, run on Linux, Windows and macOS via CI.
+- Tests: **150+** rule, script, fact and evaluation tests, run on Linux, Windows and macOS via CI.
 
 ## Roadmap
 

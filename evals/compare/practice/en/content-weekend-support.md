@@ -17,8 +17,8 @@ facts:
 - weekend tickets were 14% of all tickets :: 14% | 14 percent
 - the first Monday reply now takes about 5 hours :: 5 hours | five hours
 - it used to take 3 hours :: 3 | three
-- two customers complained and neither has left
-- it is not known yet whether this holds in December, the busiest month
+- two customers complained and neither has left :: two customers complained | neither has left
+- it is not known yet whether this holds in December, the busiest month :: in December | busiest month
 avoid:
 - a quote from a customer or a colleague
 - a revenue, growth or satisfaction figure

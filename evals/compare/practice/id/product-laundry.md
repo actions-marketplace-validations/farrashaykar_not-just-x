@@ -5,12 +5,12 @@ request: Ini teks halaman depan web laundry gue. Bikin lebih meyakinkan tapi jan
 writer: claude-haiku-5-5
 prompt: |
   Tulis teks halaman depan situs, sekitar 140 kata, untuk jasa laundry. Faktanya:
-  - nama laundry Resik, ada 2 cabang di Malang
-  - cuci kering lipat Rp8.000 per kilo, minimal 3 kilo
-  - selesai 2 hari, layanan satu hari Rp13.000 per kilo
-  - antar jemput gratis sampai 4 km
-  - baju pelanggan tidak dicampur dengan pelanggan lain
-  - kalau ada yang rusak atau hilang diganti sampai 10 kali ongkos cuci
+  - nama laundry Resik, ada 2 cabang di Malang :: Resik | Malang
+  - cuci kering lipat Rp8.000 per kilo, minimal 3 kilo :: Rp8.000 | 3 kilo
+  - selesai 2 hari, layanan satu hari Rp13.000 per kilo :: 2 hari | Rp13.000
+  - antar jemput gratis sampai 4 km :: 4 km | antar jemput
+  - baju pelanggan tidak dicampur dengan pelanggan lain :: dicuci terpisah | tidak dicampur | tercampur
+  - kalau ada yang rusak atau hilang diganti sampai 10 kali ongkos cuci :: 10 kali | 10x
 facts:
 - nama laundry Resik, ada 2 cabang di Malang
 - cuci kering lipat Rp8.000 per kilo, minimal 3 kilo

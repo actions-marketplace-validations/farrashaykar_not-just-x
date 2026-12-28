@@ -5,12 +5,12 @@ request: Tolong perbaiki bab kesimpulan skripsi saya. Dosen bilang bahasanya sep
 writer: claude-sonnet-5-6
 prompt: |
   Tulis kesimpulan skripsi, sekitar 180 kata. Faktanya:
-  - penelitian tentang kualitas air sumur di Desa Karangjati
-  - 40 sumur diperiksa, 27 mengandung bakteri coliform di atas batas
-  - sumur berjarak kurang dari 10 meter dari septic tank lebih sering tercemar (p = 0,012)
-  - kedalaman sumur tidak berhubungan dengan pencemaran
-  - pengambilan sampel hanya di musim hujan
-  - disarankan penelitian lanjutan di musim kemarau
+  - penelitian tentang kualitas air sumur di Desa Karangjati :: Desa Karangjati | kualitas air sumur
+  - 40 sumur diperiksa, 27 mengandung bakteri coliform di atas batas :: 40 sumur | 27 sumur | 67,5%
+  - sumur berjarak kurang dari 10 meter dari septic tank lebih sering tercemar (p = 0,012) :: 10 meter | p = 0,012 | septic tank
+  - kedalaman sumur tidak berhubungan dengan pencemaran :: kedalaman sumur
+  - pengambilan sampel hanya di musim hujan :: musim hujan
+  - disarankan penelitian lanjutan di musim kemarau :: musim kemarau
 facts:
 - penelitian tentang kualitas air sumur di Desa Karangjati
 - 40 sumur diperiksa, 27 mengandung bakteri coliform di atas batas
