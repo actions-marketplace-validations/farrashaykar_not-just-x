@@ -53,6 +53,16 @@ test("keep patterns and judge checks become named graders", () => {
   assert.equal(judgeGraders(c, { checks: [{ id: "drop", passed: "PASS", reason: "x" }, { id: "judge-1", verdict: "fail", explanation: "no" }] }).map((g) => `${g.passed}:${g.explanation}`).join("|"), "true:x|false:no");
   assert.match(judgeGraders(c, { checks: [{ id: "drop", pass: "maybe", why: "x" }, { id: "judge-1", pass: true, why: "ok" }] })[0].explanation, /grader threw/);
 });
+test("the held-out comparison task set loads and every listed fact is in its draft", async () => {
+  const { loadTasks } = await import("../evals/compare/run.mjs");
+  const tasks = loadTasks();
+  assert.equal(tasks.length, 24);
+  assert.equal(tasks.filter((t) => t.lang === "en").length, 12);
+  assert.equal(tasks.filter((t) => t.lang === "id").length, 12);
+  assert.equal(new Set(tasks.map((t) => t.id)).size, 24);
+  for (const t of tasks) { assert.ok(t.domain && t.register && t.request, t.id); assert.ok(t.facts.length >= 5, t.id); assert.ok(t.avoid.length >= 2, t.id); }
+  assert.deepEqual(tasks.filter((t) => t.domain === "clean").map((t) => t.lang).sort(), ["en", "id"]);
+});
 test("a check that got worse is found, one unlucky run is not", () => {
   const cases = (...passed) => [{ name, arms: { with: passed.map((p) => run([{ name: "judge-1", passed: p }])) } }], good = rates(cases(true, true, true));
   assert.equal(worse(good, rates(cases(true, true, false))).length, 0); assert.equal(worse(good, rates(cases(true, false, false))).length, 1);

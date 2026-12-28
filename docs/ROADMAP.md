@@ -75,7 +75,7 @@ charts, and knows what is ready vs planned.
   - [x] Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
   - [x] Judge protocol: three readings (an order, its reverse and a mixed order), record judge model, report agreement in `report.mjs`.
   - [x] OpenCode default-model runner for the trigger and behaviour suites, without Claude Code quota, with resumable results and `--model`/`--judge` overrides for model comparisons.
-  - [ ] Freeze a **new held-out test set** not used for tuning; never tune on `evals/compare/tasks/`. Old tasks move to `practice/`.
+  - [x] Freeze a **new held-out test set** not used for tuning (12 EN + 12 ID in `evals/compare/tasks/`); the old official tasks moved to `practice/`. Official comparison with the new set is still pending.
   - [ ] Keep practice results out of README and `RESULTS.md`.
 
 **Definition of done:** every existing medium has its own examples, rules where mechanical, behaviour tests and at least two practice
@@ -177,7 +177,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | P0 | Add accepted fact wording to all practice tasks; rerun report | 1 d |
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | 3–5 d |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | 5–8 d |
-| P1 | New held-out test set + official comparison + detector rerun | In progress: new drafts staged, old tasks move to practice |
+| P1 | New held-out test set + official comparison + detector rerun | In progress: new tasks in place, old tasks in practice; official comparison pending |
 | P1 | Multi-model trigger and behaviour matrix with coding-portal, Claude Code and default OpenCode models | 2–3 d |
 | P2 | Add `data.md`, `education.md`, `formal.md` | 1–2 w |
 | P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |
