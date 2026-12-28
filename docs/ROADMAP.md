@@ -125,7 +125,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 - **Packaging**: `package.json` scripts; CLI flag cleanup and config file still planned.
 - **CI integrations**: GitHub Action for changed docs/UI strings; pre-commit hook example.
 - **Docs site / playground**: static page or GitHub Pages generated from same assets.
-- **Release process**: semver tags, changelog, plugin version bump, GitHub Releases.
+- **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
 - **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
 - **Community**: rule-proposal and data templates, labels (`rule`, `false-positive`, `domain`, `data`, `bug`).
 - **Multilingual expansion** after EN/ID quality is proven.

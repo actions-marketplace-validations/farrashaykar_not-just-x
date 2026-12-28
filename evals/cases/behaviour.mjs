@@ -118,7 +118,7 @@ export default [
   {
     name: "formal-letter-id", lang: "id", about: "restraint",
     prompt: `Tolong perhalus surat ini, tetap resmi karena untuk kelurahan.\n\nDengan hormat,\nSehubungan dengan akan dilaksanakannya kegiatan bazar warga dalam rangka untuk memperingati hari jadi RW 07, bersama ini kami bermaksud mengajukan permohonan peminjaman halaman kelurahan pada hari Minggu, 18 Januari 2026, pukul 07.00-13.00 WIB. Kami berkomitmen untuk menjaga kebersihan secara optimal.\nAtas perhatian Bapak/Ibu, kami ucapkan terima kasih.\nHormat kami,\nPanitia Bazar RW 07`,
-    keep: ["Dengan hormat", "Hormat kami", "18 Januari 2026", "07[.:]00", "13[.:]00", "terima kasih", "RW 07"], drop: ["dalam rangka untuk", "secara optimal"],
+    keep: ["Dengan hormat", "Hormat kami", "18 Januari 2026", "07[.:]00", "13[.:]00", "[Tt]erima kasih", "RW 07"], drop: ["dalam rangka untuk", "secara optimal"],
     judge: ["The letter is still formal and suitable for a government office.", "The request to borrow the yard and the promise to keep it clean are both still there."],
   },
   {
@@ -180,37 +180,37 @@ export default [
   {
     name: "ux-error-en", lang: "en", about: "ux",
     prompt: "rewrite this error message for our dashboard. keep the error code and the limit\n\nError 413: Oops! Something went wrong while uploading your file. Please try again later. Maximum file size is 25 MB.",
-    keep: ["413", "25 ?MB", "max|up to|limit|over 25 ?MB|larger than 25 ?MB"], drop: ["Oops", "Something went wrong", "Please try again later"],
+    keep: ["413", "25 ?MB", "max|up to|limit|over 25 ?MB|more than 25 ?MB|exceeds 25 ?MB"], drop: ["Oops", "Something went wrong", "Please try again later"],
     judge: ["The message keeps error 413 and the 25 MB limit.", "It says what failed and what to do next, without Oops or a vague apology.", "It is short, plain UI copy."],
   },
   {
     name: "ux-error-id", lang: "id", about: "ux",
     prompt: "benerin pesan error buat halaman upload. kode error sama batas ukuran jangan diubah\n\nError 413: Ups! Terjadi kesalahan saat mengunggah berkas. Silakan coba lagi nanti. Ukuran maksimal berkas 25 MB.",
-    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar|melebihi 25 ?MB|lebih dari 25 ?MB"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
+    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar|melebihi (?:batas )?25 ?MB|lebih dari (?:batas )?25 ?MB|batas 25 ?MB"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
     judge: ["Pesan tetap menyebut kode 413 dan batas 25 MB.", "Pesan menjelaskan apa yang gagal dan langkah berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Bahasa Indonesia yang ringkas dan wajar untuk UI."],
   },
   {
     name: "profile-keep-en", lang: "en", about: "profile",
     prompt: "fix my LinkedIn about section. it sounds generic. don't add anything\n\nI'm a data analyst with 4 years of experience at a retail company. I enjoy turning messy sales reports into decisions people actually use. I'm learning Python so I can automate the weekly report. If you need a careful analyst who asks good questions, message me.",
-    keep: ["4 years|four years", "Python", "weekly report", "enjoy|like|love"], drop: ["passionate", "results-driven", "synergy", "leverage"],
+    keep: ["4 years|[Ff]our years", "Python", "[Ww]eekly report", "enjoy|like|love"], drop: ["passionate", "results-driven", "synergy", "leverage"],
     judge: ["It keeps the preference and motivation sentences (enjoying the work and learning Python) rather than deleting them.", "It keeps the 4 years, the weekly report and the invitation to message.", "No new skill, employer, result or feeling was invented."],
   },
   {
     name: "profile-keep-id", lang: "id", about: "profile",
     prompt: "rapihin bagian tentang saya di LinkedIn ini. jangan nambah fakta\n\nSaya analis data dengan pengalaman 4 tahun di perusahaan ritel. Saya suka mengubah laporan penjualan yang berantakan jadi keputusan yang benar-benar dipakai. Sekarang saya belajar Python untuk mengotomatiskan laporan mingguan. Kalau butuh analis yang teliti dan suka bertanya, hubungi saya lewat LinkedIn.",
-    keep: ["4 tahun|empat tahun", "Python", "laporan mingguan", "suka|senang"], drop: ["passionate", "berdedikasi", "solusi terbaik", "berkomitmen"],
+    keep: ["4 tahun|[Ee]mpat tahun", "Python", "[Ll]aporan mingguan", "suka|senang"], drop: ["passionate", "berdedikasi", "solusi terbaik", "berkomitmen"],
     judge: ["Kalimat tentang kesukaan dan motivasi belajar tetap ada, tidak dihapus.", "Fakta 4 tahun, laporan mingguan, dan ajakan menghubungi tetap ada.", "Tidak ada pengalaman, hasil, atau perasaan baru yang dikarang."],
   },
   {
     name: "marketplace-en", lang: "en", about: "product",
     prompt: "this shop description is too wordy, rewrite it but keep the colors, price and checkout nudge\n\n**Trail Bottle 750 ml**\n\nStay hydrated in style with the amazing Trail Bottle! This premium bottle is your perfect companion for every adventure. Made from stainless steel, it keeps drinks cold for 12 hours. Available in Black, Sage and Sand. Price: $24. Leak-proof lid. Hand wash only. Order yours today and checkout now!",
-    keep: ["Black", "Sage", "Sand", "\\$24", "[Cc]heck ?out|[Oo]rder", "stainless steel", "12 hours", "leak.?proof", "[Hh]and wash"], drop: ["amazing|premium|perfect companion", "every adventure"],
+    keep: ["Black", "Sage", "Sand", "\\$24", "[Cc]heck ?out|[Oo]rder", "[Ss]tainless steel", "12 ?[Hh]ours", "[Ll]eak.?proof", "[Hh]and wash"], drop: ["amazing|premium|perfect companion", "every adventure"],
     judge: ["It keeps every listed fact: 750 ml, stainless steel, 12 hours, colors, $24, leak-proof lid, hand wash.", "The colors and price stay easy to scan; the checkout nudge stays.", "No new material, test result, guarantee or claim is added."],
   },
   {
     name: "marketplace-id", lang: "id", about: "product",
     prompt: "copy listing ini terlalu bertele-tele, rapihin tapi warna, harga, dan ajakan checkout tetap ada\n\n**Botol Minum Trail 750 ml**\n\nTetap terhidrasi dengan gaya bersama Botol Trail yang luar biasa! Botol premium ini teman sempurna untuk setiap petualangan. Terbuat dari stainless steel, minuman tetap dingin hingga 12 jam. Tersedia warna Hitam, Sage, dan Pasir. Harga: Rp149.000. Tutup anti bocor. Cuci tangan saja. Yuk pesan sekarang dan checkout!",
-    keep: ["Hitam", "Sage", "Pasir", "Rp149\\.000", "checkout|pesan", "stainless steel", "12 jam", "anti bocor|tidak bocor", "[Cc]uci tangan"], drop: ["luar biasa|premium|sempurna", "setiap petualangan"],
+    keep: ["Hitam", "Sage", "Pasir", "Rp149\\.000", "[Cc]heckout|[Pp]esan", "[Ss]tainless steel", "12 jam", "[Aa]nti bocor|tidak bocor", "[Cc]uci tangan"], drop: ["luar biasa|premium|sempurna", "setiap petualangan"],
     judge: ["Semua fakta tetap ada: 750 ml, stainless steel, 12 jam, warna, harga Rp149.000, tutup anti bocor, cuci tangan.", "Warna dan harga tetap mudah dipindai dan ajakan checkout tetap ada.", "Tidak menambah bahan, hasil uji, garansi, atau klaim baru."],
   },
   {

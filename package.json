@@ -18,6 +18,8 @@
     "mcp": "node tools/mcp-server.mjs",
     "curate:social": "node tools/social-curate.mjs",
     "curate:indonlu": "node tools/curate-indonlu.mjs",
+    "meta": "node tools/repo-meta.mjs",
+    "meta:check": "node tools/repo-meta.mjs --check",
     "slop": "node skills/not-just-x/scripts/slop.mjs",
     "check": "node skills/not-just-x/scripts/check.mjs",
     "facts": "node skills/not-just-x/scripts/facts.mjs",

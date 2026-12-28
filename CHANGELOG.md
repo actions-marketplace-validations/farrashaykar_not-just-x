@@ -12,6 +12,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Comparison judge now asks for three readings (an order, its reverse, and a mixed order) and `report.mjs` reports pairwise agreement across readings. The published `RESULTS.md` remains the earlier two-reading run.
 - Fresh held-out comparison tasks: 12 English and 12 Indonesian drafts replace the previous official set, which moved to `practice/` (48 practice drafts total). Two clean texts come from the held-out part of the data split.
 - New branding line in all six READMEs and the FAQ: "You don't need a frontier model to avoid AI slop or write like a person."
+- `.github/repo-meta.json` plus `npm run meta` / `meta:check` (`tools/repo-meta.mjs`) to keep the GitHub About description and topics (now mentioning Mandarin and Chinese) in sync, with a test.
 
 ### Fixed
 - Tightened the `SKILL.md` trigger description: it no longer opens with an absolute load instruction, and it names concrete exclusions (statistical-test questions, scheduling or posting plans, Word-to-PDF conversion, code and regexes that only have to work). Tested with the OpenCode default model: trigger suite 16/20 to 20/20; `claude-sonnet-5-6` stayed at 20/20 before the change.
