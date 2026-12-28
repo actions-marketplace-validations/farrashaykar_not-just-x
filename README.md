@@ -139,7 +139,7 @@ English calibration on 200 human and 200 machine texts found greyscope 96.0% at 
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 859 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, discussions, curated IndoNLU reviews and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 94, split into 15 shared, 44 English and 35 Indonesian. On held-out texts the score reaches AUC 0.796 in English and 0.913 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 150+ tests and runs on Linux, Windows and macOS in CI.
+The rules number 95, split into 16 shared, 44 English and 35 Indonesian. On held-out texts the score reaches AUC 0.796 in English and 0.913 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 150+ tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

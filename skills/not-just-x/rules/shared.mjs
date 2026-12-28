@@ -117,6 +117,13 @@ export default [
     examples: [["Upload failed. Please try again later.", "Upload failed: the limit is 25 MB. Choose a smaller file."], ["Gagal. Silakan coba lagi nanti.", "Gagal mengunggah: batas ukuran 25 MB. Pilih berkas yang lebih kecil."]],
     fine: ["Connection lost. Retry when you are back online.", "Coba lagi setelah pukul 10.00."],
   },
+  {
+    id: "prompt-boilerplate", strength: 2, onlyIn: ["prompt"],
+    why: "Boilerplate praise describes no task, audience or boundary.", fix: "Replace it with a role, the task, the constraints and the output contract.",
+    find: /\b(?:world-class (?:ai )?(?:assistant|expert)|helpful ai assistant|comprehensive,? (?:empathetic|high-quality|engaging|accurate)|high-quality answers|provide comprehensive|it is important to (?:always )?be polite)\b|\b(?:asisten ai yang (?:luar biasa|serba bisa)|jawaban yang (?:komprehensif|berkualitas tinggi)|pastikan anda memberikan|luar biasa dan serba bisa|mohon pastikan anda)\b/gi,
+    examples: [["You are a world-class, helpful AI assistant. Please ensure you provide comprehensive, high-quality answers.", "You answer billing questions for Acme from the supplied docs. Cite the page title."], ["Anda adalah asisten AI yang luar biasa dan serba bisa. Mohon pastikan Anda memberikan jawaban yang komprehensif dan berkualitas tinggi.", "Anda mengklasifikasikan tiket ke billing, teknis, pengiriman atau lainnya dan membalas hanya dengan JSON."]],
+    fine: ["You are a support agent for Acme. Answer from the supplied docs."],
+  },
 ];
 
 // Reports a kind of word only when it is dense: at least "rate" per 100 words and at least "least" of them

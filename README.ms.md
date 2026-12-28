@@ -139,7 +139,7 @@ Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati gre
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 859 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan, ulasan IndoNLU yang dikurasi dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 94, terdiri daripada 15 dikongsi, 44 bahasa Inggeris dan 35 bahasa Indonesia. Pada teks held-out skor mencapai AUC 0.796 dalam bahasa Inggeris dan 0.913 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 150+ ujian dan berjalan di Linux, Windows serta macOS melalui CI.
+Bilangan peraturannya 95, terdiri daripada 16 dikongsi, 44 bahasa Inggeris dan 35 bahasa Indonesia. Pada teks held-out skor mencapai AUC 0.796 dalam bahasa Inggeris dan 0.913 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 150+ ujian dan berjalan di Linux, Windows serta macOS melalui CI.
 
 ## Peta jalan
 

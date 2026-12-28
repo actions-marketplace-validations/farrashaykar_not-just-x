@@ -26,8 +26,9 @@ place for boosting adjectives, and it is not a way to bypass safeguards.
   to" say nothing. Replace with role, audience, task and boundaries.
 - **Ambiguity.** Name the subject of "it", "this" and "the above"; define order when steps depend on each other; say what to do when
   input is missing or conflicting.
-- **Missing contract.** State the output format, keys, length, language and what to do when unsure. For JSON, name the schema and
-  say "JSON only, no markdown fence, no extra keys".
+- **Missing contract.** State the output format, keys, length, language and what to do when unsure. If the draft already asks for JSON
+  and code parses it, name the schema and say "no markdown fence, no extra keys"; do not invent extra constraints, tools or policies
+  the draft did not ask for.
 - **Contradictions and repetition.** Remove rules that fight each other; state a rule once, in the section that owns it.
 - **Unverifiable style demands.** Replace "be engaging", "sound human" or "be creative" with checkable rules and one or two short
   examples. Do not add hype, emoji or exclamation marks to a system prompt.

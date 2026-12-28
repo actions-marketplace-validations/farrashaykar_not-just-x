@@ -39,6 +39,7 @@ must match the code, the version or the incident.
 - Lead each section with the point or command; keep prerequisites and warnings before the step they affect.
 - Use numbered steps when order matters, bullets when the reader looks things up, prose when the reason matters.
 - Cut "powerful", "seamless", "robust", "effortless", "blazing fast" and "production-ready" unless a number or test follows.
+- A vague release claim ("meningkatkan keandalan sistem secara signifikan") should not vanish silently: keep a plainer version and ask for the number, or turn it into `[fill in: ...]`.
 - Keep the reader's language: Indonesian docs use imperative verbs (*Pasang*, *Jalankan*, *Periksa*), standard technical terms and
   one consistent *Anda* or *kamu*.
 

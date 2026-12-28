@@ -139,7 +139,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 859 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 94 個で、共有 15、英語 44、インドネシア語 35 です。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.913 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 150 件以上あり、CI で Linux、Windows、macOS 上で動きます。
+ルールは 95 個で、共有 16、英語 44、インドネシア語 35 です。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.913 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 150 件以上あり、CI で Linux、Windows、macOS 上で動きます。
 
 ## ロードマップ
 

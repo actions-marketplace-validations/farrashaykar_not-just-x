@@ -22,7 +22,7 @@ skills/not-just-x/
 │   ├── docs.md                  technical docs, API reference, ADRs, runbooks, postmortems, changelogs (beta)
 │   └── prompt.md                system prompts, tool descriptions, RAG, structured outputs (beta)
 ├── rules/
-│   ├── shared.mjs               15 language-neutral and UI/UX rules
+│   ├── shared.mjs               16 language-neutral, UI/UX and prompt rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
 │   └── weights.json             fitted weights + bias for the 0–100 score
