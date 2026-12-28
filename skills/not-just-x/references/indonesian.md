@@ -75,6 +75,9 @@ Joining is not the aim, and a clipped note is no better than a report:
 - **Keep the closing beat, and let it stand.** A wish or an address to readers ("Semoga betah lama ya, amin.", "Doain gue, guys.") is its own
   sentence, not something to glue onto the last fact with *dan* ("Untung masih bisa diakalin, dan semoga..."). Keep *guys, dong, ya, kak* if the
   writer used them; they are voice, not filler.
+- **Keep the writer's jokes and self-deprecating lines.** "Rasanya kayak ngangkat dosa masa lalu" or "Gila sih, rekor yang nggak pengen gue
+  pecahin lagi" is voice; do not flatten it into "Ngangkatnya berat banget". A plain statement is not an improvement when the draft is funnier and
+  more specific. The same holds for a vivid phrase: "ngangkat dosa masa lalu" is stronger than "berat banget".
 - Read it aloud. A sentence you have to read twice is still written for the eye.
 
 ## Register

@@ -36,11 +36,12 @@ the limits, and one button. Leave out the row of three cards with an icon and an
 
 ## Shop listing
 
-The title names the thing, brand, type, size and variant in the words buyers search for.
+The title names the thing, brand, type, size and variant in the words buyers search for. A seller's own title or tagline that promises what they sell
+("Cucian Bersih, Hidup Lebih Mudah") is theirs: keep it, unless it is keyword stuffing or a claim the facts cannot support.
 
 The text opens with one or two sentences on what it is and who it suits. Then comes a list, because buyers look things up: bahan, ukuran, isi
 paket, cara pakai, pengiriman, retur. Say each fact once. Leave out a line you have no fact
-for, and ask.
+for, and ask. Keep a list as a list: remove the emoji or bold labels, not the bullets. Do not turn specs, colours, care and shipping into prose.
 
 A list of facts is correct and sells nothing. Give the buyer one moment in which the thing is of use, taken from the facts: a guarantee against rust means
 it can stay on the balcony, "dilipat seukuran buku" means it fits a school bag. If a limit concerns them, say what to do about it: "Measure your
@@ -54,17 +55,21 @@ word for word.
 Keep a drawback the seller mentions, such as a colour that differs from the photo or a size that runs small. It saves them a return.
 
 The seller's voice stays. If the notes say Kak, Bunda or "ready", or have a few emoji, keep them. If they do not, add none. An emoji in front of every
-heading or line is layout, not voice, and every other shop has it. Take those out and let short headings and plain lines do the work. Keep a warm
-closer the seller wrote ("Yuk, siapkan satu di tas...", "Hubungi kami kalau mau tanya warna") and reword it if it sounds like a template; do not
-end every listing with a bare heading or "Hubungi X hari ini". Do not turn casual notes into *Anda* and brochure Indonesian, and do not turn
+heading or line is layout, not voice, and every other shop has it. Take those out and let short headings and plain lines do the work; keep the
+bullets. Keep a warm closer the seller wrote ("Yuk, siapkan satu di tas...", "Hubungi kami kalau mau tanya warna") and keep an explicit call to
+action ("checkout sekarang", "Pilih warna favoritmu dan checkout sekarang"): reword it if it sounds like a template, but do not replace it with a
+softer line or move it away. Do not turn casual notes into *Anda* and brochure Indonesian, and do not turn
 *Anda* copy into chatty *kamu*: natural keeps the seller's level. Serving ideas, storage tips and "cocok untuk" lines that the seller did not give
 are inventions too.
 
 Stock slogans ("Easier on your eyes at night") are template copy: replace them with the fact from the notes, or cut them. A real question the
-buyer asks ("Sering lupa bawa tas belanja?", "Punya cucian menumpuk?") can open a listing; keep it and answer it with the product. A staged ad
-question ("On a limited data plan?") or a call-out that says nothing only this reader would recognise ("Freelancers, ...") goes. Open with what it
-does for the buyer, not with a dictionary definition ("The Pella 2 is a 400-lumen bike light that weighs...") or a pile of specs. Put the price in
-a sentence that says what it buys ("At 39 euros, ..."), not as a flat "It costs 39 euros." at the end.
+buyer asks ("Sering lupa bawa tas belanja?", "Punya cucian menumpuk?") can open a listing; keep it at the top, answer it with the product, and do
+not move it to the closing. A staged ad question ("On a limited data plan?") or a call-out that says nothing only this reader would recognise
+("Freelancers, ...") goes. Open with what it does for the buyer, not with a dictionary definition ("The Pella 2 is a 400-lumen bike light that
+weighs...") or a pile of specs. A draft written in ad-speak keeps its facts, not its ad-speak: "delivers 400 lumens of bright, reliable visibility"
+becomes "puts out 400 lumens", "mounts easily" becomes "mounts on handlebars from 22 to 35 mm", and "the smart choice for safer, brighter rides"
+goes; the price sits in a plain sentence ("It costs 39 euros.") without a slogan. Words like "reliable visibility", "brighter, safer ride" and
+"mounts easily" are stock phrases to cut even when they are in the draft.
 
 ## Interface text
 

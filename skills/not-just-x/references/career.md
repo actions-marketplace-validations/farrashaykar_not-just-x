@@ -68,9 +68,12 @@ A surat lamaran keeps its formal frame and loses the empty middle:
 "I want to": "Taught 28 students" or "Wrote end-of-term reports", not "I want to use". Keep every qualifier from the draft; "diverse learners"
 is not "learners". One column, standard headings, the file type the posting asks for. Never hide or repeat keywords, or promise to "beat the ATS".
 
-**About sections and profiles.** A line that could sit in any profile ("picking up new skills as the trade changes", "passionate about
-results") is the reason the section sounds machine-written. Replace it with a fact the draft has, or cut it; do not trim around it and leave it.
-Keep the writer's own plain wishes ("keen to do more solar work") and their direct invitation to get in touch.
+**About sections and profiles.** A phrase that could sit in any profile ("passionate about results") makes a section sound machine-written; replace
+the phrase, not the sentence. A sentence that says what the person enjoys or wants ("I enjoy practical work and want to keep learning as the trade
+changes") is their own detail: keep it, in their words, even when the wording is plain. Never drop a whole sentence or a paragraph from an About
+section to make it shorter; keep the draft's paragraph breaks and check that every point is still there. Keep the writer's own plain wishes ("keen
+to do more solar work") and their direct invitation to get in touch. A direct closing in plain Indonesian suits a profile too: "Kalau tim Anda butuh
+orang yang teliti, hubungi saya lewat LinkedIn."
 
 **Cover letter.** At most a page: the job, two or three facts that fit it, the reason, a plain close. Complete sentences that flow: do not chop
 the education or experience into clipped one-line notes. Say plainly what the facts mean for this job instead of turning them into general rules.

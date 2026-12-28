@@ -28,11 +28,11 @@ They have moved on from "delve" and "tapestry". Their drafts have no clichés, a
 
 | Habit | Looks like | A person says |
 |---|---|---|
-| Performed candour | "I don't want to dress it up." "I won't pretend it was easy." "That's a real cost." | the thing itself: "It costs us customers' patience." If the text says it is a cost, say it once |
-| The balanced half-step | "a minority, but not a trivial one", "small, but not nothing" | which it is, or only the number |
+| Performed candour, when stacked | "I don't want to dress it up." "I won't pretend it was easy." "That's a real cost." in every paragraph | Keep one plain admission that carries the writer's stance ("That's a real cost.", "not a trivial one") next to its fact; cut the extra disclaimers around it |
+| The balanced half-step | "a minority, but not a trivial one", "small, but not nothing" repeated in every paragraph | Keep the writer's own judgment ("not a trivial one") beside the number; tighten only filler around a vague claim |
 | Holding back the point | "What I don't know yet is whether this lasts." "What surprised me most was" | "I don't know if this will last." |
-| A tag to seem relaxed | "Progress, right?" "Zero regrets, apparently." "Wish me luck." | the same thought in full words: "I'm calling that progress." Keep one goodbye to friends if the writer had it |
-| One beat per line | a short paragraph for each fact, all of them equally weighty | the facts that belong together, in one paragraph |
+| A tag to seem relaxed | a staged tag at the end of every paragraph ("Zero regrets, apparently.") | In a casual caption or chat, one real beat or sign-off ("Progress, right?", "Wish me luck. 🤞") is the writer's voice: keep it on its own line and keep its vivid words ("zero regrets", not "doesn't regret it"). Cut tags only when every paragraph ends on one |
+| One beat per line | in an article, a short paragraph for each fact, all equally weighty | Group facts that belong together in an article. In a casual caption or post, keep the draft's short lines and one-line paragraphs: they are rhythm, not a formula |
 | Modest favourites | *clear, real, simple, practical, steady, honest, quiet, thoughtful, meaningful, deliberate* | a detail. Three of these in a paragraph mean that nothing specific was said |
 
 ## Not signs by themselves

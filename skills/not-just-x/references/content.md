@@ -27,7 +27,10 @@ A question opens well only if the reader is already asking it. Do not promise mo
 ## Body
 
 - Tell it in the order it happened, or start from the result and go back. Leave out the scene-setting.
-- One idea per paragraph, and paragraphs of different length. A post in which every line is its own paragraph reads as a formula.
+- Keep the draft's paragraph breaks, and give one idea to a paragraph. In a new text, a post in which every line is its own paragraph reads as a
+  formula; in an edit of a caption or casual post, short lines and one-line paragraphs are the writer's rhythm and stay. A punchline keeps its own
+  line and its exact words ("Zero regrets, apparently.", not "doesn't regret it, apparently").
+- A small conversational beat ("Progress, right?", "Gila sih") is voice, not a staged tag: keep it.
 - Keep the part that does not flatter the writer. It is usually the part people believe.
 - Say what is uncertain, and where it stopped working.
 - Leave out bold text and emoji bullets. In a personal or casual post, a writer's emoji that closes a funny or warm beat stays; do not strip every
