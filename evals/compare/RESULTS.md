@@ -1,201 +1,221 @@
 # Results
 
-Editor claude-sonnet-5-6, judge claude-opus-5-6. The method was fixed before the run and is in [README.md](README.md).
+Editor vercel/deepseek/deepseek-v4.1-flash-1214, judge vercel/deepseek/deepseek-v4.1-flash-1214. The method was fixed before the run and is in [README.md](README.md).
 
 ## English
 
-12 tasks, 6 versions each. Rank 1 is best. In brackets: 95% interval over tasks.
+12 tasks, 7 versions each. Rank 1 is best. In brackets: 95% interval over tasks.
 
 | Arm | Version | Mean rank | Natural | Clear | Fits | Keeps the meaning |
 |---|---|---|---|---|---|---|
-| anti-slop | 4.1.9, commit bf84720 | 2.8 (1.9 to 3.8) | 4.2 (4.0 to 4.5) | 4.8 (4.5 to 5.0) | 4.8 (4.5 to 5.0) | 4.6 (4.1 to 5.0) |
-| avoid-ai-writing | 3.43.0, commit 31c6a9a | 3.1 (2.4 to 3.9) | 3.9 (3.6 to 4.2) | 4.8 (4.5 to 5.0) | 4.8 (4.6 to 5.0) | 4.7 (4.4 to 5.0) |
-| stop-slop | main, 17 March 2026 (no releases), commit 8da1f03 | 3.5 (2.7 to 4.4) | 4.3 (3.9 to 4.6) | 4.7 (4.5 to 4.9) | 4.4 (4.1 to 4.7) | 4.3 (3.9 to 4.5) |
-| not-just-x | files b875e9e78c89 | 3.6 (3.0 to 4.3) | 3.9 (3.7 to 4.0) | 4.9 (4.7 to 5.0) | 4.5 (4.3 to 4.8) | 4.8 (4.6 to 5.0) |
-| plain | - | 3.8 (3.0 to 4.5) | 4.1 (3.8 to 4.4) | 4.7 (4.4 to 4.9) | 4.5 (4.3 to 4.8) | 4.5 (4.3 to 4.8) |
-| humanizer | 5.0.2, commit 772ddef | 4.2 (3.3 to 5.0) | 3.8 (3.4 to 4.1) | 4.8 (4.6 to 5.0) | 4.3 (3.9 to 4.5) | 4.8 (4.6 to 5.0) |
+| humanizer | 5.0.2, commit 772ddef | 2.6 (1.9 to 3.4) | 4.4 (4.1 to 4.8) | 4.9 (4.8 to 5.0) | 4.8 (4.6 to 5.0) | 4.4 (4.2 to 4.7) |
+| avoid-ai-writing | 3.43.0, commit 31c6a9a | 3.8 (3.0 to 4.7) | 4.0 (3.7 to 4.4) | 4.9 (4.9 to 5.0) | 4.5 (4.0 to 4.8) | 4.4 (4.0 to 4.7) |
+| plain | - | 4.2 (3.4 to 4.9) | 4.2 (3.9 to 4.5) | 4.7 (4.5 to 4.9) | 4.6 (4.4 to 4.8) | 4.1 (3.7 to 4.5) |
+| no-ai-slop | 1.0.6, commit 000650b | 4.2 (3.3 to 5.2) | 4.2 (3.9 to 4.4) | 4.9 (4.8 to 4.9) | 4.5 (4.1 to 4.8) | 4.1 (3.5 to 4.5) |
+| anti-slop | 4.1.9, commit bf84720 | 4.2 (3.5 to 5.0) | 4.2 (4.0 to 4.3) | 4.8 (4.6 to 5.0) | 4.5 (4.0 to 4.8) | 4.2 (3.7 to 4.6) |
+| not-just-x | files 8d4f5348e1f9 | 4.3 (3.2 to 5.4) | 3.9 (3.5 to 4.3) | 4.5 (4.2 to 4.8) | 4.3 (3.9 to 4.7) | 4.5 (4.2 to 4.8) |
+| stop-slop | main, 17 March 2026 (no releases), commit 8da1f03 | 4.7 (3.7 to 5.6) | 3.9 (3.6 to 4.3) | 4.9 (4.7 to 5.0) | 4.4 (4.1 to 4.7) | 3.9 (3.5 to 4.2) |
 
-How often not-just-x was placed higher, in 24 readings:
+How often not-just-x was placed higher, in 36 readings:
 
 | Against | Higher | Same place | Lower | Difference in rank |
 |---|---|---|---|---|
-| anti-slop | 8 | 2 | 14 | -0.8 (-2.0 to 0.5) |
-| avoid-ai-writing | 8 | 2 | 14 | -0.5 (-1.7 to 0.7) |
-| stop-slop | 13 | 0 | 11 | -0.0 (-1.2 to 1.1) |
-| plain | 12 | 2 | 10 | 0.2 (-1.0 to 1.3) |
-| humanizer | 14 | 0 | 10 | 0.6 (-0.4 to 1.6) |
+| humanizer | 10 | 0 | 26 | -1.7 (-3.3 to 0.1) |
+| avoid-ai-writing | 14 | 0 | 22 | -0.4 (-1.9 to 1.1) |
+| plain | 18 | 0 | 18 | -0.1 (-1.4 to 1.1) |
+| no-ai-slop | 20 | 0 | 16 | -0.1 (-1.6 to 1.5) |
+| anti-slop | 17 | 0 | 19 | -0.1 (-1.6 to 1.6) |
+| stop-slop | 19 | 0 | 17 | 0.4 (-1.2 to 1.9) |
 
 Facts, and harm on the human text:
 
 | Arm | Listed facts kept | Statements changed per text | Statements added per text | Words changed in the human text |
 |---|---|---|---|---|
-| anti-slop | 100% | 0.1 | 0.0 | 1% |
-| avoid-ai-writing | 100% | 0.2 | 0.0 | 1% |
-| stop-slop | 100% | 0.3 | 0.0 | 1% |
-| not-just-x | 100% | 0.1 | 0.0 | 1% |
-| plain | 100% | 0.3 | 0.0 | 1% |
-| humanizer | 100% | 0.2 | 0.0 | 2% |
+| humanizer | 100% | 0.2 | 0.0 | 10% |
+| avoid-ai-writing | 99% | 0.1 | 0.0 | 7% |
+| plain | 99% | 0.1 | 0.1 | 5% |
+| no-ai-slop | 100% | 0.0 | 0.0 | 13% |
+| anti-slop | 99% | 0.1 | 0.0 | 8% |
+| not-just-x | 100% | 0.2 | 0.0 | 13% |
+| stop-slop | 99% | 0.0 | 0.0 | 18% |
 
 Machine habits, lower is less. The slop score is our own tool and favours our skill:
 
 | Arm | Our slop score, 0 to 100 | Style words per 100 words (Kobak et al.) |
 |---|---|---|
-| (draft) | 27 | 3.5 |
-| anti-slop | 10 | 3.5 |
-| avoid-ai-writing | 16 | 3.4 |
-| stop-slop | 14 | 2.7 |
-| not-just-x | 13 | 3.1 |
-| plain | 10 | 3.1 |
-| humanizer | 22 | 3.3 |
+| (draft) | 84 | 4.0 |
+| humanizer | 9 | 2.5 |
+| avoid-ai-writing | 13 | 2.3 |
+| plain | 17 | 2.3 |
+| no-ai-slop | 6 | 2.2 |
+| anti-slop | 6 | 2.5 |
+| not-just-x | 12 | 1.8 |
+| stop-slop | 3 | 2.1 |
 
 Effort per text:
 
 | Arm | Tokens read | Tokens written | List price | Seconds | Skill used | No file |
 |---|---|---|---|---|---|---|
-| anti-slop | 107,209 | 1,719 | $0.196 | 14 | 12 of 12 | 0 |
-| avoid-ai-writing | 281,066 | 2,129 | $0.373 | 20 | 12 of 12 | 0 |
-| stop-slop | 45,008 | 1,296 | $0.048 | 12 | 12 of 12 | 0 |
-| not-just-x | 88,396 | 2,113 | $0.090 | 19 | 12 of 12 | 0 |
-| plain | 31,742 | 854 | $0.030 | 9 | - | 0 |
-| humanizer | 47,846 | 1,110 | $0.064 | 11 | 12 of 12 | 0 |
+| humanizer | 32,801 | 3,593 | $0.005 | 42 | 12 of 12 | 0 |
+| avoid-ai-writing | 459,376 | 11,338 | $0.028 | 129 | 12 of 12 | 0 |
+| plain | 12,068 | 2,585 | $0.003 | 36 | - | 0 |
+| no-ai-slop | 32,849 | 3,264 | $0.005 | 39 | 12 of 12 | 0 |
+| anti-slop | 105,412 | 4,143 | $0.011 | 51 | 12 of 12 | 0 |
+| not-just-x | 91,731 | 8,124 | $0.011 | 79 | 12 of 12 | 0 |
+| stop-slop | 41,152 | 6,946 | $0.008 | 72 | 12 of 12 | 0 |
 
 Mean rank by domain. One or two tasks each, so this only shows where to look:
 
 | Arm | academic (2) | career (2) | casual (2) | clean (1) | code (1) | content (2) | product (2) |
 |---|---|---|---|---|---|---|---|
-| anti-slop | 2.5 | 2.8 | 3.0 | 4.5 | 4.0 | 1.0 | 3.5 |
-| avoid-ai-writing | 2.8 | 1.8 | 3.0 | 4.5 | 6.0 | 2.0 | 3.8 |
-| stop-slop | 2.3 | 4.3 | 3.5 | 1.0 | 4.5 | 5.0 | 3.5 |
-| not-just-x | 3.3 | 5.0 | 2.5 | 4.5 | 2.0 | 4.0 | 3.5 |
-| plain | 5.3 | 2.0 | 3.3 | 4.5 | 3.5 | 4.3 | 3.8 |
-| humanizer | 5.0 | 5.3 | 5.8 | 2.0 | 1.0 | 4.8 | 3.0 |
+| humanizer | 1.2 | 2.3 | 2.5 | 1.7 | 5.3 | 3.5 | 2.7 |
+| avoid-ai-writing | 2.8 | 6.0 | 2.7 | 4.3 | 5.3 | 4.2 | 2.5 |
+| plain | 4.3 | 4.5 | 4.7 | 6.0 | 2.3 | 3.0 | 4.3 |
+| no-ai-slop | 6.3 | 2.2 | 6.0 | 3.0 | 4.0 | 4.8 | 2.5 |
+| anti-slop | 4.0 | 4.2 | 4.2 | 3.0 | 2.3 | 5.5 | 4.8 |
+| not-just-x | 5.0 | 4.7 | 2.7 | 7.0 | 2.0 | 4.3 | 4.5 |
+| stop-slop | 4.3 | 4.2 | 5.3 | 3.0 | 6.7 | 2.7 | 6.7 |
 
 ## Indonesian
 
-12 tasks, 8 versions each. Rank 1 is best. In brackets: 95% interval over tasks.
+12 tasks, 9 versions each. Rank 1 is best. In brackets: 95% interval over tasks.
 
 | Arm | Version | Mean rank | Natural | Clear | Fits | Keeps the meaning |
 |---|---|---|---|---|---|---|
-| avoid-ai-writing | 3.43.0, commit 31c6a9a | 3.7 (2.8 to 4.5) | 4.0 (3.8 to 4.3) | 4.7 (4.5 to 4.9) | 4.6 (4.3 to 4.9) | 4.8 (4.6 to 5.0) |
-| stop-slop | main, 17 March 2026 (no releases), commit 8da1f03 | 4.1 (2.7 to 5.5) | 4.2 (3.8 to 4.5) | 4.7 (4.5 to 4.9) | 4.4 (4.0 to 4.7) | 4.3 (3.7 to 4.8) |
-| humanizer-id | 2.6.0, commit e4807d9 | 4.1 (2.8 to 5.4) | 3.7 (3.2 to 4.2) | 4.7 (4.5 to 4.9) | 4.5 (4.1 to 4.9) | 4.8 (4.6 to 5.0) |
-| anti-slop | 4.1.9, commit bf84720 | 4.3 (3.2 to 5.5) | 4.0 (3.7 to 4.3) | 4.7 (4.4 to 4.9) | 4.6 (4.3 to 4.9) | 4.5 (4.3 to 4.8) |
-| not-just-x | files b875e9e78c89 | 4.5 (3.5 to 5.6) | 3.8 (3.5 to 4.1) | 4.8 (4.6 to 5.0) | 4.3 (3.9 to 4.7) | 5.0 (4.9 to 5.0) |
-| plain | - | 4.8 (3.5 to 6.1) | 4.1 (3.5 to 4.5) | 4.9 (4.8 to 5.0) | 4.2 (3.7 to 4.7) | 4.3 (4.0 to 4.5) |
-| humanizer | 5.0.2, commit 772ddef | 5.0 (3.9 to 6.1) | 3.8 (3.4 to 4.2) | 4.5 (4.3 to 4.8) | 4.5 (4.1 to 4.8) | 4.9 (4.8 to 5.0) |
-| humanizer-indonesia | 1.7.3, commit 52bd8d3 | 5.5 (4.4 to 6.5) | 3.5 (3.1 to 3.9) | 4.6 (4.3 to 4.8) | 4.1 (3.7 to 4.5) | 4.7 (4.4 to 4.9) |
+| avoid-ai-writing | 3.43.0, commit 31c6a9a | 3.7 (2.9 to 4.6) | 4.4 (4.2 to 4.7) | 4.9 (4.8 to 5.0) | 4.6 (4.4 to 4.8) | 4.5 (4.2 to 4.8) |
+| humanizer-id | 2.6.0, commit e4807d9 | 4.4 (3.4 to 5.3) | 4.2 (4.0 to 4.4) | 4.9 (4.7 to 5.0) | 4.4 (4.1 to 4.6) | 4.6 (4.4 to 4.8) |
+| humanizer | 5.0.2, commit 772ddef | 4.4 (3.4 to 5.5) | 4.3 (3.9 to 4.6) | 4.9 (4.8 to 5.0) | 4.5 (4.3 to 4.8) | 4.2 (3.8 to 4.6) |
+| not-just-x | files 8d4f5348e1f9 | 4.6 (3.1 to 6.2) | 4.1 (3.8 to 4.3) | 4.9 (4.8 to 5.0) | 4.4 (3.9 to 4.8) | 4.3 (3.8 to 4.6) |
+| plain | - | 4.7 (3.6 to 5.9) | 4.2 (3.9 to 4.4) | 4.9 (4.9 to 5.0) | 4.5 (4.2 to 4.7) | 4.2 (3.7 to 4.6) |
+| anti-slop | 4.1.9, commit bf84720 | 5.3 (4.1 to 6.5) | 4.1 (3.9 to 4.4) | 4.8 (4.6 to 4.9) | 4.4 (4.1 to 4.7) | 4.0 (3.4 to 4.5) |
+| humanizer-indonesia | 1.7.3, commit 52bd8d3 | 5.9 (4.7 to 7.0) | 3.9 (3.6 to 4.1) | 4.6 (4.3 to 4.8) | 4.2 (3.9 to 4.5) | 4.4 (4.2 to 4.6) |
+| no-ai-slop | 1.0.6, commit 000650b | 6.0 (5.1 to 7.0) | 4.4 (4.1 to 4.7) | 4.8 (4.5 to 5.0) | 4.5 (4.2 to 4.7) | 3.3 (2.8 to 3.8) |
+| stop-slop | main, 17 March 2026 (no releases), commit 8da1f03 | 6.1 (4.6 to 7.5) | 4.0 (3.7 to 4.3) | 4.7 (4.6 to 4.9) | 4.4 (4.1 to 4.7) | 3.7 (3.1 to 4.2) |
 
-How often not-just-x was placed higher, in 24 readings:
+How often not-just-x was placed higher, in 36 readings:
 
 | Against | Higher | Same place | Lower | Difference in rank |
 |---|---|---|---|---|
-| avoid-ai-writing | 9 | 0 | 15 | -0.8 (-2.5 to 0.8) |
-| stop-slop | 11 | 0 | 13 | -0.5 (-2.3 to 1.3) |
-| humanizer-id | 10 | 0 | 14 | -0.5 (-2.3 to 1.5) |
-| anti-slop | 10 | 0 | 14 | -0.2 (-1.8 to 1.5) |
-| plain | 13 | 0 | 11 | 0.3 (-1.7 to 2.3) |
-| humanizer | 17 | 0 | 7 | 0.5 (-0.8 to 1.5) |
-| humanizer-indonesia | 13 | 0 | 11 | 0.9 (-0.5 to 2.4) |
+| avoid-ai-writing | 14 | 0 | 22 | -0.9 (-2.8 to 1.1) |
+| humanizer-id | 18 | 0 | 18 | -0.2 (-2.5 to 1.9) |
+| humanizer | 18 | 0 | 18 | -0.1 (-2.1 to 1.9) |
+| plain | 20 | 0 | 16 | 0.1 (-1.5 to 1.7) |
+| anti-slop | 21 | 0 | 15 | 0.7 (-1.2 to 2.5) |
+| humanizer-indonesia | 26 | 0 | 10 | 1.3 (-1.0 to 3.4) |
+| no-ai-slop | 23 | 0 | 13 | 1.5 (-1.0 to 3.7) |
+| stop-slop | 20 | 0 | 16 | 1.5 (-0.9 to 4.0) |
 
 Facts, and harm on the human text:
 
 | Arm | Listed facts kept | Statements changed per text | Statements added per text | Words changed in the human text |
 |---|---|---|---|---|
-| avoid-ai-writing | 100% | 0.0 | 0.0 | 6% |
-| stop-slop | 99% | 0.3 | 0.1 | 6% |
-| humanizer-id | 100% | 0.0 | 0.0 | 7% |
+| avoid-ai-writing | 100% | 0.0 | 0.0 | 7% |
+| humanizer-id | 100% | 0.1 | 0.1 | 12% |
+| humanizer | 100% | 0.1 | 0.0 | 5% |
+| not-just-x | 99% | 0.0 | 0.0 | 8% |
+| plain | 100% | 0.1 | 0.0 | 11% |
 | anti-slop | 100% | 0.1 | 0.0 | 7% |
-| not-just-x | 100% | 0.0 | 0.0 | 5% |
-| plain | 100% | 0.2 | 0.0 | 7% |
-| humanizer | 100% | 0.0 | 0.0 | 4% |
-| humanizer-indonesia | 100% | 0.2 | 0.0 | 10% |
+| humanizer-indonesia | 100% | 0.1 | 0.0 | 14% |
+| no-ai-slop | 99% | 0.0 | 0.0 | 11% |
+| stop-slop | 100% | 0.2 | 0.0 | 13% |
 
 Machine habits, lower is less. The slop score is our own tool and favours our skill:
 
 | Arm | Our slop score, 0 to 100 |
 |---|---|
-| (draft) | 32 |
-| avoid-ai-writing | 25 |
-| stop-slop | 30 |
-| humanizer-id | 30 |
-| anti-slop | 33 |
-| not-just-x | 27 |
-| plain | 30 |
-| humanizer | 32 |
-| humanizer-indonesia | 26 |
+| (draft) | 64 |
+| avoid-ai-writing | 48 |
+| humanizer-id | 43 |
+| humanizer | 52 |
+| not-just-x | 42 |
+| plain | 22 |
+| anti-slop | 30 |
+| humanizer-indonesia | 22 |
+| no-ai-slop | 17 |
+| stop-slop | 32 |
 
 Effort per text:
 
 | Arm | Tokens read | Tokens written | List price | Seconds | Skill used | No file |
 |---|---|---|---|---|---|---|
-| avoid-ai-writing | 288,101 | 2,161 | $0.376 | 19 | 12 of 12 | 0 |
-| stop-slop | 41,766 | 1,455 | $0.048 | 12 | 12 of 12 | 0 |
-| humanizer-id | 84,125 | 1,743 | $0.113 | 14 | 12 of 12 | 0 |
-| anti-slop | 112,301 | 2,145 | $0.203 | 16 | 12 of 12 | 0 |
-| not-just-x | 93,887 | 2,541 | $0.100 | 20 | 12 of 12 | 0 |
-| plain | 31,728 | 1,115 | $0.035 | 10 | - | 0 |
-| humanizer | 47,097 | 1,306 | $0.068 | 11 | 12 of 12 | 0 |
-| humanizer-indonesia | 138,388 | 1,853 | $0.228 | 14 | 12 of 12 | 0 |
+| avoid-ai-writing | 420,065 | 12,065 | $0.028 | 127 | 12 of 12 | 0 |
+| humanizer-id | 121,504 | 8,279 | $0.014 | 72 | 12 of 12 | 0 |
+| humanizer | 34,513 | 3,543 | $0.005 | 31 | 12 of 12 | 0 |
+| not-just-x | 138,181 | 9,119 | $0.013 | 80 | 12 of 12 | 0 |
+| plain | 15,430 | 4,326 | $0.005 | 43 | - | 0 |
+| anti-slop | 130,091 | 8,272 | $0.016 | 69 | 12 of 12 | 0 |
+| humanizer-indonesia | 332,100 | 18,742 | $0.030 | 159 | 12 of 12 | 0 |
+| no-ai-slop | 34,585 | 3,822 | $0.005 | 41 | 12 of 12 | 0 |
+| stop-slop | 41,932 | 6,554 | $0.008 | 58 | 12 of 12 | 0 |
 
 Mean rank by domain. One or two tasks each, so this only shows where to look:
 
 | Arm | academic (2) | career (2) | casual (2) | clean (1) | code (1) | content (2) | product (2) |
 |---|---|---|---|---|---|---|---|
-| avoid-ai-writing | 1.5 | 5.0 | 3.5 | 5.0 | 5.0 | 3.0 | 4.3 |
-| stop-slop | 3.8 | 4.5 | 4.5 | 4.0 | 6.0 | 2.0 | 4.8 |
-| humanizer-id | 3.8 | 4.5 | 2.8 | 2.0 | 8.0 | 5.3 | 3.3 |
-| anti-slop | 3.0 | 2.3 | 7.0 | 2.0 | 2.5 | 5.0 | 6.5 |
-| not-just-x | 5.0 | 3.3 | 3.8 | 7.0 | 3.0 | 7.3 | 3.0 |
-| plain | 6.8 | 4.3 | 5.3 | 2.0 | 1.0 | 3.8 | 7.3 |
-| humanizer | 7.0 | 5.0 | 5.3 | 8.0 | 3.5 | 3.5 | 3.5 |
-| humanizer-indonesia | 5.3 | 7.3 | 4.0 | 6.0 | 7.0 | 6.3 | 3.5 |
+| avoid-ai-writing | 2.2 | 4.2 | 5.0 | 4.3 | 4.0 | 2.5 | 4.2 |
+| humanizer-id | 2.0 | 5.8 | 4.8 | 3.3 | 4.7 | 3.7 | 5.8 |
+| humanizer | 4.2 | 5.0 | 2.8 | 7.0 | 3.0 | 4.3 | 5.3 |
+| not-just-x | 6.7 | 2.0 | 4.2 | 1.3 | 9.0 | 5.8 | 3.5 |
+| plain | 5.5 | 4.5 | 3.3 | 4.7 | 4.0 | 7.0 | 3.5 |
+| anti-slop | 7.0 | 5.2 | 8.7 | 2.7 | 4.3 | 3.0 | 4.3 |
+| humanizer-indonesia | 4.3 | 6.0 | 6.3 | 4.7 | 5.0 | 5.2 | 8.5 |
+| no-ai-slop | 6.8 | 6.0 | 5.3 | 8.3 | 3.7 | 6.3 | 5.7 |
+| stop-slop | 6.3 | 6.3 | 4.5 | 8.7 | 7.3 | 7.2 | 4.2 |
 
 ## Where not-just-x loses
 
 ### English
 
-- **mean rank**: behind anti-slop (may be chance), avoid-ai-writing (may be chance), stop-slop (may be chance)
-- **natural**: behind stop-slop, anti-slop (may be chance), plain (may be chance), avoid-ai-writing (may be chance)
-- **fits**: behind avoid-ai-writing (may be chance), anti-slop (may be chance)
-- **our slop score**: behind plain (may be chance), anti-slop (may be chance)
-- **style words**: behind stop-slop, plain (may be chance)
-- **list price**: behind plain, stop-slop, humanizer
-- **seconds**: behind plain, humanizer, stop-slop, anti-slop
+- **mean rank**: behind humanizer (may be chance), avoid-ai-writing (may be chance), plain (may be chance), no-ai-slop (may be chance), anti-slop (may be chance)
+- **natural**: behind humanizer (may be chance), plain (may be chance), no-ai-slop (may be chance), anti-slop (may be chance), avoid-ai-writing (may be chance), stop-slop (may be chance)
+- **clear**: behind avoid-ai-writing, humanizer, stop-slop, no-ai-slop, anti-slop (may be chance), plain (may be chance)
+- **fits**: behind humanizer (may be chance), plain (may be chance), avoid-ai-writing (may be chance), anti-slop (may be chance), no-ai-slop (may be chance), stop-slop (may be chance)
+- **statements changed**: behind no-ai-slop (may be chance), stop-slop (may be chance), plain (may be chance), anti-slop (may be chance), avoid-ai-writing (may be chance)
+- **words changed in the human text**: behind plain (may be chance), avoid-ai-writing (may be chance), anti-slop (may be chance), humanizer (may be chance), no-ai-slop (may be chance)
+- **our slop score**: behind stop-slop (may be chance), anti-slop (may be chance), no-ai-slop (may be chance), humanizer (may be chance)
+- **list price**: behind plain, no-ai-slop, humanizer, stop-slop (may be chance)
+- **seconds**: behind plain, no-ai-slop, humanizer, anti-slop, stop-slop (may be chance)
 
 Tasks where not-just-x is in the lower half, with the judge's reason:
 
-- en/career-cover-letter, rank 6.0: "We have to serve their meals on time, and the food has to suit them" turns what Priya learned into a general rule, and splits such as "I will finish it in June 2027" make the letter choppy and no less generic.
-- en/career-cv-teacher, rank 4.0: "Turning curriculum goals into structured lessons and assessments" is plain and clear, but "I have written" and "I want to use" are slightly off for a CV and the diverse learners are dropped.
-- en/clean-news-gas, rank 4.5: "by 10 billion cubic metres per year, to a total supply of 48 billion cubic metres per year" fixes the faulty "of a total supply" with a one-word change, though the repeated "supply" and "per year" stay slightly stiff; the other fixes ("natural gas", "euros", "saying that" without the comma) are all needed.
-- en/content-library-fines, rank 5.0: "The cost is a longer wait for popular books, up from 9 days to 12" is plain and direct and "what happened to your returns and waiting times?" suits peers, but the emoji left at the ends of paragraphs ("📚", "⏳") keep a trace of the template.
-- en/product-invoice-landing, rank 4.0: "Freelancers, let Pennywick send the payment reminders" names the buyer but is a flat, stiff call-out, while "so you don't have to write that awkward message" keeps the draft's awkwardness point and every section is plain and exact.
+- en/academic-abstract-stairs, rank 5.7: The results sentence "from 18.4% at baseline to 24.1% while the signs were in place" is a genuine improvement in clarity, but "But the study had no control group" is informal for a journal and the closing "behaviour change is multifaceted" is exactly the generated-sounding tail the reviewer flagged.
+- en/academic-discussion-maths, rank 4.3: The sentence 'The programme also points to the potential of student leadership, since Year 12 students led...' is a non sequitur that turns a design feature into a finding, although most of the data survive.
+- en/career-lab-tech-cover-letter, rank 6.7: The middle is strong, yet “detail-oriented, methodical and dependable” and especially “skills and passion could contribute to Brackwater’s continued success” keep the generic language the request was meant to remove.
+- en/clean-hurricane-fiona, rank 7.0: B has strong fixes in 'a Category 4 storm' and 'a move supported by Governor Pedro Pierluisi', but 'caused large-scale damage to critical water and power infrastructure, with winds as high as 130 miles (209 km) per hour and later reports of heavy rainfall and flash flooding' still wrongly attaches the reports to the damage.
+- en/content-bus-timetable, rank 7.0: “We know change can be hard, and we are committed to keeping Halcombe and Fenlow moving” and “friendly team” keep the marketing-newsletter voice, while “have also withdrawn” makes the withdrawal sound already done.
+- en/product-desk-lamp-listing, rank 5.7: The detail bullets work, but 'Each lamp is packed by hand' sits as an unlabelled bullet and 'Order yours today' leaves the ad-copy habit in place.
 
 Facts it lost, changed or added:
 
-- en/clean-news-gas, changed: "Russia already supplies liquefied natural gas to China" to "Russia already supplies natural gas to China"
+- en/academic-discussion-maths, changed: "highlights the transformative potential of student leadership" to "points to the potential of student leadership"
+- en/content-bus-timetable, changed: "we have made the difficult decision to withdraw the weekday 10:40 from Fenlow" to "We have also withdrawn the weekday 10:40 from Fenlow"
 
 ### Indonesian
 
-- **mean rank**: behind avoid-ai-writing (may be chance), stop-slop (may be chance), humanizer-id (may be chance), anti-slop (may be chance)
-- **natural**: behind stop-slop (may be chance), plain (may be chance), anti-slop (may be chance), avoid-ai-writing (may be chance)
-- **clear**: behind plain (may be chance)
-- **fits**: behind anti-slop (may be chance), avoid-ai-writing (may be chance), humanizer-id (may be chance), humanizer (may be chance), stop-slop (may be chance)
-- **words changed in the human text**: behind humanizer (may be chance)
-- **our slop score**: behind avoid-ai-writing (may be chance), humanizer-indonesia (may be chance)
-- **list price**: behind plain, stop-slop, humanizer
-- **seconds**: behind plain, humanizer, stop-slop, humanizer-id, humanizer-indonesia, anti-slop, avoid-ai-writing (may be chance)
+- **mean rank**: behind avoid-ai-writing (may be chance), humanizer-id (may be chance), humanizer (may be chance)
+- **natural**: behind avoid-ai-writing, no-ai-slop (may be chance), humanizer (may be chance), humanizer-id (may be chance), plain (may be chance), anti-slop (may be chance)
+- **clear**: behind plain (may be chance), avoid-ai-writing (may be chance), humanizer (may be chance)
+- **fits**: behind avoid-ai-writing (may be chance), humanizer (may be chance), no-ai-slop (may be chance), plain (may be chance), anti-slop (may be chance), stop-slop (may be chance)
+- **keeps the meaning**: behind humanizer-id (may be chance), avoid-ai-writing (may be chance), humanizer-indonesia (may be chance)
+- **listed facts kept**: behind plain (may be chance), humanizer (may be chance), stop-slop (may be chance), anti-slop (may be chance), avoid-ai-writing (may be chance), humanizer-indonesia (may be chance), humanizer-id (may be chance)
+- **words changed in the human text**: behind humanizer (may be chance), anti-slop (may be chance), avoid-ai-writing (may be chance)
+- **our slop score**: behind no-ai-slop, humanizer-indonesia, plain (may be chance), anti-slop (may be chance), stop-slop (may be chance)
+- **list price**: behind plain, no-ai-slop, humanizer, stop-slop
+- **seconds**: behind humanizer, no-ai-slop, plain, stop-slop (may be chance), anti-slop (may be chance), humanizer-id (may be chance)
 
 Tasks where not-just-x is in the lower half, with the judge's reason:
 
-- id/academic-abstrak-paylater, rank 5.0: "Variabel ini menjelaskan 18% variasi" has a slightly loose referent after "kecenderungan perilaku konsumtif", but "menganalisis hubungan antara keduanya melalui pendekatan kuantitatif" is compact and formal.
-- id/academic-latar-bawang, rank 5.0: "dari delapan kelompok tani di Brebes, baru tiga yang menerapkan" and "mengkaji biaya tersebut" flow well, but "Irigasi tetes menjadi salah satu alternatif teknologi hemat air" and "Kesenjangan pengetahuan inilah yang melatarbelakangi" keep the draft's template feel.
-- id/clean-makan-siang, rank 7.0: It fixes "baik ... maupun" but leaves "purna waktu", "pada Anda" and "namun", while spending an optional edit on "informatif dan menarik".
-- id/content-antrean-bengkel, rank 8.0: "Omzet ikut naik nggak? Jujur, belum saya hitung" keeps the template question, while "nginep", "udah" and the clipped "mekaniknya 4" go too casual for a professional register.
-- id/content-email-dosen, rank 6.5: "Alasannya, kuesioner yang masuk baru 87" keeps the causal link explicit, but "jadwal bimbingan kita ... bisa digeser" and "Mohon kabari saya pilihan Ibu" are slightly blunt, and "Pertemuannya bisa langsung atau daring, mana yang nyaman bagi Ibu" is a little clipped.
+- id/academic-diskusi-gizi-sekolah, rank 9.0: The data are easy to follow, but 'siswa yang jarang sarapan mendapat 6,4' drops the explicit 'rata-rata', 'mendapat' is less formal, and the opening topic sentence is gone.
+- id/casual-bolu-pandan, rank 7.0: Opening with 'dan lupa kasih baking powder' spoils the later reveal, and 'ingatan gue juga harus ikut kerja' feels a bit forced.
+- id/code-readme-jadwal-ronda, rank 9.0: The body is clear and keeps the holiday warning, but the retained "Semoga alat ini membantu pengurus lingkungan. Gimana menurut kalian..." is exactly the chatty, template-like ending a developer README should drop.
+- id/content-relawan-rumah-baca, rank 7.7: The colloquial opening works, but the ending 'Gimana menurut kalian? Yuk, bagikan postingan ini dan ajak teman-temanmu!' still reads like engagement bait, and both 'kami percaya setiap anak...' and 'ikut menumbuhkan budaya literasi' are gone.
+
+Facts it lost, changed or added:
+
+- id/content-relawan-rumah-baca, lost: buka setiap Sabtu pukul 09.00-12.00
 
 ## The judge
 
-- Of the pairs that both readings put in an order, 81% have the same order twice. Chance is 50%.
-- Asked to name the tool behind each version, the judge was right 59 times out of 163. Guessing gives about 24.0.
-- Labels or change lists were cut from 0 versions.
-- 0 quotes of the fact check were not in the text and were dropped.
+- Across the three readings, 74% of reading pairs put two versions in the same order. Chance is 50%. All three readings agree on 61% of the pairs they all ranked.
+- Labels or change lists were cut from 1 versions (anti-slop 1).
+- 2 quotes of the fact check were not in the text and were dropped.
