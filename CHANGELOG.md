@@ -13,6 +13,10 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Fresh held-out comparison tasks: 12 English and 12 Indonesian drafts replace the previous official set, which moved to `practice/` (48 practice drafts total). Two clean texts come from the held-out part of the data split.
 - New branding line in all six READMEs and the FAQ: "You don't need a frontier model to avoid AI slop or write like a person."
 
+### Fixed
+- Tightened the `SKILL.md` trigger description: it no longer opens with an absolute load instruction, and it names concrete exclusions (statistical-test questions, scheduling or posting plans, Word-to-PDF conversion, code and regexes that only have to work). Tested with the OpenCode default model: trigger suite 16/20 to 20/20; `claude-sonnet-5-6` stayed at 20/20 before the change.
+- Behaviour case fixes: `marketplace-en` pattern casing, `ux-error-id` wording, `prompt-tighten-en` judge wording, and removed semantic `drop` patterns from `data-causal-en/id` that failed on honest negations ("doesn't prove...", "belum membuktikan...").
+
 ## [0.3.0] — 2026-12-28
 
 ### Changed

@@ -1,16 +1,17 @@
 ---
 name: not-just-x
 description: >-
-  Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin Chinese. Load it before you write, generate or change any
-  text artifact that other people will read, even one sentence, and even if you could do it without help: posts, captions, emails, articles,
-  product and landing pages, CV bullets, cover letters, papers, theses, READMEs, commit messages, code comments, error messages, UI strings, prompts,
-  data narratives, a draft from notes, or a correction of someone's English. Use it when text sounds like AI, corporate, stiff, generic or
-  translated, should sound like the user, or must be checked: is this AI-written, will it pass an AI detector. It detects machine habits with
-  reasons, scores a text, retells or rewrites it while keeping voice and register, matches a voice, and guards numbers, names, quotes, citations
-  and hedges. Also use for Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然").
+  Anti-slop and humanizer skill for English, Indonesian and Mandarin text that people will read: posts, captions, emails, articles, product and
+  landing pages, CV bullets, cover letters, papers, theses, READMEs, commit messages, code comments, error messages, UI strings, prompts,
+  data narratives, drafts from notes, and corrections of someone's English. Use it when the user asks to write or edit text (even one sentence,
+  and even if you could do it without help), when text sounds like AI, corporate, stiff, generic or translated, when it should sound like the
+  user, or when it must be checked: is this AI-written, will it pass an AI detector. It detects machine habits with reasons, scores a text,
+  retells or rewrites it while keeping voice and register, matches a voice, and guards numbers, names, quotes, citations and hedges. Also use for
+  Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然").
   Pakai juga untuk "bikinin caption", "rapiin tulisan ini", "bikin lebih natural", "jangan kayak AI", "kaku banget", "samain sama gaya gue",
-  "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Not for subject questions, translating,
-  summarising, spelling checks alone, file conversion, or code that only has to work.
+  "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Skip when the request is not about how
+  the text reads: subject questions, which statistical test to use, translating, summarising, spelling checks alone, scheduling or posting plans,
+  file conversion (such as Word to PDF), or code and regexes that only have to work.
 license: MIT
 compatibility: Works in any agent that reads skills. The scripts need Node 20 or newer and nothing else. Without Node, use the reference files.
 ---

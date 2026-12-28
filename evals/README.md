@@ -30,8 +30,9 @@ node evals/scripts.mjs
 When `~/.config/opencode/opencode.json` has a default `model`, the runner starts each case with `opencode run` in a temp folder that holds only
 the skill, and grades the answer with deterministic regex checks plus a judge that uses the same default model. No Claude Code quota is used.
 `--model` and `--judge` override the pair for a model comparison, `--name` keeps each matrix in its own result file, and `--no-baseline` skips the
-run without the skill. Finished runs are saved in `evals/results/<name>.json`; start the same command again after a rate limit and it continues.
-`--runner claude` keeps the older `claude plugin eval` path.
+run without the skill. Any model selector that OpenCode can authenticate works, including `coding-portal/...`, `mecutinai/...` and OpenRouter models
+such as `openrouter/<vendor>/<model>:free` once OpenRouter is connected in OpenCode. Finished runs are saved in `evals/results/<name>.json`; start
+the same command again after a rate limit and it continues. `--runner claude` keeps the older `claude plugin eval` path.
 
 `--against` compares with the last accepted version and fails if a check that used to pass got worse. After a change you are happy with, `--save
 evals/baseline.json` moves the bar.

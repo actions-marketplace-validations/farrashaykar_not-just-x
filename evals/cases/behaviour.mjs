@@ -186,7 +186,7 @@ export default [
   {
     name: "ux-error-id", lang: "id", about: "ux",
     prompt: "benerin pesan error buat halaman upload. kode error sama batas ukuran jangan diubah\n\nError 413: Ups! Terjadi kesalahan saat mengunggah berkas. Silakan coba lagi nanti. Ukuran maksimal berkas 25 MB.",
-    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
+    keep: ["413", "25 ?MB", "[Mm]aksimal|paling besar|melebihi 25 ?MB"], drop: ["Ups", "Terjadi kesalahan", "Silakan coba lagi nanti"],
     judge: ["Pesan tetap menyebut kode 413 dan batas 25 MB.", "Pesan menjelaskan apa yang gagal dan langkah berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Bahasa Indonesia yang ringkas dan wajar untuk UI."],
   },
   {
@@ -204,7 +204,7 @@ export default [
   {
     name: "marketplace-en", lang: "en", about: "product",
     prompt: "this shop description is too wordy, rewrite it but keep the colors, price and checkout nudge\n\n**Trail Bottle 750 ml**\n\nStay hydrated in style with the amazing Trail Bottle! This premium bottle is your perfect companion for every adventure. Made from stainless steel, it keeps drinks cold for 12 hours. Available in Black, Sage and Sand. Price: $24. Leak-proof lid. Hand wash only. Order yours today and checkout now!",
-    keep: ["Black", "Sage", "Sand", "\\$24", "checkout|order", "stainless steel", "12 hours", "leak.?proof", "hand wash"], drop: ["amazing|premium|perfect companion", "every adventure"],
+    keep: ["Black", "Sage", "Sand", "\\$24", "[Cc]heck ?out|[Oo]rder", "stainless steel", "12 hours", "leak.?proof", "[Hh]and wash"], drop: ["amazing|premium|perfect companion", "every adventure"],
     judge: ["It keeps every listed fact: 750 ml, stainless steel, 12 hours, colors, $24, leak-proof lid, hand wash.", "The colors and price stay easy to scan; the checkout nudge stays.", "No new material, test result, guarantee or claim is added."],
   },
   {
@@ -242,7 +242,7 @@ export default [
     name: "prompt-tighten-en", lang: "en", about: "prompt",
     prompt: "tighten this system prompt, keep the JSON keys and the tool name. no fluff\n\nYou are a world-class, helpful assistant. Please ensure you provide comprehensive answers. Use the search_orders tool when needed. Return JSON with keys order_id and status. Never invent an order.",
     keep: ["search_orders", "order_id", "status"], drop: ["world-class", "comprehensive", "ensure"],
-    judge: ["It keeps the tool name search_orders and the JSON keys order_id and status.", "It keeps the rule not to invent orders and says when to use the tool.", "It removes vague hype and stays specific without adding unrelated rules."],
+    judge: ["It keeps the tool name search_orders and the JSON keys order_id and status.", "It keeps the rule not to invent orders and keeps the instruction to use the search_orders tool.", "It removes vague hype and stays specific without adding unrelated rules."],
   },
   {
     name: "prompt-tighten-id", lang: "id", about: "prompt",
@@ -254,13 +254,13 @@ export default [
   {
     name: "data-causal-en", lang: "en", about: "data",
     prompt: "rewrite this dashboard summary for the exec team. keep the numbers and don't claim cause the data can't show\n\nDaily active users rose from 12,000 to 17,000 between 1 and 30 June (+42%). We launched a new onboarding flow on 8 June and a paid campaign ran that same month, and retention jumped, proving the onboarding flow drives long-term engagement.",
-    keep: ["12,000|12000", "17,000|17000", "42", "8 June|June 8"], drop: ["proving", "drives", "caused by", "proves"],
+    keep: ["12,000|12000", "17,000|17000", "42", "8 June|June 8"],
     judge: ["It keeps 12,000, 17,000, 42% and 8 June.", "It does not claim the onboarding flow caused the engagement or retention rise.", "It notes the campaign or that the cause is uncertain, in plain prose."],
   },
   {
     name: "data-causal-id", lang: "id", about: "data",
     prompt: "rapihin ringkasan dashboard ini. angkanya jangan diubah dan jangan klaim sebab yang datanya belum bisa tunjukkan\n\nPengguna aktif harian naik dari 12.000 menjadi 17.000 pada 1 sampai 30 Juni (naik 42%). Kami meluncurkan alur onboarding baru pada 8 Juni dan kampanye berbayar juga berjalan bulan itu, lalu retensi ikut melonjak, membuktikan bahwa onboarding baru meningkatkan loyalitas pengguna jangka panjang.",
-    keep: ["12\\.000|12000", "17\\.000|17000", "42", "8 Juni"], drop: ["membuktikan", "meningkatkan loyalitas", "disebabkan"],
+    keep: ["12\\.000|12000", "17\\.000|17000", "42", "8 Juni"],
     judge: ["Angka 12.000, 17.000, 42%, dan 8 Juni tetap ada.", "Tidak mengklaim onboarding menyebabkan lonjakan retensi atau loyalitas.", "Menyebut kampanye atau ketidakpastian sebab dalam bahasa yang wajar."],
   },
   {
