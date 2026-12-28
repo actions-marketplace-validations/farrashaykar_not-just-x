@@ -41,7 +41,8 @@ The title names the thing, brand, type, size and variant in the words buyers sea
 
 The text opens with one or two sentences on what it is and who it suits. Then comes a list, because buyers look things up: bahan, ukuran, isi
 paket, cara pakai, pengiriman, retur. Say each fact once. Leave out a line you have no fact
-for, and ask. Keep a list as a list: remove the emoji or bold labels, not the bullets. Do not turn specs, colours, care and shipping into prose.
+for, and ask. Keep a list as a list: remove the emoji or bold labels, not the bullets. Do not turn specs, colours, care and shipping into prose. Do
+not add Markdown bold labels ("**Detail:**", "**Perawatan:**"): a marketplace description shows the asterisks literally; use plain labels or none.
 
 A list of facts is correct and sells nothing. Give the buyer one moment in which the thing is of use, taken from the facts: a guarantee against rust means
 it can stay on the balcony, "dilipat seukuran buku" means it fits a school bag. If a limit concerns them, say what to do about it: "Measure your
@@ -72,7 +73,8 @@ the one fact that matters most for it, then fold the rest of the numbers into tw
 order ("puts out X lumens and weighs Y grams. On medium mode it runs..."). A draft written in ad-speak keeps its facts, not its ad-speak: "delivers 400 lumens of bright, reliable visibility"
 becomes "puts out 400 lumens", "mounts easily" becomes "mounts on handlebars from 22 to 35 mm", and "the smart choice for safer, brighter rides"
 goes; the price sits in a plain sentence ("It costs 39 euros.") without a slogan. Words like "reliable visibility", "brighter, safer ride" and
-"mounts easily" are stock phrases to cut even when they are in the draft.
+"mounts easily" are stock phrases to cut even when they are in the draft. Do not keep the draft's promotional clauses either ("gets you back on
+the road", "the smart choice for ..."): say what happens in plain words.
 
 ## Interface text
 
