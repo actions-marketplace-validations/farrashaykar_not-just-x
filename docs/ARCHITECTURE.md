@@ -17,7 +17,10 @@ skills/not-just-x/
 │   ├── product.md               landing pages, shop listings, pricing, FAQ, support, interface
 │   ├── career.md                CV, cover letter, surat lamaran, profile, reviews
 │   ├── academic.md              papers, citations, statistics, disclosure
-│   └── code.md                  comments, commits, PRs, reviews, README, errors, logs
+│   ├── code.md                  comments, commits, PRs, reviews, README, errors, logs
+│   ├── ux.md                    UI microcopy, errors, states, onboarding, accessibility (beta)
+│   ├── docs.md                  technical docs, API reference, ADRs, runbooks, postmortems, changelogs (beta)
+│   └── prompt.md                system prompts, tool descriptions, RAG, structured outputs (beta)
 ├── rules/
 │   ├── shared.mjs               language-neutral patterns
 │   ├── en.mjs                   44 English rules

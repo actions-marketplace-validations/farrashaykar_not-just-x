@@ -45,7 +45,7 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 ## What it handles
 
-<img src="docs/assets/domain-coverage.svg" alt="Medium coverage map: Content, Product, Career, Academic and Code are ready; UI/UX, Docs and Prompts are next; Data, Education, Formal and More are planned." width="100%">
+<img src="docs/assets/domain-coverage.svg" alt="Medium coverage map: Content, Product, Career, Academic and Code are ready; UI/UX, Docs and Prompts are in beta; Data, Education, Formal and More are planned." width="100%">
 
 | Medium | Status | What it covers | Reference |
 |---|---|---|---|
@@ -54,9 +54,9 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 | **Career** | Ready | CVs, cover letters, surat lamaran, profiles, reviews, interviews | [career.md](skills/not-just-x/references/career.md) |
 | **Academic** | Ready | Papers, theses, abstracts, citations, figures, AI disclosure | [academic.md](skills/not-just-x/references/academic.md) |
 | **Code** | Ready | Comments, commits, pull requests, reviews, READMEs, errors, logs, change notes | [code.md](skills/not-just-x/references/code.md) |
-| **UI/UX** | Next | Microcopy, errors, empty/loading/success states, onboarding, notifications, accessibility | [roadmap](docs/ROADMAP.md) |
-| **Docs** | Next | Technical docs, API reference, ADRs, runbooks, postmortems, changelogs | [roadmap](docs/ROADMAP.md) |
-| **Prompts** | Next | System prompts, agent instructions, tool descriptions, RAG citations, output contracts | [roadmap](docs/ROADMAP.md) |
+| **UI/UX** | Beta | Microcopy, errors, empty/loading/success states, onboarding, notifications, accessibility | [ux.md](skills/not-just-x/references/ux.md) |
+| **Docs** | Beta | Technical docs, API reference, ADRs, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/docs.md) |
+| **Prompts** | Beta | System prompts, agent instructions, tool descriptions, RAG citations, output contracts | [prompt.md](skills/not-just-x/references/prompt.md) |
 | **Data** | Planned | Dashboard narratives, chart captions, metric stories, data dictionaries | [roadmap](docs/ROADMAP.md) |
 | **Education** | Planned | Feedback, rubrics, lesson plans, explanations, quiz items | [roadmap](docs/ROADMAP.md) |
 | **Formal** | Planned | Surat resmi, announcements, SOPs, policies, notices | [roadmap](docs/ROADMAP.md) |
@@ -156,7 +156,7 @@ excluded from before/after). No Indonesian detector reached the 50% bar. Full ta
 |---|---|---|
 | 0 | Rebrand, README visuals, repo hygiene, release | Done |
 | 1 | Harden Content, Product, Career, Academic, Code + evaluation reliability | Next |
-| 2 | New mediums: UI/UX, Docs, Prompts | Planned |
+| 2 | New mediums: UI/UX, Docs, Prompts | Started (reference + behaviour cases) |
 | 3 | New mediums: Data, Education, Formal | Planned |
 | 4 | CLI package, GitHub Action, MCP server, multilingual | Ongoing |
 

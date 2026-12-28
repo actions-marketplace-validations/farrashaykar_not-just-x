@@ -34,8 +34,10 @@ Then read the files that fit, and only those:
 
 - Language: `references/english.md` or `references/indonesian.md`. For a mixed text, the main language, and leave the mix as it is.
 - Domain: `references/content.md` (posts, captions, threads, newsletters, email, articles, ads), `references/product.md` (landing pages,
-  product descriptions, interface text, support), `references/career.md`, `references/academic.md` (papers, theses, research),
-  `references/code.md` (comments, commits, pull requests, README, docs).
+  product descriptions, shop listings, pricing, support), `references/career.md` (CV, letters, profiles), `references/academic.md` (papers,
+  theses, research), `references/code.md` (comments, commits, pull requests, README, errors, logs), `references/ux.md` (UI microcopy, errors,
+  empty/loading states, onboarding, notifications, accessibility), `references/docs.md` (technical docs, API reference, ADRs, runbooks,
+  postmortems, changelogs), `references/prompt.md` (system prompts, agent and tool instructions, RAG answers, structured outputs).
 - `references/register.md` when the text is casual, slangy or mixes languages, or when the user asks for that.
 
 Ask a question only if the answer changes the result and nobody but the user can give it. Otherwise choose, and say what you chose.

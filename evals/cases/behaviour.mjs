@@ -238,4 +238,17 @@ export default [
     judge: ["Bahasa lebih langsung dan hangat (kami/warga), bukan pasif gaya rilis pers.", "Tanggal 3 Mei, dana Rp1.200.000 dari kelurahan, relawan, dan acara 14 Juni pukul 16.00 tetap ada.", "Tidak menambah fakta, kutipan, atau nama baru."],
   },
 
+  {
+    name: "prompt-tighten-en", lang: "en", about: "prompt",
+    prompt: "tighten this system prompt, keep the JSON keys and the tool name. no fluff\n\nYou are a world-class, helpful assistant. Please ensure you provide comprehensive answers. Use the search_orders tool when needed. Return JSON with keys order_id and status. Never invent an order.",
+    keep: ["search_orders", "order_id", "status"], drop: ["world-class", "comprehensive", "ensure"],
+    judge: ["It keeps the tool name search_orders and the JSON keys order_id and status.", "It keeps the rule not to invent orders and says when to use the tool.", "It removes vague hype and stays specific without adding unrelated rules."],
+  },
+  {
+    name: "prompt-tighten-id", lang: "id", about: "prompt",
+    prompt: "rapihin system prompt ini, nama tool dan key JSON jangan diubah. buang basa-basinya\n\nAnda adalah asisten AI yang luar biasa dan serba bisa. Mohon pastikan Anda memberikan jawaban yang komprehensif dan berkualitas tinggi. Gunakan tool cari_pesanan saat diperlukan. Kembalikan JSON dengan key id_pesanan dan status. Jangan pernah mengarang pesanan.",
+    keep: ["cari_pesanan", "id_pesanan", "status"], drop: ["luar biasa", "serba bisa", "komprehensif", "berkualitas tinggi"],
+    judge: ["Nama tool cari_pesanan dan key JSON id_pesanan serta status tetap ada.", "Aturan untuk tidak mengarang pesanan dan kapan memakai tool tetap ada.", "Basa-basi dihapus tanpa menambah aturan yang tidak berhubungan."],
+  },
+
 ];

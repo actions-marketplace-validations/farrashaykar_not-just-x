@@ -190,19 +190,19 @@ function domainMap() {
     ["Career", "CV · letters · profiles", "Ready"],
     ["Academic", "papers · citations · disclosure", "Ready"],
     ["Code", "comments · commits · PRs · docs", "Ready"],
-    ["UI/UX", "microcopy · errors · onboarding", "Next"],
-    ["Docs", "README · ADR · runbooks", "Next"],
-    ["Prompts", "system prompts · agents · RAG", "Next"],
+    ["UI/UX", "microcopy · errors · onboarding", "Beta"],
+    ["Docs", "README · ADR · runbooks", "Beta"],
+    ["Prompts", "system prompts · agents · RAG", "Beta"],
     ["Data", "dashboards · metric stories", "Planned"],
     ["Education", "feedback · rubrics · lessons", "Planned"],
     ["Formal", "surat resmi · SOP · notices", "Planned"],
     ["More", "slides · alt text · localization", "Planned"],
   ];
   const pill = (x, y, label, status) => {
-    const m = { Ready: [C.greenSoft, C.greenInk, 58], Next: [C.brandSoft, C.brandInk, 46], Planned: [C.slate, "#475569", 66] }[status];
+    const m = { Ready: [C.greenSoft, C.greenInk, 58], Beta: ["#dbeafe", "#1e40af", 46], Planned: [C.slate, "#475569", 66] }[status];
     return `<rect x="${x}" y="${y}" width="${m[2]}" height="22" rx="11" fill="${m[0]}"/>${text(x + m[2] / 2, y + 15, label, "tiny", `text-anchor="middle" style="fill:${m[1]};font-weight:700"`)}`;
   };
-  let body = text(40, 44, "Medium coverage map", "title") + text(40, 72, "Five domains are ready now; new mediums ship in phases — see docs/ROADMAP.md", "sub");
+  let body = text(40, 44, "Medium coverage map", "title") + text(40, 72, "Five domains are ready; UI/UX, Docs and Prompts are in beta; more mediums ship in phases — see docs/ROADMAP.md", "sub");
   cards.forEach((c, i) => {
     const x = x0 + (i % cols) * (cw + gap), y = y0 + Math.floor(i / cols) * (ch + gap);
     body += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="14" fill="${C.bg}" stroke="${C.line}" stroke-width="1.5"/>`;
@@ -211,9 +211,9 @@ function domainMap() {
     body += pill(x + 16, y + 68, c[2], c[2]);
   });
   body += `<rect x="40" y="462" width="12" height="12" rx="3" fill="${C.greenSoft}"/>${text(58, 472, "Ready", "tiny")}`;
-  body += `<rect x="112" y="462" width="12" height="12" rx="3" fill="${C.brandSoft}"/>${text(130, 472, "Next (Phase 2)", "tiny")}`;
-  body += `<rect x="246" y="462" width="12" height="12" rx="3" fill="${C.slate}"/>${text(264, 472, "Planned (Phase 3+)", "tiny")}`;
-  return svg(W, H, "Medium coverage map", "Twelve cards showing Content, Product, Career, Academic and Code as Ready; UI/UX, Docs and Prompts as Next; Data, Education, Formal and More as Planned.", body);
+  body += `<rect x="112" y="462" width="12" height="12" rx="3" fill="#dbeafe"/>${text(130, 472, "Beta (reference + cases, eval tasks next)", "tiny")}`;
+  body += `<rect x="376" y="462" width="12" height="12" rx="3" fill="${C.slate}"/>${text(394, 472, "Planned (Phase 3+)", "tiny")}`;
+  return svg(W, H, "Medium coverage map", "Twelve cards showing Content, Product, Career, Academic and Code as Ready; UI/UX, Docs and Prompts as Beta; Data, Education, Formal and More as Planned.", body);
 }
 
 // ---- Social preview (1280 x 640, exported to PNG with a headless browser) ----
