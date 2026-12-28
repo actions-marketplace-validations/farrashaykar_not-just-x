@@ -9,6 +9,8 @@ import { PARTS, POINTS, blind, complete, judged } from "./judge.mjs";
 import { EDITOR, arg, armsFor, loadArms, loadTasks, outdated, saved, styleWords } from "./run.mjs";
 
 const US = "not-just-x", NAMES = { en: "English", id: "Indonesian" }, MODE = { casual: "content", clean: "general" }, READS = ["first", "second", "third"];
+// The published page names the model, not the connection or provider prefix (for example deepseek/deepseek-v4.1-flash-1214).
+const modelName = (name) => { const p = String(name).split("/"); return p.length > 1 ? p.slice(1).join("/") : name; };
 const words = (t) => t.toLowerCase().match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? [], mean = (l) => (l.length ? l.reduce((a, b) => a + b, 0) / l.length : null);
 const f = (x, d = 1) => (x == null ? "-" : x.toFixed(d)), pct = (x) => (x == null ? "-" : `${Math.round(100 * x)}%`);
 
@@ -47,7 +49,7 @@ if (arg("export")) {
 const out = [], say = (...l) => out.push(...l), table = (head, body) => say(`| ${head.join(" | ")} |`, `|${head.map(() => "---").join("|")}|`, ...body.map((r) => `| ${r.join(" | ")} |`), "");
 const pick = (lang, arm, key) => rows.filter((r) => r.task.lang === lang && r.arm === arm).map((r) => (typeof key === "function" ? key(r) : r[key])).filter((x) => x != null);
 const release = (a) => (a.repo ? `${a.release}, commit ${a.version.slice(0, 7)}` : a.name === US ? `files ${a.version}` : "-");
-say("# Results", "", open.length ? `**Incomplete: ${rows.length ? judgements.length : 0} of ${tasks.length} tasks. Do not quote these numbers.** Open: ${open.join("; ")}.` : `Editor ${EDITOR}, judge ${judgements[0].judge}. The method was fixed before the run and is in [README.md](README.md).`, "", ...(outdated() ? [`not-just-x has changed since this run. These numbers belong to the version with the files ${arms.find((a) => a.name === US).version}.`, ""] : []));
+say("# Results", "", open.length ? `**Incomplete: ${rows.length ? judgements.length : 0} of ${tasks.length} tasks. Do not quote these numbers.** Open: ${open.join("; ")}.` : `Editor ${modelName(EDITOR)}, judge ${modelName(judgements[0].judge)}. The method was fixed before the run and is in [README.md](README.md).`, "", ...(outdated() ? [`not-just-x has changed since this run. These numbers belong to the version with the files ${arms.find((a) => a.name === US).version}.`, ""] : []));
 for (const lang of ["en", "id"].filter((l) => judgements.some((j) => j.task.lang === l))) {
   const mine = armsFor(lang, arms), n = judgements.filter((j) => j.task.lang === lang).length, by = [...mine].sort((a, b) => mean(pick(lang, a.name, "rank")) - mean(pick(lang, b.name, "rank")));
   const domains = [...new Set(judgements.filter((j) => j.task.lang === lang).map((j) => j.task.domain))];

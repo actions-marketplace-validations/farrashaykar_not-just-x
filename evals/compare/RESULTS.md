@@ -1,6 +1,6 @@
 # Results
 
-Editor vercel/deepseek/deepseek-v4.1-flash-1214, judge vercel/deepseek/deepseek-v4.1-flash-1214. The method was fixed before the run and is in [README.md](README.md).
+Editor deepseek/deepseek-v4.1-flash-1214, judge deepseek/deepseek-v4.1-flash-1214. The method was fixed before the run and is in [README.md](README.md).
 
 ## English
 
