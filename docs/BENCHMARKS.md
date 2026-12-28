@@ -7,27 +7,31 @@ This page summarises the published measurements. Details and method live next to
 - Source: [evals/compare/RESULTS.md](../evals/compare/RESULTS.md)
 - Method: [evals/compare/README.md](../evals/compare/README.md)
 - Date: 28 December 2026
-- Editor: `claude-sonnet-5-6`; judge: `claude-opus-5-6`
-- Tasks: 24 held-out drafts (12 English, 12 Indonesian)
-- Arms: plain prompt, not-just-x and the six peer skills in that run; `evals/compare/peers.json` now also pins `petergyang/no-ai-slop`, which will appear in the next official run
+- Editor: `deepseek/deepseek-v4.1-flash-1214`; judge: `deepseek/deepseek-v4.1-flash-1214` (same model, three readings)
+- Tasks: 24 held-out drafts (12 English, 12 Indonesian) from the new set; the previous draft set moved to `practice/`
+- Arms: plain prompt, not-just-x and seven peer skills, including `petergyang/no-ai-slop`
 
 ### Mean rank (rank 1 is best)
 
-| English (6 arms) | Mean rank | | Indonesian (8 arms) | Mean rank |
+| English (7 arms) | Mean rank | | Indonesian (9 arms) | Mean rank |
 |---|---|---|---|---|
-| anti-slop | 2.8 | | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.1 | | stop-slop | 4.1 |
-| stop-slop | 3.5 | | humanizer-id | 4.1 |
-| **not-just-x** | **3.6** | | anti-slop | 4.3 |
-| plain | 3.8 | | **not-just-x** | **4.5** |
-| humanizer | 4.2 | | plain | 4.8 |
-| | | | humanizer | 5.0 |
-| | | | humanizer-indonesia | 5.5 |
+| humanizer | 2.6 | | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.8 | | humanizer-id | 4.4 |
+| plain | 4.2 | | humanizer | 4.4 |
+| no-ai-slop | 4.2 | | **not-just-x** | **4.6** |
+| anti-slop | 4.2 | | plain | 4.7 |
+| **not-just-x** | **4.3** | | anti-slop | 5.3 |
+| stop-slop | 4.7 | | humanizer-indonesia | 5.9 |
+| | | | no-ai-slop | 6.0 |
+| | | | stop-slop | 6.1 |
 
-`not-just-x` kept **100%** of listed facts in both languages, with 0.0 statements added per text. Its strongest scores were clarity
-and meaning (English 4.9 and 4.8/5; Indonesian 4.8 and 5.0/5). Full intervals and per-task reasons are in `RESULTS.md`.
+`not-just-x` kept **100%** of listed facts in English and **99%** in Indonesian, with 0.0 statements added per text and 0.2 changed
+statements in English, 0.0 in Indonesian. Its strongest scores were clarity (English 4.5/5, Indonesian 4.9/5) and keeping the meaning
+(English 4.5/5, Indonesian 4.3/5). The plain prompt was ahead in English (4.2 against 4.3); in Indonesian not-just-x was fourth of
+nine arms. Full intervals and per-task reasons are in `RESULTS.md`.
 
-The skill changed after that run through tuning on a separate practice set. Practice numbers are never published as final results.
+The skill changed after that run through tuning on a separate practice set and a reference reorganisation. Practice numbers are
+never published as final results.
 
 ## Detector benchmark
 
@@ -37,7 +41,8 @@ The skill changed after that run through tuning on a separate practice set. Prac
   (0.533, excluded from before/after), vanguard held out.
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% — neither reached the 50% bar, so no Indonesian before/after table.
 
-Before/after on the 84 English texts of the official comparison (12 pairs per arm):
+These numbers come from the earlier Claude Code comparison on the previous draft set (84 English texts, 12 pairs per arm). A
+detector rerun on the new draft set is pending.
 
 | Detector | Before above threshold | After not-just-x |
 |---|---|---|

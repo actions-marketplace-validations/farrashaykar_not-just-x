@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 // Checks local Markdown links and images in README translations and docs, plus encoding and translation switchers.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 
 const ROOT = join(import.meta.dirname, "..");
 const readmes = readdirSync(ROOT).filter((f) => /^README(?:\.[\w-]+)?\.md$/.test(f)).sort();
-const files = [...readmes, "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/ROADMAP.md", "docs/ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/FAQ.md", "docs/MCP.md", "docs/DATASETS.md", "docs/MODELS.md", "data/README.md", "evals/README.md", "evals/compare/README.md", "evals/detectors/README.md", "skills/not-just-x/SKILL.md", ...readdirSync(join(ROOT, "skills/not-just-x/references")).filter((f) => f.endsWith(".md")).map((f) => `skills/not-just-x/references/${f}`)];
+const walkMd = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => { const p = join(dir, e.name); return e.isDirectory() ? walkMd(p) : e.name.endsWith(".md") ? [relative(ROOT, p).split("\\").join("/")] : []; });
+const files = [...readmes, "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md", "docs/ROADMAP.md", "docs/ARCHITECTURE.md", "docs/BENCHMARKS.md", "docs/FAQ.md", "docs/MCP.md", "docs/DATASETS.md", "docs/MODELS.md", "data/README.md", "evals/README.md", "evals/compare/README.md", "evals/detectors/README.md", "skills/not-just-x/SKILL.md", ...walkMd(join(ROOT, "skills/not-just-x/references"))];
 let bad = 0;
 for (const rel of files) {
   const file = join(ROOT, rel);

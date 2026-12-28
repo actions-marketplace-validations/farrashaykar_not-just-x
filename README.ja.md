@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
   <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="バージョン 0.3.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="バージョン 0.4.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -55,19 +55,19 @@
 
 | メディア | 状態 | 内容 | リファレンス |
 |---|---|---|---|
-| **コンテンツ** | 対応済み | 投稿、キャプション、スレッド、ニュースレター、メール、記事、広告 | [content.md](skills/not-just-x/references/content.md) |
-| **プロダクト** | 対応済み | ランディングページ、ショップ出品、価格、FAQ、UI 文言、サポート返信 | [product.md](skills/not-just-x/references/product.md) |
-| **キャリア** | 対応済み | CV、カバーレター、surat lamaran、プロフィール、レビュー、面接 | [career.md](skills/not-just-x/references/career.md) |
-| **学術** | 対応済み | 論文、学位論文、要旨、引用、図、AI 利用の開示 | [academic.md](skills/not-just-x/references/academic.md) |
-| **コード** | 対応済み | コメント、コミット、PR、レビュー、README、エラー、ログ、変更メモ | [code.md](skills/not-just-x/references/code.md) |
-| **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux.md](skills/not-just-x/references/ux.md) |
-| **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs.md](skills/not-just-x/references/docs.md) |
-| **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **データ** | ベータ | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [data.md](skills/not-just-x/references/data.md) |
-| **教育** | ベータ | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [education.md](skills/not-just-x/references/education.md) |
-| **フォーマル** | ベータ | 正式な手紙、告知、SOP、方針、通知 | [formal.md](skills/not-just-x/references/formal.md) |
+| **コンテンツ** | 対応済み | 投稿、キャプション、スレッド、ニュースレター、メール、記事、広告 | [content.md](skills/not-just-x/references/mediums/content/core.md) |
+| **プロダクト** | 対応済み | ランディングページ、ショップ出品、価格、FAQ、UI 文言、サポート返信 | [product.md](skills/not-just-x/references/mediums/product/core.md) |
+| **キャリア** | 対応済み | CV、カバーレター、surat lamaran、プロフィール、レビュー、面接 | [career.md](skills/not-just-x/references/mediums/career/core.md) |
+| **学術** | 対応済み | 論文、学位論文、要旨、引用、図、AI 利用の開示 | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
+| **コード** | 対応済み | コメント、コミット、PR、レビュー、README、エラー、ログ、変更メモ | [code.md](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
+| **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
+| **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
+| **データ** | ベータ | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [data.md](skills/not-just-x/references/mediums/data/core.md) |
+| **教育** | ベータ | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [education.md](skills/not-just-x/references/mediums/education/core.md) |
+| **フォーマル** | ベータ | 正式な手紙、告知、SOP、方針、通知 | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
 
-英語、インドネシア語、中国語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/english.md)、[indonesian.md](skills/not-just-x/references/indonesian.md)、[chinese.md](skills/not-just-x/references/chinese.md)、[register.md](skills/not-just-x/references/register.md)、[voice.md](skills/not-just-x/references/voice.md) です。
+英語、インドネシア語、中国語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/language/english.md)、[indonesian.md](skills/not-just-x/references/language/indonesian.md)、[chinese.md](skills/not-just-x/references/language/chinese.md)、[register.md](skills/not-just-x/references/language/register.md)、[voice.md](skills/not-just-x/references/language/voice.md) です。
 
 ## インストール
 
@@ -109,26 +109,27 @@ humanize these three prompts without making them vague
 
 ## 評価結果
 
-比較には保持された 24 本の下書きを使いました。英語 12 本、インドネシア語 12 本です。素のプロンプト、not-just-x、ほかのライティングスキルがそれぞれ同じ下書きを編集し、どの arm が作ったか知らない審査役が各版を 2 回順位付けしました。これは 2026 年 12 月 28 日の実行で、編集者は `claude-sonnet-5-6`、審査役は `claude-opus-5-6` です。
+比較には保持された 24 本の下書きを使いました。英語 12 本、インドネシア語 12 本です。素のプロンプト、not-just-x、ほかのライティングスキルがそれぞれ同じ下書きを編集し、どの arm が作ったか知らない審査役が各版を 3 回順位付けしました。これは 2026 年 12 月 28 日の実行で、編集者は `deepseek/deepseek-v4.1-flash-1214`、審査役は `deepseek/deepseek-v4.1-flash-1214` です。
 
 | 英語 arm | 平均順位 | インドネシア語 arm | 平均順位 |
 |---|---|---|---|
-| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
-| stop-slop | 3.5 | humanizer-id | 4.1 |
-| **not-just-x** | **3.6** | anti-slop | 4.3 |
-| plain | 3.8 | **not-just-x** | **4.5** |
-| humanizer | 4.2 | plain | 4.8 |
-| | | humanizer | 5.0 |
-| | | humanizer-indonesia | 5.5 |
+| humanizer | 2.6 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
+| plain | 4.2 | humanizer | 4.4 |
+| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
+| anti-slop | 4.2 | plain | 4.7 |
+| **not-just-x** | **4.3** | anti-slop | 5.3 |
+| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
+| | | no-ai-slop | 6.0 |
+| | | stop-slop | 6.1 |
 
-`not-just-x` は両言語とも記載された事実を 100% 残し、テキストあたり 0.0 件の追加、変更は英語で 0.1 件、インドネシア語で 0.0 件でした。もっとも強かったのは明瞭さ（英語 4.9/5、インドネシア語 4.8/5）と意味（英語 4.8/5、インドネシア語 5.0/5）です。完全な表、区間、審査役の理由は [evals/compare/RESULTS.md](evals/compare/RESULTS.md)、要約は [docs/BENCHMARKS.md](docs/BENCHMARKS.md) にあります。
+`not-just-x` は英語で記載された事実の 100%、インドネシア語で 99% を残し、テキストあたり 0.0 件の追加、変更は英語で 0.2 件、インドネシア語で 0.0 件でした。もっとも強かったのは明瞭さ（英語 4.5/5、インドネシア語 4.9/5）と意味の保持（英語 4.5/5、インドネシア語 4.3/5）です。素のプロンプトは英語で上回り（4.2 対 4.3）、インドネシア語では not-just-x は 9 arm 中 4 位でした。完全な表、区間、審査役の理由は [evals/compare/RESULTS.md](evals/compare/RESULTS.md)、要約は [docs/BENCHMARKS.md](docs/BENCHMARKS.md) にあります。
 
-その実行のあと、別の practice set で調整しながらスキルは変わっています。practice の数字は結果として公表しません。
+その実行のあと、別の practice set で調整しながらスキルは変わり、その後リファレンスファイルも再構成されました。practice の数字は結果として公表しません。
 
 ### 検出ツール
 
-検出ツールのスコアは副次的な指標で、誰が書いたかの証明ではありません。比較に使った英語 84 本では、しきい値を超える割合が次のように動きました。
+検出ツールのスコアは副次的な指標で、誰が書いたかの証明ではありません。以前の Claude Code 比較に使った英語 84 本では、しきい値を超える割合が次のように動きました。
 
 | 検出ツール | 編集前 | not-just-x の編集後 |
 |---|---|---|

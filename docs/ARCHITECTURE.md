@@ -9,22 +9,26 @@ dependencies; the skill also works without Node from its Markdown references.
 skills/not-just-x/
 ├── SKILL.md                     decide what is asked + rules for editing + second pass
 ├── references/
-│   ├── english.md               English machine habits and spoken fixes
-│   ├── indonesian.md            Indonesian habits, register, particles, examples
-│   ├── chinese.md               Mandarin habits, register, examples
-│   ├── register.md              formal / neutral / relaxed / slang / chat
-│   ├── voice.md                 matching a person's voice from samples
-│   ├── content.md               posts, captions, threads, newsletters, email, ads
-│   ├── product.md               landing pages, shop listings, pricing, FAQ, support, interface
-│   ├── career.md                CV, cover letter, surat lamaran, profile, reviews
-│   ├── academic.md              papers, citations, statistics, disclosure
-│   ├── code.md                  comments, commits, PRs, reviews, README, errors, logs
-│   ├── ux.md                    UI microcopy, errors, states, onboarding, accessibility (beta)
-│   ├── docs.md                  technical docs, API reference, ADRs, runbooks, postmortems, changelogs (beta)
-│   ├── prompt.md                system prompts, tool descriptions, RAG, structured outputs (beta)
-│   ├── data.md                  dashboard summaries, chart captions, metric stories, data dictionaries (beta)
-│   ├── education.md             feedback, rubrics, lesson plans, explanations, quiz items (beta)
-│   └── formal.md                surat resmi, announcements, SOPs, policies (beta)
+│   ├── core.md                  universal contract for every medium
+│   ├── manifest.json            domains, cores, sub-mediums and when to use each
+│   ├── language/
+│   │   ├── english.md           English machine habits and spoken fixes
+│   │   ├── indonesian.md        Indonesian habits, register, particles, examples
+│   │   ├── chinese.md           Mandarin habits, register, examples
+│   │   ├── register.md          formal / neutral / relaxed / slang / chat
+│   │   └── voice.md             matching a person's voice from samples
+│   └── mediums/
+│       ├── content/             core.md + caption, email, long-form, ads
+│       ├── product/             core.md + landing, listing, pricing-support
+│       ├── career/              core.md + cv, cover-letter, profile, reviews
+│       ├── academic/            core.md + abstract, paper, citations-stats
+│       ├── code/                core.md + comments, commits-pr, readme-docs, errors-logs
+│       ├── ux/                  core.md + errors, microcopy, notifications-a11y
+│       ├── docs/                core.md + readme-api, runbook-adr, changelog-release
+│       ├── prompt/              core.md + system, tools, rag-structured
+│       ├── data/                core.md + dashboard, charts, metrics-dictionary
+│       ├── education/           core.md + feedback, rubric-lesson, quiz
+│       └── formal/              core.md + letters, notices, policy-sop
 ├── rules/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
@@ -42,7 +46,7 @@ skills/not-just-x/
 ### Request flow
 
 1. **Decide** — check, edit, write from notes, or match a voice.
-2. **Load references** — language + medium (+ register / voice when relevant).
+2. **Load references** — core + language + medium core + matching sub-medium (+ register / voice when relevant).
 3. **Detect** — with scripts when available (`slop.mjs` / `check.mjs`) and by eye with the reference tables.
 4. **Transform** — retell machine-shaped sentences; keep writer's good lines, jokes, punchlines, paragraph breaks and register.
 5. **Guard** — facts, numbers, hedges, citations, register, prompt-injection resistance and limits.

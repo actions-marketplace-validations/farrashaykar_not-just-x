@@ -2,18 +2,27 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.4.0] — 2026-12-28
 
 ### Added
-- Mandarin Chinese support: `references/chinese.md`, 11 Mandarin rules (`rules/zh.mjs`), Han script detection and sentence splitting, `README.zh.md` and language switchers across all six READMEs.
+- Reference architecture with a universal core and sub-mediums: `references/core.md`, `references/language/`, `references/mediums/<domain>/core.md` and 36 sub-medium files for the 11 domains, all indexed by `references/manifest.json`; `SKILL.md` routes through core, domain core and the matching sub file. `tests/references.test.mjs` and recursive `tools/links.mjs` check the tree.
+- Update mechanism for users: `skills/not-just-x/VERSION`, `skills/not-just-x/scripts/update.mjs` (`--version`, `--check` by default, `--apply`, `--json`), `npm run update`, and README/FAQ instructions for Claude Code marketplace auto-update and copied folders. Only this script and `paper.mjs --lookup` use the network.
+- New loop logo (option 2A): `docs/assets/logo.svg` / `.png`, `logo-mark.svg` / `.png`, `.claude-plugin/icon.png`, and the banner and social preview now show the mark and "English + Indonesian + Mandarin".
+- Official comparison on the new held-out drafts published in `evals/compare/RESULTS.md`: 24 tasks, seven English and nine Indonesian arms, editor and judge `deepseek/deepseek-v4.1-flash-1214`, three readings. `not-just-x` had mean rank 4.3 of 7 in English and 4.6 of 9 in Indonesian, keeping 100% / 99% of listed facts.
+- Thread and newsletter passives guidance, Indonesian empty-praise row and quote-spelling protection in the skill references; `[Rr]elawan` pattern fix in the newsletter case.
+- Mandarin Chinese support: `references/language/chinese.md`, 11 Mandarin rules (`rules/zh.mjs`), Han script detection and sentence splitting, `README.zh.md` and language switchers across all six READMEs.
 - Rule total is now 109: 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese.
 - OpenCode runner for the behaviour and trigger evaluations (`evals/run.mjs`): uses the default model from `opencode.json` for edits and grading, keeps per-case results for resuming, and accepts `--model`, `--judge`, `--name`, `--no-baseline`. `--runner claude` keeps the `claude plugin eval` path.
 - `petergyang/no-ai-slop` (MIT, 1.0.6) added to `evals/compare/peers.json` with a pinned commit and a row in the comparison README.
-- Comparison judge now asks for three readings (an order, its reverse, and a mixed order) and `report.mjs` reports pairwise agreement across readings. The published `RESULTS.md` remains the earlier two-reading run.
+- Comparison judge now asks for three readings (an order, its reverse, and a mixed order) and `report.mjs` reports pairwise agreement across readings; the published `RESULTS.md` reports that agreement.
 - Fresh held-out comparison tasks: 12 English and 12 Indonesian drafts replace the previous official set, which moved to `practice/` (48 practice drafts total). Two clean texts come from the held-out part of the data split.
 - New branding line in all six READMEs and the FAQ: "You don't need a frontier model to avoid AI slop or write like a person."
 - `.github/repo-meta.json` plus `npm run meta` / `meta:check` (`tools/repo-meta.mjs`) to keep the GitHub About description and topics (now mentioning Mandarin and Chinese) in sync, with a test.
 - `docs/MODELS.md`: first trigger and behaviour matrix across Claude Code (`claude-sonnet-5-6`) and OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `flint-v1.1`, `particle-1`, `intellect-4`).
+
+### Changed
+- README results tables, `docs/BENCHMARKS.md` and comparison docs updated for the new official run; detector numbers are labelled as the earlier Claude Code comparison until the detector rerun is done. Public docs name models and harnesses only, not providers.
+- Education feedback, formal notices and Indonesian guidance tightened: stock praise is filler, feedback without a passage needs an actionable next step, quotations keep spoken spelling, and formal English notices use active verbs and plain thanks.
 
 ### Fixed
 - Tightened the `SKILL.md` trigger description: it no longer opens with an absolute load instruction, and it names concrete exclusions (statistical-test questions, scheduling or posting plans, Word-to-PDF conversion, code and regexes that only have to work). Tested with the OpenCode default model: trigger suite 16/20 to 20/20; `claude-sonnet-5-6` stayed at 20/20 before the change.

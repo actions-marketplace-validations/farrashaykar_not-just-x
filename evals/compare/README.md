@@ -2,7 +2,8 @@
 
 The same 24 drafts are edited by not-just-x, by seven other skills and by the model without any skill. A judge then reads all versions of a
 draft without knowing who made them. This page fixes the method. It was written before the first full run, and no arm is dropped after it.
-The numbers of the 28 December 2026 run are in [RESULTS.md](RESULTS.md); that run used the six peers listed before no-ai-slop was added.
+The numbers of the 28 December 2026 run are in [RESULTS.md](RESULTS.md); that run used the current held-out drafts, all seven peers and
+three readings per draft.
 
 If you maintain one of these skills and think your arm is started wrongly, open an issue. The settings are in [peers.json](peers.json).
 
@@ -27,16 +28,19 @@ Five skills are made for English and say so, or show only English. Their Indones
 
 ## How an arm runs
 
-- The editor is `claude-sonnet-5-6` in Claude Code, started with `claude -p` in a new empty folder.
+- The current run uses the default model from `opencode.json` (`deepseek/deepseek-v4.1-flash-1214`) for both editor and judge through the
+  OpenCode runner, in a new empty folder per arm. The Claude Code path (`--runner claude`, editor `claude-sonnet-5-6`) is kept for machines with
+  a Claude Code login.
 - The folder holds the draft and, in `.claude/skills/`, the full files of one skill.
 - All arms get the same prompt and the same tools: Skill, Read, Write, Edit, Glob and Grep. The skill arms get one more sentence, which names the
   skill. Three of them also get the mode that their own documentation asks for.
-- `--setting-sources project` and `--strict-mcp-config` keep out the skills, plugins, settings and servers of the person who starts it.
-  Every run reports what it can see, and the script stops if anything else is there. Skills that ship with Claude Code are present in all arms.
+- Isolation keeps out the skills, plugins, settings and servers of the person who starts the script: the OpenCode runner writes a project config
+  that allows only the arm's skill and no shell, web, subagent or other tool, and the Claude Code path uses `--setting-sources project` and
+  `--strict-mcp-config`. Every run reports what it can see, and the script stops if anything else is there.
 - **No arm can run scripts.** This is a real limit for not-just-x, avoid-ai-writing and the two Indonesian skills, which all bring some.
   Allowing them would favour ours: it needs only Node, the Indonesian ones need Python, and we do not run downloaded code without a person watching.
 - A run without `result.md` is repeated once. If the file is missing again, the unchanged draft counts as the result, and the table says so.
-- A run that breaks off at a usage limit, at an error or after 12 minutes, or that could not load its skill, is unfinished. It is not counted for or against anyone and is done again.
+- A run that breaks off at an error or after 12 minutes, or that could not load its skill, is unfinished. It is not counted for or against anyone and is done again.
 
 ## Tasks
 
@@ -58,9 +62,9 @@ A fact is written as `what it says :: accepted wording | accepted wording`. `avo
 1. **Facts.** The share of listed facts that are still there. A search looks for the accepted wordings. For every fact it does not find, a judge has to
    quote the words that carry it. The judge also lists statements that changed and statements that are new. Every quote is checked by the script and
    dropped if it is not in the text. Our own `facts.mjs` is not used.
-2. **Quality.** `claude-opus-5-6` gives 1 to 5 points for four things, with the anchors below.
-3. **Preference.** In the same reading the judge ranks all versions. Ties are allowed. The table shows the mean rank and, for each pair, how often
-   not-just-x was placed higher.
+2. **Quality.** The judge gives 1 to 5 points for four things, with the anchors below, in three readings per draft.
+3. **Preference.** In the same readings the judge ranks all versions. Ties are allowed. The table shows the mean rank and, for each pair, how
+   often not-just-x was placed higher.
 4. **Harm.** The share of words changed in the human text.
 5. **Machine habits.** Our own slop score, which is not neutral, because our skill was built with it. Next to it, for English, the number of style words per 100 words
    from the list of [Kobak et al.](https://github.com/berenslab/llm-excess-vocab), which is not ours. For Indonesian we know no such list. Both languages can be
@@ -96,8 +100,9 @@ Intervals are 95% bootstrap intervals over tasks. Twelve tasks per language are 
   again. We changed the skill because of that, so both tasks moved to `practice/` and two new ones took their place. The anchors and the arms did not change.
 - `practice/` holds the tuning drafts and the retired official drafts, 24 per language. We tuned the skill on them with `--set practice`, against
   the same peers. Their numbers are not a result.
-- In the published 28 December 2026 run, drafts, editor and judge were all Claude models. The judge was larger than the editor, but it may share its
-  taste. Newer runs use the configured OpenCode default model for both editor and judge unless `--model` or `--judge` is set. No person has judged the texts.
+- In the current published 28 December 2026 run, drafts, editor and judge are DeepSeek models, and the judge is the same model as the editor, so it
+  may share its blind spots. The earlier run used Claude models with a larger judge. Newer runs use the configured OpenCode default model for both
+  roles unless `--model` or `--judge` is set. No person has judged the texts.
 - The authors of not-just-x chose the tasks and the measures.
 - Half the arms work in a language that they were not made for in the Indonesian part.
 
@@ -115,6 +120,7 @@ again. A changed draft, prompt or pinned commit makes its old runs void. The fir
 `run.mjs --fresh` takes the current files instead and does the runs of that arm again. If not-just-x is changed because of a result, these tasks are no longer a test, and new ones are needed.
 
 On a machine where OpenCode has a default model (`model` in `~/.config/opencode/opencode.json`), the scripts use that model for both the edit and the
-judge, so changing the default model there changes the next run too. The published numbers in [RESULTS.md](RESULTS.md) were made with the Claude Code setup described above.
+judge, so changing the default model there changes the next run too. The published numbers in [RESULTS.md](RESULTS.md) were made with the OpenCode
+runner; `--runner claude` keeps the Claude Code setup for machines with a Claude Code login.
 
 For the detectors, `node evals/compare/report.mjs --export compare.jsonl` writes the file that `evals/detectors/report.mjs texts` reads.

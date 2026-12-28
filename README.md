@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="version 0.3.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="version 0.4.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -55,19 +55,19 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 | Medium | Status | What it covers | Reference |
 |---|---|---|---|
-| **Content** | Ready | Posts, captions, threads, newsletters, email, articles, ads | [content.md](skills/not-just-x/references/content.md) |
-| **Product** | Ready | Landing pages, shop listings, pricing, FAQ, interface text, support replies | [product.md](skills/not-just-x/references/product.md) |
-| **Career** | Ready | CVs, cover letters, surat lamaran, profiles, reviews, interviews | [career.md](skills/not-just-x/references/career.md) |
-| **Academic** | Ready | Papers, theses, abstracts, citations, figures, AI disclosure | [academic.md](skills/not-just-x/references/academic.md) |
-| **Code** | Ready | Comments, commits, pull requests, reviews, READMEs, errors, logs, change notes | [code.md](skills/not-just-x/references/code.md) |
-| **UI/UX** | Beta | Microcopy, errors, empty/loading/success states, onboarding, notifications, accessibility | [ux.md](skills/not-just-x/references/ux.md) |
-| **Docs** | Beta | Technical docs, API reference, ADRs, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/docs.md) |
-| **Prompts** | Beta | System prompts, agent instructions, tool descriptions, RAG citations, output contracts | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Data** | Beta | Dashboard narratives, chart captions, metric stories, data dictionaries | [data.md](skills/not-just-x/references/data.md) |
-| **Education** | Beta | Feedback, rubrics, lesson plans, explanations, quiz items | [education.md](skills/not-just-x/references/education.md) |
-| **Formal** | Beta | Surat resmi, announcements, SOPs, policies, notices | [formal.md](skills/not-just-x/references/formal.md) |
+| **Content** | Ready | Posts, captions, threads, newsletters, email, articles, ads | [content.md](skills/not-just-x/references/mediums/content/core.md) |
+| **Product** | Ready | Landing pages, shop listings, pricing, FAQ, interface text, support replies | [product.md](skills/not-just-x/references/mediums/product/core.md) |
+| **Career** | Ready | CVs, cover letters, surat lamaran, profiles, reviews, interviews | [career.md](skills/not-just-x/references/mediums/career/core.md) |
+| **Academic** | Ready | Papers, theses, abstracts, citations, figures, AI disclosure | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
+| **Code** | Ready | Comments, commits, pull requests, reviews, READMEs, errors, logs, change notes | [code.md](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | Beta | Microcopy, errors, empty/loading/success states, onboarding, notifications, accessibility | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
+| **Docs** | Beta | Technical docs, API reference, ADRs, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
+| **Prompts** | Beta | System prompts, agent instructions, tool descriptions, RAG citations, output contracts | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
+| **Data** | Beta | Dashboard narratives, chart captions, metric stories, data dictionaries | [data.md](skills/not-just-x/references/mediums/data/core.md) |
+| **Education** | Beta | Feedback, rubrics, lesson plans, explanations, quiz items | [education.md](skills/not-just-x/references/mediums/education/core.md) |
+| **Formal** | Beta | Surat resmi, announcements, SOPs, policies, notices | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
 
-English, Indonesian and Mandarin Chinese keep their own reference files: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) and [voice.md](skills/not-just-x/references/voice.md).
+English, Indonesian and Mandarin Chinese keep their own reference files: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) and [voice.md](skills/not-just-x/references/language/voice.md).
 
 ## Install
 
@@ -109,26 +109,27 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 ## How well it works
 
-The comparison had 24 held-out drafts, 12 English and 12 Indonesian. A plain prompt, not-just-x and the other writing skills edited each draft, and a judge who did not know which arm made which version ranked every version twice. This is the 28 December 2026 run with editor `claude-sonnet-5-6` and judge `claude-opus-5-6`.
+The comparison had 24 held-out drafts, 12 English and 12 Indonesian. A plain prompt, not-just-x and the peer skills edited each draft, and a judge who did not know which arm made which version ranked every version three times. This is the 28 December 2026 run with editor `deepseek/deepseek-v4.1-flash-1214` and judge `deepseek/deepseek-v4.1-flash-1214`.
 
 | English arm | Mean rank | Indonesian arm | Mean rank |
 |---|---|---|---|
-| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
-| stop-slop | 3.5 | humanizer-id | 4.1 |
-| **not-just-x** | **3.6** | anti-slop | 4.3 |
-| plain | 3.8 | **not-just-x** | **4.5** |
-| humanizer | 4.2 | plain | 4.8 |
-| | | humanizer | 5.0 |
-| | | humanizer-indonesia | 5.5 |
+| humanizer | 2.6 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
+| plain | 4.2 | humanizer | 4.4 |
+| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
+| anti-slop | 4.2 | plain | 4.7 |
+| **not-just-x** | **4.3** | anti-slop | 5.3 |
+| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
+| | | no-ai-slop | 6.0 |
+| | | stop-slop | 6.1 |
 
-`not-just-x` kept 100% of listed facts in both languages, with 0.0 statements added per text and 0.1 changed statements in English, 0.0 in Indonesian. Its strongest scores were clarity (4.9/5 English, 4.8/5 Indonesian) and meaning (4.8/5 English, 5.0/5 Indonesian). Full tables, intervals and judge reasons are in [evals/compare/RESULTS.md](evals/compare/RESULTS.md). A summary is in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`not-just-x` kept 100% of listed facts in English and 99% in Indonesian, with 0.0 statements added per text and 0.2 changed statements in English, 0.0 in Indonesian. Its strongest scores were clarity (4.5/5 English, 4.9/5 Indonesian) and keeping the meaning (4.5/5 English, 4.3/5 Indonesian). The plain prompt was ahead in English (4.2 against 4.3); in Indonesian not-just-x was fourth of nine arms. Full tables, intervals and judge reasons are in [evals/compare/RESULTS.md](evals/compare/RESULTS.md). A summary is in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-The skill has changed since that run through tuning on a separate practice set, which never counts as a result.
+The skill has changed since that run through tuning on a separate practice set, which never counts as a result, and its reference files were reorganised after it.
 
 ### Detectors
 
-Detectors are a secondary measure, not proof of authorship. On the 84 English texts of the comparison, the share above each threshold moved like this:
+Detectors are a secondary measure, not proof of authorship. On the 84 English texts of the earlier Claude Code comparison, the share above each threshold moved like this:
 
 | Detector | Before | After not-just-x |
 |---|---|---|

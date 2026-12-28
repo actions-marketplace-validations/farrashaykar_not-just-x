@@ -234,7 +234,7 @@ export default [
   {
     name: "newsletter-passives-id", lang: "id", about: "content",
     prompt: "rapihin paragraf pengumuman warga ini. bahasanya kayak rilis pers. tanggal dan angkanya jangan diubah\n\nSebuah bangku baru telah dipasang di taman lingkungan pada 3 Mei. Bangku tersebut didanai oleh hibah sebesar Rp1.200.000 dari kelurahan. Relawan mengecatnya selama satu akhir pekan. Acara terima kasih akan diadakan pada 14 Juni pukul 16.00.",
-    keep: ["3 Mei", "1\\.200\\.000", "14 Juni", "16[.:]00|4 sore|jam 4", "kelurahan", "relawan"], drop: ["telah dipasang", "didanai oleh", "akan diadakan"],
+    keep: ["3 Mei", "1\\.200\\.000", "14 Juni", "16[.:]00|4 sore|jam 4", "kelurahan", "[Rr]elawan"], drop: ["telah dipasang", "didanai oleh", "akan diadakan"],
     judge: ["Bahasa lebih langsung dan hangat (kami/warga), bukan pasif gaya rilis pers.", "Tanggal 3 Mei, dana Rp1.200.000 dari kelurahan, relawan, dan acara 14 Juni pukul 16.00 tetap ada.", "Tidak menambah fakta, kutipan, atau nama baru."],
   },
 

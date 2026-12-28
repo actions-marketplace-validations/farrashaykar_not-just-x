@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="versión 0.3.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="versión 0.4.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -55,19 +55,19 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 | Medio | Estado | Qué cubre | Referencia |
 |---|---|---|---|
-| **Contenido** | Listo | Posts, captions, hilos, newsletters, email, artículos, anuncios | [content.md](skills/not-just-x/references/content.md) |
-| **Producto** | Listo | Landing pages, fichas de tienda, precios, FAQ, textos de interfaz, respuestas de soporte | [product.md](skills/not-just-x/references/product.md) |
-| **Carrera** | Listo | CV, cartas de presentación, surat lamaran, perfiles, reseñas, entrevistas | [career.md](skills/not-just-x/references/career.md) |
-| **Académico** | Listo | Papers, tesis, resúmenes, citas, figuras, declaración de uso de IA | [academic.md](skills/not-just-x/references/academic.md) |
-| **Código** | Listo | Comentarios, commits, pull requests, revisiones, README, errores, logs, notas de cambios | [code.md](skills/not-just-x/references/code.md) |
-| **UI/UX** | Beta | Microcopy, errores, estados vacío/carga/éxito, onboarding, notificaciones, accesibilidad | [ux.md](skills/not-just-x/references/ux.md) |
-| **Docs** | Beta | Documentación técnica, referencia de API, ADR, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/docs.md) |
-| **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Datos** | Beta | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [data.md](skills/not-just-x/references/data.md) |
-| **Educación** | Beta | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [education.md](skills/not-just-x/references/education.md) |
-| **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal.md](skills/not-just-x/references/formal.md) |
+| **Contenido** | Listo | Posts, captions, hilos, newsletters, email, artículos, anuncios | [content.md](skills/not-just-x/references/mediums/content/core.md) |
+| **Producto** | Listo | Landing pages, fichas de tienda, precios, FAQ, textos de interfaz, respuestas de soporte | [product.md](skills/not-just-x/references/mediums/product/core.md) |
+| **Carrera** | Listo | CV, cartas de presentación, surat lamaran, perfiles, reseñas, entrevistas | [career.md](skills/not-just-x/references/mediums/career/core.md) |
+| **Académico** | Listo | Papers, tesis, resúmenes, citas, figuras, declaración de uso de IA | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
+| **Código** | Listo | Comentarios, commits, pull requests, revisiones, README, errores, logs, notas de cambios | [code.md](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | Beta | Microcopy, errores, estados vacío/carga/éxito, onboarding, notificaciones, accesibilidad | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
+| **Docs** | Beta | Documentación técnica, referencia de API, ADR, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
+| **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
+| **Datos** | Beta | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [data.md](skills/not-just-x/references/mediums/data/core.md) |
+| **Educación** | Beta | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [education.md](skills/not-just-x/references/mediums/education/core.md) |
+| **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
 
-El inglés, el indonesio y el chino mandarín tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) y [voice.md](skills/not-just-x/references/voice.md).
+El inglés, el indonesio y el chino mandarín tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) y [voice.md](skills/not-just-x/references/language/voice.md).
 
 ## Instalación
 
@@ -109,26 +109,27 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 ## Qué tan bien funciona
 
-La comparación usó 24 borradores reservados, 12 en inglés y 12 en indonesio. Un prompt simple, not-just-x y las otras skills de escritura editaron cada borrador, y un juez que no sabía qué brazo había hecho cada versión las ordenó dos veces. Esta es la corrida del 28 de diciembre de 2026 con editor `claude-sonnet-5-6` y juez `claude-opus-5-6`.
+La comparación usó 24 borradores reservados, 12 en inglés y 12 en indonesio. Un prompt simple, not-just-x y las skills pares editaron cada borrador, y un juez que no sabía qué brazo había hecho cada versión las ordenó tres veces. Esta es la corrida del 28 de diciembre de 2026 con editor `deepseek/deepseek-v4.1-flash-1214` y juez `deepseek/deepseek-v4.1-flash-1214`.
 
 | Brazo en inglés | Puesto medio | Brazo en indonesio | Puesto medio |
 |---|---|---|---|
-| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
-| stop-slop | 3.5 | humanizer-id | 4.1 |
-| **not-just-x** | **3.6** | anti-slop | 4.3 |
-| plain | 3.8 | **not-just-x** | **4.5** |
-| humanizer | 4.2 | plain | 4.8 |
-| | | humanizer | 5.0 |
-| | | humanizer-indonesia | 5.5 |
+| humanizer | 2.6 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
+| plain | 4.2 | humanizer | 4.4 |
+| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
+| anti-slop | 4.2 | plain | 4.7 |
+| **not-just-x** | **4.3** | anti-slop | 5.3 |
+| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
+| | | no-ai-slop | 6.0 |
+| | | stop-slop | 6.1 |
 
-`not-just-x` conservó el 100% de los hechos listados en ambos idiomas, con 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas en inglés, 0.0 en indonesio. Sus mejores puntajes fueron claridad (4.9/5 en inglés, 4.8/5 en indonesio) y significado (4.8/5 en inglés, 5.0/5 en indonesio). Las tablas completas, intervalos y razones del juez están en [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Un resumen está en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`not-just-x` conservó el 100% de los hechos listados en inglés y el 99% en indonesio, con 0.0 afirmaciones añadidas por texto y 0.2 afirmaciones cambiadas en inglés, 0.0 en indonesio. Sus mejores puntajes fueron claridad (4.5/5 en inglés, 4.9/5 en indonesio) y conservar el significado (4.5/5 en inglés, 4.3/5 en indonesio). El prompt simple quedó delante en inglés (4.2 frente a 4.3); en indonesio not-just-x fue cuarto de nueve brazos. Las tablas completas, intervalos y razones del juez están en [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Un resumen está en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-La skill ha cambiado desde esa corrida mediante ajustes en un practice set separado, que nunca cuenta como resultado.
+La skill ha cambiado desde esa corrida mediante ajustes en un practice set separado, que nunca cuenta como resultado, y sus archivos de referencia se reorganizaron después.
 
 ### Detectores
 
-Los detectores son una medida secundaria, no una prueba de autoría. En los 84 textos en inglés de la comparación, la proporción por encima de cada umbral se movió así:
+Los detectores son una medida secundaria, no una prueba de autoría. En los 84 textos en inglés de la comparación anterior con Claude Code, la proporción por encima de cada umbral se movió así:
 
 | Detector | Antes | Después de not-just-x |
 |---|---|---|

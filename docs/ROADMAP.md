@@ -85,19 +85,19 @@ tasks per language; all tests pass; practice ranking stays top-group in both lan
 
 ## Phase 2 — New mediums, wave 1
 
-### UI/UX and conversational microcopy (`references/ux.md`)
+### UI/UX and conversational microcopy (`references/mediums/ux/core.md`)
 - Scope: buttons, errors, empty/loading/success states, forms, onboarding, notifications, tooltips, dialogs, accessibility.
 - Checks: vague errors ("Terjadi kesalahan", "Something went wrong"), "Oops/please", exclamation marks, label length, placeholder
   count, sentence case vs Title Case, verb–noun buttons, pronoun consistency, jargon, apology tone.
 - Script/mode: `ui.mjs` or `--mode ux` for JSON/string tables.
 - Eval: 4 EN + 4 ID tasks.
 
-### Docs and developer writing (`references/docs.md`)
+### Docs and developer writing (`references/mediums/docs/core.md`)
 - Scope: README, API reference, ADR, runbook, postmortem, changelog, release notes, migration guide.
 - Checks: unsupported claims, missing version/scope, inconsistent names, filler sections, false "production-ready".
 - Eval: 4 EN + 4 ID tasks.
 
-### Prompts and agents (`references/prompt.md`)
+### Prompts and agents (`references/mediums/prompt/core.md`)
 - Scope: system prompts, tool descriptions, RAG citations, output contracts, refusals, uncertainty.
 - Checks: "You are a helpful assistant", "ensure", "comprehensive", "delve", vague goals, missing schema/format, invented citations.
 - Eval: 4 EN + 4 ID tasks.
@@ -106,11 +106,11 @@ tasks per language; all tests pass; practice ranking stays top-group in both lan
 
 ## Phase 3 — New mediums, wave 2
 
-- **Data & analytics narratives (`references/data.md`)**: dashboard summaries, chart captions, metric stories, data dictionaries;
+- **Data & analytics narratives (`references/mediums/data/core.md`)**: dashboard summaries, chart captions, metric stories, data dictionaries;
   correlation vs causation, units, precision, sample size, uncertainty.
-- **Education & teaching (`references/education.md`)**: feedback, rubrics, lesson plans, explanations, quiz items, parent messages;
+- **Education & teaching (`references/mediums/education/core.md`)**: feedback, rubrics, lesson plans, explanations, quiz items, parent messages;
   do not do the student's homework; keep encouragement honest.
-- **Formal & public writing (`references/formal.md`)**: surat resmi, announcements, SOPs, policies, notices; keep legal template
+- **Formal & public writing (`references/mediums/formal/core.md`)**: surat resmi, announcements, SOPs, policies, notices; keep legal template
   frames and formal Indonesian; never add commitments.
 - **Wave 3 exploratory**: slide decks, alt text/image prompts, marketing/SEO, localization and more languages.
 

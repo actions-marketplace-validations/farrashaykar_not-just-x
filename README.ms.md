@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
   <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggeris, Indonesia dan Mandarin"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="versi 0.3.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-0f172a.svg" alt="versi 0.4.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
@@ -55,19 +55,19 @@ Jurang di hujung memang disengajakan. Draf tidak menyatakan apa yang diberitahu 
 
 | Medium | Status | Liputan | Rujukan |
 |---|---|---|---|
-| **Kandungan** | Sedia | Pos, caption, thread, newsletter, e-mel, artikel, iklan | [content.md](skills/not-just-x/references/content.md) |
-| **Produk** | Sedia | Landing page, penyenaraian kedai, harga, FAQ, teks antara muka, balasan sokongan | [product.md](skills/not-just-x/references/product.md) |
-| **Kerjaya** | Sedia | CV, surat permohonan, surat lamaran, profil, ulasan, temu duga | [career.md](skills/not-just-x/references/career.md) |
-| **Akademik** | Sedia | Kertas, tesis, abstrak, sitasi, rajah, pendedahan penggunaan AI | [academic.md](skills/not-just-x/references/academic.md) |
-| **Kod** | Sedia | Komen, commit, pull request, ulasan, README, ralat, log, nota perubahan | [code.md](skills/not-just-x/references/code.md) |
-| **UI/UX** | Beta | Microcopy, ralat, keadaan kosong/memuat/berjaya, onboarding, pemberitahuan, kebolehcapaian | [ux.md](skills/not-just-x/references/ux.md) |
-| **Dokumentasi** | Beta | Dokumentasi teknikal, rujukan API, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/docs.md) |
-| **Prompt** | Beta | System prompt, arahan ejen, penerangan alat, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Data** | Beta | Naratif papan pemuka, caption graf, cerita metrik, kamus data | [data.md](skills/not-just-x/references/data.md) |
-| **Pendidikan** | Beta | Maklum balas, rubrik, rancangan pelajaran, penerangan, soalan kuiz | [education.md](skills/not-just-x/references/education.md) |
-| **Formal** | Beta | Surat rasmi, pengumuman, SOP, dasar, notis | [formal.md](skills/not-just-x/references/formal.md) |
+| **Kandungan** | Sedia | Pos, caption, thread, newsletter, e-mel, artikel, iklan | [content.md](skills/not-just-x/references/mediums/content/core.md) |
+| **Produk** | Sedia | Landing page, penyenaraian kedai, harga, FAQ, teks antara muka, balasan sokongan | [product.md](skills/not-just-x/references/mediums/product/core.md) |
+| **Kerjaya** | Sedia | CV, surat permohonan, surat lamaran, profil, ulasan, temu duga | [career.md](skills/not-just-x/references/mediums/career/core.md) |
+| **Akademik** | Sedia | Kertas, tesis, abstrak, sitasi, rajah, pendedahan penggunaan AI | [academic.md](skills/not-just-x/references/mediums/academic/core.md) |
+| **Kod** | Sedia | Komen, commit, pull request, ulasan, README, ralat, log, nota perubahan | [code.md](skills/not-just-x/references/mediums/code/core.md) |
+| **UI/UX** | Beta | Microcopy, ralat, keadaan kosong/memuat/berjaya, onboarding, pemberitahuan, kebolehcapaian | [ux.md](skills/not-just-x/references/mediums/ux/core.md) |
+| **Dokumentasi** | Beta | Dokumentasi teknikal, rujukan API, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/mediums/docs/core.md) |
+| **Prompt** | Beta | System prompt, arahan ejen, penerangan alat, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/mediums/prompt/core.md) |
+| **Data** | Beta | Naratif papan pemuka, caption graf, cerita metrik, kamus data | [data.md](skills/not-just-x/references/mediums/data/core.md) |
+| **Pendidikan** | Beta | Maklum balas, rubrik, rancangan pelajaran, penerangan, soalan kuiz | [education.md](skills/not-just-x/references/mediums/education/core.md) |
+| **Formal** | Beta | Surat rasmi, pengumuman, SOP, dasar, notis | [formal.md](skills/not-just-x/references/mediums/formal/core.md) |
 
-Bahasa Inggeris, Indonesia dan Mandarin mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) dan [voice.md](skills/not-just-x/references/voice.md).
+Bahasa Inggeris, Indonesia dan Mandarin mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) dan [voice.md](skills/not-just-x/references/language/voice.md).
 
 ## Pemasangan
 
@@ -109,26 +109,27 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 ## Seberapa baik ia berfungsi
 
-Perbandingan menggunakan 24 draf held-out, 12 bahasa Inggeris dan 12 bahasa Indonesia. Prompt biasa, not-just-x dan skill penulisan lain menyunting setiap draf, dan hakim yang tidak tahu arm mana menghasilkan versi mana memberi kedudukan setiap versi dua kali. Ini larian 28 Disember 2026 dengan editor `claude-sonnet-5-6` dan hakim `claude-opus-5-6`.
+Perbandingan menggunakan 24 draf held-out, 12 bahasa Inggeris dan 12 bahasa Indonesia. Prompt biasa, not-just-x dan skill rakan menyunting setiap draf, dan hakim yang tidak tahu arm mana menghasilkan versi mana memberi kedudukan setiap versi tiga kali. Ini larian 28 Disember 2026 dengan editor `deepseek/deepseek-v4.1-flash-1214` dan hakim `deepseek/deepseek-v4.1-flash-1214`.
 
 | Arm Inggeris | Purata kedudukan | Arm Indonesia | Purata kedudukan |
 |---|---|---|---|
-| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
-| stop-slop | 3.5 | humanizer-id | 4.1 |
-| **not-just-x** | **3.6** | anti-slop | 4.3 |
-| plain | 3.8 | **not-just-x** | **4.5** |
-| humanizer | 4.2 | plain | 4.8 |
-| | | humanizer | 5.0 |
-| | | humanizer-indonesia | 5.5 |
+| humanizer | 2.6 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
+| plain | 4.2 | humanizer | 4.4 |
+| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
+| anti-slop | 4.2 | plain | 4.7 |
+| **not-just-x** | **4.3** | anti-slop | 5.3 |
+| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
+| | | no-ai-slop | 6.0 |
+| | | stop-slop | 6.1 |
 
-`not-just-x` mengekalkan 100% fakta tersenarai dalam kedua-dua bahasa, dengan 0.0 pernyataan ditambah setiap teks dan 0.1 pernyataan diubah dalam bahasa Inggeris, 0.0 dalam bahasa Indonesia. Skor terkuatnya ialah kejelasan (4.9/5 Inggeris, 4.8/5 Indonesia) dan makna (4.8/5 Inggeris, 5.0/5 Indonesia). Jadual penuh, selang dan sebab hakim ada di [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Ringkasan ada di [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`not-just-x` mengekalkan 100% fakta tersenarai dalam bahasa Inggeris dan 99% dalam bahasa Indonesia, dengan 0.0 pernyataan ditambah setiap teks dan 0.2 pernyataan diubah dalam bahasa Inggeris, 0.0 dalam bahasa Indonesia. Skor terkuatnya ialah kejelasan (4.5/5 Inggeris, 4.9/5 Indonesia) dan mengekalkan makna (4.5/5 Inggeris, 4.3/5 Indonesia). Prompt biasa lebih ke hadapan dalam bahasa Inggeris (4.2 berbanding 4.3); dalam bahasa Indonesia not-just-x berada di tempat keempat daripada sembilan arm. Jadual penuh, selang dan sebab hakim ada di [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Ringkasan ada di [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-Skill ini telah berubah sejak larian itu melalui penalaan pada practice set berasingan, yang tidak pernah dikira sebagai keputusan rasmi.
+Skill ini telah berubah sejak larian itu melalui penalaan pada practice set berasingan, yang tidak pernah dikira sebagai keputusan rasmi, dan fail rujukannya telah disusun semula selepas itu.
 
 ### Pengesan
 
-Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks bahasa Inggeris dalam perbandingan, bahagian melebihi ambang berubah seperti ini:
+Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks bahasa Inggeris dalam perbandingan Claude Code terdahulu, bahagian melebihi ambang berubah seperti ini:
 
 | Pengesan | Sebelum | Selepas not-just-x |
 |---|---|---|
