@@ -25,6 +25,8 @@ Encuentra los hábitos que hacen que un texto suene hecho por una máquina, expl
 
 El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
+**No necesitas un modelo de frontera para evitar el AI slop o escribir como una persona.** Las reglas, comprobaciones y guías de reescritura están en archivos de texto y scripts pequeños, así que funcionan con el modelo que ya usas.
+
 ## Míralo en una edición real
 
 <img src="docs/assets/demo.png" alt="Salida real de terminal de check.mjs: puntaje de slop de 92 a 0, palabras de 41 a 25, sin patrones conocidos, un hecho por revisar y un hueco para completar." width="100%">

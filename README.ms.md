@@ -25,6 +25,8 @@ Ia mencari kebiasaan yang membuat teks terdengar seperti buatan mesin, menerangk
 
 Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's Y."
 
+**Anda tidak perlu model frontier untuk mengelakkan AI slop atau menulis seperti manusia.** Peraturan, semakan dan panduan menulis semula berada dalam fail biasa dan skrip kecil, jadi ia berfungsi bersama model yang anda sudah gunakan.
+
 ## Lihat pada suntingan sebenar
 
 <img src="docs/assets/demo.png" alt="Keluaran terminal sebenar check.mjs yang menunjukkan skor slop 92 menjadi 0, perkataan 41 menjadi 25, tiada corak tinggal, satu fakta untuk diperiksa dan satu jurang untuk diisi pengguna." width="100%">

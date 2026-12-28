@@ -11,6 +11,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - `petergyang/no-ai-slop` (MIT, 1.0.6) added to `evals/compare/peers.json` with a pinned commit and a row in the comparison README.
 - Comparison judge now asks for three readings (an order, its reverse, and a mixed order) and `report.mjs` reports pairwise agreement across readings. The published `RESULTS.md` remains the earlier two-reading run.
 - Fresh held-out comparison tasks: 12 English and 12 Indonesian drafts replace the previous official set, which moved to `practice/` (48 practice drafts total). Two clean texts come from the held-out part of the data split.
+- New branding line in all six READMEs and the FAQ: "You don't need a frontier model to avoid AI slop or write like a person."
 
 ## [0.3.0] — 2026-12-28
 

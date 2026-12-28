@@ -26,10 +26,17 @@ agent that reads skills; the scripts can also be run directly with Node 20+.
 
 The skill should be a folder you can copy and run. Scripts use only Node built-ins. CI and data tools are plain Node too.
 
+### Do I need a frontier model?
+
+No. **You don't need a frontier model to avoid AI slop or write like a person.** Rules, checks and rewrite guidance live in
+plain files and small scripts, so they run alongside whichever model you use. The eval suites run through OpenCode or Claude
+Code and accept `--model` and `--judge`, so different models can be measured without changing the skill.
+
 ### What languages are supported?
 
 English and Indonesian, including casual Indonesian, `gue/nggak`, mixed Indonesian–English and formal Indonesian. They are
-written separately, not translated from one another. More languages may come later; do not claim one before it exists.
+written separately, not translated from one another. Mandarin Chinese is in beta: it has a reference file, 11 rules, a README
+and tests, but no corpus yet. More languages may come later; do not claim one before it exists.
 
 ### Why does not-just-x keep some phrases that look like AI habits?
 

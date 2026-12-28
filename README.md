@@ -25,6 +25,8 @@ It finds the habits that make text sound machine-made, explains why, and rewrite
 
 The name comes from the sentence every model loves: "It's not just X, it's Y."
 
+**You don't need a frontier model to avoid AI slop or write like a person.** The rules, checks and rewrite guidance live in plain files and small scripts, so they work alongside the model you already use.
+
 ## See it on a real edit
 
 <img src="docs/assets/demo.png" alt="Real terminal output of check.mjs showing slop score 92 to 0, words 41 to 25, no known pattern left, one fact to check, and one gap left for the user." width="100%">
