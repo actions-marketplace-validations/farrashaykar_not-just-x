@@ -40,6 +40,11 @@ Thanks for helping improve the skill. The best contributions are small, testable
 - Add the source row to `data/README.md`.
 - Machine texts must say which model and prompt produced them when known.
 
+## README translations
+
+README.md is English and README.id.md is Bahasa Indonesia. Keep the language switcher at the top of each file, and update every
+translation when links, commands or status change. New translations use `README.<lang>.md` next to README.md.
+
 ## Style
 
 - Plain English in docs; Indonesian examples are written as Indonesian, not translated from English.

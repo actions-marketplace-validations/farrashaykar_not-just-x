@@ -13,6 +13,10 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
+<p align="center">
+  <strong>English</strong> &middot; <a href="README.id.md">Bahasa Indonesia</a>
+</p>
+
 # not-just-x
 
 An anti-slop and humanizer skill for every medium, in English and Indonesian.

@@ -12,6 +12,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Generated card demo, bar charts, architecture diagram and coverage map SVGs; benchmark numbers now live in Markdown tables.
 
 ### Added
+- Multilingual README: English `README.md` and Bahasa Indonesia `README.id.md` with a language switcher.
 - Accepted fact wordings (`::`) on every practice task so a word search can verify facts before the judge is asked.
 - Hardening sections and second-pass checklists for Content, Product, Career, Academic and Code references (captions/threads/newsletters, marketplace vs own page, ATS/profile/privacy, Indonesian academic register, API/CLI/test/migration/review writing).
 - 10 new bilingual behaviour cases: UI error messages, profile preservation, marketplace listings, code error messages, newsletter passives.

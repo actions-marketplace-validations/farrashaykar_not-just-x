@@ -1,0 +1,185 @@
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="not-just-x: anti-slop dan humanizer untuk semua medium" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi: MIT"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baru"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
+  <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inggris dan Indonesia"></a>
+  <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-0f172a.svg" alt="versi 0.2.0"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> &middot; <strong>Bahasa Indonesia</strong>
+</p>
+
+# not-just-x
+
+Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggris dan Indonesia.
+
+Skill ini mencari kebiasaan yang membuat teks terdengar buatan mesin, menjelaskan alasannya, lalu menulis ulang supaya terdengar seperti tulisan orang yang teliti. Fakta tetap utuh. Ia bekerja pada prosa, caption, halaman produk, dokumen karier, paper, komentar kode dan teks pengembang, string UI, dokumentasi, prompt, serta narasi data. Satu folder skill, referensi Markdown biasa, script Node kecil, tanpa dependensi.
+
+Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's Y."
+
+## Lihat pada suntingan nyata
+
+<img src="docs/assets/demo.png" alt="Keluaran terminal asli check.mjs yang menunjukkan skor slop 92 menjadi 0, kata 41 menjadi 25, tidak ada pola tersisa, satu fakta untuk dicek, dan satu celah untuk diisi pengguna." width="100%">
+
+**Sebelum**
+
+> Failure isn't the opposite of success, it's part of it. Last year I launched a course that sold just 7 seats. It taught me the real value of listening to your audience. Most creators skip this step. Don't be most creators.
+
+**Sesudah**
+
+> Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
+
+Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens, jadi skill ini bertanya alih-alih mengarangnya.
+
+## Yang dilakukannya
+
+**Mendeteksi.** Ia menandai kalimat lemah dengan alasan dan memberi skor slop 0 sampai 100. Setiap poin bisa dilacak ke aturan dan kalimatnya.
+
+**Mengubah.** Ia mengecek, menyunting, menulis dari catatan, atau menceritakan ulang kalimat berbentuk mesin sambil mempertahankan baris bagus penulis, lelucon, penutup, jeda paragraf, dan register.
+
+**Menjaga.** Ia membandingkan angka, satuan, tanggal, nama, kutipan, tautan, sitasi, dan hedge sebelum dan sesudah. Fakta yang hilang menjadi celah `[fill in: ...]`, bukan karangan.
+
+**Mencocokkan dan memeriksa.** Ia membaca profil suara dari dua atau tiga sampel, memeriksa sitasi dan p-value untuk paper, serta menangani bahasa Inggris dan Indonesia secara terpisah, bukan diterjemahkan satu dari yang lain.
+
+## Yang ditangani
+
+| Medium | Status | Cakupan | Referensi |
+|---|---|---|---|
+| **Konten** | Siap | Postingan, caption, thread, newsletter, email, artikel, iklan | [content.md](skills/not-just-x/references/content.md) |
+| **Produk** | Siap | Landing page, listing toko, harga, FAQ, teks antarmuka, balasan support | [product.md](skills/not-just-x/references/product.md) |
+| **Karier** | Siap | CV, cover letter, surat lamaran, profil, review, wawancara | [career.md](skills/not-just-x/references/career.md) |
+| **Akademik** | Siap | Paper, tesis, abstrak, sitasi, gambar, disclosure AI | [academic.md](skills/not-just-x/references/academic.md) |
+| **Kode** | Siap | Komentar, commit, pull request, review, README, error, log, catatan perubahan | [code.md](skills/not-just-x/references/code.md) |
+| **UI/UX** | Beta | Microcopy, error, state kosong/memuat/sukses, onboarding, notifikasi, aksesibilitas | [ux.md](skills/not-just-x/references/ux.md) |
+| **Dokumentasi** | Beta | Docs teknis, API reference, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/docs.md) |
+| **Prompt** | Beta | System prompt, instruksi agent, deskripsi tool, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/prompt.md) |
+| **Data** | Direncanakan | Narasi dashboard, caption grafik, cerita metrik, kamus data | [roadmap](docs/ROADMAP.md) |
+| **Pendidikan** | Direncanakan | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [roadmap](docs/ROADMAP.md) |
+| **Formal** | Direncanakan | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [roadmap](docs/ROADMAP.md) |
+
+Bahasa Inggris dan Indonesia punya file referensi sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md), dan [voice.md](skills/not-just-x/references/voice.md).
+
+## Instalasi
+
+Plugin Claude Code:
+
+```
+claude plugin marketplace add farrashaykar/not-just-x
+claude plugin install not-just-x@not-just-x
+```
+
+Untuk agent lain, salin folder [`skills/not-just-x`](skills/not-just-x) ke folder skill agent kamu, misalnya `.claude/skills/`, `.opencode/skills/`, atau `.agents/skills/`. Skill ini hanya berisi `SKILL.md`, referensi Markdown, dan script Node, jadi agent yang membaca skill bisa memakainya. Script butuh Node 20 atau lebih baru tanpa package tambahan. Tanpa Node, skill tetap bisa dipakai lewat file referensinya.
+
+Script juga bisa dijalankan langsung:
+
+```
+node skills/not-just-x/scripts/slop.mjs draft.md
+node skills/not-just-x/scripts/check.mjs --start draft.md
+node skills/not-just-x/scripts/check.mjs draft.md
+node skills/not-just-x/scripts/facts.mjs before.md after.md
+node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
+node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
+```
+
+Semuanya berjalan di komputer kamu. Hanya `paper.mjs --lookup` yang memakai jaringan, dan itu pun hanya mengirim DOI. Kamu juga bisa bertanya dengan kata-katamu sendiri:
+
+```
+this sounds like ChatGPT, fix it but keep the numbers
+rapihin caption ini dong, jangan kaku, tetep pake gue
+does this read as AI? don't change it, just tell me where
+rewrite this error message and keep the error code
+humanize these three prompts without making them vague
+```
+
+## Cara kerjanya
+
+Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari catatan, atau pencocokan suara. Ia memuat referensi bahasa dan medium yang cocok, memakai aturan deterministik kalau Node tersedia, lalu melakukan pass kedua untuk hal-hal yang rusak karena penyuntingan: fakta atau qualifier yang hilang, lelucon atau penutup yang terhapus, paragraf yang tergabung, kata yang kehilangan warna, pergeseran register, atau deretan kalimat pendek yang kaku. Detailnya ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Seberapa baik hasilnya
+
+Perbandingan memakai 24 draf held-out, 12 bahasa Inggris dan 12 bahasa Indonesia. Prompt polos, not-just-x, dan skill tulisan lain menyunting tiap draf, lalu hakim yang tidak tahu versi mana buatan arm mana memberi peringkat dua kali untuk setiap versi. Ini hasil 28 Desember 2026 dengan editor `claude-sonnet-5-6` dan judge `claude-opus-5-6`.
+
+| Arm Inggris | Rata-rata peringkat | Arm Indonesia | Rata-rata peringkat |
+|---|---|---|---|
+| anti-slop | 2.8 | avoid-ai-writing | 3.7 |
+| avoid-ai-writing | 3.1 | stop-slop | 4.1 |
+| stop-slop | 3.5 | humanizer-id | 4.1 |
+| **not-just-x** | **3.6** | anti-slop | 4.3 |
+| plain | 3.8 | **not-just-x** | **4.5** |
+| humanizer | 4.2 | plain | 4.8 |
+| | | humanizer | 5.0 |
+| | | humanizer-indonesia | 5.5 |
+
+`not-just-x` mempertahankan 100% fakta yang terdaftar di kedua bahasa, dengan 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah di Inggris, 0.0 di Indonesia. Skor terkuatnya ada di kejelasan (4.9/5 Inggris, 4.8/5 Indonesia) dan makna (4.8/5 Inggris, 5.0/5 Indonesia). Tabel lengkap, interval, dan alasan judge ada di [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Ringkasannya ada di [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+Skill ini sudah berubah sejak run tersebut lewat tuning di practice set terpisah, yang tidak pernah dihitung sebagai hasil resmi.
+
+### Detektor
+
+Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks bahasa Inggris di perbandingan, porsi di atas ambang berubah seperti ini:
+
+| Detektor | Sebelum | Sesudah not-just-x |
+|---|---|---|
+| desklib | 41.7% | 25.0% |
+| tropa-mini | 50.0% | 41.7% |
+| greyscope | 91.7% | 83.3% |
+| vanguard (held out) | 83.3% | 83.3% |
+
+Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
+
+## Data dan bukti
+
+Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 859 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi, review IndoNLU yang dikurasi, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
+
+Jumlah aturannya 94, terdiri dari 15 shared, 44 Inggris, dan 35 Indonesia. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.913 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 150+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+
+## Rencana pengembangan
+
+| Fase | Fokus | Status |
+|---|---|---|
+| 0 | Rebrand, visual README, kebersihan repo, rilis | Selesai |
+| 1 | Perkuat Content, Product, Career, Academic, Code dan keandalan evaluasi | Berjalan |
+| 2 | Medium baru: UI/UX, Docs, Prompts | Beta |
+| 3 | Medium baru: Data, Education, Formal | Direncanakan |
+| 4 | CLI package, GitHub Action, MCP server, multibahasa | Berkelanjutan |
+
+Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Yang tidak bisa dilakukannya
+
+| Batas | Artinya |
+|---|---|
+| Tidak bisa membuktikan siapa penulis teks | Skor menghitung kebiasaan. Orang juga punya sebagian kebiasaan ini, dan teks mesin yang rapi punya sedikit. Jangan dipakai untuk menuduh siswa atau pelamar. |
+| Tidak menjamin lolos detektor AI | Kami menguji detektor dan mempublikasikan temuan, tapi kami tidak menyetel skill untuk detektor. |
+| Tidak tahu cerita kamu | Kalau detailnya tidak ada, ia bertanya atau meninggalkan celah. Catatan tipis menghasilkan teks pendek. |
+| Tidak menggantikan bacaanmu | Bandingkan faktanya sendiri sebelum sesuatu yang penting terbit. |
+| Belum terbukti di teks kasual | Teks kasual manusia yang lisensinya bisa dibagikan masih sedikit. Lihat [data/README.md](data/README.md). |
+
+Kalau kampus atau jurnalmu meminta kamu menyatakan penggunaan AI, katakan saja. Skill ini tidak pernah menghapus catatan seperti itu.
+
+## Di repositori ini
+
+| Folder | Isinya |
+|---|---|
+| [skills/not-just-x](skills/not-just-x/SKILL.md) | Skill: instruksi, referensi per bahasa dan medium, aturan, script |
+| [data](data/README.md) | Teks manusia dan mesin di kedua bahasa, dengan lisensi tiap sumber |
+| [docs](docs/ROADMAP.md) | Roadmap, arsitektur, benchmark, bukti, FAQ, dan aset |
+| [evals](evals/README.md) | Kasus perilaku dan trigger, perbandingan dengan skill lain, benchmark detektor |
+| [tests](tests) | Cek tanpa model; tiap aturan membawa contohnya sendiri |
+| [tools](tools) | Pengambilan data, generasi, pengukuran, dan pembuatan visual |
+
+## Berkontribusi
+
+Laporan false alarm paling membantu: kirim kalimatnya dan alasan kenapa kalimat itu baik-baik saja. Ide aturan, contoh baru, data dengan lisensi jelas, dan referensi medium baru sangat diterima. Baca [CONTRIBUTING.md](CONTRIBUTING.md) dulu. Laporan keamanan lewat [SECURITY.md](SECURITY.md).
+
+## Lisensi dan kredit
+
+Kode dan instruksi memakai [lisensi MIT](LICENSE). Teks di `data/` tetap memakai lisensi sumbernya. [CREDITS.md](CREDITS.md) menyebut skill, paper, dan dataset yang menjadi bahan belajar proyek ini. Metadata sitasi ada di [CITATION.cff](CITATION.cff).
