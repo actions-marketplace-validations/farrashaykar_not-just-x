@@ -28,7 +28,7 @@ function banner() {
   <rect x="70" y="58" width="46" height="5" rx="2.5" fill="#a78bfa"/>
   <text x="70" y="150" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:82px;letter-spacing:-2px;fill:#ffffff">not-just-x</text>
   <text x="73" y="200" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:27px;fill:#e9d5ff">Anti-slop &amp; humanizer for every medium</text>
-  <text x="73" y="233" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;fill:#a5b4fc">English + Indonesian · 95 rules · blind evals · open data · zero dependencies</text>
+  <text x="73" y="233" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:17px;fill:#a5b4fc">English + Indonesian · 98 rules · blind evals · open data · zero dependencies</text>
   <g style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
     <rect x="73" y="256" width="84" height="30" rx="15" fill="#ffffff" fill-opacity="0.10" stroke="#c4b5fd" stroke-opacity="0.45"/>
     <text x="115" y="276" text-anchor="middle" style="font-size:13px;fill:#ede9fe">Detect</text>
@@ -59,7 +59,7 @@ function socialPreview() {
   <rect x="72" y="70" width="52" height="6" rx="3" fill="#a78bfa"/>
   <text x="72" y="190" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:104px;font-weight:800;letter-spacing:-3px;fill:#ffffff">not-just-x</text>
   <text x="75" y="255" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:34px;fill:#e9d5ff">Anti-slop &amp; humanizer for every medium</text>
-  <text x="75" y="298" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:19px;fill:#a5b4fc">English + Indonesian · 95 rules · blind evals · open data · zero dependencies</text>
+  <text x="75" y="298" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:19px;fill:#a5b4fc">English + Indonesian · 98 rules · blind evals · open data · zero dependencies</text>
   <g style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
     <rect x="75" y="330" width="88" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#c4b5fd" stroke-opacity="0.45"/>
     <text x="119" y="352" text-anchor="middle" style="font-size:14px;fill:#ede9fe">Detect</text>

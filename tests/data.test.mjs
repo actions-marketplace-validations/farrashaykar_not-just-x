@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const ROOT = join(import.meta.dirname, ".."), DIR = join(ROOT, "data/texts");
+const files = readdirSync(DIR).filter((f) => f.endsWith(".jsonl")).sort();
+const readRows = (f) => readFileSync(join(DIR, f), "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+
+test("data files follow the JSONL schema and do not reuse ids", () => {
+  const ids = new Set();
+  for (const f of files) {
+    const rows = readRows(f);
+    assert.ok(rows.length > 0, f);
+    for (const r of rows) {
+      assert.ok(r.id && r.lang && r.label && r.genre && r.licence && r.text, `${f}: missing field in ${r.id}`);
+      assert.ok(["en", "id"].includes(r.lang), `${f}: bad lang in ${r.id}`);
+      assert.ok(["human", "ai"].includes(r.label), `${f}: bad label in ${r.id}`);
+      assert.ok(!r.text.includes("\uFFFD"), `${f}: replacement character in ${r.id}`);
+      assert.ok(!ids.has(r.id), `${f}: duplicate id ${r.id}`);
+      ids.add(r.id);
+    }
+  }
+});
+
+test("curated IndoNLU reviews keep 800 clean unique human Indonesian rows", () => {
+  assert.ok(files.includes("indonlu-id.jsonl"));
+  const rows = readRows("indonlu-id.jsonl");
+  assert.equal(rows.length, 800);
+  assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 800);
+  for (const r of rows) {
+    assert.equal(r.lang, "id"); assert.equal(r.label, "human"); assert.equal(r.genre, "product"); assert.equal(r.licence, "MIT");
+    assert.match(r.ref, /github\.com\/IndoNLP\/indonlu/);
+    assert.match(r.credit, /^IndoNLU /);
+    assert.ok(!/https?:\/\/|www\.|@[\w.]+|\b0\d{8,}\b|\b\d{10,}\b|[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(r.text), `unsafe text in ${r.id}`);
+  }
+  assert.match(readFileSync(join(ROOT, "data/README.md"), "utf8"), /indonlu-id[\s\S]*800|indonlu-id[\s\S]*320 restaurant/);
+});
+
+test("social-media curation docs and subagent are present and wired", () => {
+  for (const f of ["agents/social-data-curator.md", "docs/DATASETS.md", "tools/social-curate.mjs", "tools/curate-indonlu.mjs"]) assert.ok(existsSync(join(ROOT, f)), f);
+  const agent = readFileSync(join(ROOT, "agents/social-data-curator.md"), "utf8");
+  assert.match(agent, /^---\nname: social-data-curator\n/);
+  assert.match(agent, /tools\/social-curate\.mjs/);
+  assert.match(agent, /tools\/measure\.mjs --write/);
+  assert.match(agent, /licence/i);
+  assert.match(agent, /private|privacy/i);
+  assert.match(readFileSync(join(ROOT, "docs/DATASETS.md"), "utf8"), /social-curate\.mjs/);
+});

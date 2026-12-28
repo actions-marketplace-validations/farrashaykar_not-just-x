@@ -124,6 +124,27 @@ export default [
     examples: [["You are a world-class, helpful AI assistant. Please ensure you provide comprehensive, high-quality answers.", "You answer billing questions for Acme from the supplied docs. Cite the page title."], ["Anda adalah asisten AI yang luar biasa dan serba bisa. Mohon pastikan Anda memberikan jawaban yang komprehensif dan berkualitas tinggi.", "Anda mengklasifikasikan tiket ke billing, teknis, pengiriman atau lainnya dan membalas hanya dengan JSON."]],
     fine: ["You are a support agent for Acme. Answer from the supplied docs."],
   },
+  {
+    id: "data-causal-overclaim", strength: 2, onlyIn: ["data"],
+    why: "It claims a cause from numbers that only show a link.", fix: "Say what rose or fell and what else changed; claim cause only when the design can show it.",
+    find: /\b(?:proving that|proves that|is the (?:key |main |primary )?driver of|directly caused|membuktikan bahwa|merupakan faktor utama|faktor utama yang mendorong|menyebabkan langsung)\b/gi,
+    examples: [["Retention jumped after onboarding launched, proving that the new flow drives long-term loyalty.", "Retention rose after onboarding launched, but a campaign also ran that month, so we cannot credit onboarding alone."], ["Penjualan naik setelah diskon akhir pekan, membuktikan bahwa strategi diskon merupakan faktor utama lonjakan penjualan.", "Penjualan naik setelah diskon akhir pekan. Dua toko baru juga dibuka bulan itu, jadi sebabnya belum bisa dipastikan."]],
+    fine: ["A randomised trial showed the onboarding flow raised retention by 4 points."],
+  },
+  {
+    id: "education-generic-praise", strength: 2, onlyIn: ["education"],
+    why: "Generic praise gives the student nothing to act on.", fix: "Name the evidence and one next step; keep warmth honest.",
+    find: /\b(?:great job|excellent work|solid effort|very insightful|very creative|well-written|luar biasa|bagus sekali|sangat kreatif|sangat bagus|pekerjaan yang baik)\b/gi,
+    examples: [["Great job! Your essay was very insightful and well-written. Solid effort.", "Paragraph 2 states the claim and cites both sources. Add a topic sentence to paragraph 3 before 14 March."], ["Luar biasa! Esaimu sangat kreatif dan bagus sekali.", "Paragraf kedua menjelaskan penyebab dengan jelas. Tambahkan satu kalimat yang mengaitkan kesimpulan ke tesis sebelum 14 Maret."]],
+    fine: ["Your conclusion answers the research question and cites both sources."],
+  },
+  {
+    id: "formal-boilerplate", strength: 2, onlyIn: ["formal"],
+    why: "Formula padding delays the actual notice.", fix: "Open with the matter, the date and the action.",
+    find: /\b(?:sehubungan dengan hal tersebut|bersama ini kami sampaikan bahwa|in connection with the above matter|we hereby wish to inform you|your kind attention and cooperation|mohon perhatian dan kerja samanya)\b/gi,
+    examples: [["In connection with the above matter, we hereby wish to inform you that the meeting room will close on 14 December 2026.", "The meeting room will be closed on 14 December 2026 for maintenance."], ["Sehubungan dengan hal tersebut, bersama ini kami sampaikan bahwa kantor tutup pada 17 Desember.", "Kantor tutup pada 17 Desember untuk perbaikan listrik."]],
+    fine: ["Kantor pelayanan tutup pada 17 sampai 19 Desember untuk perbaikan listrik."],
+  },
 ];
 
 // Reports a kind of word only when it is dense: at least "rate" per 100 words and at least "least" of them

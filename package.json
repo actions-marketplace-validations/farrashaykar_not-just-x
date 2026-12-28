@@ -16,6 +16,8 @@
     "visuals:check": "node tools/visuals.mjs --check",
     "links": "node tools/links.mjs",
     "mcp": "node tools/mcp-server.mjs",
+    "curate:social": "node tools/social-curate.mjs",
+    "curate:indonlu": "node tools/curate-indonlu.mjs",
     "slop": "node skills/not-just-x/scripts/slop.mjs",
     "check": "node skills/not-just-x/scripts/check.mjs",
     "facts": "node skills/not-just-x/scripts/facts.mjs",

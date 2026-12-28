@@ -137,9 +137,9 @@ La calibración en inglés con 200 textos humanos y 200 de máquina encontró gr
 
 ## Datos y evidencia
 
-Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 859 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
+Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,379 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 95: 16 compartidas, 44 de inglés y 35 de indonesio. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.913 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 150+ pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 98: 19 compartidas, 44 de inglés y 35 de indonesio. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 150+ pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 

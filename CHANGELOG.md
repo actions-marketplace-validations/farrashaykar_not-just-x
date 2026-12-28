@@ -15,6 +15,9 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Multilingual README: English `README.md`, Bahasa Indonesia `README.id.md`, Bahasa Melayu `README.ms.md`, Español `README.es.md` and Japanese `README.ja.md`, all with a language switcher.
 - `tools/links.mjs` to check local links, images, encoding and README switchers; wired into CI.
 - Zero-dependency MCP server (`tools/mcp-server.mjs`, `npm run mcp`) with `score_text`, `check_edit`, `facts_diff`, `voice_profile` and `paper_check`, plus tests and `docs/MCP.md`.
+- `social-data-curator` subagent (`agents/social-data-curator.md`) and `tools/social-curate.mjs` for collecting and curating licence-clear social media texts, with `docs/DATASETS.md` and tests.
+- IndoNLU reviews expanded to 800 curated human Indonesian texts (`tools/curate-indonlu.mjs`); Indonesian held-out AUC 0.919.
+- Three medium rules for data, education and formal; `data`/`education`/`formal` modes; data validation, MCP, link and curation tests (165 tests total).
 - Accepted fact wordings (`::`) on every practice task so a word search can verify facts before the judge is asked.
 - Hardening sections and second-pass checklists for Content, Product, Career, Academic and Code references (captions/threads/newsletters, marketplace vs own page, ATS/profile/privacy, Indonesian academic register, API/CLI/test/migration/review writing).
 - 10 new bilingual behaviour cases: UI error messages, profile preservation, marketplace listings, code error messages, newsletter passives.

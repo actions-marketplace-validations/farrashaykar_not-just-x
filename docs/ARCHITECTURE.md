@@ -25,7 +25,7 @@ skills/not-just-x/
 │   ├── education.md             feedback, rubrics, lesson plans, explanations, quiz items (beta)
 │   └── formal.md                surat resmi, announcements, SOPs, policies (beta)
 ├── rules/
-│   ├── shared.mjs               16 language-neutral, UI/UX and prompt rules
+│   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
 │   └── weights.json             fitted weights + bias for the 0–100 score

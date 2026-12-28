@@ -137,9 +137,9 @@ Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan grey
 
 ## Data dan bukti
 
-Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 859 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi, review IndoNLU yang dikurasi, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
+Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,379 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi, review IndoNLU yang dikurasi, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 95, terdiri dari 16 shared, 44 Inggris, dan 35 Indonesia. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.913 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 150+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 98, terdiri dari 19 shared, 44 Inggris, dan 35 Indonesia. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.919 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 150+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
 
 ## Rencana pengembangan
 

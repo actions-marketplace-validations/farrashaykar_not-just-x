@@ -37,8 +37,10 @@ Thanks for helping improve the skill. The best contributions are small, testable
 
 - Add a `.jsonl` file in `data/texts/` with `id`, `lang`, `label`, `genre`, `model`, `licence`, `ref` or `credit`, and `text`.
 - Remove personal data, emails, phone numbers, handles, links to private posts and anything you do not have permission to share.
+- For social media data, read [docs/DATASETS.md](docs/DATASETS.md), use the `social-data-curator` subagent in `agents/social-data-curator.md`, and filter with `tools/social-curate.mjs`. Raw unshareable files stay in `data/cache/`.
 - Add the source row to `data/README.md`.
 - Machine texts must say which model and prompt produced them when known.
+- Run `npm test`; `tests/data.test.mjs` checks the schema, ids, encoding and curated files.
 
 ## README translations
 

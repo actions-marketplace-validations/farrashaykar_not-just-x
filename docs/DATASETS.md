@@ -1,0 +1,54 @@
+# Collecting and curating datasets
+
+This page explains how to add human-text data to `data/texts/`, with a focus on social media. The `social-data-curator` subagent in `agents/social-data-curator.md` follows the same workflow.
+
+## What may be collected
+
+- **Allowed licences:** CC0, CC-BY, CC-BY-SA, MIT, public domain, or documented consent from the author. Record the licence exactly per row.
+- **Social media:** only public posts that the author or a dataset publisher released under an allowed licence. No private messages, closed groups, login-walled scraping, or posts copied from a platform whose terms forbid redistribution.
+- **Privacy:** remove names, handles, emails, phone numbers, addresses, school or workplace names, health information and anything about a private person. A public post can still contain personal data.
+- **Labels:** `human` only for text a person wrote without AI generation. Reject rows with a model field or obvious AI templates; audit by hand.
+- **Raw data:** keep unshareable raw downloads in `data/cache/` (ignored by Git), never in `data/texts/`.
+
+## The subagent
+
+Use the `social-data-curator` subagent for source discovery, licence checks, filtering and reporting. It stops on licence or consent doubts instead of guessing. It writes curated rows through `tools/social-curate.mjs` and updates documentation and measurements.
+
+## The curation tool
+
+`tools/social-curate.mjs` turns a raw JSONL file with a `text` field into dataset rows.
+
+```
+node tools/social-curate.mjs --in data/cache/raw.jsonl --out data/texts/casual-id-social-human.jsonl \
+  --lang id --genre casual --licence CC-BY-4.0 --credit "Author or dataset" --ref "https://..." \
+  --min-words 8 --max-words 40 --limit 200 --avoid-existing --allow-emoji
+```
+
+Flags:
+
+| Flag | Meaning |
+|---|---|
+| `--in` | Raw JSONL file, one object per line with at least `text` |
+| `--out` | Curated JSONL path; omit to preview statistics and three rows |
+| `--lang`, `--genre` | Target language and genre (`casual`, `product`, `academic`, `career`, `code`, ...) |
+| `--licence`, `--credit`, `--ref` | Required/recorded provenance; row values win if present |
+| `--min-words`, `--max-words` | Length bounds (default 8 to 40 words) |
+| `--limit` | Deterministic hash-ordered selection limit |
+| `--allow-emoji` | Keep emoji instead of rejecting rows with them |
+| `--max-slop` | Optional cap using `slop.mjs`; inspect rejects by hand before trusting it |
+| `--mode` | Mode for `--max-slop` (default `general`) |
+| `--avoid-existing` | Drop texts already present in `data/texts/` |
+
+Filtered reasons: empty, replacement character, link, handle, email, phone, placeholder, emoji, sensitive topics, AI templates, too short, too long, slop score, duplicate, model-not-human, invalid row.
+
+## After curation
+
+1. Read 20 random kept rows and 10 rejected boundary rows by hand.
+2. Update `data/README.md` with the source, licence and counts.
+3. Run `node tools/measure.mjs --write` and review `docs/evidence.md` and `rules/weights.json`.
+4. Run `npm test`, `npm run links`, `npm run visuals:check`.
+5. Commit the curated JSONL, documentation and measurement changes. Never commit `data/cache/`.
+
+## Current gaps
+
+See the last section of [data/README.md](../data/README.md): human casual Indonesian from the last ten years, human Indonesian academic/career/code texts, newer machine habits, and a validated Indonesian detector.
