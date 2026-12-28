@@ -14,6 +14,8 @@ same bar.
 | Is the result better than no skill, and than seven other skills? | [compare/](compare/README.md) | a model that does not know who wrote what |
 | How do texts score on AI detectors, before and after? | [detectors/](detectors/README.md) | seven open detectors |
 
+The trigger and behaviour results for each model tested so far are in [docs/MODELS.md](../docs/MODELS.md).
+
 ## Run it
 
 ```
@@ -42,8 +44,11 @@ evals/baseline.json` moves the bar.
 - **A run that broke off proves nothing.** It is counted as unfinished, never as passed. The summary then says that it must not be quoted.
 - **Three runs are few.** One failure in three can be chance. We look at what the answer says before we change the skill.
 - **We wrote the cases.** They show that known mistakes do not come back. They do not show how the skill does on your text.
-- **The judge is a model** of the same family as the writer. It votes three times on each question. It can share the writer's blind spots.
-- **Not tested yet:** agents other than Claude Code, models from other companies, and readers who are people.
+- **The judge is a model.** In the OpenCode runner it is the same model as the editor by default; in the Claude Code path it votes three times per
+  question. It can share the writer's blind spots.
+- **Model coverage:** Claude Code runs use `claude-sonnet-5-6`; OpenCode runs use the default model from `opencode.json` or whatever `--model`
+  names, including Coding Portal and OpenRouter models. The matrix in [docs/MODELS.md](../docs/MODELS.md) shows which ones were tried and where
+  they failed. No person has judged the answers yet.
 
 ## Practice and test are kept apart
 

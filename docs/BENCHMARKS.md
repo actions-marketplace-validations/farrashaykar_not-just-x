@@ -56,6 +56,12 @@ date; they do not prove who wrote it, and the skill does not promise a pass rate
 - Held-out AUC: English 0.796, Indonesian 0.919.
 - 109 rules: 19 shared, 44 English, 35 Indonesian, 11 Mandarin Chinese. Mandarin rules are tested but not yet measured against a Mandarin corpus.
 
+## Model runs
+
+Trigger and behaviour results for the models tested so far (Claude Code `claude-sonnet-5-6`, the default OpenCode model, Coding Portal and free
+OpenRouter models) are in [docs/MODELS.md](MODELS.md). They are single-run checks on 28 December 2026 and do not replace the official comparison
+above.
+
 ## How to refresh the visuals
 
 ```

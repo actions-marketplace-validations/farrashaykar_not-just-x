@@ -178,7 +178,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | 3–5 d |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | 5–8 d |
 | P1 | New held-out test set + official comparison + detector rerun | In progress: new tasks in place, old tasks in practice; official comparison pending |
-| P1 | Multi-model trigger and behaviour matrix with coding-portal, Claude Code and default OpenCode models | 2–3 d |
+| P1 | Multi-model trigger and behaviour matrix with Coding Portal, Claude Code, OpenRouter and default OpenCode models | Done for first matrix: [MODELS.md](MODELS.md) |
 | P2 | Add `data.md`, `education.md`, `formal.md` | 1–2 w |
 | P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |
 | P3 | CLI package/MCP/GitHub Action/release automation | 1 w |
