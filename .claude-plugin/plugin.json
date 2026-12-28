@@ -1,8 +1,8 @@
 {
   "name": "not-just-x",
-  "version": "0.1.0",
-  "description": "Makes text read as if a careful person wrote it, in English and Indonesian. Marks machine habits and says why, scores a text, matches a voice, guards facts.",
+  "version": "0.2.0",
+  "description": "Anti-slop and humanizer skill for every medium, in English and Indonesian. Detects machine habits with reasons, rewrites while keeping voice and register, and guards facts, numbers, quotes and hedges.",
   "author": { "name": "Farras Haykar" },
   "license": "MIT",
-  "keywords": ["writing", "humanize", "anti-slop", "editing", "indonesian", "academic", "copywriting"]
+  "keywords": ["anti-slop", "humanizer", "ai-writing", "editing", "indonesian", "academic", "copywriting", "ux-writing", "developer-tools", "prompt-engineering", "documentation"]
 }

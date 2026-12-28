@@ -1,0 +1,23 @@
+{
+  "name": "not-just-x",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Anti-slop and humanizer skill for every medium, in English and Indonesian.",
+  "license": "MIT",
+  "author": "Farras Haykar",
+  "repository": { "type": "git", "url": "https://github.com/farrashaykar/not-just-x.git" },
+  "homepage": "https://github.com/farrashaykar/not-just-x#readme",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "measure": "node tools/measure.mjs",
+    "measure:write": "node tools/measure.mjs --write",
+    "visuals": "node tools/visuals.mjs",
+    "visuals:check": "node tools/visuals.mjs --check",
+    "slop": "node skills/not-just-x/scripts/slop.mjs",
+    "check": "node skills/not-just-x/scripts/check.mjs",
+    "facts": "node skills/not-just-x/scripts/facts.mjs",
+    "voice": "node skills/not-just-x/scripts/voice.mjs",
+    "paper": "node skills/not-just-x/scripts/paper.mjs"
+  }
+}

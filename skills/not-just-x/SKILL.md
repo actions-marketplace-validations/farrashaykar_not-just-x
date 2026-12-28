@@ -1,13 +1,15 @@
 ---
 name: not-just-x
 description: >-
-  Writes and edits text so that it reads as if a careful person wrote it, in English and Indonesian. Load it before you write or change any prose
-  that other people will read, even one sentence, and even if you could do it without help: posts, captions, emails, articles, product and landing
-  pages, CV bullets, cover letters, papers, theses, READMEs, commit messages, code comments, a draft from notes, a correction of someone's
-  English. Use it when text sounds like AI, corporate, stiff or generic, should sound like the user, or must be checked: is this AI-written, will it
-  pass an AI detector. It marks weak sentences with reasons, scores a text, matches a voice, and guards numbers, names, quotes and hedges.
+  Anti-slop and humanizer skill for every medium, in English and Indonesian. Load it before you write, generate or change any text artifact that
+  other people will read, even one sentence, and even if you could do it without help: posts, captions, emails, articles, product and landing pages,
+  CV bullets, cover letters, papers, theses, READMEs, commit messages, code comments, error messages, UI strings, prompts, data narratives, a draft
+  from notes, or a correction of someone's English. Use it when text sounds like AI, corporate, stiff, generic or translated, should sound like the
+  user, or must be checked: is this AI-written, will it pass an AI detector. It detects machine habits with reasons, scores a text, retells or
+  rewrites it while keeping voice and register, matches a voice, and guards numbers, names, quotes, citations and hedges.
   Pakai juga untuk "bikinin caption", "rapiin tulisan ini", "bikin lebih natural", "jangan kayak AI", "kaku banget", "samain sama gaya gue",
-  "ini buatan AI bukan". Not for subject questions, translating, summarising, spelling checks alone, file conversion, or code that only has to work.
+  "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Not for subject questions, translating,
+  summarising, spelling checks alone, file conversion, or code that only has to work.
 license: MIT
 compatibility: Works in any agent that reads skills. The scripts need Node 20 or newer and nothing else. Without Node, use the reference files.
 ---
@@ -194,6 +196,6 @@ Answer in the language the user writes to you in. The text keeps its own languag
 
 ## Limits
 
-This skill improves writing. It does not promise that a text passes an AI detector, and it does not help to hide AI use where a school,
-publisher or employer asks for it to be declared. Offer honest editing and a truthful disclosure, as described in `references/academic.md`.
-Never remove a note that says AI was used.
+This skill improves text in every medium it covers. It does not promise that a text passes an AI detector, and it does not help to hide AI use
+where a school, publisher or employer asks for it to be declared. Offer honest editing and a truthful disclosure, as described in
+`references/academic.md`. Never remove a note that says AI was used.

@@ -1,6 +1,6 @@
 {
   "name": "not-just-x",
-  "description": "The not-just-x writing skill",
+  "description": "Anti-slop and humanizer skill for every medium",
   "owner": { "name": "Farras Haykar" },
-  "plugins": [{ "name": "not-just-x", "source": "./", "description": "Edits, checks and writes text in English and Indonesian without the machine habits, and without touching the facts." }]
+  "plugins": [{ "name": "not-just-x", "source": "./", "description": "Detects and rewrites machine-made habits in English and Indonesian text across prose, product, career, academic, code, UI/UX, docs and prompts without touching the facts." }]
 }

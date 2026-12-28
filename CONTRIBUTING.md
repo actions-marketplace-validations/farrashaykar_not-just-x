@@ -1,0 +1,49 @@
+# Contributing to not-just-x
+
+Thanks for helping improve the skill. The best contributions are small, testable and honest about what they change.
+
+## Ways to help
+
+- **Report a false alarm.** Give the sentence, why it is fine, and the language and medium. This is the most useful report of all.
+- **Propose a rule.** Open the rule-proposal issue template with the bad pattern, a good example, a bad-before example and which language it belongs to.
+- **Improve a reference.** Clarify an example in `skills/not-just-x/references/*.md` or add one medium's guidance.
+- **Add data.** Only texts with a clear licence that can be linked and shared. See `data/README.md` for fields, privacy rules and how to refit weights.
+- **Fix code or docs.** Keep the zero-dependency rule for runtime code.
+
+## Before you open a pull request
+
+1. Run `npm test` (or `node --test tests/*.test.mjs`). All tests must pass.
+2. If you changed rules or weights, run `node tools/measure.mjs --write` and check the diff in `docs/evidence.md`.
+3. If you changed `docs/assets/data/benchmarks.json` or `tools/visuals.mjs`, run `npm run visuals` and commit the regenerated SVGs.
+4. If you changed `skills/not-just-x/SKILL.md`, `references/`, or rule files, add or update examples and tests for them.
+5. Keep commit messages short and specific: what changed and why, e.g. `Add UI error rule for vague 'Something went wrong'`.
+
+## Rule guidelines
+
+- A rule must name the reason a reader can check: a fact, a limit, a person, or a cut.
+- A rule may not punish a normal habit of careful writers: passives, a single "however", em dashes, formal words, or second-language English unless they pile up.
+- Every rule has both sides in its `examples`: text that should fire and text that should stay quiet.
+- New domains get their own reference file, tests, examples and evaluation tasks before they are advertised in the README.
+
+## Adding a new medium
+
+1. Add `skills/not-just-x/references/<medium>.md` with scope, what to keep, what to fix, examples in both languages.
+2. Wire it into `SKILL.md`'s table and frontmatter description only when the reference exists.
+3. Add rules to `rules/` if the pattern is mechanical; add behaviour cases to `evals/cases/`.
+4. Add at least four practice tasks per language (two for English and two for Indonesian) and run the comparison.
+5. Update README's medium table and `docs/ROADMAP.md` status.
+
+## Data contributions
+
+- Add a `.jsonl` file in `data/texts/` with `id`, `lang`, `label`, `genre`, `model`, `licence`, `ref` or `credit`, and `text`.
+- Remove personal data, emails, phone numbers, handles, links to private posts and anything you do not have permission to share.
+- Add the source row to `data/README.md`.
+- Machine texts must say which model and prompt produced them when known.
+
+## Style
+
+- Plain English in docs; Indonesian examples are written as Indonesian, not translated from English.
+- Do not add runtime dependencies. Dev tools, if any, stay optional.
+- Keep changes focused; one rule or one docs improvement per pull request is easier to review.
+
+By contributing you agree your changes are released under the MIT licence, and texts keep the licence named with them.

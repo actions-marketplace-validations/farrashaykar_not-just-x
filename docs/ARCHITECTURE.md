@@ -1,0 +1,82 @@
+# Architecture
+
+`not-just-x` is a portable skill folder plus a small evaluation and data laboratory. The runtime needs only Node 20+ and has no
+dependencies; the skill also works without Node from its Markdown references.
+
+## The skill folder
+
+```
+skills/not-just-x/
+├── SKILL.md                     decide what is asked + rules for editing + second pass
+├── references/
+│   ├── english.md               English machine habits and spoken fixes
+│   ├── indonesian.md            Indonesian habits, register, particles, examples
+│   ├── register.md              formal / neutral / relaxed / slang / chat
+│   ├── voice.md                 matching a person's voice from samples
+│   ├── content.md               posts, captions, threads, newsletters, email, ads
+│   ├── product.md               landing pages, shop listings, pricing, FAQ, support, interface
+│   ├── career.md                CV, cover letter, surat lamaran, profile, reviews
+│   ├── academic.md              papers, citations, statistics, disclosure
+│   └── code.md                  comments, commits, PRs, reviews, README, errors, logs
+├── rules/
+│   ├── shared.mjs               language-neutral patterns
+│   ├── en.mjs                   44 English rules
+│   ├── id.mjs                   35 Indonesian rules
+│   └── weights.json             fitted weights + bias for the 0–100 score
+└── scripts/
+    ├── slop.mjs                 findings + score
+    ├── check.mjs                before/after comparison + fact diff
+    ├── facts.mjs                numbers, names, quotes, hedges changed
+    ├── voice.mjs                voice profile from samples
+    └── paper.mjs                citation, p-value and percentage checks
+```
+
+### Request flow
+
+1. **Decide** — check, edit, write from notes, or match a voice.
+2. **Load references** — language + medium (+ register / voice when relevant).
+3. **Detect** — with scripts when available (`slop.mjs` / `check.mjs`) and by eye with the reference tables.
+4. **Transform** — retell machine-shaped sentences; keep writer's good lines, jokes, punchlines, paragraph breaks and register.
+5. **Guard** — facts, numbers, hedges, citations, register, prompt-injection resistance and limits.
+6. **Output** — ready text, marked `[fill in: ...]` gaps, at most three short notes.
+7. **Second pass** — a required re-read of the saved output before handover.
+
+## Data and evidence loop
+
+```
+data/texts + data/cache
+        │
+        ▼
+tools/measure.mjs ──► skills/not-just-x/rules/weights.json
+        │            docs/evidence.md
+        ▼
+evals/compare (blind two-pass judge + fact check + leak test)
+evals/detectors (open AI-text detector calibration and before/after)
+        │
+        ▼
+docs/assets/data/benchmarks.json ──► tools/visuals.mjs ──► docs/assets/*.svg
+```
+
+- **Tracked shareable data** lives in `data/texts/`; restricted data is downloaded to `data/cache/` (git-ignored).
+- **Weights** are fitted on 60% of texts and reported on the remaining 40%, split by document hash.
+- **Comparison** uses task files with facts; runs are cached by skill version, draft, prompt and model. A changed input makes an old
+  run void.
+- **Detectors** are calibrated on 200 human + 200 machine texts per language at 5% false alarms. Vanguard is held out. Detector
+  scores are secondary evidence, not authorship proof.
+- **Visuals** are regenerated from `docs/assets/data/benchmarks.json` by `tools/visuals.mjs` so README charts match the published
+  results.
+
+## Evaluation code
+
+- `evals/compare/run.mjs` — runs each arm in an isolated temp folder with only its skill, using Claude Code or OpenCode's default
+  model (same model for editor and judge when configured).
+- `evals/compare/judge.mjs` — blinds versions, asks two opposite-order readings and a fact check, checks quotes, and optionally a
+  leak test.
+- `evals/compare/report.mjs` — mean ranks, bootstrap intervals, pair comparisons, domain breakdown and failure reasons.
+- `evals/run.mjs` — behaviour/trigger/script checks with a saved baseline.
+- `evals/detectors/` — calibration and before/after scoring scripts.
+
+## Zero-dependency rule
+
+Runtime scripts use only Node built-ins (`fs`, `path`, `url`, `crypto`, `child_process` in eval only). This keeps installation to
+copying a folder and keeps the supply-chain surface small. Optional dev tools must not become runtime dependencies.

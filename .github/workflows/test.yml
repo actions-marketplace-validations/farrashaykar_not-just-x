@@ -21,3 +21,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: node --test tests/*.test.mjs
+      - run: node tools/visuals.mjs --check

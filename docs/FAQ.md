@@ -1,0 +1,52 @@
+# FAQ
+
+### Is not-just-x a writing skill or an anti-slop/humanizer skill?
+
+It is an **anti-slop & humanizer skill for every medium**. "Writing" describes only one use. It checks, edits, rewrites and
+generates text artifacts across content, product, career, academic and code today, with UI/UX, docs, prompts, data and other
+mediums rolling out in phases. See [ROADMAP.md](ROADMAP.md).
+
+### Does it guarantee a text passes an AI detector?
+
+No. Detectors are noisy and change often. We publish detector results as secondary evidence and do not tune rules to a detector.
+People write some of these habits too, so a score is never proof of authorship.
+
+### Can it humanize a thesis or assignment?
+
+It can do an honest edit: improve wording and structure, keep the facts, and flag awkward phrasing. It will not invent data,
+results, references or experience, hide AI use, or write most of a thesis for a student to sign. Where a school or journal asks
+for disclosure, the skill keeps that note and offers wording.
+
+### Does it work outside Claude Code?
+
+Yes. `skills/not-just-x` is a folder with `SKILL.md`, Markdown references and Node scripts. Copy it to the skills folder of any
+agent that reads skills; the scripts can also be run directly with Node 20+.
+
+### Why are there no dependencies?
+
+The skill should be a folder you can copy and run. Scripts use only Node built-ins. CI and data tools are plain Node too.
+
+### What languages are supported?
+
+English and Indonesian, including casual Indonesian, `gue/nggak`, mixed Indonesian–English and formal Indonesian. They are
+written separately, not translated from one another. More languages may come later; do not claim one before it exists.
+
+### Why does not-just-x keep some phrases that look like AI habits?
+
+Because real writers use them: a joke, a sign-off, "that's a real cost", "not a trivial one", short caption lines. Removing every
+distinctive phrase leaves a tidy but lifeless text. Rules are a starting point; the skill checks context and voices first.
+
+### Can I contribute a rule, a medium or data?
+
+Yes. Read [CONTRIBUTING.md](../CONTRIBUTING.md). Data must have a clear licence and be shareable; false-alarm reports are the most
+valuable contribution.
+
+### Where do the benchmark numbers come from?
+
+From [evals/compare/RESULTS.md](../evals/compare/RESULTS.md) (24 held-out drafts, blind judge) and
+[evals/detectors/README.md](../evals/detectors/README.md) (7 open detectors). Charts are generated from
+`docs/assets/data/benchmarks.json` by `tools/visuals.mjs`.
+
+### Is this affiliated with a vendor or detector maker?
+
+No. It is an independent MIT-licensed project.

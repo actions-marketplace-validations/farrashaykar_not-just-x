@@ -1,0 +1,33 @@
+name: Bug report
+description: Something broke, or a sentence was edited wrongly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting. For a false alarm, use the rule proposal template instead."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: The input, the output you expected and what you got instead.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "0.2.0 or commit hash"
+  - type: dropdown
+    id: medium
+    attributes:
+      label: Medium
+      options: ["content", "product", "career", "academic", "code", "UI/UX", "docs", "prompts", "other"]
+  - type: input
+    id: env
+    attributes:
+      label: Agent and OS
+      placeholder: "Claude Code / OpenCode / script, Node version, OS"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?

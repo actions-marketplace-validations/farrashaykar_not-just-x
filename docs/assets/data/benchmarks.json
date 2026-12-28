@@ -1,0 +1,38 @@
+{
+  "source": "evals/compare/RESULTS.md and evals/detectors/README.md, 28 December 2026",
+  "comparison": {
+    "editor": "claude-sonnet-5-6",
+    "judge": "claude-opus-5-6",
+    "tasks": { "en": 12, "id": 12 },
+    "arms": {
+      "en": [
+        { "name": "anti-slop", "mean": 2.8, "low": 1.9, "high": 3.8 },
+        { "name": "avoid-ai-writing", "mean": 3.1, "low": 2.4, "high": 3.9 },
+        { "name": "stop-slop", "mean": 3.5, "low": 2.7, "high": 4.4 },
+        { "name": "not-just-x", "mean": 3.6, "low": 3.0, "high": 4.3 },
+        { "name": "plain", "mean": 3.8, "low": 3.0, "high": 4.5 },
+        { "name": "humanizer", "mean": 4.2, "low": 3.3, "high": 5.0 }
+      ],
+      "id": [
+        { "name": "avoid-ai-writing", "mean": 3.7, "low": 2.8, "high": 4.5 },
+        { "name": "stop-slop", "mean": 4.1, "low": 2.7, "high": 5.5 },
+        { "name": "humanizer-id", "mean": 4.1, "low": 2.8, "high": 5.4 },
+        { "name": "anti-slop", "mean": 4.3, "low": 3.2, "high": 5.5 },
+        { "name": "not-just-x", "mean": 4.5, "low": 3.5, "high": 5.6 },
+        { "name": "plain", "mean": 4.8, "low": 3.5, "high": 6.1 },
+        { "name": "humanizer", "mean": 5.0, "low": 3.9, "high": 6.1 },
+        { "name": "humanizer-indonesia", "mean": 5.5, "low": 4.4, "high": 6.5 }
+      ]
+    }
+  },
+  "detectors": {
+    "pairs": 12,
+    "threshold": "5% false alarms on 200 human texts",
+    "rows": [
+      { "name": "desklib", "before": 41.7, "after": 25.0 },
+      { "name": "tropa-mini", "before": 50.0, "after": 41.7 },
+      { "name": "greyscope", "before": 91.7, "after": 83.3 },
+      { "name": "vanguard (held out)", "before": 83.3, "after": 83.3 }
+    ]
+  }
+}

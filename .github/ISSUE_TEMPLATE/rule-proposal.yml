@@ -1,0 +1,33 @@
+name: Rule proposal or false alarm
+description: A pattern the skill should catch, or a sentence it should have left alone.
+labels: ["rule"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["missed pattern (should fire)", "false alarm (should stay quiet)"]
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: ["English", "Indonesian", "both"]
+  - type: input
+    id: medium
+    attributes:
+      label: Medium
+      placeholder: "caption, CV, code comment, UI error, paper..."
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: One sentence that should fire (or should stay quiet), with a short reason.
+    validations:
+      required: true
+  - type: textarea
+    id: keep
+    attributes:
+      label: What must not change
+      description: Facts, tone or constructions that should survive the edit.

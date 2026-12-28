@@ -1,0 +1,180 @@
+# Roadmap
+
+**Direction:** `not-just-x` is an **anti-slop & humanizer skill for every medium**, in English and Indonesian. It detects
+machine-made habits, transforms text while keeping voice and facts, and guards numbers, names, quotes, citations and register.
+It is not only a prose writing skill.
+
+Three pillars: **Detect** · **Transform** · **Guard**.
+
+This roadmap is phased on purpose. Nothing new is advertised in the README before its reference, rules/tests and evaluation
+tasks exist.
+
+## Status at a glance
+
+| Phase | Focus | Status |
+|---|---|---|
+| 0 | Rebrand, README visuals, repo hygiene, release v0.2.0 | Done |
+| 1 | Harden the five existing mediums + evaluation reliability | Next |
+| 2 | New mediums: UI/UX, Docs, Prompts | Planned |
+| 3 | New mediums: Data, Education, Formal | Planned |
+| 4 | Productisation, ecosystem, multilingual | Ongoing |
+
+---
+
+## Phase 0 — Rebrand, README and repo hygiene (current)
+
+- [x] Reposition metadata: `SKILL.md` frontmatter, `plugin.json`, `marketplace.json`, README, LinkedIn copy.
+- [x] README overhaul: banner, badges, before/after demo, benchmark chart, detector chart, architecture diagram, coverage map,
+      quickstart, install, data/evidence, roadmap, limits and ethics.
+- [x] `tools/visuals.mjs`: zero-dependency SVG generator from `docs/assets/data/benchmarks.json`; `--check` mode for CI.
+- [x] `banner.png` and `social-preview.png` for GitHub/LinkedIn preview.
+- [x] Repo hygiene: `package.json`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CITATION.cff`, `docs/ROADMAP.md`,
+      `docs/ARCHITECTURE.md`, `docs/BENCHMARKS.md`, `docs/FAQ.md`, issue templates, PR template.
+- [x] CI runs tests plus visual consistency check.
+- [x] Release tag `v0.2.0` and GitHub release.
+
+**Definition of done:** a new visitor understands the category in 10 seconds, installs in one command, sees honest evidence with
+charts, and knows what is ready vs planned.
+
+---
+
+## Phase 1 — Harden existing mediums + evaluation reliability
+
+### Content
+- Sub-guides: personal caption, thread, newsletter, hard email, long-form article, ad.
+- Checks: emoji decoration, hashtags, engagement bait, pusher CTA, paragraph rhythm, punchlines.
+- Add 6–8 behaviour cases covering short captions, threads and newsletter passives.
+
+### Product
+- Split shop listing / selectable marketplace layout vs landing page vs pricing/FAQ/support.
+- Keep proof, seller promises and modal words ("siap"), grouped lists, checkout CTA, real opening questions.
+- Add examples for Shopee/Tokopedia-style listings and SaaS landing pages.
+- Add 8 behaviour cases.
+
+### Career
+- ATS-safe CV, cover letter (EN), surat lamaran (ID), LinkedIn About, performance review, recommendation.
+- Privacy/PII guard; no upgrading of roles or results; no invented feelings.
+- Add cases for formal Indonesian closing, profile preferences/motivation clauses and CV qualifiers.
+
+### Academic
+- Citation per claim, statistics language, abstract limits, scope phrases, disclosure.
+- Extend `paper.mjs`: reference-list matching, p-value/percentage checks, optional DOI lookup limits.
+- Add EN/ID academic cases and paired data.
+
+### Code
+- Expand from comments/commits/PR/README/error into API docs, CLI help, test names, review comments, issue templates, migration notes.
+- Hard rule: do not change code logic, identifiers, commands, versions or tests unless asked.
+- `--mode code` lint rules for comment narration and vague error text.
+
+### Cross-cutting
+- **Facts guard v2**: normalize numbers, units, ranges, dates and entities; flag lost qualifiers; `--json` output.
+- **Prompt injection suite**: hidden instructions in drafts, code comments, UI strings, notes and tool output.
+- **Voice engine**: short samples, rhythm/length metrics, JSON output.
+- **Register**: explicit matrix for formal / neutral / relaxed / slang / chat in EN and ID; more rows in `register.md`.
+- **Eval reliability**:
+  - Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
+  - Judge protocol: at least two readings (already opposite order), record judge model, allow more repeats, report agreement.
+  - Freeze a **new held-out test set** not used for tuning; never tune on `evals/compare/tasks/`.
+  - Keep practice results out of README and `RESULTS.md`.
+
+**Definition of done:** every existing medium has its own examples, rules where mechanical, behaviour tests and at least two practice
+tasks per language; all tests pass; practice ranking stays top-group in both languages.
+
+---
+
+## Phase 2 — New mediums, wave 1
+
+### UI/UX and conversational microcopy (`references/ux.md`)
+- Scope: buttons, errors, empty/loading/success states, forms, onboarding, notifications, tooltips, dialogs, accessibility.
+- Checks: vague errors ("Terjadi kesalahan", "Something went wrong"), "Oops/please", exclamation marks, label length, placeholder
+  count, sentence case vs Title Case, verb–noun buttons, pronoun consistency, jargon, apology tone.
+- Script/mode: `ui.mjs` or `--mode ux` for JSON/string tables.
+- Eval: 4 EN + 4 ID tasks.
+
+### Docs and developer writing (`references/docs.md`)
+- Scope: README, API reference, ADR, runbook, postmortem, changelog, release notes, migration guide.
+- Checks: unsupported claims, missing version/scope, inconsistent names, filler sections, false "production-ready".
+- Eval: 4 EN + 4 ID tasks.
+
+### Prompts and agents (`references/prompt.md`)
+- Scope: system prompts, tool descriptions, RAG citations, output contracts, refusals, uncertainty.
+- Checks: "You are a helpful assistant", "ensure", "comprehensive", "delve", vague goals, missing schema/format, invented citations.
+- Eval: 4 EN + 4 ID tasks.
+
+---
+
+## Phase 3 — New mediums, wave 2
+
+- **Data & analytics narratives (`references/data.md`)**: dashboard summaries, chart captions, metric stories, data dictionaries;
+  correlation vs causation, units, precision, sample size, uncertainty.
+- **Education & teaching (`references/education.md`)**: feedback, rubrics, lesson plans, explanations, quiz items, parent messages;
+  do not do the student's homework; keep encouragement honest.
+- **Formal & public writing (`references/formal.md`)**: surat resmi, announcements, SOPs, policies, notices; keep legal template
+  frames and formal Indonesian; never add commitments.
+- **Wave 3 exploratory**: slide decks, alt text/image prompts, marketing/SEO, localization and more languages.
+
+Each medium requires: reference file, rules if mechanical, examples EN+ID, behaviour cases, practice tasks and README update.
+
+---
+
+## Phase 4 — Productisation and ecosystem
+
+- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`.
+- **Packaging**: `package.json` scripts; optional MCP server exposing `check`, `facts`, `score`, `voice`.
+- **CI integrations**: GitHub Action for changed docs/UI strings; pre-commit hook example.
+- **Docs site / playground**: static page or GitHub Pages generated from same assets.
+- **Release process**: semver tags, changelog, plugin version bump, GitHub Releases.
+- **Community**: rule-proposal and data templates, labels (`rule`, `false-positive`, `domain`, `data`, `bug`).
+- **Multilingual expansion** after EN/ID quality is proven.
+
+---
+
+## Data roadmap
+
+| Priority | Data | Status / source |
+|---|---|---|
+| P0 | Human Indonesian product/service reviews | Done: `data/texts/indonlu-id.jsonl` (280, MIT) |
+| P1 | Human Indonesian casual, 2016–2026 | Curate licence-clear; target 300–500 texts |
+| P1 | Human Indonesian academic, career, code | Open theses/articles with clear licences, code docs; target 100–200 each |
+| P1 | Human English UI/UX, docs, prompts | Public docs repositories (MIT/CC), attributed StackExchange data |
+| P2 | Validated Indonesian AI-text detector | Find open detector with 5% FPR threshold |
+| P2 | Reproducible fetch scripts | Extend `tools/fetch-data.mjs`; hashes; PII scan |
+
+Every dataset change runs `node tools/measure.mjs --write`; results go into `docs/evidence.md` and `weights.json`.
+
+---
+
+## Engineering hardening
+
+- JSDoc/`jsconfig.json` types for scripts; lightweight lint with no runtime dependencies.
+- Test coverage target ≥80% for core scripts; add golden outputs for `check.mjs`, `facts.mjs`, `paper.mjs`, `voice.mjs`.
+- Performance: benchmark on 100k-word inputs, audit regex for ReDoS, keep zero dependencies.
+- Security: timeout/rate-limit DOI lookup, no network elsewhere, prompt-injection cases, PII/secret redaction in reports.
+- Data validation in CI: JSONL schema, duplicate check, encoding, deterministic measure.
+- Docs: architecture, benchmarks, FAQ, roadmap stay current.
+
+---
+
+## README and visual system
+
+- Generated SVGs from `docs/assets/data/benchmarks.json` via `tools/visuals.mjs`:
+  `banner.svg`, `demo.svg`, `chart-benchmark.svg`, `chart-detectors.svg`, `architecture.svg`, `domain-coverage.svg`,
+  `social-preview.svg`.
+- Export PNGs for GitHub/LinkedIn (`banner.png`, `social-preview.png`).
+- Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID, Claude Code plugin, version, PRs welcome.
+- Every new benchmark changes the JSON, regenerates charts and runs `node tools/visuals.mjs --check` in CI.
+
+---
+
+## Prioritised backlog
+
+| Priority | Item | Effort |
+|---|---|---|
+| P0 | Tag/release v0.2.0, verify remote README renders, upload social preview | 0.5 d |
+| P0 | Add accepted fact wording to all practice tasks; rerun report | 1 d |
+| P1 | Harden Content/Product/Career/Academic/Code references + tests | 3–5 d |
+| P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | 5–8 d |
+| P1 | New held-out test set + official comparison + detector rerun | 3–5 d |
+| P2 | Add `data.md`, `education.md`, `formal.md` | 1–2 w |
+| P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |
+| P3 | CLI package/MCP/GitHub Action/release automation | 1 w |
