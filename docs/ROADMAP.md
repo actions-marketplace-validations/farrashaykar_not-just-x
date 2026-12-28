@@ -16,7 +16,7 @@ tasks exist.
 | 0 | Rebrand, README visuals, repo hygiene, release v0.2.0 | Done |
 | 1 | Harden the five existing mediums + evaluation reliability | Next |
 | 2 | New mediums: UI/UX, Docs, Prompts | Beta: references + behaviour cases, eval tasks next |
-| 3 | New mediums: Data, Education, Formal | Planned |
+| 3 | New mediums: Data, Education, Formal | Beta: references + behaviour cases, eval tasks next |
 | 4 | Productisation, ecosystem, multilingual | Ongoing |
 
 ---

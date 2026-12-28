@@ -20,7 +20,10 @@ skills/not-just-x/
 │   ├── code.md                  comments, commits, PRs, reviews, README, errors, logs
 │   ├── ux.md                    UI microcopy, errors, states, onboarding, accessibility (beta)
 │   ├── docs.md                  technical docs, API reference, ADRs, runbooks, postmortems, changelogs (beta)
-│   └── prompt.md                system prompts, tool descriptions, RAG, structured outputs (beta)
+│   ├── prompt.md                system prompts, tool descriptions, RAG, structured outputs (beta)
+│   ├── data.md                  dashboard summaries, chart captions, metric stories, data dictionaries (beta)
+│   ├── education.md             feedback, rubrics, lesson plans, explanations, quiz items (beta)
+│   └── formal.md                surat resmi, announcements, SOPs, policies (beta)
 ├── rules/
 │   ├── shared.mjs               16 language-neutral, UI/UX and prompt rules
 │   ├── en.mjs                   44 English rules

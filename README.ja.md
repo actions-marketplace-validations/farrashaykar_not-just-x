@@ -148,7 +148,7 @@ humanize these three prompts without making them vague
 | 0 | リブランド、README のビジュアル、リポジトリ整備、リリース | 完了 |
 | 1 | Content、Product、Career、Academic、Code と評価の信頼性を強化 | 進行中 |
 | 2 | 新しいメディア: UI/UX、Docs、Prompts | ベータ |
-| 3 | 新しいメディア: Data、Education、Formal | 予定 |
+| 3 | 新しいメディア: Data、Education、Formal | ベータ |
 | 4 | CLI パッケージ、GitHub Action、MCP サーバー、多言語化 | 継続中 |
 
 項目ごとの計画は [docs/ROADMAP.md](docs/ROADMAP.md) にあります。

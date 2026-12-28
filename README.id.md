@@ -61,9 +61,9 @@ Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens,
 | **UI/UX** | Beta | Microcopy, error, state kosong/memuat/sukses, onboarding, notifikasi, aksesibilitas | [ux.md](skills/not-just-x/references/ux.md) |
 | **Dokumentasi** | Beta | Docs teknis, API reference, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/docs.md) |
 | **Prompt** | Beta | System prompt, instruksi agent, deskripsi tool, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Data** | Direncanakan | Narasi dashboard, caption grafik, cerita metrik, kamus data | [roadmap](docs/ROADMAP.md) |
+| **Data** | Beta | Narasi dashboard, caption grafik, cerita metrik, kamus data | [data.md](skills/not-just-x/references/data.md) |
 | **Pendidikan** | Direncanakan | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [roadmap](docs/ROADMAP.md) |
-| **Formal** | Direncanakan | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [roadmap](docs/ROADMAP.md) |
+| **Formal** | Beta | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [formal.md](skills/not-just-x/references/formal.md) |
 
 Bahasa Inggris dan Indonesia punya file referensi sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md), dan [voice.md](skills/not-just-x/references/voice.md).
 
@@ -148,7 +148,7 @@ Jumlah aturannya 95, terdiri dari 16 shared, 44 Inggris, dan 35 Indonesia. Pada 
 | 0 | Rebrand, visual README, kebersihan repo, rilis | Selesai |
 | 1 | Perkuat Content, Product, Career, Academic, Code dan keandalan evaluasi | Berjalan |
 | 2 | Medium baru: UI/UX, Docs, Prompts | Beta |
-| 3 | Medium baru: Data, Education, Formal | Direncanakan |
+| 3 | Medium baru: Data, Education, Formal | Beta |
 | 4 | CLI package, GitHub Action, MCP server, multibahasa | Berkelanjutan |
 
 Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).

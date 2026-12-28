@@ -61,9 +61,9 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 | **UI/UX** | Beta | Microcopy, errors, empty/loading/success states, onboarding, notifications, accessibility | [ux.md](skills/not-just-x/references/ux.md) |
 | **Docs** | Beta | Technical docs, API reference, ADRs, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/docs.md) |
 | **Prompts** | Beta | System prompts, agent instructions, tool descriptions, RAG citations, output contracts | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Data** | Planned | Dashboard narratives, chart captions, metric stories, data dictionaries | [roadmap](docs/ROADMAP.md) |
-| **Education** | Planned | Feedback, rubrics, lesson plans, explanations, quiz items | [roadmap](docs/ROADMAP.md) |
-| **Formal** | Planned | Surat resmi, announcements, SOPs, policies, notices | [roadmap](docs/ROADMAP.md) |
+| **Data** | Beta | Dashboard narratives, chart captions, metric stories, data dictionaries | [data.md](skills/not-just-x/references/data.md) |
+| **Education** | Beta | Feedback, rubrics, lesson plans, explanations, quiz items | [education.md](skills/not-just-x/references/education.md) |
+| **Formal** | Beta | Surat resmi, announcements, SOPs, policies, notices | [formal.md](skills/not-just-x/references/formal.md) |
 
 English and Indonesian keep their own reference files: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) and [voice.md](skills/not-just-x/references/voice.md).
 
@@ -148,7 +148,7 @@ The rules number 95, split into 16 shared, 44 English and 35 Indonesian. On held
 | 0 | Rebrand, README visuals, repo hygiene, release | Done |
 | 1 | Harden Content, Product, Career, Academic, Code and evaluation reliability | In progress |
 | 2 | New mediums: UI/UX, Docs, Prompts | Beta |
-| 3 | New mediums: Data, Education, Formal | Planned |
+| 3 | New mediums: Data, Education, Formal | Beta |
 | 4 | CLI package, GitHub Action, MCP server, multilingual | Ongoing |
 
 Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).

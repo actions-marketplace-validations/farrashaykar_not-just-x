@@ -63,7 +63,7 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 | **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt.md](skills/not-just-x/references/prompt.md) |
 | **Datos** | Planificado | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [roadmap](docs/ROADMAP.md) |
 | **Educación** | Planificado | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [roadmap](docs/ROADMAP.md) |
-| **Formal** | Planificado | Surat resmi, anuncios, SOP, políticas, avisos | [roadmap](docs/ROADMAP.md) |
+| **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal.md](skills/not-just-x/references/formal.md) |
 
 El inglés y el indonesio tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) y [voice.md](skills/not-just-x/references/voice.md).
 
@@ -148,7 +148,7 @@ Las reglas son 95: 16 compartidas, 44 de inglés y 35 de indonesio. En textos re
 | 0 | Rebranding, visuales del README, higiene del repo, release | Hecho |
 | 1 | Fortalecer Content, Product, Career, Academic, Code y la fiabilidad de la evaluación | En curso |
 | 2 | Nuevos medios: UI/UX, Docs, Prompts | Beta |
-| 3 | Nuevos medios: Data, Education, Formal | Planificado |
+| 3 | Nuevos medios: Data, Education, Formal | Beta |
 | 4 | Paquete CLI, GitHub Action, servidor MCP, multilingüe | Continuo |
 
 El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).

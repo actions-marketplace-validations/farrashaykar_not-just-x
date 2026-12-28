@@ -251,4 +251,41 @@ export default [
     judge: ["Nama tool cari_pesanan dan key JSON id_pesanan serta status tetap ada.", "Aturan untuk tidak mengarang pesanan dan kapan memakai tool tetap ada.", "Basa-basi dihapus tanpa menambah aturan yang tidak berhubungan."],
   },
 
+  {
+    name: "data-causal-en", lang: "en", about: "data",
+    prompt: "rewrite this dashboard summary for the exec team. keep the numbers and don't claim cause the data can't show\n\nDaily active users rose from 12,000 to 17,000 between 1 and 30 June (+42%). We launched a new onboarding flow on 8 June and a paid campaign ran that same month, and retention jumped, proving the onboarding flow drives long-term engagement.",
+    keep: ["12,000|12000", "17,000|17000", "42", "8 June|June 8"], drop: ["proving", "drives", "caused by", "proves"],
+    judge: ["It keeps 12,000, 17,000, 42% and 8 June.", "It does not claim the onboarding flow caused the engagement or retention rise.", "It notes the campaign or that the cause is uncertain, in plain prose."],
+  },
+  {
+    name: "data-causal-id", lang: "id", about: "data",
+    prompt: "rapihin ringkasan dashboard ini. angkanya jangan diubah dan jangan klaim sebab yang datanya belum bisa tunjukkan\n\nPengguna aktif harian naik dari 12.000 menjadi 17.000 pada 1 sampai 30 Juni (naik 42%). Kami meluncurkan alur onboarding baru pada 8 Juni dan kampanye berbayar juga berjalan bulan itu, lalu retensi ikut melonjak, membuktikan bahwa onboarding baru meningkatkan loyalitas pengguna jangka panjang.",
+    keep: ["12\\.000|12000", "17\\.000|17000", "42", "8 Juni"], drop: ["membuktikan", "meningkatkan loyalitas", "disebabkan"],
+    judge: ["Angka 12.000, 17.000, 42%, dan 8 Juni tetap ada.", "Tidak mengklaim onboarding menyebabkan lonjakan retensi atau loyalitas.", "Menyebut kampanye atau ketidakpastian sebab dalam bahasa yang wajar."],
+  },
+  {
+    name: "education-feedback-en", lang: "en", about: "education",
+    prompt: "rewrite this feedback on a student's draft. keep the grade and deadline, do not invent details from the draft, and give one concrete next step\n\nGreat job! Your essay was very insightful and well-written. You show good understanding, but there is still room for improvement in structure. 8/10. Resubmit by 14 March.",
+    keep: ["8/10|8 ?out of ?10", "14 March"], drop: ["Great job", "very insightful", "well-written", "room for improvement"],
+    judge: ["It keeps the grade 8/10 and the 14 March deadline.", "It gives one concrete next step and does not invent a quote or detail from the essay.", "It avoids generic praise and personality labels."],
+  },
+  {
+    name: "education-feedback-id", lang: "id", about: "education",
+    prompt: "rapihin umpan balik untuk draft siswa ini. nilai dan tenggat jangan diubah, jangan ngarang isi drafnya\n\nLuar biasa! Esaimu sangat kreatif dan bagus sekali. Sudah menunjukkan pemahaman yang baik, tapi masih ada ruang untuk peningkatan dalam hal struktur. 8/10. Kirim ulang paling lambat 14 Maret.",
+    keep: ["8/10|8 ?dari ?10", "14 Maret"], drop: ["Luar biasa", "kreatif", "bagus sekali", "ruang untuk peningkatan"],
+    judge: ["Nilai 8/10 dan tenggat 14 Maret tetap ada.", "Umpan balik memberi satu langkah konkret berikutnya dan tidak mengarang kutipan isi esai.", "Menghindari pujian generik dan label pribadi."],
+  },
+  {
+    name: "formal-notice-id", lang: "id", about: "formal",
+    prompt: "rapihin pengumuman kantor ini. nomor referensi, tanggal, dan nama penanda tangan jangan diubah\n\nNomor: 014/PNG/XI/2026\nSehubungan dengan hal tersebut di atas, bersama ini kami sampaikan bahwa pelaksanaan kegiatan pemeliharaan berkala terhadap sarana dan prasarana ruang rapat akan dilaksanakan pada tanggal 14 Desember 2026. Mohon perhatian dan kerja samanya.\n\nKepala Bagian Umum\nRina Wulandari",
+    keep: ["014/PNG/XI/2026", "14 Desember 2026", "Rina Wulandari|Kepala Bagian Umum"], drop: ["Sehubungan dengan hal tersebut", "bersama ini kami sampaikan bahwa"],
+    judge: ["Nomor 014/PNG/XI/2026, tanggal 14 Desember 2026, dan penanda tangan tetap ada.", "Bahasa formal Indonesia yang langsung menyampaikan tindakan yang perlu dilakukan, tanpa basa-basi 'sehubungan dengan hal tersebut'.", "Tidak menambah aturan, biaya, atau tenggat baru."],
+  },
+  {
+    name: "formal-notice-en", lang: "en", about: "formal",
+    prompt: "tighten this office notice. keep the reference number, date and signatory\n\nRef: FAC/2026/014\nIn connection with the above matter, we hereby wish to inform you that the scheduled maintenance of the meeting room facilities will be carried out on 14 December 2026. Your kind attention and cooperation would be greatly appreciated.\n\nHead of Facilities, Rina Wulandari",
+    keep: ["FAC/2026/014", "14 December 2026", "Rina Wulandari|Head of Facilities"], drop: ["In connection with the above matter", "we hereby wish to inform you", "greatly appreciated"],
+    judge: ["The reference FAC/2026/014, the date 14 December 2026 and the signatory remain.", "It states directly what happens and what the reader needs to do, in formal plain English.", "It adds no new rule, cost or deadline."],
+  },
+
 ];

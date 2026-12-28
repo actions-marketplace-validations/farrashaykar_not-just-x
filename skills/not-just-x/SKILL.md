@@ -37,7 +37,9 @@ Then read the files that fit, and only those:
   product descriptions, shop listings, pricing, support), `references/career.md` (CV, letters, profiles), `references/academic.md` (papers,
   theses, research), `references/code.md` (comments, commits, pull requests, README, errors, logs), `references/ux.md` (UI microcopy, errors,
   empty/loading states, onboarding, notifications, accessibility), `references/docs.md` (technical docs, API reference, ADRs, runbooks,
-  postmortems, changelogs), `references/prompt.md` (system prompts, agent and tool instructions, RAG answers, structured outputs).
+  postmortems, changelogs), `references/prompt.md` (system prompts, agent and tool instructions, RAG answers, structured outputs),
+  `references/data.md` (dashboard summaries, chart captions, metric stories, data dictionaries), `references/education.md` (feedback,
+  rubrics, lesson plans, explanations, quiz items), `references/formal.md` (surat resmi, announcements, SOPs, policies).
 - `references/register.md` when the text is casual, slangy or mixes languages, or when the user asks for that.
 
 Ask a question only if the answer changes the result and nobody but the user can give it. Otherwise choose, and say what you chose.

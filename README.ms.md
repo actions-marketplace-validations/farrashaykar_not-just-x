@@ -61,9 +61,9 @@ Jurang di hujung memang disengajakan. Draf tidak menyatakan apa yang diberitahu 
 | **UI/UX** | Beta | Microcopy, ralat, keadaan kosong/memuat/berjaya, onboarding, pemberitahuan, kebolehcapaian | [ux.md](skills/not-just-x/references/ux.md) |
 | **Dokumentasi** | Beta | Dokumentasi teknikal, rujukan API, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/docs.md) |
 | **Prompt** | Beta | System prompt, arahan ejen, penerangan alat, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Data** | Dirancang | Naratif papan pemuka, caption graf, cerita metrik, kamus data | [roadmap](docs/ROADMAP.md) |
+| **Data** | Beta | Naratif papan pemuka, caption graf, cerita metrik, kamus data | [data.md](skills/not-just-x/references/data.md) |
 | **Pendidikan** | Dirancang | Maklum balas, rubrik, rancangan pelajaran, penerangan, soalan kuiz | [roadmap](docs/ROADMAP.md) |
-| **Formal** | Dirancang | Surat rasmi, pengumuman, SOP, dasar, notis | [roadmap](docs/ROADMAP.md) |
+| **Formal** | Beta | Surat rasmi, pengumuman, SOP, dasar, notis | [formal.md](skills/not-just-x/references/formal.md) |
 
 Bahasa Inggeris dan Indonesia mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) dan [voice.md](skills/not-just-x/references/voice.md).
 
@@ -148,7 +148,7 @@ Bilangan peraturannya 95, terdiri daripada 16 dikongsi, 44 bahasa Inggeris dan 3
 | 0 | Rebrand, visual README, kebersihan repo, rilis | Selesai |
 | 1 | Kuatkan Content, Product, Career, Academic, Code dan kebolehpercayaan penilaian | Sedang berjalan |
 | 2 | Medium baharu: UI/UX, Docs, Prompts | Beta |
-| 3 | Medium baharu: Data, Education, Formal | Dirancang |
+| 3 | Medium baharu: Data, Education, Formal | Beta |
 | 4 | Pakej CLI, GitHub Action, pelayan MCP, berbilang bahasa | Berterusan |
 
 Pelan terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
