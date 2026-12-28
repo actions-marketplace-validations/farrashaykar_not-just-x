@@ -141,7 +141,7 @@ English calibration on 200 human and 200 machine texts found greyscope 96.0% at 
 
 ### Tested models and harnesses
 
-The skill has been tested through Claude Code (`claude-sonnet-5-6`) and through OpenCode with the default model from `opencode.json` (`deepseek-v4.1-flash-1214` through Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`) and free OpenRouter models (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
+The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
 
 ## Data and evidence
 

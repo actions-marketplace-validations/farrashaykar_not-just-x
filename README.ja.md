@@ -141,7 +141,7 @@ humanize these three prompts without making them vague
 
 ### テストしたモデルとハーネス
 
-このスキルは Claude Code（`claude-sonnet-5-6`）と、OpenCode のデフォルトモデル（`opencode.json` の `deepseek-v4.1-flash-1214`、Vercel Token Pass 経由）、Coding Portal（`kimi-k3`、`deepseek-v4-pro`）、OpenRouter の無料モデル（`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。46 ケースの behaviour suite では、チェック合格率は Claude Code が英語 98%・インドネシア語 96%、OpenCode のデフォルトモデルが英語 99%・インドネシア語 94% でした。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
+このスキルは Claude Code（`claude-sonnet-5-6`）と OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。46 ケースの behaviour suite では、チェック合格率は Claude Code が英語 98%・インドネシア語 96%、OpenCode のデフォルトモデルが英語 99%・インドネシア語 94% でした。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
 
 ## データと根拠
 

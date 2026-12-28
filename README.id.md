@@ -141,7 +141,7 @@ Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan grey
 
 ### Model dan harness yang sudah diuji
 
-Skill ini sudah diuji lewat Claude Code (`claude-sonnet-5-6`) dan lewat OpenCode dengan model default dari `opencode.json` (`deepseek-v4.1-flash-1214` lewat Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`), dan model gratis OpenRouter (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 46 kasus, check lulus 98% Inggris dan 96% Indonesia untuk Claude Code, serta 99% Inggris dan 94% Indonesia untuk model default OpenCode. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
+Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 46 kasus, check lulus 98% Inggris dan 96% Indonesia untuk Claude Code, serta 99% Inggris dan 94% Indonesia untuk model default OpenCode. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
 
 ## Data dan bukti
 

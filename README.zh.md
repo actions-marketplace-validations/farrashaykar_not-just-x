@@ -141,7 +141,7 @@ humanize these three prompts without making them vague
 
 ### 已测试的模型和运行环境
 
-本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode 中测试：使用 `opencode.json` 的默认模型（`deepseek-v4.1-flash-1214`，通过 Vercel Token Pass）、Coding Portal（`kimi-k3`、`deepseek-v4-pro`）以及 OpenRouter 免费模型（`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 46 个行为用例中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
+本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 46 个行为用例中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
 ## 数据与证据
 

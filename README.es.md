@@ -141,7 +141,7 @@ La calibración en inglés con 200 textos humanos y 200 de máquina encontró gr
 
 ### Modelos y harness probados
 
-La skill se ha probado con Claude Code (`claude-sonnet-5-6`) y con OpenCode usando el modelo predeterminado de `opencode.json` (`deepseek-v4.1-flash-1214` mediante Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`) y modelos gratuitos de OpenRouter (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
+La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
 
 ## Datos y evidencia
 

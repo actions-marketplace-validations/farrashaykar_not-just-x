@@ -23,7 +23,7 @@ node --test tests/*.test.mjs                                 no model, a few sec
 node evals/run.mjs --set trigger --runs 1                    OpenCode default model when one is set in opencode.json
 node evals/run.mjs --set behaviour --lang id --runs 1
 node evals/run.mjs --runner claude --set trigger             the Claude Code `claude plugin eval` path
-node evals/run.mjs --model coding-portal/qwen3.8-max --judge coding-portal/qwen3.8-max --name qwen-trigger --set trigger --runs 1
+node evals/run.mjs --model <model-selector> --judge <model-selector> --name my-model --set trigger --runs 1
 node evals/summary.mjs evals/results/latest.json --answers   what failed, and what the skill wrote
 node evals/summary.mjs evals/results/latest.json --against evals/baseline.json
 node evals/scripts.mjs
@@ -32,9 +32,9 @@ node evals/scripts.mjs
 When `~/.config/opencode/opencode.json` has a default `model`, the runner starts each case with `opencode run` in a temp folder that holds only
 the skill, and grades the answer with deterministic regex checks plus a judge that uses the same default model. No Claude Code quota is used.
 `--model` and `--judge` override the pair for a model comparison, `--name` keeps each matrix in its own result file, and `--no-baseline` skips the
-run without the skill. Any model selector that OpenCode can authenticate works, including `coding-portal/...`, `mecutinai/...` and OpenRouter models
-such as `openrouter/<vendor>/<model>:free` once OpenRouter is connected in OpenCode. Finished runs are saved in `evals/results/<name>.json`; start
-the same command again after a rate limit and it continues. `--runner claude` keeps the older `claude plugin eval` path.
+run without the skill. Any model selector that OpenCode can use works for `--model` and `--judge`. Finished runs are saved in
+`evals/results/<name>.json`; start the same command again after a rate limit and it continues. `--runner claude` keeps the older
+`claude plugin eval` path.
 
 `--against` compares with the last accepted version and fails if a check that used to pass got worse. After a change you are happy with, `--save
 evals/baseline.json` moves the bar.
@@ -47,8 +47,7 @@ evals/baseline.json` moves the bar.
 - **The judge is a model.** In the OpenCode runner it is the same model as the editor by default; in the Claude Code path it votes three times per
   question. It can share the writer's blind spots.
 - **Model coverage:** Claude Code runs use `claude-sonnet-5-6`; OpenCode runs use the default model from `opencode.json` or whatever `--model`
-  names, including Coding Portal and OpenRouter models. The matrix in [docs/MODELS.md](../docs/MODELS.md) shows which ones were tried and where
-  they failed. No person has judged the answers yet.
+  names. The matrix in [docs/MODELS.md](../docs/MODELS.md) lists every model tried and where it failed. No person has judged the answers yet.
 
 ## Practice and test are kept apart
 

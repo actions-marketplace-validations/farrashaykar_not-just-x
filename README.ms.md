@@ -141,7 +141,7 @@ Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati gre
 
 ### Model dan harness yang telah diuji
 
-Skill ini telah diuji melalui Claude Code (`claude-sonnet-5-6`) dan melalui OpenCode dengan model lalai daripada `opencode.json` (`deepseek-v4.1-flash-1214` melalui Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`) dan model percuma OpenRouter (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite cetusan 20 prompt, Claude Code dan model lalai OpenCode kedua-duanya lulus 20/20. Pada suite tingkah laku 46 kes, semakan lulus 98% Inggeris dan 96% Indonesia untuk Claude Code, serta 99% Inggeris dan 94% Indonesia untuk model lalai OpenCode. Nombor dan kegagalan penuh ada di [docs/MODELS.md](docs/MODELS.md).
+Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite cetusan 20 prompt, Claude Code dan model lalai OpenCode kedua-duanya lulus 20/20. Pada suite tingkah laku 46 kes, semakan lulus 98% Inggeris dan 96% Indonesia untuk Claude Code, serta 99% Inggeris dan 94% Indonesia untuk model lalai OpenCode. Nombor dan kegagalan penuh ada di [docs/MODELS.md](docs/MODELS.md).
 
 ## Data dan bukti
 
