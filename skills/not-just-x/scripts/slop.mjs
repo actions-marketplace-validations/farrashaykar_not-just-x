@@ -14,9 +14,10 @@ import { languages, sentences } from "./voice.mjs";
 import shared from "../rules/shared.mjs";
 import en from "../rules/en.mjs";
 import id from "../rules/id.mjs";
+import zh from "../rules/zh.mjs";
 
 export const MODES = ["general", "content", "product", "career", "academic", "code", "ux", "docs", "prompt", "data", "education", "formal"];
-export const RULES = [...shared, ...en, ...id];
+export const RULES = [...shared, ...en, ...id, ...zh];
 const WEIGHTS = join(import.meta.dirname, "../rules/weights.json");
 const SLASH = new Set([".js", ".mjs", ".cjs", ".ts", ".tsx", ".jsx", ".java", ".c", ".h", ".cc", ".cpp", ".cs", ".go", ".rs", ".swift", ".kt", ".php", ".dart", ".scala", ".css", ".scss"]);
 const HASH = new Set([".py", ".rb", ".sh", ".bash", ".yml", ".yaml", ".toml", ".r", ".pl", ".ps1", ".tf", ".ex", ".exs"]);
@@ -40,11 +41,12 @@ export function clean(source, file = "") {
   return t.replace(/^---\n[\s\S]*?\n---(?=\n)/, spaces).replace(/^(```|~~~)[\s\S]*?^\1/gm, spaces).replace(/<!--[\s\S]*?-->/g, spaces).replace(/`[^`\n]+`/g, (m) => "x".repeat(m.length)).replace(/(?<=\]\()[^)\s]+(?=[)\s])|https?:\/\/[^\s)>\]]+/g, (m) => "x".repeat(m.length)).replace(/^[ \t]*>.*$/gm, spaces);
 }
 
+const wordCount = (s) => (s.match(/\p{Script=Han}/gu)?.length ?? 0) + (s.replace(/\p{Script=Han}/gu, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
 function document(source, file, mode) {
   const text = clean(source, file), body = text.replace(/^#{1,6} .*$/gm, spaces);
   const list = []; let from = 0;
-  for (const s of sentences(body)) { const i = body.indexOf(s, from); list.push({ text: s, index: i < 0 ? from : i, words: s.split(/\s+/).length }); from = (i < 0 ? from : i) + s.length; }
-  return { source, file, text, body, mode, languages: languages(body), sentences: list, words: (body.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length, paragraphs: body.split(/\n\s*\n/).map((p) => p.trim()).filter((p) => /\p{L}/u.test(p)), headings: [...text.matchAll(/^#{1,6} (.*)$/gm)].map((m) => ({ text: m[1], index: m.index })) };
+  for (const s of sentences(body)) { const i = body.indexOf(s, from); list.push({ text: s, index: i < 0 ? from : i, words: wordCount(s) }); from = (i < 0 ? from : i) + s.length; }
+  return { source, file, text, body, mode, languages: languages(body), sentences: list, words: wordCount(body), paragraphs: body.split(/\n\s*\n/).map((p) => p.trim()).filter((p) => /\p{L}/u.test(p)), headings: [...text.matchAll(/^#{1,6} (.*)$/gm)].map((m) => ({ text: m[1], index: m.index })) };
 }
 
 export function inspect(source, { file = "", mode = "general" } = {}) {

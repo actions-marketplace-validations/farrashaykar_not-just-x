@@ -9,6 +9,12 @@ test("tells Indonesian from English", () => {
   assert.equal(language(casual), "id");
   assert.equal(language("The meeting was moved to Friday and nobody told us."), "en");
 });
+test("recognises Mandarin and splits its sentences", () => {
+  const zh = "今天下午三点开会。请大家提前十分钟到，记得带上上周的报表！";
+  assert.equal(language(zh), "zh");
+  assert.equal(sentences(zh).length, 2);
+  assert.equal(profile([zh]).language, "zh");
+});
 test("splits sentences without breaking on abbreviations inside numbers", () => assert.equal(sentences("Biayanya Rp1.250.000 per bulan. Itu mahal!").length, 2));
 test("notices a change of register and pronouns", () => {
   const d = differences(profile([casual]), profile([formal])).map((x) => x.habit);

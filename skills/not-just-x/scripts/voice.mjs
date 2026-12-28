@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const PRONOUNS = { id: ["gue", "gua", "gw", "lo", "lu", "aku", "kamu", "saya", "anda", "kami", "kita"], en: ["i", "we", "you", "one"] };
+const PRONOUNS = { id: ["gue", "gua", "gw", "lo", "lu", "aku", "kamu", "saya", "anda", "kami", "kita"], en: ["i", "we", "you", "one"], zh: ["我", "你", "您", "我们", "大家"] };
 const CASUAL_ID = /(?<!\p{L})(nggak|enggak|gak|ga|banget|sih|dong|deh|kok|nih|tuh|kayak|gimana|udah|aja|cuma|bikin|emang|kalo|biar|ngerti)(?!\p{L})/giu;
 const FORMAL_ID = /(?<!\p{L})(merupakan|tersebut|terhadap|sehingga|adapun|yakni|dapat|telah|guna|melalui|sebagaimana|demikian|oleh karena itu)(?!\p{L})/giu;
 const CONTRACTION = /\b(?:\w+n['’]t|(?:i|you|we|they|he|she|it|that|there|what|who|let)['’](?:m|re|ve|ll|d|s))\b/gi;
@@ -16,10 +16,18 @@ const COMMON_ID = /(?<!\p{L})(yang|dan|di|ini|itu|dengan|untuk|dari|ada|tidak|ng
 const COMMON_EN = /\b(the|and|of|to|is|in|that|it|for|was|with|as|on|are|this|have|be|not|but|from|they|we|you|i)\b/gi;
 
 export const prose = (t) => t.replace(/^\uFEFF/, "").replace(/\r/g, "").replace(/^---\n[\s\S]*?\n---\n/, "").replace(/```[\s\S]*?```/g, "").replace(/^#+ .*$/gm, "").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/https?:\/\/\S+/g, "").trim();
-export const sentences = (t) => t.split(/(?<=[.!?…]["”')]?)\s+(?=["“'(]?[\p{Lu}\p{N}\p{Extended_Pictographic}])|\n+/u).map((s) => s.trim()).filter((s) => /\p{L}/u.test(s));
+export const sentences = (t) => t.split(/(?<=[.!?…]["”')]?)\s+(?=["“'(]?[\p{Lu}\p{N}\p{Extended_Pictographic}])|(?<=[。！？])|\n+/u).map((s) => s.trim()).filter((s) => /\p{L}/u.test(s));
 // The languages a text is written in, main one first. Very short texts give no clue, so both are returned
+const HAN = /\p{Script=Han}/gu;
 export function languages(t) {
-  const id = t.match(COMMON_ID)?.length ?? 0, en = t.match(COMMON_EN)?.length ?? 0, order = id > en ? ["id", "en"] : ["en", "id"];
+  const zh = t.match(HAN)?.length ?? 0, id = t.match(COMMON_ID)?.length ?? 0, en = t.match(COMMON_EN)?.length ?? 0;
+  if (zh >= 4 && zh >= Math.max(id, en)) {
+    const rest = [];
+    if (en >= 4) rest.push("en");
+    if (id >= 4) rest.push("id");
+    return ["zh", ...rest];
+  }
+  const order = id > en ? ["id", "en"] : ["en", "id"];
   return id + en < 4 || Math.min(id, en) / (id + en) >= 0.2 ? order : [order[0]];
 }
 export const language = (t) => languages(t)[0];

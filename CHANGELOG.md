@@ -2,6 +2,12 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Mandarin Chinese support: `references/chinese.md`, 11 Mandarin rules (`rules/zh.mjs`), Han script detection and sentence splitting, `README.zh.md` and language switchers across all six READMEs.
+- Rule total is now 109: 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese.
+
 ## [0.3.0] — 2026-12-28
 
 ### Changed

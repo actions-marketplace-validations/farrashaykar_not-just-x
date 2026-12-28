@@ -11,6 +11,7 @@ skills/not-just-x/
 ├── references/
 │   ├── english.md               English machine habits and spoken fixes
 │   ├── indonesian.md            Indonesian habits, register, particles, examples
+│   ├── chinese.md               Mandarin habits, register, examples
 │   ├── register.md              formal / neutral / relaxed / slang / chat
 │   ├── voice.md                 matching a person's voice from samples
 │   ├── content.md               posts, captions, threads, newsletters, email, ads
@@ -28,6 +29,7 @@ skills/not-just-x/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
+│   ├── zh.mjs                   11 Mandarin Chinese rules
 │   └── weights.json             fitted weights + bias for the 0–100 score
 └── scripts/
     ├── slop.mjs                 findings + score

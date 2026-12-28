@@ -7,19 +7,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lesen: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baharu"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
-  <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inggeris dan Indonesia"></a>
+  <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggeris, Indonesia dan Mandarin"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="versi 0.3.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
 # not-just-x
 
-Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggeris dan Indonesia.
+Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggeris, Indonesia dan Mandarin.
 
 Ia mencari kebiasaan yang membuat teks terdengar seperti buatan mesin, menerangkan sebabnya, dan menulis semula supaya bunyinya seperti tulisan orang yang teliti. Fakta kekal. Ia berfungsi untuk prosa, caption, halaman produk, dokumen kerjaya, kertas akademik, komen kod dan teks pembangun, string UI, dokumentasi, prompt serta naratif data. Satu folder skill, rujukan Markdown biasa, skrip Node kecil, tanpa dependensi.
 
@@ -65,7 +65,7 @@ Jurang di hujung memang disengajakan. Draf tidak menyatakan apa yang diberitahu 
 | **Pendidikan** | Dirancang | Maklum balas, rubrik, rancangan pelajaran, penerangan, soalan kuiz | [roadmap](docs/ROADMAP.md) |
 | **Formal** | Beta | Surat rasmi, pengumuman, SOP, dasar, notis | [formal.md](skills/not-just-x/references/formal.md) |
 
-Bahasa Inggeris dan Indonesia mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) dan [voice.md](skills/not-just-x/references/voice.md).
+Bahasa Inggeris, Indonesia dan Mandarin mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) dan [voice.md](skills/not-just-x/references/voice.md).
 
 ## Pemasangan
 
@@ -139,7 +139,7 @@ Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati gre
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 1,379 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan, ulasan IndoNLU yang dikurasi dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 98, terdiri daripada 19 dikongsi, 44 bahasa Inggeris dan 35 bahasa Indonesia. Pada teks held-out skor mencapai AUC 0.796 dalam bahasa Inggeris dan 0.919 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 150+ ujian dan berjalan di Linux, Windows serta macOS melalui CI.
+Bilangan peraturannya 109, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 11 bahasa Mandarin. Pada teks held-out skor mencapai AUC 0.796 dalam bahasa Inggeris dan 0.919 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 150+ ujian dan berjalan di Linux, Windows serta macOS melalui CI.
 
 ## Peta jalan
 

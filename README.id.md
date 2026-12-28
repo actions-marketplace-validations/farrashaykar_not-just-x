@@ -7,19 +7,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baru"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
-  <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inggris dan Indonesia"></a>
+  <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="versi 0.3.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <strong>Bahasa Indonesia</strong> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
+  <a href="README.md">English</a> &middot; <strong>Bahasa Indonesia</strong> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
 # not-just-x
 
-Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggris dan Indonesia.
+Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggris, Indonesia, dan Mandarin.
 
 Skill ini mencari kebiasaan yang membuat teks terdengar buatan mesin, menjelaskan alasannya, lalu menulis ulang supaya terdengar seperti tulisan orang yang teliti. Fakta tetap utuh. Ia bekerja pada prosa, caption, halaman produk, dokumen karier, paper, komentar kode dan teks pengembang, string UI, dokumentasi, prompt, serta narasi data. Satu folder skill, referensi Markdown biasa, script Node kecil, tanpa dependensi.
 
@@ -65,7 +65,7 @@ Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens,
 | **Pendidikan** | Direncanakan | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [roadmap](docs/ROADMAP.md) |
 | **Formal** | Beta | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [formal.md](skills/not-just-x/references/formal.md) |
 
-Bahasa Inggris dan Indonesia punya file referensi sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md), dan [voice.md](skills/not-just-x/references/voice.md).
+Bahasa Inggris, Indonesia, dan Mandarin punya file referensi sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md), dan [voice.md](skills/not-just-x/references/voice.md).
 
 ## Instalasi
 
@@ -139,7 +139,7 @@ Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan grey
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,379 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi, review IndoNLU yang dikurasi, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 98, terdiri dari 19 shared, 44 Inggris, dan 35 Indonesia. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.919 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 150+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Pada teks held-out, skor mencapai AUC 0.796 di Inggris dan 0.919 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 150+ tes dan berjalan di Linux, Windows, serta macOS lewat CI.
 
 ## Rencana pengembangan
 

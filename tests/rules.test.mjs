@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { MODES, RULES, inspect } from "../skills/not-just-x/scripts/slop.mjs";
 
-const FILLER = { en: " The shop on the corner has been closed since the owner moved to the coast with her sister.", id: " Toko di pojok itu sudah tutup sejak pemiliknya pindah ke pesisir dengan adiknya." };
+const FILLER = { en: " The shop on the corner has been closed since the owner moved to the coast with her sister.", id: " Toko di pojok itu sudah tutup sejak pemiliknya pindah ke pesisir dengan adiknya.", zh: " 街角的小店从上个月起一直关着门，因为老板和妹妹搬去了海边。" };
 const fires = (rule, text) => {
   const mode = rule.onlyIn?.[0] ?? MODES.find((m) => !rule.notIn?.includes(m)), code = mode === "code";
   // Short examples do not always reveal their language, so a neutral sentence is added for the rules that need one

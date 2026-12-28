@@ -7,19 +7,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 or newer"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
-  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="English and Indonesian"></a>
+  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="version 0.3.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
 <p align="center">
-  <strong>English</strong> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a>
+  <strong>English</strong> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
 # not-just-x
 
-An anti-slop and humanizer skill for every medium, in English and Indonesian.
+An anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin Chinese.
 
 It finds the habits that make text sound machine-made, explains why, and rewrites them so they read like a careful person wrote them. Facts stay where they are. It works on prose, captions, product pages, career documents, papers, code comments and developer text, UI strings, documentation, prompts and data narratives. One skill folder, plain Markdown references, small Node scripts, zero dependencies.
 
@@ -65,7 +65,7 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 | **Education** | Beta | Feedback, rubrics, lesson plans, explanations, quiz items | [education.md](skills/not-just-x/references/education.md) |
 | **Formal** | Beta | Surat resmi, announcements, SOPs, policies, notices | [formal.md](skills/not-just-x/references/formal.md) |
 
-English and Indonesian keep their own reference files: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) and [voice.md](skills/not-just-x/references/voice.md).
+English, Indonesian and Mandarin Chinese keep their own reference files: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) and [voice.md](skills/not-just-x/references/voice.md).
 
 ## Install
 
@@ -139,7 +139,7 @@ English calibration on 200 human and 200 machine texts found greyscope 96.0% at 
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,379 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, discussions, curated IndoNLU reviews and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 98, split into 19 shared, 44 English and 35 Indonesian. On held-out texts the score reaches AUC 0.796 in English and 0.919 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 150+ tests and runs on Linux, Windows and macOS in CI.
+The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. On held-out texts the score reaches AUC 0.796 in English and 0.919 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 150+ tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

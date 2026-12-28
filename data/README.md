@@ -41,6 +41,7 @@ numbers were masked. The casual blog posts were also cut to about 220 words, and
   machine side has academic, career and code texts that have no human counterpart yet. False alarms in those genres are therefore unknown.
 - **Social media texts.** We do not yet have a shareable social-media set with consent and a clear licence. Use the `social-data-curator` subagent
   and `tools/social-curate.mjs` to collect and filter one; see [docs/DATASETS.md](../docs/DATASETS.md).
+- **Mandarin Chinese texts.** Rules and a reference exist, but no human or machine corpus yet; rule weights for Chinese still use defaults.
 - **Newer habits.** Models change. The newest machine texts here are from December 2026.
 
 ## Adding texts

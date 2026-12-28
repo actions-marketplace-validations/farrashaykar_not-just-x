@@ -7,19 +7,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licencia: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 o superior"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
-  <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="Inglés e indonesio"></a>
+  <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="versión 0.3.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <strong>Español</strong> &middot; <a href="README.ja.md">日本語</a>
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <strong>Español</strong> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
 # not-just-x
 
-Una skill anti-slop y humanizer para todos los medios, en inglés e indonesio.
+Una skill anti-slop y humanizer para todos los medios, en inglés, indonesio y chino mandarín.
 
 Encuentra los hábitos que hacen que un texto suene hecho por una máquina, explica por qué y lo reescribe para que se lea como lo escribiría una persona cuidadosa. Los hechos quedan intactos. Funciona con prosa, captions, páginas de producto, documentos de carrera, papers, comentarios de código y textos de desarrollo, cadenas de UI, documentación, prompts y narraciones de datos. Una carpeta de skill, referencias en Markdown, pequeños scripts de Node y cero dependencias.
 
@@ -65,7 +65,7 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 | **Educación** | Planificado | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [roadmap](docs/ROADMAP.md) |
 | **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal.md](skills/not-just-x/references/formal.md) |
 
-El inglés y el indonesio tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [register.md](skills/not-just-x/references/register.md) y [voice.md](skills/not-just-x/references/voice.md).
+El inglés, el indonesio y el chino mandarín tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) y [voice.md](skills/not-just-x/references/voice.md).
 
 ## Instalación
 
@@ -139,7 +139,7 @@ La calibración en inglés con 200 textos humanos y 200 de máquina encontró gr
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,379 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 98: 19 compartidas, 44 de inglés y 35 de indonesio. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 150+ pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 150+ pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 

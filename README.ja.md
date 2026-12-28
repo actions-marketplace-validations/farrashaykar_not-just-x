@@ -7,19 +7,19 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="ライセンス: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
-  <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID-7c3aed.svg" alt="英語とインドネシア語"></a>
+  <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-0f172a.svg" alt="バージョン 0.3.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <strong>日本語</strong>
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <strong>日本語</strong> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
 # not-just-x
 
-あらゆるメディアのための anti-slop / humanizer スキル。英語とインドネシア語に対応しています。
+あらゆるメディアのための anti-slop / humanizer スキル。英語、インドネシア語、中国語に対応しています。
 
 テキストを機械が書いたように感じさせる癖を見つけ、その理由を説明し、注意深い人が書いたように読めるよう書き直します。事実はそのまま残します。文章、キャプション、製品ページ、キャリア文書、論文、コードコメントや開発者向けテキスト、UI 文言、ドキュメント、プロンプト、データの語りに対応します。スキルは 1 つのフォルダ、Markdown のリファレンス、小さな Node スクリプト、依存パッケージなしで動きます。
 
@@ -65,7 +65,7 @@
 | **教育** | 予定 | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [roadmap](docs/ROADMAP.md) |
 | **フォーマル** | 予定 | 正式な手紙、告知、SOP、方針、通知 | [roadmap](docs/ROADMAP.md) |
 
-英語とインドネシア語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/english.md)、[indonesian.md](skills/not-just-x/references/indonesian.md)、[register.md](skills/not-just-x/references/register.md)、[voice.md](skills/not-just-x/references/voice.md) です。
+英語、インドネシア語、中国語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/english.md)、[indonesian.md](skills/not-just-x/references/indonesian.md)、[chinese.md](skills/not-just-x/references/chinese.md)、[register.md](skills/not-just-x/references/register.md)、[voice.md](skills/not-just-x/references/voice.md) です。
 
 ## インストール
 
@@ -139,7 +139,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,379 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 98 個で、共有 19、英語 44、インドネシア語 35 です。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 150 件以上あり、CI で Linux、Windows、macOS 上で動きます。
+ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。保持されたテキストでスコアの AUC は英語 0.796、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 150 件以上あり、CI で Linux、Windows、macOS 上で動きます。
 
 ## ロードマップ
 
