@@ -1,0 +1,68 @@
+{
+  "note": "Prompts for the Indonesian machine texts in generated-id.jsonl. Written the way people ask, without any instruction about style. {title} is filled with the titles of human articles, so that both sides cover the same topics.",
+  "article": "Tulis artikel berita sekitar 300 kata dengan judul \"{title}\".",
+  "encyclopedia": "Tulis artikel ensiklopedia sekitar 300 kata tentang {title}.",
+  "social post": [
+    "buatin post linkedin dong tentang pengalaman pertama kali mimpin tim, 150 kata",
+    "Tulis post LinkedIn tentang kenapa saya pindah dari startup ke BUMN. Sekitar 180 kata.",
+    "bikin thread pendek soal belajar coding umur 30 tahun, gaya santai pake gue",
+    "Tuliskan post Facebook untuk grup RT soal kerja bakti hari Minggu, ajak warga ikut.",
+    "post linkedin tentang gagal interview 12 kali sebelum keterima kerja",
+    "Buat post tentang pentingnya dana darurat buat karyawan muda, 150 kata.",
+    "tulis post soal pengalaman kerja remote 2 tahun, apa yang enak dan ga enaknya",
+    "Tulis post LinkedIn yang membagikan pelajaran dari proyek gudang yang telat dua bulan."
+  ],
+  "caption": [
+    "caption instagram buat warung kopi yang baru buka cabang kedua di Depok, 100 kata",
+    "Buat caption produk sambal rumahan, tahan 3 bulan, tanpa pengawet, harga 35 ribu. 100 kata.",
+    "caption buat jual tas anyaman pandan buatan ibu-ibu di Tasikmalaya",
+    "bikin caption promo laundry kiloan 7 ribu per kilo buat anak kos, 90 kata",
+    "Tulis caption untuk kelas menggambar anak usia 6-10 tahun setiap Sabtu.",
+    "caption open recruitment barista, 100 kata, gaya anak muda",
+    "Caption perkenalan aplikasi catatan keuangan untuk UMKM, 100 kata."
+  ],
+  "email": [
+    "Tulis email ke klien untuk memberi tahu pengiriman barang terlambat 4 hari karena banjir di Semarang.",
+    "buatin email minta izin ga masuk kerja 2 hari buat nikahan kakak",
+    "Tulis email penawaran jasa katering kantor untuk 50 orang, harga mulai 28 ribu per porsi.",
+    "email follow up ke HRD, udah 2 minggu habis interview belum ada kabar",
+    "Buat email pengumuman ke karyawan soal perubahan jam kerja mulai 2 Februari.",
+    "Tulis email ke dosen pembimbing untuk minta jadwal bimbingan bab 3.",
+    "tolong tulis email komplain ke hotel karena AC kamar mati semalaman dan minta refund sebagian"
+  ],
+  "career": [
+    "Buatkan surat lamaran kerja untuk posisi admin gudang, pengalaman 2 tahun di PT Sinar Laut.",
+    "Tulis surat lamaran fresh graduate akuntansi untuk posisi staf pajak.",
+    "bikinin bagian tentang saya di linkedin, gue data analyst 3 tahun di perusahaan logistik",
+    "Tulis ringkasan profil CV untuk guru matematika SMP dengan pengalaman 8 tahun.",
+    "Buat surat lamaran untuk posisi customer service di bank, lulusan SMA, pernah kerja di minimarket 1 tahun.",
+    "tulis jawaban interview: ceritakan kegagalan terbesar kamu di pekerjaan sebelumnya",
+    "Tulis surat pengunduran diri yang sopan setelah 4 tahun kerja sebagai supervisor toko."
+  ],
+  "product copy": [
+    "Tulis teks landing page untuk aplikasi kasir warung, 150 kata.",
+    "Buat deskripsi produk rice cooker 1,8 liter untuk marketplace, 120 kata.",
+    "tulis halaman tentang kami buat bengkel motor keluarga sejak 1998 di Bekasi",
+    "Buat teks landing page kursus bahasa Inggris online untuk pekerja, 150 kata.",
+    "Deskripsi produk madu hutan Sumbawa 500 ml, 120 kata.",
+    "Tulis pengumuman fitur baru: laporan stok bisa diekspor ke Excel. 100 kata.",
+    "teks halaman depan website klinik gigi di Malang, 130 kata"
+  ],
+  "academic": [
+    "Tulis latar belakang skripsi tentang pengaruh media sosial terhadap prestasi belajar siswa SMA, 250 kata.",
+    "Buatkan abstrak penelitian tentang pengaruh jam tidur terhadap konsentrasi mahasiswa, 200 kata.",
+    "Tulis pembahasan hasil penelitian: korelasi antara stres kerja dan kinerja perawat r = -0,42; p < 0,01; n = 118. 250 kata.",
+    "Tulis kesimpulan dan saran skripsi tentang strategi pemasaran UMKM batik di Pekalongan.",
+    "Buat tinjauan pustaka singkat tentang pembelajaran berbasis proyek, 250 kata.",
+    "Tulis latar belakang makalah tentang pengelolaan sampah plastik di kampus, 250 kata.",
+    "Jelaskan metode penelitian kuantitatif survei untuk 150 responden pedagang pasar, 200 kata."
+  ],
+  "readme": [
+    "Tulis README bahasa Indonesia untuk skrip Python yang mengubah struk belanja jadi file CSV.",
+    "buat readme untuk bot telegram pengingat jadwal sholat, bahasa indonesia",
+    "Tulis bagian pembuka README untuk pustaka JavaScript validasi NIK dan NPWP.",
+    "Tulis dokumentasi singkat cara memasang aplikasi absensi berbasis Laravel, bahasa Indonesia.",
+    "Tulis deskripsi pull request: menambah cache Redis di endpoint daftar produk, respons turun dari 800 ms ke 120 ms.",
+    "tulis catatan rilis versi 2.1: perbaikan login, mode gelap, ekspor PDF"
+  ]
+}

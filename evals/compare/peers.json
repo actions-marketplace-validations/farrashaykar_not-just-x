@@ -1,0 +1,91 @@
+{
+  "read": "2026-12-27",
+  "peers": [
+    {
+      "name": "humanizer",
+      "repo": "blader/humanizer",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "version": "5.0.2",
+      "licence": "MIT",
+      "stars": 84759,
+      "languages": ["en", "id"],
+      "skills": { "humanizer": "SKILL.md" },
+      "start": {},
+      "about": "removes signs of AI writing with 26 patterns based on Wikipedia, made for English",
+      "source": "README, Installation: only SKILL.md belongs in the skill folder. README, Usage: ask it to use only the facts in the draft for a strict edit. Every arm is asked that."
+    },
+    {
+      "name": "stop-slop",
+      "repo": "hardikpandya/stop-slop",
+      "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "version": "main, 17 March 2026 (no releases)",
+      "licence": "MIT",
+      "stars": 19853,
+      "languages": ["en", "id"],
+      "skills": { "stop-slop": "." },
+      "start": {},
+      "about": "bans filler phrases, formulaic structures, adverbs, passive voice and em dashes, made for English",
+      "source": "README, Quick start: add this folder as a skill."
+    },
+    {
+      "name": "anti-slop",
+      "repo": "miqdadbadjuber/anti-slop",
+      "commit": "bf84720b8e00e0c04f94825844440314ef4794f4",
+      "version": "4.1.9",
+      "licence": "MIT",
+      "stars": 11934,
+      "languages": ["en", "id"],
+      "skills": { "antislop": "skills/antislop", "antislop-copywriting": "skills/antislop-copywriting", "antislop-code": "skills/antislop-code" },
+      "name_in_prompt": ["antislop", "antislop-copywriting"],
+      "start": { "en": "Use antislop during for this session.", "id": "Pakai antislop mode during untuk sesi ini." },
+      "about": "a filter for interfaces, copy and code comments with 40 rules and a PASS/FAIL gate",
+      "source": "SKILL.md, Two Usage Modes: without an explicit mode it stops and asks. The copywriting skill says: load together with the core. antislop-code covers code comments only, so it is installed but not named."
+    },
+    {
+      "name": "avoid-ai-writing",
+      "repo": "conorbronsdon/avoid-ai-writing",
+      "commit": "31c6a9aab87c6dcb17a42d1769d351613b4e2751",
+      "version": "3.43.0",
+      "licence": "MIT",
+      "stars": 7073,
+      "languages": ["en", "id"],
+      "skills": { "avoid-ai-writing": "plugins/avoid-ai-writing/skills/avoid-ai-writing" },
+      "start": { "en": "Use its rewrite mode.", "id": "Pakai mode rewrite." },
+      "about": "audits and rewrites with a large catalogue of patterns and an editing contract, calibrated for English",
+      "source": "The folder that its Claude Code plugin installs. SKILL.md, Modes: rewrite is the default and is named here because the draft is a file."
+    },
+    {
+      "name": "humanizer-indonesia",
+      "repo": "adhiprib/humanizer-indonesia",
+      "commit": "52bd8d3e61d4bba6656865fd0df051b77332ec4f",
+      "version": "1.7.3",
+      "licence": "MIT",
+      "stars": 509,
+      "languages": ["id"],
+      "skills": { "humanizer-indonesia": "." },
+      "start": {},
+      "about": "edits Indonesian prose in eight steps against translated and machine-like phrasing, made for academic and teaching texts",
+      "source": "README, Pemasangan: clone the repo into the skill folder."
+    },
+    {
+      "name": "humanizer-id",
+      "repo": "apissaj/humanizer-id",
+      "commit": "e4807d92af209adf0d074005905dc6fa831ec3e2",
+      "version": "2.6.0",
+      "licence": "MIT",
+      "stars": 302,
+      "languages": ["id"],
+      "skills": { "humanizer-id": "." },
+      "start": { "id": "Pakai format Clean-Only." },
+      "about": "edits Indonesian academic and professional prose with four modes and official spelling rules",
+      "source": "README, Manual: clone the repo into the skill folder. SKILL.md, section 6: it returns only changed lines unless the user asks for Clean-Only."
+    }
+  ],
+  "words": {
+    "repo": "berenslab/llm-excess-vocab",
+    "commit": "53db991afc251782106cd817a1c3fa47a4d41781",
+    "file": "results/excess_words.csv",
+    "licence": "MIT",
+    "use": "Words that became unusually common in paper abstracts. Only the ones its authors marked as style words are counted."
+  }
+}

@@ -1,0 +1,75 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { compare, extract, toNumber } from "../skills/not-just-x/scripts/facts.mjs";
+
+const kinds = (a, b) => compare(a, b).items.map((x) => `${x.level}:${x.kind}`);
+const clean = (a, b) => assert.deepEqual(compare(a, b).items, []);
+const flags = (a, b, expected) => assert.ok(kinds(a, b).includes(expected), `expected ${expected}, got ${JSON.stringify(compare(a, b).items)}`);
+
+test("reads numbers in both notations", () => {
+  for (const [raw, value] of [["1,306", 1306], ["1.306", 1306], ["1.250,5", 1250.5], ["1,250.5", 1250.5], ["0.05", 0.05], ["0,125", 0.125], ["0.125", 0.125], ["12", 12], ["2.400.000", 2400000]]) assert.equal(toNumber(raw), value, raw);
+});
+
+test("leaves honest edits alone", () => {
+  clean("In today's fast-paced world, we cut weekly meetings from 5 to 2.", "We cut weekly meetings from 5 to 2.");
+  clean("Omzetnya naik 12 persen menjadi Rp40 juta.", "Omzet naik 12% menjadi Rp40.000.000.");
+  clean("It took about four seconds.", "It took about 4 seconds.");
+  clean("SATUSEHAT menerima data dari 3.057 rumah sakit.", "Data dari 3.057 rumah sakit diterima SATUSEHAT.");
+  clean("We didn't redesign the form for fun. 7 of 10 users now finish it.", "We didn't do it for fun: 7 of 10 users now finish the redesigned form.");
+});
+
+test("catches numbers", () => {
+  flags("Revenue grew 23% in 2024.", "Revenue grew 32% in 2024.", "changed:number");
+  flags("Revenue grew a lot.", "Revenue grew 40%.", "changed:number");
+  flags("The other closed with over 300 members.", "The other closed with 300 members.", "check:number");
+  flags("Kurang dari 50 orang hadir.", "50 orang hadir.", "check:number");
+  flags("We hired 5 engineers and 3 designers.", "We hired 3 engineers and 5 designers.", "check:number");
+  flags("The fee is $40.", "The fee is €40.", "check:number");
+  flags("Results were significant (p < 0.05).", "Results were significant (p < 0.01).", "changed:number");
+});
+
+test("catches names, links, quotes, citations and code", () => {
+  flags("The study was led by Siti Rahma at UGM.", "The study was led by Siti Rahma at ITB.", "changed:name");
+  flags("The report came from the ministry.", "The report came from the World Bank.", "changed:name");
+  flags("See https://example.org/a for details.", "See https://example.org/b for details.", "changed:link");
+  flags("She said “we never tested the backup” on Monday.", "She said “we did not test the backup” on Monday.", "changed:quote");
+  flags("Sleep loss harms memory (Walker, 2017).", "Sleep loss harms memory.", "changed:citation");
+  flags("As shown before [12].", "As shown before [13].", "changed:citation");
+  flags("Run `npm ci` first.", "Run `npm install` first.", "changed:code");
+  flags("Upgrade to v2.1.358 today.", "Upgrade to v2.1.385 today.", "changed:name");
+});
+
+test("catches moved certainty", () => {
+  flags("The drug may reduce pain.", "The drug reduces pain.", "check:certainty");
+  flags("Obat ini mungkin mengurangi nyeri.", "Obat ini mengurangi nyeri.", "check:certainty");
+  flags("Coffee was associated with lower risk.", "Coffee led to lower risk.", "check:certainty");
+  flags("The log does not prove who opened it.", "The log proves who opened it.", "check:negation");
+  flags("Sebagian pasien pulih.", "Semua pasien pulih.", "check:certainty");
+});
+
+test("does not treat ordinary capitals as names", () => {
+  assert.deepEqual(extract("The report is late. Nobody noticed.").name, []);
+  assert.deepEqual(extract("# Why We Moved The Office\n\nIt was cheaper.").name, []);
+  assert.deepEqual(extract("Kami pindah kantor. Alasannya biaya.").name, []);
+});
+
+// Found by editing drafts with planted traps, 27 December 2026
+const notes = (a, b) => compare(a, b).items.map((x) => x.message).join("; ");
+test("a decimal comma that becomes a point is reported", () => { assert.match(notes("Hampir separuh (48,6%) setuju.", "Hampir separuh (48.6%) setuju."), /decimal/); assert.equal(notes("In all, 1,250 came.", "In all, 1250 came."), ""); });
+test("p < .05 is not p = .05", () => assert.match(notes("The effect was significant, p < .05.", "The effect was significant, p = .05."), /became/));
+test("a bigger role than the original is reported", () => {
+  assert.match(notes("Helped the team move the payroll.", "Led the payroll move for the team."), /role/); assert.match(notes("Membantu admin gudang.", "Mengelola gudang bersama admin."), /role/);
+  assert.equal(notes("The delay led nowhere.", "The delay led to nothing.").includes("role"), false); assert.equal(notes("She finished it.", "She managed to finish it.").includes("role"), false);
+});
+test("a citation that moved to another claim is reported", () => {
+  const a = "Short sleep lowers recall in students (Walker, 2010). Coffee improves attention for several hours.", moved = "Short sleep lowers recall in students. Coffee improves attention for several hours (Walker, 2010).";
+  assert.match(notes(a, moved), /another claim/); assert.equal(notes(a, "Students recall less after short sleep (Walker, 2010). Coffee improves attention for hours."), ""); assert.equal(notes(a, a), "");
+});
+test("empty formulas and the month of May are not hedges", () => { assert.equal(notes("Dapat diketahui bahwa 58 siswa setuju.", "58 siswa setuju."), ""); assert.equal(notes("We met in May and in June.", "We met twice, in spring and in June.").includes("hedge"), false); });
+
+test("'dapat' inside a wish or a hope is not a hedge", () => {
+  const kinds = (a, b) => compare(a, b).items.map((x) => x.kind);
+  assert.ok(!kinds("Buku dipinjam 40 kali. Ke depannya, diharapkan perpustakaan dapat terus memberikan manfaat.", "Buku dipinjam 40 kali.").includes("certainty"));
+  assert.ok(!kinds("Buku dipinjam 40 kali. Semoga layanan ini dapat berkembang.", "Buku dipinjam 40 kali.").includes("certainty"));
+  assert.ok(kinds("Kurang tidur dapat menurunkan nilai siswa.", "Kurang tidur menurunkan nilai siswa.").includes("certainty"));
+});

@@ -1,0 +1,8 @@
+{
+  "name": "not-just-x",
+  "version": "0.1.0",
+  "description": "Makes text read as if a careful person wrote it, in English and Indonesian. Marks machine habits and says why, scores a text, matches a voice, guards facts.",
+  "author": { "name": "Farras Haykar" },
+  "license": "MIT",
+  "keywords": ["writing", "humanize", "anti-slop", "editing", "indonesian", "academic", "copywriting"]
+}

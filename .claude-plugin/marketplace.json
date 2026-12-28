@@ -1,0 +1,6 @@
+{
+  "name": "not-just-x",
+  "description": "The not-just-x writing skill",
+  "owner": { "name": "Farras Haykar" },
+  "plugins": [{ "name": "not-just-x", "source": "./", "description": "Edits, checks and writes text in English and Indonesian without the machine habits, and without touching the facts." }]
+}

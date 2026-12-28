@@ -1,0 +1,131 @@
+# Product
+
+Landing pages, shop listings, interface text, pricing, FAQ, support replies, release notes. The reader is deciding whether to buy, or is stuck and wants to
+get on. Give them what they need for that, in the words they use themselves.
+
+## Ask first
+
+One message, only what is missing: what it is and who buys it, the price and conditions, what is not included, and the proof for each claim.
+If you cannot ask, write with what you have. Put at most two gaps in the text, and the other questions in one line below it.
+
+## Every claim needs proof
+
+| Claim | With proof from the user | Without it |
+|---|---|---|
+| loved by thousands, terlaris | how many, and in what period | cut it |
+| fast, cepat sampai | "Orders before 14.00 leave the same day" | cut it, or ask when orders leave |
+| saves time | who measured what: "Entering an order took 6 minutes, now 2" | say what it does: "fills in the address from the last order" |
+| best, nomor 1, 100% aman | the source with its year, or the certificate number | cut it |
+| awet, premium | the material, its thickness, the warranty | name the material if you know it, cut the adjective |
+
+A benefit without proof becomes a plain statement of what the product does. Tell the user which proof would make it stronger.
+
+**Never invent** a customer, review, rating, number sold, logo, award, discount, old price, stock count or deadline. "Only 3 left" is a lie if nobody
+counted. Do not claim that something heals or is safe for everyone. Do not leave out a risk, a fee or an exception because it reads badly.
+
+## Never change
+
+Prices, sizes, weights, variant names, model numbers, dates. BPOM, halal and SNI numbers. Warranty, return and legal terms. Placeholders
+such as `{name}` or `%s`, links and error codes. Search words in a shop title, even if the title reads clumsily: buyers type them.
+
+## Landing page
+
+The first line says what it is and for whom. If a competitor could use the line, it is too general. Then the proof, how it works, the price,
+the limits, and one button. Leave out the row of three cards with an icon and an adjective each. "Without sacrificing", "all-in-one" and
+"solusi terbaik" promise something nobody can check.
+
+## Shop listing
+
+The title names the thing, brand, type, size and variant in the words buyers search for.
+
+The text opens with one or two sentences on what it is and who it suits. Then comes a list, because buyers look things up: bahan, ukuran, isi
+paket, cara pakai, pengiriman, retur. Say each fact once. Leave out a line you have no fact
+for, and ask.
+
+A list of facts is correct and sells nothing. Give the buyer one moment in which the thing is of use, taken from the facts: a guarantee against rust means
+it can stay on the balcony, "dilipat seukuran buku" means it fits a school bag. If a limit concerns them, say what to do about it: "Measure your
+window before you order." Do not go beyond what the facts allow.
+
+**What the seller promises is part of the offer:** "clean and folded", "we take full responsibility", "bersih, rapi, dan terjaga kualitasnya". Every
+quality the seller lists is kept, even when the phrase sounds plain or hard to measure; make it plainer, never delete it. A guarantee is a reason to
+buy, so give it a place where it is seen, in the seller's own terms. Keep a durable part, a material and a small promise ("durable rubber strap")
+word for word.
+
+Keep a drawback the seller mentions, such as a colour that differs from the photo or a size that runs small. It saves them a return.
+
+The seller's voice stays. If the notes say Kak, Bunda or "ready", or have a few emoji, keep them. If they do not, add none. An emoji in front of every
+heading or line is layout, not voice, and every other shop has it. Take those out and let short headings and plain lines do the work. Keep a warm
+closer the seller wrote ("Yuk, siapkan satu di tas...", "Hubungi kami kalau mau tanya warna") and reword it if it sounds like a template; do not
+end every listing with a bare heading or "Hubungi X hari ini". Do not turn casual notes into *Anda* and brochure Indonesian, and do not turn
+*Anda* copy into chatty *kamu*: natural keeps the seller's level. Serving ideas, storage tips and "cocok untuk" lines that the seller did not give
+are inventions too.
+
+Stock slogans ("Easier on your eyes at night") are template copy: replace them with the fact from the notes, or cut them. A real question the
+buyer asks ("Sering lupa bawa tas belanja?", "Punya cucian menumpuk?") can open a listing; keep it and answer it with the product. A staged ad
+question ("On a limited data plan?") or a call-out that says nothing only this reader would recognise ("Freelancers, ...") goes. Open with what it
+does for the buyer, not with a dictionary definition ("The Pella 2 is a 400-lumen bike light that weighs...") or a pile of specs. Put the price in
+a sentence that says what it buys ("At 39 euros, ..."), not as a flat "It costs 39 euros." at the end.
+
+## Interface text
+
+| Text | Say | Example |
+|---|---|---|
+| Button | the verb and its object | "Delete invoice", "Simpan alamat" |
+| Empty state | what will be here, and the first step | "Belum ada pesanan. Pesanan baru muncul di sini." |
+| Error | what went wrong, and how to go on | "The card was declined. Try another card or call your bank." |
+| Confirmation | what is lost, with the count | "Delete 12 photos? You cannot undo this." |
+| Success | what happened, or nothing | "Alamat disimpan." |
+
+Leave out "Oops", "Yay", exclamation marks and "please" in every line. Use one name for a thing everywhere. Keep to the length of the text you replace, because
+the space is fixed. Suggest a way out only if you know that it works: "try again"
+and "split the file" are promises too.
+
+## Pricing and FAQ
+
+Next to the price, say what it covers, for how long, and what costs extra. An FAQ holds questions that customers really asked. The first
+words answer: "Yes, within 14 days." A question nobody asks ("Why is our service the best?") goes.
+
+## Support reply
+
+Answer first. Then what happened, what you do now, and what the customer does, if anything. One apology if it was your fault. Do not promise a
+refund, a date or a cause that is not in the notes. Drop "We value your feedback" and *Mohon maaf atas ketidaknyamanannya* when nothing
+follows. Address people as they address you: Kak, Bapak/Ibu, or a name.
+
+## Release notes and announcements
+
+What can people do now, who gets it, when, and what must they do? For a fix, name what they saw: "Invoices with two tax rates now add up."
+"Various improvements and bug fixes" says nothing, so list them or ask. A price rise or a removed feature goes at the top, in plain words.
+
+## Example, English landing page
+
+**Before**
+
+> Unlock effortless scheduling for your clinic. ClinicSlot is the all-in-one platform trusted by countless practices to streamline their day
+> without the hassle. Patients book online and get a text message 24 hours before their appointment. From $29 a month per location.
+
+**After**
+
+> Online booking for clinics. Patients pick a time in ClinicSlot and get a text message 24 hours before their appointment. From $29 a month
+> per location. [fill in: how many clinics use it?]
+
+"Trusted by countless practices" had no number, so it became a question for the user.
+
+## Example, Indonesian shop listing
+
+**Before**
+
+> ✨ Hadirkan kehangatan di setiap momen dengan Tumbler Baja 500 ml! ✨ Bukan sekadar botol minum, tapi teman setia harimu. Terbuat dari stainless steel 304
+> berkualitas premium. Tahan panas hingga 8 jam. Harga cuma Rp89.000, garansi 30 hari. Tidak bisa masuk microwave ya, Kak. Yuk, order sekarang
+> sebelum kehabisan! 🔥
+
+**After**
+
+> Tumbler Baja 500 ml dari stainless steel 304. Tahan panas hingga 8 jam.
+>
+> - Harga: Rp89.000
+> - Garansi: 30 hari
+> - Tidak bisa masuk microwave ya, Kak
+>
+> [isi: isi paket dan pilihan warna]
+
+*Sebelum kehabisan* went, because the notes say nothing about stock.

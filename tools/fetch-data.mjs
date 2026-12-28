@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// Downloads the texts that the rules are measured on. Texts with a licence that allows passing them on go to data/texts/ and are part of
+// this repository. The others may be read and counted but not passed on: they go to data/cache/, which git ignores.
+//   node tools/fetch-data.mjs            everything that is missing
+//   node tools/fetch-data.mjs wiki-id    one source, again
+// Every line is { id, lang, label: "human" | "ai", genre, model, licence, credit, ref, text }. Sources are described in data/README.md.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { inspect } from "../skills/not-just-x/scripts/slop.mjs";
+
+const DATA = join(import.meta.dirname, "../data"), HF = "https://datasets-server.huggingface.co";
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function get(url, type = "json") {
+  for (let i = 0; ; i++) {
+    const r = await fetch(url, { headers: { "user-agent": "text-research/1.0" }, signal: AbortSignal.timeout(30000) }).catch((e) => ({ ok: false, status: e.message }));
+    if (r.ok) return type === "json" ? r.json() : r.text();
+    if (i === 7) throw new Error(`${r.status} ${url}`);
+    await wait(Math.max(1000 * Number(r.headers?.get("retry-after") ?? 0), 1500 * 2 ** Math.min(i, 4)));
+  }
+}
+async function rows(dataset, config, split, where, max) {
+  const out = [], q = `dataset=${encodeURIComponent(dataset)}&config=${config}&split=${split}`;
+  for (let offset = 0; offset < max; offset += 100) {
+    const j = await get(`${HF}/${where ? "filter" : "rows"}?${q}${where ? `&where=${encodeURIComponent(where)}` : ""}&offset=${offset}&length=${Math.min(100, max - offset)}`);
+    out.push(...j.rows.map((r) => r.row));
+    if (offset + 100 >= j.num_rows_total) break;
+  }
+  return out;
+}
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', nbsp: " ", apos: "'" };
+const html = (t) => t.replace(/<(script|style|figure|blockquote|table)[\s\S]*?<\/\1>/g, "").replace(/<\/(p|h\d|li|div)>|<br ?\/?>/g, "\n\n").replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&(\w+);/g, (m, n) => ENTITIES[n] ?? m).replace(/[ \t]+/g, " ").replace(/\s*\n\s*\n\s*/g, "\n\n").trim();
+function wikitext(t) {
+  let s = t.replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "").replace(/<(gallery|math|table|div)[\s\S]*?<\/\1>/g, "").replace(/\{\|[\s\S]*?\n\|\}/g, "");
+  for (let old; old !== s; ) { old = s; s = s.replace(/\{\{[^{}]*\}\}/g, "").replace(/\[\[(?:Berkas|File|Gambar|Image|Kategori|Category):(?:[^[\]]|\[\[[^\]]*\]\])*\]\]/gi, ""); }
+  return s.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1").replace(/\[https?:\S+ ?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]+>/g, "").split("\n").filter((l) => /[.!?]["”)]?\s*$/.test(l) && !/^[=*#:;|!]/.test(l)).join("\n\n").trim();
+}
+const wiki = async (q) => { await wait(1500); return (await get(`https://id.wikipedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", formatversion: 2, ...q })}`)).query; };
+const words = (t) => t.split(/\s+/).length;
+// Long texts are cut at a sentence end, so that both sides have similar lengths
+const cut = (t, max = 450) => { const s = t.split(/(?<=[.!?]["”)]?\s)/); let out = "", n = 0; for (const x of s) { if (n && n + words(x) > max) break; out += x; n += words(x); } return out.trim(); };
+
+// Free licences by their SPDX name. Non-commercial and "research use" texts are left out on purpose
+const FREE = [
+  [/^CC0|arXiv metadata \(CC0\)|Dataverse, CC0/, "CC0-1.0"], [/^public domain|^US-PD/i, "public domain"], [/^CC[- ]BY[- ]SA[- ](\d\.\d)/, "CC-BY-SA-$1"], [/^CC[- ]BY[- ](\d\.\d)/, "CC-BY-$1"],
+  [/^MIT/, "MIT"], [/^Apache-2\.0/, "Apache-2.0"], [/^BSD-3-Clause/, "BSD-3-Clause"], [/^PSF-2\.0/, "PSF-2.0"], [/^Open Parliament Licence v3\.0/, "Open Parliament Licence v3.0"],
+];
+// Addresses and phone numbers are masked in everything we pass on, invented ones too, because nobody can tell them apart
+const CONTACT = /[\w.+-]+@[\w-]+\.\w[\w.]*\w|(?<![\d.\-/])(?:\+\d{1,3}[ -]?)?(?:\(\d{2,4}\)[ -]?)?\d{3,4}[ -]\d{3,4}[ -]?\d{3,4}(?![\d-])|(?<!\d)08\d{8,11}(?!\d)/g;
+export function split(source, list) {
+  const free = [], rest = [];
+  for (const r of list) {
+    const hit = FREE.find(([re]) => re.test(r.licence ?? "")); if (!hit) { rest.push(r); continue; }
+    const licence = r.licence.match(hit[0])[0].replace(hit[0], hit[1]), credit = r.credit ?? r.licence.match(/\((.+)\)/)?.[1];
+    free.push({ ...r, licence, ...(credit && { credit }), text: r.text.replace(CONTACT, (m) => (m.includes("@") ? "name@example.com" : "000-0000")) });
+  }
+  for (const [dir, rows] of [["texts", free], ["cache", rest]]) { mkdirSync(join(DATA, dir), { recursive: true }); const f = join(DATA, dir, `${source}.jsonl`); if (rows.length) writeFileSync(f, rows.map((r) => JSON.stringify(r)).join("\n") + "\n"); else rmSync(f, { force: true }); }
+  return { free: free.length, rest: rest.length };
+}
+
+const SOURCES = {
+  "wasit-en": async () => (await rows("wasitaigeneratedcom/ai-detector-benchmark-2026-09", "default", "train", "", 2600)).filter((r) => r.lang === "en" && r.text && ["human", "ai"].includes(r.label)).map((r) => ({ id: r.id, lang: "en", label: r.label, genre: r.group.split("/")[1] ?? r.group, model: r.generator, licence: r.text_license, text: r.text })),
+  "humanizerbench-en": async () => (await rows("HumanizerBench/humanizerbench", "samples", "train", "", 300)).map((r) => ({ id: r.id, lang: "en", label: "ai", genre: r.category, model: r.source_model_slug, licence: "CC-BY-4.0", text: r.input_text })),
+  "slopbench-en": async () => (await rows("sloptotal/slopbench", "en_paired", "test", `"label"='human'`, 1700)).map((r) => ({ id: r.id, lang: "en", label: "human", genre: r.source, model: null, licence: r.license, ref: r.ref, text: r.text })),
+  "posts-en": async () => {
+    const out = [];
+    for (const d of ["linkedin"]) for (const [label, kind] of [["human", 0], ["ai", 1]]) out.push(...(await rows("VoightKampffLabs/slop-detect-dataset-v6", "default", "validation", `"dataset_id"='${d}' AND "kind"=${kind} AND "words">=60`, 600)).map((r) => ({ id: r.sample_id, pair: r.doc_id, lang: "en", label, genre: d, model: r.model || null, licence: label === "ai" ? "CC-BY-4.0" : "measured only", text: r.text })));
+    return out;
+  },
+  "arena-id": async () => (await rows("lmarena-ai/arena-human-preference-140k", "default", "train", `"language"='id'`, 300)).flatMap((r) => ["a", "b"].map((s) => ({ id: `${r.id}-${s}`, pair: r.id, lang: "id", label: "ai", genre: "chat answer", model: r[`model_${s}`], licence: "measured only", text: r[`conversation_${s}`].filter((m) => m.role === "assistant").at(-1)?.content.map((c) => c.text ?? "").join("\n") ?? "" }))).filter((r) => r.text),
+  "news-id": async () => (await Promise.all([["human", 0], ["ai", 1]].map(([label, n]) => rows("Jinyan1/COLING_2025_MGT_multingual", "default", "train", `"lang"='id' AND "label"=${n}`, 700).then((l) => l.map((r) => ({ id: `m4-${r.id ?? r.hash ?? createHash("sha256").update(r.text).digest("hex").slice(0, 12)}`, lang: "id", label, genre: "news", model: label === "ai" ? r.model : null, licence: "measured only", text: cut(r.text) })))))).flat(),
+  "globalvoices-id": async () => {
+    const out = [];
+    for (let page = 1; page <= 8; page++) out.push(...(await get(`https://id.globalvoices.org/wp-json/wp/v2/posts?before=2022-11-01T00:00:00&per_page=50&page=${page}&_fields=id,date,link,title,content`)).map((p) => ({ id: `gv-${p.id}`, lang: "id", label: "human", genre: "journalism", model: null, licence: "CC-BY-3.0", ref: p.link, title: html(p.title.rendered), text: cut(html(p.content.rendered)) })));
+    return out;
+  },
+  "wiki-id": async () => {
+    // Featured and good articles as they stood on 31 October 2022, before ChatGPT. One request at a time, as Wikipedia asks
+    const out = [], titles = [];
+    for (const c of ["Kategori:Artikel pilihan", "Kategori:Artikel bagus"]) titles.push(...(await wiki({ list: "categorymembers", cmtitle: c, cmnamespace: 0, cmlimit: 200 })).categorymembers.map((m) => m.title));
+    for (const title of titles.filter((_, i) => i % Math.ceil(titles.length / 130) === 0)) {
+      const r = (await wiki({ prop: "revisions", titles: title, rvstart: "2022-10-31T00:00:00Z", rvdir: "older", rvlimit: 1, rvprop: "ids|content", rvslots: "main" })).pages[0].revisions?.[0];
+      if (r) out.push({ id: `idwiki-${r.revid}`, lang: "id", label: "human", genre: "encyclopedia", model: null, licence: "CC-BY-SA-4.0", ref: `https://id.wikipedia.org/w/index.php?oldid=${r.revid}`, title, text: cut(wikitext(r.slots.main.content)) });
+    }
+    return out;
+  },
+  "talk-id": async () => {
+    // Comments in the archives of Warung Kopi, the village pump of Indonesian Wikipedia: the only informal Indonesian here that may be shared
+    const out = [], pages = (await wiki({ list: "allpages", apprefix: "Warung Kopi", apnamespace: 4, aplimit: 500 })).allpages.filter((p) => /arsip/i.test(p.title));
+    for (const p of pages.filter((_, i) => i % Math.ceil(pages.length / 60) === 0)) {
+      const r = (await wiki({ prop: "revisions", titles: p.title, rvlimit: 1, rvprop: "ids|content", rvslots: "main" })).pages[0].revisions?.[0]; let n = 0;
+      for (const part of (r?.slots.main.content ?? "").split(/\n(?=[:*]*[^\n]{0,40}==)|(?<=\((?:UTC|WIB)\))/)) {
+        const sign = part.match(/\d{1,2} \p{L}+ (20\d\d) \d{2}[.:]\d{2} \((?:UTC|WIB)\)$/u); if (!sign || Number(sign[1]) > 2021) continue;
+        const text = part.slice(0, sign.index).replace(/^=+.*=+\s*$/gm, "").replace(/<(small|span|font|sup|sub)[\s\S]*?<\/\1>/g, "").replace(/\{\{[^{}]*\}\}|<ref[\s\S]*?<\/ref>|<[^>]+>|\[\[(?:User|Pengguna|Pembicaraan Pengguna|User talk|Istimewa)[^\]]*\]\]/gi, "").replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1").replace(/\[https?:\S+ ?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/^[:*#]+\s*/gm, "").replace(/[ \t]*(?:--|—|–)?[ \t]*(?:\(?\s*(?:bicara|talk|kontrib)\s*\)?[ \t]*)*$/i, "").trim();
+        if (words(text) >= 60 && inspect(text).language === "id") out.push({ id: `talk-${r.revid}-${n++}`, pair: p.title, lang: "id", label: "human", genre: "discussion", model: null, licence: "CC-BY-SA-4.0", ref: `https://id.wikipedia.org/w/index.php?oldid=${r.revid}`, text: cut(text) });
+      }
+    }
+    return out;
+  },
+};
+
+if (process.argv[1]?.endsWith("fetch-data.mjs")) {
+  const wanted = process.argv.slice(2), missing = (s) => !["texts", "cache"].some((d) => existsSync(join(DATA, d, `${s}.jsonl`)));
+  await Promise.all(Object.keys(SOURCES).filter((s) => (wanted.length ? wanted.includes(s) : missing(s))).map(async (s) => {
+    try {
+      const seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= 60 && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
+      console.log(`${s}: ${list.filter((r) => r.label === "human").length} human, ${list.filter((r) => r.label === "ai").length} ai; ${n.free} free to share, ${n.rest} only for measuring`);
+    } catch (e) { console.error(`${s}: ${e.message}`); process.exitCode = 1; }
+  }));
+}

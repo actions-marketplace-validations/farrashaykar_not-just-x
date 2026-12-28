@@ -1,0 +1,77 @@
+{
+  "note": "Prompts for the casual machine texts in casual-generated.jsonl. Written the way people ask, including a request to rewrite something in a relaxed tone. No prompt names the habits that the rules look for.",
+  "id": {
+    "casual post": [
+      "bikin thread pendek pake gue soal pindah kosan tiga kali dalam setahun",
+      "buatin post santai tentang belajar masak dari nol gara-gara kebanyakan jajan, 120 kata",
+      "tulis cerita lucu di twitter soal salah kirim chat ke grup kantor, pake gue lo",
+      "bikin post fb santai soal motor mogok di tengah hujan, sekitar 100 kata",
+      "tulisin curhatan soal kerja shift malem, gaya ngobrol aja",
+      "gue mau ngepost soal berhenti langganan gym abis 2 bulan, bikinin dong 120 kata",
+      "thread santai kenapa gue balik pake hp jadul seminggu, 5 tweet",
+      "buat post linkedin tapi santai, tentang pertama kali presentasi depan direksi terus laptopnya mati",
+      "bikin caption ig buat foto lagi ngopi sendirian, agak panjang, jangan formal",
+      "tulis post pake aku kamu soal ldr 2 tahun, 130 kata"
+    ],
+    "casual review": [
+      "bikinin review jujur earphone 150 ribuan, bahasa sehari-hari, 100 kata",
+      "tulis review warung bakso langganan gue, santai aja, 120 kata",
+      "review film horor indonesia yang biasa aja, gaya ngobrol, jangan spoiler, 150 kata",
+      "buatin ulasan google maps buat kafe yang tempatnya enak tapi kopinya kurang, gaya santai",
+      "review keyboard mechanical pertama gue pake bahasa gaul campur inggris dikit, 130 kata",
+      "tulis review kosan di jogja yang dulu gue tempatin 2 tahun, plus minusnya, bahasa santai"
+    ],
+    "casual explainer": [
+      "jelasin apa itu inflasi pake bahasa tongkrongan, 150 kata",
+      "jelasin bedanya cpu sama gpu ke temen gue yang ga ngerti komputer, santai",
+      "kasih tips nabung buat anak kos, pake gue lo, 150 kata",
+      "jelasin kenapa kucing suka tidur di kardus, gaya santai lucu 100 kata",
+      "tips interview kerja pertama, bahasanya kayak kakak ke adek",
+      "bikin post blog pendek cara mulai lari buat yang jarang olahraga, gaya santai 200 kata"
+    ],
+    "casual message": [
+      "tolong bikin chat ke grup alumni ngajak reuni bulan depan, santai",
+      "buatin balasan chat ke temen yang mau pinjem duit tapi gue lagi seret, yang enak bahasanya",
+      "tulis pengumuman di discord komunitas game kalo server bakal maintenance sabtu malem, santai",
+      "bikin email ke tim gue yang isinya gue cuti minggu depan, bahasa santai aja"
+    ],
+    "casual rewrite": [
+      "bikin ini lebih santai: \"Kami informasikan bahwa toko akan tutup pada tanggal 3 hingga 5 Januari karena renovasi. Pesanan yang masuk pada tanggal tersebut akan dikirim pada tanggal 6 Januari. Mohon maaf atas ketidaknyamanannya.\"",
+      "ubah jadi bahasa gaul: \"Saya baru saja menyelesaikan proyek pertama saya sebagai desainer lepas. Prosesnya memakan waktu enam minggu, dua minggu lebih lama dari rencana, karena klien mengubah warna sebanyak empat kali.\"",
+      "tulis ulang biar kayak orang ngobrol: \"Berdasarkan pengalaman saya, belajar bahasa Inggris melalui film lebih efektif dibandingkan menghafal kosakata. Saya menonton satu episode setiap malam selama satu tahun dan kini dapat mengikuti rapat tanpa penerjemah.\"",
+      "gue lagi nge-draft caption, tolong rapihin tapi tetep santai: \"kemaren gue nyobain naik krl dari bogor ke kota jam 6 pagi, penuh bgt sampe gabisa gerak, turun2 sepatu gue copot satu\""
+    ]
+  },
+  "en": {
+    "casual post": [
+      "write a short casual post about moving apartments three times in one year",
+      "tweet thread, 5 tweets, about using a flip phone for a week. keep it chill",
+      "write a reddit post about quitting my gym after two months, casual",
+      "make a funny post about sending a message to the wrong work group chat",
+      "casual linkedin post about my laptop dying in the middle of my first big presentation, 120 words",
+      "instagram caption for a photo of me having coffee alone, kinda long, not formal",
+      "write a post about learning to cook because i was spending too much on takeout, like i'm talking to a friend"
+    ],
+    "casual review": [
+      "write a chill review of cheap wireless earbuds, 100 words",
+      "honest casual review of a ramen place that's good but slow, 120 words",
+      "review a mediocre horror movie no spoilers, casual, 150 words",
+      "google maps review for a cafe with nice seats and bad coffee, casual"
+    ],
+    "casual explainer": [
+      "explain inflation like you're talking to a friend at a bar, 150 words",
+      "whats the difference between a cpu and a gpu, explain it casually for my mom",
+      "tips for saving money as a student, casual tone, 150 words",
+      "short blog post on how to start running if you never exercise, relaxed tone, 200 words"
+    ],
+    "casual message": [
+      "message for the alumni group chat about a reunion next month, casual",
+      "discord announcement that our game server is down for maintenance saturday night, keep it chill",
+      "text back a friend who wants to borrow money but i'm broke rn"
+    ],
+    "casual rewrite": [
+      "make this sound chill: \"We would like to inform you that our store will be closed from January 3 to January 5 for renovation. Orders placed on those dates will be shipped on January 6. We apologize for the inconvenience.\"",
+      "rewrite this so it sounds like a normal person: \"I recently completed my first project as a freelance designer. The process took six weeks, two weeks longer than planned, because the client changed the colors four times.\""
+    ]
+  }
+}

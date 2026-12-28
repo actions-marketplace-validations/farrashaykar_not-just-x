@@ -1,0 +1,118 @@
+# Detector benchmark
+
+This folder measures how texts score on open AI-text detectors, before and after an edit.
+
+Detector scores show how the text looks to these tools at this date. They do not prove who wrote it.
+
+It is a secondary measure. Meaning, facts and a human reader come first. A lower score is not a goal, and this project promises no pass rate.
+
+## Results
+
+Calibration on 27 December 2026, on 200 human and 200 machine texts per language (the 60 English learner texts were scored too but stay out of the threshold):
+
+| Language | Detector | Machine texts found at 5% false alarms (95% interval) | AUC |
+|---|---|---|---|
+| English | greyscope | 96.0% (90.9 to 99.0) | 0.991 |
+| English | tropa-mini | 80.0% (72.9 to 88.9) | 0.945 |
+| English | desklib | 56.5% (48.5 to 68.3) | 0.870 |
+| English | fast-detectgpt | 12.0% (4.4 to 17.3) | 0.533 |
+| English | vanguard | held out, see below | |
+| Indonesian | indobert-platina | 39.5% (27.0 to 47.7) | |
+| Indonesian | saksara | 27.0% (18.9 to 40.4) | |
+
+`node evals/detectors/report.mjs calibrate` prints these numbers with the maker's threshold, the genre and length tables, and `--final` adds vanguard.
+For Indonesian neither detector reaches the 50% bar, so no validated open detector is used there and no before/after table is shown for it.
+For English, fast-detectgpt finds less than half of the machine texts and is left out of the before/after tables.
+
+Before and after, on the 84 English texts of the [comparison with other skills](../compare/README.md) (12 tasks, 7 versions each: the draft, six skills and the plain prompt; 12 pairs per arm). Every arm lowers the scores a little, and the plain prompt does about as much as the skills. For not-just-x the share above the threshold goes from 41.7% to 25.0% on desklib, from 50.0% to 41.7% on tropa-mini and from 91.7% to 83.3% on greyscope; with vanguard added (`--final`) it is 83.3% before and after. `node evals/detectors/report.mjs pairs evals/results/detectors/compare-scores.jsonl` prints the full tables. With 12 pairs per arm the intervals are wide.
+
+## The detectors
+
+| Name | Model and commit | Licence | Language | Run on 27 December 2026 |
+|---|---|---|---|---|
+| desklib | [desklib/ai-text-detector-v1.01](https://huggingface.co/desklib/ai-text-detector-v1.01) `5fdea974` | MIT | English | yes, CPU and T4 GPU |
+| tropa-mini | [wasitaigeneratedcom/tropa-mini-ai-text-detector](https://huggingface.co/wasitaigeneratedcom/tropa-mini-ai-text-detector) `10fecd08` | Apache-2.0 | English | yes, T4 GPU |
+| vanguard | [ShantanuT01/vanguard-ai-text-detector](https://huggingface.co/ShantanuT01/vanguard-ai-text-detector) `823061be` | MIT | English | yes, CPU |
+| greyscope | [yaoandy107/greyscope-v2-qwen3.5-4b](https://huggingface.co/yaoandy107/greyscope-v2-qwen3.5-4b) `93e895d4` | Apache-2.0, code MIT | English, Japanese, Chinese | yes, T4 GPU |
+| fast-detectgpt | [EleutherAI/gpt-neo-2.7B](https://huggingface.co/EleutherAI/gpt-neo-2.7B) `e24fa291` with the formula of [fast-detect-gpt](https://github.com/baoguangsheng/fast-detect-gpt) `971b0520` | MIT, code MIT | English | yes, T4 GPU |
+| indobert-platina | [PlatinaSB/indobert-ai-text-classification](https://huggingface.co/PlatinaSB/indobert-ai-text-classification) `d296ab63` | MIT | Indonesian | yes, CPU |
+| saksara | [saksara/ai-text-detector-onnx](https://huggingface.co/saksara/ai-text-detector-onnx) `5d957203` | Apache-2.0 | Indonesian, English | yes, CPU |
+
+The run used free Google Colab machines, with torch 2.14.1 and transformers 5.24.1. A 2-core CPU machine scored vanguard, indobert-platina, saksara and the first 357 desklib texts. A T4 GPU finished desklib and scored tropa-mini, greyscope and fast-detectgpt.
+fast-detectgpt ran in float16, the precision its authors use for gpt-neo-2.7B (`float16_models` in their `model.py`).
+
+tropa-mini is a further training of Desklib. Their results are related and do not count as two opinions. Vanguard has another base model and other training data, so it is the detector held out (see below).
+
+## How the threshold is set
+
+A score means nothing without human texts scored by the same tool. Each detector gets its own threshold: the score that 5% of our human texts exceed.
+We then count how many machine texts lie above it. A detector that finds less than half of them is not used for before and after tables. For Indonesian it gets no table at all.
+
+- `report.mjs set` picks 200 human and 200 machine texts per language, the same ones every time from the same data. They come from the part of the data that no rule was tuned on.
+- Each machine text is matched with a human text of the same length, and of the same genre where we have one.
+- 60 English texts by learners are scored too. They stay out of the threshold and show what happens to second-language writers.
+- Intervals are 95% bootstrap intervals over 2,000 rounds. Texts from one source are drawn together, and the threshold is set again in each round.
+- `calibration.jsonl` holds the scores, without the texts. Some of the texts may be measured but not passed on.
+
+## Run it
+
+On a Colab machine, with a T4 GPU for the large models:
+
+```
+node evals/detectors/report.mjs set texts.jsonl
+pip install -q transformers==5.24.1 accelerate emoji onnxruntime
+python score.py texts.jsonl scores.jsonl
+node evals/detectors/report.mjs calibrate scores.jsonl
+```
+
+The first and last lines run on your own machine. Copy `texts.jsonl` and `score.py` to Colab and bring `scores.jsonl` back. Then delete the texts there and stop the machine.
+On 2 cores the small detectors take about 4 to 5 seconds per text. On a T4 GPU, desklib, tropa-mini and fast-detectgpt take about 0.1 to 0.2 seconds per text, and greyscope a few seconds. A stopped run continues where it ended.
+
+## Compare before and after
+
+Write one line per source text. `after` holds one edited text per skill or prompt, under any name except `before`:
+
+```json
+{"id": "cover-letter-1", "lang": "en", "genre": "career", "before": "Original text", "after": {"not-just-x": "Edited text", "plain-prompt": "Edited text"}}
+```
+
+```
+node evals/detectors/report.mjs texts compare.jsonl texts.jsonl
+python score.py texts.jsonl scores.jsonl
+node evals/detectors/report.mjs pairs scores.jsonl
+```
+
+`pairs` prints one table per edited version and language: the share above the threshold before and after, how many texts crossed it each way with an exact McNemar test,
+the median change with its interval, and the place of the median text among the human texts. Pairs with a version under 50 words are left out and counted.
+
+Vanguard is held out. Its result stays hidden until you add `--final`. Do that once the rules are fixed, never while changing them. A score that rules were chosen by no longer measures anything.
+
+Two comparisons keep the result honest. Put a plain "rewrite this" prompt next to the skill, and run human texts through the skill as well. The second shows whether editing makes human writing look like machine writing.
+
+## Limits
+
+- A change in score is not evidence about who wrote a text. [Professional human editing moves these scores too](https://arxiv.org/html/2608.26710).
+- The thresholds hold for texts like ours: 50 to about 450 words, mostly public English and Indonesian prose. Other genres need their own human texts.
+- With 200 human texts a 5% threshold is as fine as the sample allows. No claim about 1% false alarms can be made from it.
+- Machine texts often contain Markdown and human texts rarely do. The texts are scored as they are, so part of the difference may come from that.
+- Some public texts may have been in the training data of a detector. The makers of tropa-mini also publish one of our sources, `wasit-en`.
+- English detectors are never run on Indonesian text. `score.py` skips such texts.
+
+## Check a few texts by hand
+
+GPTZero, Winston AI and Pangram do not have open models. A person can paste a few texts into their web pages with their own account.
+
+1. Pick about 15 pairs before looking at any score. Use texts of 100 words or more.
+2. Paste each version by hand. The terms of these sites forbid scripts, and an agent that drives the page counts as one.
+3. Note the date, the version if the page shows one, the score and the label. Do this for every text, also when the result got worse.
+4. Publish your own numbers, not screenshots. Ask the vendor before you publish results under its name.
+
+| Tool | Indonesian | Free use when checked on 27 December 2026 |
+|---|---|---|
+| [GPTZero](https://gptzero.me) | listed as supported | 10,000 words a month |
+| [Winston AI](https://gowinston.ai) | listed as supported | a small trial, 2,000 or 2,500 credits at one credit per word |
+| [Pangram](https://www.pangram.com) | not listed, so mark it "unsupported language" | about 2,000 words a day |
+
+We found no published false alarm rate for Indonesian from any of the three. Check a few human Indonesian texts first.
+
+Originality.ai is left out. Its [terms](https://originality.ai/terms-and-conditions) forbid public benchmarks and the use of its results to test a writing assistant without written consent.
