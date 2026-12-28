@@ -49,7 +49,7 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 **Guard.** It compares numbers, units, dates, names, quotes, links, citations and hedges before and after. Missing facts become `[fill in: ...]` gaps, not inventions.
 
-**Match and check.** It profiles a voice from two or three samples, checks citations and p-values for papers, and keeps handling for English and Indonesian separate instead of translating one from the other.
+**Match and check.** It profiles a voice from two or three samples, checks citations and p-values for papers, and keeps English, Indonesian and Mandarin Chinese separate instead of translating one from the other.
 
 ## What it handles
 
@@ -80,6 +80,8 @@ claude plugin install not-just-x@not-just-x
 
 For other agents, copy the folder [`skills/not-just-x`](skills/not-just-x) to your agent's skills directory, for example `.claude/skills/`, `.opencode/skills/` or `.agents/skills/`. The skill is plain `SKILL.md`, Markdown references and Node scripts, so any agent that reads skills can use it. Scripts need Node 20 or newer and no packages. Without Node the skill still works from the reference files.
 
+**Stay updated.** In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run `claude plugin marketplace update not-just-x` and then `claude plugin update not-just-x`. In a copied skill folder, `node skills/not-just-x/scripts/update.mjs` checks GitHub for a newer release and `--apply` updates it in place; in a git clone, `git pull` works too. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
+
 You can also run the scripts directly:
 
 ```
@@ -91,7 +93,7 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 ```
 
-Everything runs on your computer. Only `paper.mjs --lookup` uses the network, and it sends nothing but DOIs. You can ask in your own words:
+Everything runs on your computer. Only `paper.mjs --lookup` (sends the DOI) and `scripts/update.mjs` (checks GitHub for a new release) use the network. You can ask in your own words:
 
 ```
 this sounds like ChatGPT, fix it but keep the numbers
@@ -137,6 +139,10 @@ Detectors are a secondary measure, not proof of authorship. On the 84 English te
 
 English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
 
+### Tested models and harnesses
+
+The skill has been tested through Claude Code (`claude-sonnet-5-6`) and through OpenCode with the default model from `opencode.json` (`deepseek-v4.1-flash-1214` through Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`) and free OpenRouter models (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
+
 ## Data and evidence
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,379 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, discussions, curated IndoNLU reviews and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
@@ -172,7 +178,7 @@ If your school or journal asks you to say that you used AI, say so. The skill ne
 | Folder | What is in it |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | The skill: instructions, references per language and medium, rules, scripts |
-| [data](data/README.md) | Human and machine texts in both languages, with the licence of each source |
+| [data](data/README.md) | Human and machine texts in English and Indonesian (no Mandarin corpus yet), with the licence of each source |
 | [docs](docs/ROADMAP.md) | Roadmap, architecture, benchmarks, evidence, FAQ and assets |
 | [evals](evals/README.md) | Behaviour and trigger cases, comparison with other skills, detector benchmark |
 | [tests](tests) | Checks without a model; every rule carries its own examples |

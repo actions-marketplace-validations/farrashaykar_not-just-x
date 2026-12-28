@@ -49,7 +49,7 @@
 
 **保護。** 数字、単位、日付、名前、引用、リンク、出典、 hedge を編集の前後で比較します。抜けた事実は作り話にせず `[fill in: ...]` の空欄にします。
 
-**声の調整と確認。** 2 つか 3 つのサンプルから声のプロフィールを作り、論文の引用や p 値を確認し、英語とインドネシア語は相互翻訳ではなく別々に扱います。
+**声の調整と確認。** 2 つか 3 つのサンプルから声のプロフィールを作り、論文の引用や p 値を確認し、英語、インドネシア語、中国語は相互翻訳ではなく別々に扱います。
 
 ## 対応メディア
 
@@ -63,9 +63,9 @@
 | **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux.md](skills/not-just-x/references/ux.md) |
 | **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs.md](skills/not-just-x/references/docs.md) |
 | **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **データ** | 予定 | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [roadmap](docs/ROADMAP.md) |
-| **教育** | 予定 | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [roadmap](docs/ROADMAP.md) |
-| **フォーマル** | 予定 | 正式な手紙、告知、SOP、方針、通知 | [roadmap](docs/ROADMAP.md) |
+| **データ** | ベータ | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [data.md](skills/not-just-x/references/data.md) |
+| **教育** | ベータ | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [education.md](skills/not-just-x/references/education.md) |
+| **フォーマル** | ベータ | 正式な手紙、告知、SOP、方針、通知 | [formal.md](skills/not-just-x/references/formal.md) |
 
 英語、インドネシア語、中国語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/english.md)、[indonesian.md](skills/not-just-x/references/indonesian.md)、[chinese.md](skills/not-just-x/references/chinese.md)、[register.md](skills/not-just-x/references/register.md)、[voice.md](skills/not-just-x/references/voice.md) です。
 
@@ -80,6 +80,8 @@ claude plugin install not-just-x@not-just-x
 
 ほかのエージェントでは、[`skills/not-just-x`](skills/not-just-x) フォルダをエージェントのスキル置き場にコピーします。たとえば `.claude/skills/`、`.opencode/skills/`、`.agents/skills/` です。スキルは `SKILL.md`、Markdown のリファレンス、Node スクリプトだけなので、スキルを読めるエージェントなら使えます。スクリプトには Node 20 以上が必要で、追加パッケージは不要です。Node がなくてもリファレンスファイルで使えます。
 
+**常に最新に。** Claude Code では `/plugin`（Marketplaces）で `not-just-x` marketplace の自動更新をオンにします。手動なら `claude plugin marketplace update not-just-x` のあと `claude plugin update not-just-x` を実行します。コピーしたスキルフォルダでは `node skills/not-just-x/scripts/update.mjs` が GitHub の新しいリリースを確認し、`--apply` でその場で更新します。git clone なら `git pull` でも構いません。リリースは [CHANGELOG.md](CHANGELOG.md) にあります。
+
 スクリプトは直接実行もできます:
 
 ```
@@ -91,7 +93,7 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 ```
 
-すべて手元のコンピュータで動きます。ネットワークを使うのは `paper.mjs --lookup` だけで、送るのも DOI だけです。自分の言葉で頼むこともできます:
+すべて手元のコンピュータで動きます。ネットワークを使うのは `paper.mjs --lookup`（DOI を送る）と `scripts/update.mjs`（GitHub の新しいリリースを確認する）だけです。自分の言葉で頼むこともできます:
 
 ```
 this sounds like ChatGPT, fix it but keep the numbers
@@ -137,6 +139,10 @@ humanize these three prompts without making them vague
 
 英語のキャリブレーションは人間 200 本と機械 200 本で行い、誤検出 5% で greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届きませんでした。完全な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
 
+### テストしたモデルとハーネス
+
+このスキルは Claude Code（`claude-sonnet-5-6`）と、OpenCode のデフォルトモデル（`opencode.json` の `deepseek-v4.1-flash-1214`、Vercel Token Pass 経由）、Coding Portal（`kimi-k3`、`deepseek-v4-pro`）、OpenRouter の無料モデル（`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。46 ケースの behaviour suite では、チェック合格率は Claude Code が英語 98%・インドネシア語 96%、OpenCode のデフォルトモデルが英語 99%・インドネシア語 94% でした。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
+
 ## データと根拠
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,379 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
@@ -172,7 +178,7 @@ humanize these three prompts without making them vague
 | フォルダ | 内容 |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | スキル本体。指示、言語とメディア別のリファレンス、ルール、スクリプト |
-| [data](data/README.md) | 両言語の人間と機械のテキスト、出典ごとのライセンス |
+| [data](data/README.md) | 英語とインドネシア語の人間と機械のテキスト（中国語コーパスは未収録）、出典ごとのライセンス |
 | [docs](docs/ROADMAP.md) | ロードマップ、アーキテクチャ、ベンチマーク、根拠、FAQ、素材 |
 | [evals](evals/README.md) | 振る舞いと起動のケース、ほかのスキルとの比較、検出ツールのベンチマーク |
 | [tests](tests) | モデルなしのテスト。各ルールが自分の例を持っています |

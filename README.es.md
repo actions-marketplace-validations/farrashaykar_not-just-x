@@ -49,7 +49,7 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 **Protege.** Compara números, unidades, fechas, nombres, citas, enlaces, referencias y matices antes y después. Los hechos que faltan se convierten en huecos `[fill in: ...]`, no en invenciones.
 
-**Ajusta y revisa.** Crea un perfil de voz a partir de dos o tres muestras, revisa citas y valores p en papers, y trata el inglés y el indonesio por separado en lugar de traducir uno del otro.
+**Ajusta y revisa.** Crea un perfil de voz a partir de dos o tres muestras, revisa citas y valores p en papers, y trata el inglés, el indonesio y el chino mandarín por separado en lugar de traducir uno del otro.
 
 ## Qué cubre
 
@@ -63,8 +63,8 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 | **UI/UX** | Beta | Microcopy, errores, estados vacío/carga/éxito, onboarding, notificaciones, accesibilidad | [ux.md](skills/not-just-x/references/ux.md) |
 | **Docs** | Beta | Documentación técnica, referencia de API, ADR, runbooks, postmortems, changelogs | [docs.md](skills/not-just-x/references/docs.md) |
 | **Prompts** | Beta | System prompts, instrucciones de agentes, descripciones de herramientas, citas RAG, contratos de salida | [prompt.md](skills/not-just-x/references/prompt.md) |
-| **Datos** | Planificado | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [roadmap](docs/ROADMAP.md) |
-| **Educación** | Planificado | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [roadmap](docs/ROADMAP.md) |
+| **Datos** | Beta | Narrativas de dashboards, captions de gráficos, historias de métricas, diccionarios de datos | [data.md](skills/not-just-x/references/data.md) |
+| **Educación** | Beta | Retroalimentación, rúbricas, planes de clase, explicaciones, preguntas de quiz | [education.md](skills/not-just-x/references/education.md) |
 | **Formal** | Beta | Surat resmi, anuncios, SOP, políticas, avisos | [formal.md](skills/not-just-x/references/formal.md) |
 
 El inglés, el indonesio y el chino mandarín tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md) y [voice.md](skills/not-just-x/references/voice.md).
@@ -80,6 +80,8 @@ claude plugin install not-just-x@not-just-x
 
 Para otros agentes, copia la carpeta [`skills/not-just-x`](skills/not-just-x) a la carpeta de skills de tu agente, por ejemplo `.claude/skills/`, `.opencode/skills/` o `.agents/skills/`. La skill es solo `SKILL.md`, referencias Markdown y scripts de Node, así que cualquier agente que lea skills puede usarla. Los scripts necesitan Node 20 o superior y ningún paquete. Sin Node, la skill sigue funcionando con sus archivos de referencia.
 
+**Mantente al día.** En Claude Code, activa la actualización automática del marketplace `not-just-x` en `/plugin` (Marketplaces), o ejecuta `claude plugin marketplace update not-just-x` y después `claude plugin update not-just-x`. En una carpeta de skill copiada, `node skills/not-just-x/scripts/update.mjs` busca una versión más nueva en GitHub y `--apply` la actualiza en el sitio; en un clon de git, `git pull` también funciona. Las versiones están en [CHANGELOG.md](CHANGELOG.md).
+
 Los scripts también se pueden ejecutar directamente:
 
 ```
@@ -91,7 +93,7 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 ```
 
-Todo se ejecuta en tu computadora. Solo `paper.mjs --lookup` usa la red, y únicamente envía DOI. También puedes pedirlo con tus propias palabras:
+Todo se ejecuta en tu computadora. Solo `paper.mjs --lookup` (envía el DOI) y `scripts/update.mjs` (busca una versión nueva en GitHub) usan la red. También puedes pedirlo con tus propias palabras:
 
 ```
 this sounds like ChatGPT, fix it but keep the numbers
@@ -137,6 +139,10 @@ Los detectores son una medida secundaria, no una prueba de autoría. En los 84 t
 
 La calibración en inglés con 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsos positivos (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector en indonesio alcanzó el umbral del 50%. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
 
+### Modelos y harness probados
+
+La skill se ha probado con Claude Code (`claude-sonnet-5-6`) y con OpenCode usando el modelo predeterminado de `opencode.json` (`deepseek-v4.1-flash-1214` mediante Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`) y modelos gratuitos de OpenRouter (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
+
 ## Datos y evidencia
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,379 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
@@ -172,7 +178,7 @@ Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca
 | Carpeta | Qué contiene |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | La skill: instrucciones, referencias por idioma y medio, reglas, scripts |
-| [data](data/README.md) | Textos humanos y de máquina en ambos idiomas, con la licencia de cada fuente |
+| [data](data/README.md) | Textos humanos y de máquina en inglés e indonesio (aún sin corpus de mandarín), con la licencia de cada fuente |
 | [docs](docs/ROADMAP.md) | Hoja de ruta, arquitectura, benchmarks, evidencia, FAQ y recursos |
 | [evals](evals/README.md) | Casos de comportamiento y activación, comparación con otras skills, benchmark de detectores |
 | [tests](tests) | Pruebas sin modelo; cada regla trae sus propios ejemplos |

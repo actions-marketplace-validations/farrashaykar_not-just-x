@@ -12,7 +12,7 @@
 | `voice_profile` | `samples` array, optional `draft` | Voice measurements and differences against the draft |
 | `paper_check` | `text` | Offline citation, p-value, percentage and abstract checks |
 
-Allowed modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`.
+Allowed modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`.
 
 ## Configure a client
 

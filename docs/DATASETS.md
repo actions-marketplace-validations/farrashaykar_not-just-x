@@ -51,4 +51,4 @@ Filtered reasons: empty, replacement character, link, handle, email, phone, plac
 
 ## Current gaps
 
-See the last section of [data/README.md](../data/README.md): human casual Indonesian from the last ten years, human Indonesian academic/career/code texts, newer machine habits, and a validated Indonesian detector.
+See the last section of [data/README.md](../data/README.md): human casual Indonesian from the last ten years, human Indonesian academic/career/code texts, Mandarin Chinese human and machine texts, newer machine habits, and a validated Indonesian detector.

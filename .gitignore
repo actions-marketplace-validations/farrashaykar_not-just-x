@@ -3,3 +3,5 @@ data/cache/
 evals/generated/
 evals/results/
 *.log
+
+docs/assets/logo-options/

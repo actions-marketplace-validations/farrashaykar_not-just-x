@@ -1,8 +1,8 @@
 # Evaluation
 
 An anti-slop or humanizer skill can do harm quietly. It can drop a "maybe", invent a customer, or flatten a person's voice, and the text still looks
-better. So every change is checked for that first, and for style second. Everything is counted per language, and both languages have to reach the
-same bar.
+better. So every change is checked for that first, and for style second. Everything is counted per language, and both evaluated languages
+(English and Indonesian) have to reach the same bar.
 
 | Question | Where | Judged by |
 |---|---|---|

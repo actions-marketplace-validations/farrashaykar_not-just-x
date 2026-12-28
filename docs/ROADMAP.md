@@ -21,20 +21,20 @@ tasks exist.
 
 ---
 
-## Phase 0 — Rebrand, README and repo hygiene (current)
+## Phase 0 — Rebrand, README and repo hygiene (done)
 
 - [x] Reposition metadata: `SKILL.md` frontmatter, `plugin.json`, `marketplace.json`, README, LinkedIn copy.
-- [x] README overhaul: banner, badges, before/after demo, benchmark chart, detector chart, architecture diagram, coverage map,
-      quickstart, install, data/evidence, roadmap, limits and ethics.
+- [x] README overhaul: banner, badges, before/after demo, Markdown benchmark and evidence tables, quickstart, install,
+      data/evidence, roadmap, limits and ethics.
 - [x] `tools/visuals.mjs`: zero-dependency SVG generator for the banner and social preview, with `--check` mode for CI.
 - [x] `banner.png`, `social-preview.png` and a real terminal capture `demo.png`.
 - [x] Repo hygiene: `package.json`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CITATION.cff`, `docs/ROADMAP.md`,
       `docs/ARCHITECTURE.md`, `docs/BENCHMARKS.md`, `docs/FAQ.md`, issue templates, PR template.
 - [x] CI runs tests plus visual consistency check.
-- [x] Release tag `v0.2.0` and GitHub release.
+- [x] Release tags `v0.2.0` and `v0.3.0` and GitHub releases.
 
-**Definition of done:** a new visitor understands the category in 10 seconds, installs in one command, sees honest evidence with
-charts, and knows what is ready vs planned.
+**Definition of done:** a new visitor understands the category in 10 seconds, installs in one command, sees honest evidence in
+Markdown tables, and knows what is ready vs planned.
 
 ---
 
@@ -128,7 +128,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 - **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
 - **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
 - **Community**: rule-proposal and data templates, labels (`rule`, `false-positive`, `domain`, `data`, `bug`).
-- **Multilingual expansion** after EN/ID quality is proven.
+- **Multilingual expansion** beyond EN/ID/ZH after those are proven.
 
 ---
 
@@ -174,11 +174,11 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | Priority | Item | Effort |
 |---|---|---|
 | P0 | Tag/release v0.3.0, verify remote README renders, upload social preview | Done |
-| P0 | Add accepted fact wording to all practice tasks; rerun report | 1 d |
-| P1 | Harden Content/Product/Career/Academic/Code references + tests | 3–5 d |
-| P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | 5–8 d |
+| P0 | Add accepted fact wording to all practice tasks; rerun report | Done |
+| P1 | Harden Content/Product/Career/Academic/Code references + tests | Done |
+| P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | Done |
 | P1 | New held-out test set + official comparison + detector rerun | In progress: new tasks in place, old tasks in practice; official comparison pending |
 | P1 | Multi-model trigger and behaviour matrix with Coding Portal, Claude Code, OpenRouter and default OpenCode models | Done for first matrix: [MODELS.md](MODELS.md) |
-| P2 | Add `data.md`, `education.md`, `formal.md` | 1–2 w |
+| P2 | Add `data.md`, `education.md`, `formal.md` | Done |
 | P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |
 | P3 | CLI package/MCP/GitHub Action/release automation | 1 w |

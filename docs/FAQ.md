@@ -3,8 +3,8 @@
 ### Is not-just-x a writing skill or an anti-slop/humanizer skill?
 
 It is an **anti-slop & humanizer skill for every medium**. "Writing" describes only one use. It checks, edits, rewrites and
-generates text artifacts across content, product, career, academic and code today, with UI/UX, docs, prompts, data and other
-mediums rolling out in phases. See [ROADMAP.md](ROADMAP.md).
+generates text artifacts across content, product, career, academic and code, with UI/UX, docs, prompts, data, education and
+formal in beta. See [ROADMAP.md](ROADMAP.md).
 
 ### Does it guarantee a text passes an AI detector?
 
@@ -22,6 +22,13 @@ for disclosure, the skill keeps that note and offers wording.
 Yes. `skills/not-just-x` is a folder with `SKILL.md`, Markdown references and Node scripts. Copy it to the skills folder of any
 agent that reads skills; the scripts can also be run directly with Node 20+.
 
+### How do I keep it updated?
+
+In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run
+`claude plugin marketplace update not-just-x` and then `claude plugin update not-just-x`. In a copied skill folder,
+`node skills/not-just-x/scripts/update.mjs` checks GitHub for a newer release and `--apply` updates it in place; in a git clone,
+`git pull` works too. Releases are listed in [CHANGELOG.md](../CHANGELOG.md).
+
 ### Why are there no dependencies?
 
 The skill should be a folder you can copy and run. Scripts use only Node built-ins. CI and data tools are plain Node too.
@@ -34,9 +41,9 @@ Code and accept `--model` and `--judge`, so different models can be measured wit
 
 ### What languages are supported?
 
-English and Indonesian, including casual Indonesian, `gue/nggak`, mixed Indonesian–English and formal Indonesian. They are
-written separately, not translated from one another. Mandarin Chinese is in beta: it has a reference file, 11 rules, a README
-and tests, but no corpus yet. More languages may come later; do not claim one before it exists.
+English, Indonesian and Mandarin Chinese (beta). English and Indonesian include casual Indonesian, `gue/nggak`, mixed
+Indonesian–English and formal Indonesian; all three are written separately, not translated from one another. Mandarin has a
+reference file, 11 rules, a README and tests, but no corpus yet. More languages may come later; do not claim one before it exists.
 
 ### Why does not-just-x keep some phrases that look like AI habits?
 

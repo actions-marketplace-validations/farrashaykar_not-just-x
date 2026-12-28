@@ -80,6 +80,8 @@ claude plugin install not-just-x@not-just-x
 
 其他智能体：把 [`skills/not-just-x`](skills/not-just-x) 文件夹复制到智能体读取技能的位置，例如 `.claude/skills/`、`.opencode/skills/` 或 `.agents/skills/`。技能只包含 `SKILL.md`、Markdown 参考文件和 Node 脚本，所以任何能读取技能的智能体都能用。脚本需要 Node 20 或更高版本，不需要额外安装包。没有 Node 时仍可阅读参考文件使用。
 
+**保持最新。** 在 Claude Code 中，打开 `/plugin`（Marketplaces）里 `not-just-x` marketplace 的自动更新；也可以运行 `claude plugin marketplace update not-just-x`，再运行 `claude plugin update not-just-x`。如果技能是复制到其他智能体的文件夹，用 `node skills/not-just-x/scripts/update.mjs` 检查 GitHub 上的新版本，`--apply` 会原地更新；在 git clone 里也可以直接 `git pull`。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+
 也可以直接运行脚本：
 
 ```
@@ -91,7 +93,7 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 ```
 
-一切都在本机运行。只有 `paper.mjs --lookup` 会联网，而且只发送 DOI。你也可以用自己的话直接提要求：
+一切都在本机运行。只有 `paper.mjs --lookup`（发送 DOI）和 `scripts/update.mjs`（检查 GitHub 上的新版本）会联网。你也可以用自己的话直接提要求：
 
 ```
 this sounds like ChatGPT, fix it but keep the numbers
@@ -136,6 +138,10 @@ humanize these three prompts without making them vague
 | vanguard（留出） | 83.3% | 83.3% |
 
 英文校准使用 200 篇人类文本和 200 篇机器文本：greyscope 检出 96.0%，5% 误报（AUC 0.991）；tropa-mini 80.0%（0.945）；desklib 56.5%（0.870）；fast-detectgpt 12.0%（0.533，不进入前后对比）。没有印尼文检测工具达到 50% 的标准。完整表格和限制见 [evals/detectors/README.md](evals/detectors/README.md)。
+
+### 已测试的模型和运行环境
+
+本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode 中测试：使用 `opencode.json` 的默认模型（`deepseek-v4.1-flash-1214`，通过 Vercel Token Pass）、Coding Portal（`kimi-k3`、`deepseek-v4-pro`）以及 OpenRouter 免费模型（`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 46 个行为用例中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
 ## 数据与证据
 

@@ -24,7 +24,7 @@ Calibration on 27 December 2026, on 200 human and 200 machine texts per language
 For Indonesian neither detector reaches the 50% bar, so no validated open detector is used there and no before/after table is shown for it.
 For English, fast-detectgpt finds less than half of the machine texts and is left out of the before/after tables.
 
-Before and after, on the 84 English texts of the [comparison with other skills](../compare/README.md) (12 tasks, 7 versions each: the draft, six skills and the plain prompt; 12 pairs per arm). Every arm lowers the scores a little, and the plain prompt does about as much as the skills. For not-just-x the share above the threshold goes from 41.7% to 25.0% on desklib, from 50.0% to 41.7% on tropa-mini and from 91.7% to 83.3% on greyscope; with vanguard added (`--final`) it is 83.3% before and after. `node evals/detectors/report.mjs pairs evals/results/detectors/compare-scores.jsonl` prints the full tables. With 12 pairs per arm the intervals are wide.
+Before and after, on the 84 English texts of the [comparison with other skills](../compare/README.md) (12 tasks, 7 versions each: the draft, five skills and the plain prompt; 12 pairs per arm). Every arm lowers the scores a little, and the plain prompt does about as much as the skills. For not-just-x the share above the threshold goes from 41.7% to 25.0% on desklib, from 50.0% to 41.7% on tropa-mini and from 91.7% to 83.3% on greyscope; with vanguard added (`--final`) it is 83.3% before and after. `node evals/detectors/report.mjs pairs evals/results/detectors/compare-scores.jsonl` prints the full tables. With 12 pairs per arm the intervals are wide.
 
 ## The detectors
 

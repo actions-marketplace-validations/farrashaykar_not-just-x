@@ -49,7 +49,7 @@ Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens,
 
 **Menjaga.** Ia membandingkan angka, satuan, tanggal, nama, kutipan, tautan, sitasi, dan hedge sebelum dan sesudah. Fakta yang hilang menjadi celah `[fill in: ...]`, bukan karangan.
 
-**Mencocokkan dan memeriksa.** Ia membaca profil suara dari dua atau tiga sampel, memeriksa sitasi dan p-value untuk paper, serta menangani bahasa Inggris dan Indonesia secara terpisah, bukan diterjemahkan satu dari yang lain.
+**Mencocokkan dan memeriksa.** Ia membaca profil suara dari dua atau tiga sampel, memeriksa sitasi dan p-value untuk paper, serta menangani bahasa Inggris, Indonesia, dan Mandarin secara terpisah, bukan diterjemahkan satu dari yang lain.
 
 ## Yang ditangani
 
@@ -64,7 +64,7 @@ Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens,
 | **Dokumentasi** | Beta | Docs teknis, API reference, ADR, runbook, postmortem, changelog | [docs.md](skills/not-just-x/references/docs.md) |
 | **Prompt** | Beta | System prompt, instruksi agent, deskripsi tool, sitasi RAG, kontrak output | [prompt.md](skills/not-just-x/references/prompt.md) |
 | **Data** | Beta | Narasi dashboard, caption grafik, cerita metrik, kamus data | [data.md](skills/not-just-x/references/data.md) |
-| **Pendidikan** | Direncanakan | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [roadmap](docs/ROADMAP.md) |
+| **Pendidikan** | Beta | Umpan balik, rubrik, rencana pelajaran, penjelasan, soal kuis | [education.md](skills/not-just-x/references/education.md) |
 | **Formal** | Beta | Surat resmi, pengumuman, SOP, kebijakan, pemberitahuan | [formal.md](skills/not-just-x/references/formal.md) |
 
 Bahasa Inggris, Indonesia, dan Mandarin punya file referensi sendiri: [english.md](skills/not-just-x/references/english.md), [indonesian.md](skills/not-just-x/references/indonesian.md), [chinese.md](skills/not-just-x/references/chinese.md), [register.md](skills/not-just-x/references/register.md), dan [voice.md](skills/not-just-x/references/voice.md).
@@ -80,6 +80,8 @@ claude plugin install not-just-x@not-just-x
 
 Untuk agent lain, salin folder [`skills/not-just-x`](skills/not-just-x) ke folder skill agent kamu, misalnya `.claude/skills/`, `.opencode/skills/`, atau `.agents/skills/`. Skill ini hanya berisi `SKILL.md`, referensi Markdown, dan script Node, jadi agent yang membaca skill bisa memakainya. Script butuh Node 20 atau lebih baru tanpa package tambahan. Tanpa Node, skill tetap bisa dipakai lewat file referensinya.
 
+**Selalu terbaru.** Di Claude Code, nyalakan auto-update untuk marketplace `not-just-x` di `/plugin` (Marketplaces), atau jalankan `claude plugin marketplace update not-just-x` lalu `claude plugin update not-just-x`. Di folder skill yang disalin, `node skills/not-just-x/scripts/update.mjs` mengecek rilis baru di GitHub dan `--apply` memperbaruinya di tempat; di clone git, `git pull` juga bisa. Rilis dicatat di [CHANGELOG.md](CHANGELOG.md).
+
 Script juga bisa dijalankan langsung:
 
 ```
@@ -91,7 +93,7 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 ```
 
-Semuanya berjalan di komputer kamu. Hanya `paper.mjs --lookup` yang memakai jaringan, dan itu pun hanya mengirim DOI. Kamu juga bisa bertanya dengan kata-katamu sendiri:
+Semuanya berjalan di komputer kamu. Hanya `paper.mjs --lookup` (mengirim DOI) dan `scripts/update.mjs` (mengecek rilis baru di GitHub) yang memakai jaringan. Kamu juga bisa bertanya dengan kata-katamu sendiri:
 
 ```
 this sounds like ChatGPT, fix it but keep the numbers
@@ -137,6 +139,10 @@ Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks baha
 
 Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
 
+### Model dan harness yang sudah diuji
+
+Skill ini sudah diuji lewat Claude Code (`claude-sonnet-5-6`) dan lewat OpenCode dengan model default dari `opencode.json` (`deepseek-v4.1-flash-1214` lewat Vercel Token Pass), Coding Portal (`kimi-k3`, `deepseek-v4-pro`), dan model gratis OpenRouter (`particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 46 kasus, check lulus 98% Inggris dan 96% Indonesia untuk Claude Code, serta 99% Inggris dan 94% Indonesia untuk model default OpenCode. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
+
 ## Data dan bukti
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,379 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi, review IndoNLU yang dikurasi, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
@@ -172,7 +178,7 @@ Kalau kampus atau jurnalmu meminta kamu menyatakan penggunaan AI, katakan saja. 
 | Folder | Isinya |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | Skill: instruksi, referensi per bahasa dan medium, aturan, script |
-| [data](data/README.md) | Teks manusia dan mesin di kedua bahasa, dengan lisensi tiap sumber |
+| [data](data/README.md) | Teks manusia dan mesin dalam bahasa Inggris dan Indonesia (belum ada korpus Mandarin), dengan lisensi tiap sumber |
 | [docs](docs/ROADMAP.md) | Roadmap, arsitektur, benchmark, bukti, FAQ, dan aset |
 | [evals](evals/README.md) | Kasus perilaku dan trigger, perbandingan dengan skill lain, benchmark detektor |
 | [tests](tests) | Cek tanpa model; tiap aturan membawa contohnya sendiri |
