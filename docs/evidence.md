@@ -108,76 +108,77 @@ On the 1641 texts kept apart: AUC 0.796.
 | social-reddit | human | 150 | 0 | 0.7% |
 | speech | human | 76 | 0 | 5.3% |
 
-## Indonesian: 2096 human and 1386 machine texts
+## Indonesian: 2376 human and 1386 machine texts
 
-On the 1421 texts kept apart: AUC 0.909.
+On the 1534 texts kept apart: AUC 0.913.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 54 | 4.3% | 70.5% |
-| 10.0% of the human training texts | 39 | 9.9% | 77.8% |
+| 5.0% of the human training texts | 53 | 4.5% | 72.1% |
+| 10.0% of the human training texts | 37 | 10.1% | 78.9% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
-| bold-label-bullets | 0.0% | 14.7% | 618.4 (38.6-9911.9) | 1.61 |
-| bold-scatter | 0.0% | 11.8% | 494.4 (30.8-7931.4) | 1.25 |
-| bold-title | 0.0% | 26.7% | 452.8 (27.5-7457.4) | 1.01 |
-| id-leftover-chat | 0.0% | 4.9% | 207.1 (12.8-3342.5) | 1.36 |
-| emoji-bullets | 0.0% | 2.4% | 101.3 (6.2-1651.9) | 0.38 |
-| leftover-placeholder | 0.0% | 4.3% | 60.0 (11.9-302.7) | 1.12 |
-| id-chat-wrapper | 0.0% | 3.5% | 49.9 (9.8-252.9) | 1.20 |
-| emoji-line-ends | 0.1% | 3.3% | 20.1 (6.8-59.4) | 0.93 |
-| id-report-words | 1.0% | 17.9% | 16.7 (10.9-25.6) | 1.35 |
-| id-casual-lesson | 0.1% | 1.8% | 15.4 (4.2-56.4) | 0.28 |
-| id-hopeful-ending | 1.6% | 20.3% | 12.7 (8.9-18.1) | 1.73 |
-| id-word-pairs | 1.0% | 11.9% | 12.2 (7.8-19.2) | 1.37 |
-| id-aphorism | 0.1% | 1.9% | 11.9 (3.9-36.1) | 0.68 |
-| id-false-balance | 0.1% | 1.2% | 10.6 (2.8-39.8) | 0.13 |
-| id-casual-cta | 0.0% | 0.7% | 10.6 (1.9-58.5) | 0.15 |
-| id-lebih | 0.9% | 7.3% | 8.3 (5.1-13.6) | 0.62 |
-| even-rhythm | 4.2% | 33.8% | 7.9 (6.4-9.8) | 1.37 |
+| bold-label-bullets | 0.0% | 14.7% | 700.9 (43.7-11235.9) | 1.60 |
+| bold-scatter | 0.0% | 11.8% | 560.4 (34.9-8990.8) | 1.24 |
+| bold-title | 0.0% | 26.7% | 452.8 (27.5-7457.4) | 1.00 |
+| id-leftover-chat | 0.0% | 4.9% | 234.8 (14.5-3789.0) | 1.35 |
+| emoji-bullets | 0.0% | 2.4% | 114.8 (7.0-1872.6) | 0.38 |
+| leftover-placeholder | 0.0% | 4.3% | 68.0 (13.5-343.2) | 1.13 |
+| id-chat-wrapper | 0.0% | 3.5% | 56.6 (11.2-286.6) | 1.20 |
+| emoji-line-ends | 0.1% | 3.3% | 22.8 (7.7-67.3) | 0.92 |
+| id-report-words | 0.9% | 17.9% | 18.9 (12.4-29.0) | 1.37 |
+| id-casual-lesson | 0.1% | 1.8% | 17.5 (4.8-64.0) | 0.28 |
+| id-word-pairs | 0.8% | 11.9% | 13.8 (8.8-21.8) | 1.40 |
+| id-hopeful-ending | 1.5% | 20.3% | 13.6 (9.6-19.1) | 1.65 |
+| id-aphorism | 0.1% | 1.9% | 13.5 (4.4-40.9) | 0.68 |
+| id-false-balance | 0.1% | 1.2% | 12.0 (3.2-45.1) | 0.13 |
+| id-casual-cta | 0.0% | 0.7% | 12.0 (2.2-66.3) | 0.15 |
+| id-lebih | 0.8% | 7.3% | 9.4 (5.8-15.4) | 0.63 |
+| even-rhythm | 3.7% | 33.8% | 9.0 (7.2-11.2) | 1.44 |
 | id-negation-list | 0.0% | 0.1% | too rare | default |
-| id-noun-pile | 1.3% | 9.6% | 7.3 (4.9-11.0) | 0.90 |
-| hashtag-pile | 0.3% | 2.2% | 7.1 (3.1-16.5) | 0.56 |
-| id-importance-claim | 2.7% | 18.1% | 6.6 (5.0-8.7) | 1.33 |
-| id-not-only | 0.2% | 1.4% | 6.6 (2.4-18.2) | 0.37 |
-| id-connectors | 5.4% | 35.7% | 6.5 (5.4-7.9) | 1.14 |
-| id-contrast-frame | 0.3% | 2.0% | 5.7 (2.6-12.8) | 0.55 |
-| id-inflated-business | 2.2% | 11.6% | 5.1 (3.7-7.1) | 0.31 |
-| id-vague-amount | 0.1% | 0.6% | 5.1 (1.3-21.0) | 0.02 |
-| id-anonymous-quote | 0.4% | 2.2% | 5.0 (2.4-10.3) | 0.69 |
-| id-filler | 1.3% | 6.3% | 4.6 (3.1-7.0) | 0.73 |
-| id-vague-authority | 0.1% | 0.6% | 4.1 (1.2-14.0) | 0.09 |
-| id-inflated-words | 1.3% | 4.6% | 3.4 (2.2-5.3) | 0.43 |
-| id-jujur-opener | 0.3% | 1.0% | 3.4 (1.3-8.5) | 0.61 |
-| triads | 2.5% | 8.1% | 3.2 (2.4-4.5) | 0.53 |
-| id-product-cliche | 0.7% | 2.1% | 3.1 (1.6-5.7) | 0.39 |
-| id-stiff-translation | 2.5% | 7.8% | 3.1 (2.2-4.2) | 0.33 |
-| id-tail-clause | 1.8% | 4.7% | 2.6 (1.8-3.9) | 0.31 |
-| id-stock-opening | 1.0% | 2.5% | 2.6 (1.5-4.5) | 0.32 |
-| id-generic-cta | 0.4% | 0.9% | 2.2 (0.9-5.3) | 0.15 |
+| id-noun-pile | 1.1% | 9.6% | 8.3 (5.5-12.5) | 0.94 |
+| hashtag-pile | 0.3% | 2.2% | 8.0 (3.5-18.7) | 0.57 |
+| id-importance-claim | 2.4% | 18.1% | 7.5 (5.7-9.9) | 1.38 |
+| id-not-only | 0.2% | 1.4% | 7.4 (2.7-20.7) | 0.38 |
+| id-connectors | 4.8% | 35.7% | 7.4 (6.1-9.0) | 1.19 |
+| id-contrast-frame | 0.3% | 2.0% | 6.5 (2.9-14.5) | 0.58 |
+| id-inflated-business | 2.0% | 11.6% | 5.8 (4.2-8.0) | 0.34 |
+| id-vague-amount | 0.1% | 0.6% | 5.8 (1.4-23.8) | 0.03 |
+| id-anonymous-quote | 0.4% | 2.2% | 5.7 (2.8-11.7) | 0.71 |
+| id-filler | 1.2% | 6.3% | 5.3 (3.5-8.0) | 0.75 |
+| id-vague-authority | 0.1% | 0.6% | 4.7 (1.4-15.8) | 0.10 |
+| id-jujur-opener | 0.3% | 1.0% | 3.8 (1.5-9.6) | 0.63 |
+| id-inflated-words | 1.2% | 4.6% | 3.7 (2.4-5.8) | 0.46 |
+| triads | 2.2% | 8.1% | 3.7 (2.7-5.1) | 0.57 |
+| id-product-cliche | 0.6% | 2.1% | 3.5 (1.9-6.5) | 0.38 |
+| id-stiff-translation | 2.2% | 7.8% | 3.5 (2.5-4.8) | 0.38 |
+| id-tail-clause | 1.6% | 4.7% | 3.0 (2.0-4.4) | 0.35 |
+| id-stock-opening | 0.8% | 2.5% | 3.0 (1.7-5.1) | 0.34 |
+| id-generic-cta | 0.3% | 0.9% | 2.5 (1.1-6.0) | 0.17 |
 | leftover-markup | 0.0% | 0.0% | too rare | default |
-| id-colon-turn | 0.6% | 0.9% | 1.4 (0.7-3.0) | 0.23 |
-| same-opening | 1.1% | 1.4% | 1.3 (0.7-2.3) | 0.08 |
-| id-quick-question | 0.5% | 0.4% | 0.9 (0.4-2.5) | 0.17 |
-| id-staged-reveal | 0.5% | 0.4% | 0.7 (0.3-2.0) | 0.03 |
-| id-self-answer | 0.3% | 0.1% | 0.5 (0.1-2.1) | 0.00 |
+| id-colon-turn | 0.5% | 0.9% | 1.6 (0.7-3.4) | 0.26 |
+| same-opening | 1.0% | 1.4% | 1.4 (0.8-2.6) | 0.11 |
+| id-quick-question | 0.4% | 0.4% | 1.1 (0.4-2.8) | 0.18 |
+| id-staged-reveal | 0.5% | 0.4% | 0.8 (0.3-2.3) | 0.04 |
+| id-self-answer | 0.3% | 0.1% | 0.6 (0.1-2.4) | 0.00 |
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
-| academic | ai | 14 | 81 | 64.3% |
+| academic | ai | 14 | 83 | 71.4% |
 | caption | ai | 14 | 97 | 92.9% |
-| career | ai | 14 | 92 | 71.4% |
+| career | ai | 14 | 93 | 78.6% |
 | casual | ai | 60 | 73 | 51.7% |
-| casual | human | 836 | 0 | 0.8% |
-| chat answer | ai | 454 | 96 | 67.2% |
-| discussion | human | 99 | 0 | 5.1% |
+| casual | human | 836 | 0 | 1.0% |
+| chat answer | ai | 454 | 96 | 67.6% |
+| discussion | human | 99 | 0 | 6.1% |
 | email | ai | 14 | 100 | 100.0% |
 | encyclopedia | human | 94 | 0 | 2.1% |
-| journalism | ai | 74 | 51 | 41.9% |
-| journalism | human | 370 | 0 | 0.5% |
-| news | ai | 700 | 85 | 75.0% |
-| news | human | 697 | 0 | 6.5% |
-| product copy | ai | 14 | 59 | 42.9% |
+| journalism | ai | 74 | 53 | 43.2% |
+| journalism | human | 370 | 0 | 1.9% |
+| news | ai | 700 | 87 | 75.9% |
+| news | human | 697 | 0 | 7.2% |
+| product copy | ai | 14 | 60 | 42.9% |
+| product | human | 280 | 0 | 0.7% |
 | readme | ai | 12 | 83 | 50.0% |
 | social post | ai | 16 | 92 | 68.8% |
