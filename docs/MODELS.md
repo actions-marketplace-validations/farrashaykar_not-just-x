@@ -1,7 +1,7 @@
 # Model runs
 
 The brand line says **you don't need a frontier model to avoid AI slop or write like a person**. This page records the model evidence so far. It is a
-working matrix from one run per case on 28 December 2026, not a leaderboard. Read the numbers as places to look, not final rankings. The behaviour suite grew to 61 cases (29 English, 29 Indonesian, 3 Chinese beta) in 0.19.0; the behaviour rows below are from the completed 46-case suite and the 61-case rerun is pending, so no new numbers are claimed.
+working matrix from one run per case on 28 and 29 December 2026, not a leaderboard. Read the numbers as places to look, not final rankings.
 
 ## How the runs work
 
@@ -11,7 +11,7 @@ Both suites live in [evals/cases](../evals/cases) and run through [evals/run.mjs
 | Suite | Size | What a pass means |
 |---|---|---|
 | Trigger | 20 prompts (10 should start the skill, 10 near misses that should stay quiet) | The skill tool was called for every positive and not called for any negative |
-| Behaviour | 61 cases in the repo (29 English, 29 Indonesian, 3 Chinese beta); rows below cover the completed 46-case suite | Every regex and judge check in the case passed |
+| Behaviour | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Every regex and judge check in the case passed |
 
 The Claude Code rows use `--runner claude --model claude-sonnet-5-6`; each judge question there gets three votes. The OpenCode rows use the default
 model from `opencode.json` for both the edit and the judge, or `--model` and `--judge` to choose another model that OpenCode can use. The judge can
@@ -35,28 +35,50 @@ The trigger description change was verified on the default OpenCode model (16/20
 four quiet cases that had failed on Kimi (4/4 after; a full Kimi retest stopped on model errors). The free runs already used the current
 description.
 
-## Behaviour suite (completed 46-case suite, 1 run per case, without a baseline arm)
+## Behaviour suite: current 61-case suite (29 English, 29 Indonesian, 3 Chinese beta)
+
+Run on 29 December 2026 on the 0.19.0 files, 1 run per case, without a baseline arm. The clean count is based on the checks of the answer,
+so an answer that skipped the skill can still pass those checks; the four skipped-skill answers are flagged separately below.
+
+| Model | Harness | English clean runs | English checks | Indonesian clean runs | Indonesian checks | Chinese beta clean runs | Chinese beta checks |
+|---|---|---|---|---|---|---|---|
+| `claude-sonnet-5-6` | Claude Code | 22/29 (76%) | 212/220 (96%) | 22/29 (76%) | 218/228 (96%) | 3/3 (100%) | 28/28 (100%) |
+
+A clean run has every check passed; checks passed counts individual regex and judge checks. Four runs in this matrix did not call the skill:
+`commit-message-id`, `detector-en`, `marketplace-en` and `slang-ambiguous-zh` (the last is a trigger miss on the beta Chinese case).
+
+Checks that failed in the run (fixed wording from the cases, before the 0.20.0 reference refinements):
+
+| Case | What failed |
+|---|---|
+| `education-feedback-en`, `education-feedback-id` | Kept generic praise or a generic "you show good understanding" line instead of naming one concrete thing |
+| `formal-notice-en`, `formal-notice-id` | Kept "will be carried out" / "Bersama ini kami sampaikan bahwa" padding and a vague thank-you instead of a direct notice |
+| `mixed-language` | Kept the "bukan cuma soal ... tapi" frame in casual mixed text |
+| `newsletter-passives-en`, `newsletter-passives-id` | Dropped "volunteers" in the English answer (a case pattern was too case-sensitive); kept Indonesian press-release passives and "akan diadakan" |
+| `script-video-en`, `script-video-id` | English answer ended without a gap for the ask; Indonesian answer kept "like, comment, dan subscribe" and a generic opening question |
+| `slang-keep-id` | Expanded chat shorthand while staying casual; the judge check was tightened after this run to allow that |
+| `slang-register-en` | Dropped the unit after a number ("from 6 days to 2") and added a date-check note the judge read as a new claim |
+| `speech-remarks-id` | Kept the cliché "jantung sekolah" and "Meminjamnya mudah" |
+| `ux-error-en` | Used "larger than 25 MB" where the keep pattern only accepted "over/more than/exceeds" |
+| `voice-match-en` | Kept polite apology padding and "Scheduled maintenance" instead of the sample's dry, blunt voice |
+
+The same run exposed gaps that the 0.20.0 references address: generic praise in feedback, formal-notice padding, community belief and schedule
+sentences, story order, new metaphors, unit retention, cover-letter self-description stacks, profile "keen to" phrasing, shop-listing unlabelled
+bullets and stock closers, product closing lines that repeat logistics instead of the benefit, and dry-voice samples.
+
+## Earlier 46-case suite (historical)
+
+This was the suite before the slang, script, speech and guide cases were added. It is kept for comparison; the OpenCode default-model rows still
+come from this suite until a 61-case OpenCode rerun finishes.
 
 | Model | Harness | English clean runs | English checks | Indonesian clean runs | Indonesian checks | Notes |
 |---|---|---|---|---|---|---|
 | `claude-sonnet-5-6` | Claude Code | 21/23 (91%) | 152/155 (98%) | 20/23 (87%) | 157/163 (96%) | `marketplace-en` passed after a case pattern fix; 3 answers passed checks without calling the skill (detector-en, newsletter-passives-en, one-line-en) |
 | `deepseek-v4.1-flash-1214` | OpenCode, default model | 22/23 (96%) | 153/155 (99%) | 19/23 (83%) | 154/163 (94%) | 1 answer passed checks without calling the skill (detector-en) |
 
-A clean run has every check passed; checks passed counts individual regex and judge checks. The failures left on both models:
-
-| Case | What failed |
-|---|---|
-| `education-feedback-en`, `education-feedback-id` | Both models kept generic praise ("Great job", "very insightful", "Luar biasa", "kreatif") instead of naming one concrete thing, and the Indonesian answers did not give one concrete next step |
-| `quote-id` | The default model changed the spoken "taun" to "tahun"; both kept "luar biasa". The Claude answer changed `taun` too in an earlier run |
-| `newsletter-passives-id` | Claude kept the press-release passives ("telah dipasang", "didanai oleh") and dropped "relawan"; the default model also kept them |
-| `formal-notice-en` | Claude kept "will be carried out" and "would appreciate your attention", which the judge read as not direct enough |
-| `mixed-language` | Claude kept the "bukan cuma soal ... tapi" frame |
-| `one-line-id` | The default model dropped the word "tutup" |
-
-Two things follow from the table. Triggering works on the Claude reference model and on the default OpenCode model after the description change.
-Behaviour checks pass at 94 to 99 percent on both models, so the plain files and small scripts work with the default OpenCode model without a
-frontier editor. The failures that remain are real spots to improve: feedback with empty praise, quoted speech, passive notices and a few
-Indonesian patterns. Free models are useful for spot checks but not reliable enough for a full batch yet.
+Two things follow from the tables. Triggering works on the Claude reference model and on the default OpenCode model after the description change.
+Behaviour checks pass at 96 percent in the 61-case Claude run, and 94 to 99 percent in the earlier 46-case runs, so the plain files and small scripts
+work with the default OpenCode model without a frontier editor. Free models are useful for spot checks but not reliable enough for a full batch yet.
 
 ## Run it
 

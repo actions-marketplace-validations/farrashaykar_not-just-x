@@ -10,7 +10,7 @@
   <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="versi 0.19.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.20.0-0f172a.svg" alt="versi 0.20.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
@@ -32,7 +32,7 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 241 tes, nol dependensi, CI di Linux, Windows, dan macOS; 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 242 tes, nol dependensi, CI di Linux, Windows, dan macOS; 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 99% di Indonesia pada perbandingan resmi; 0 pernyataan tambahan per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 94% sampai 99% cek perilaku lulus di kedua model |
@@ -195,9 +195,9 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 241 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 242 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | Matriks 46 kasus yang selesai: Claude Code 98% Inggris / 96% Indonesia, OpenCode default 99% / 94%; rerun 61 kasus masih menunggu | [docs/MODELS.md](docs/MODELS.md) |
+| Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | Claude Code: 22/29 bersih Inggris dan 22/29 Indonesia, 96% check lulus di keduanya, 3/3 Mandarin beta; matriks 46 kasus OpenCode default sebelumnya 99% / 94%; rerun 61 kasus OpenCode menunggu | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan ulang di set baru: 41.7% ke 8.3% sebelum/sesudah (12 pasang); detektor lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | hasil trigger dan behaviour per model | [docs/MODELS.md](docs/MODELS.md) |
@@ -225,22 +225,27 @@ Skill ini sudah berubah sejak run tersebut lewat tuning di practice set terpisah
 
 ### Detektor
 
-Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Pada 96 teks bahasa Inggris di perbandingan held-out 28 Desember, desklib dijalankan ulang di CPU: porsi di atas ambang 5% berubah seperti ini:
+Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Porsi teks di atas ambang false alarm 5% tiap detektor:
 
-| Detektor | Sebelum | Sesudah not-just-x | Prompt polos |
-|---|---|---|---|
-| desklib | 41.7% | 8.3% | 25.0% |
+| Detektor | Set teks | Sebelum | Sesudah not-just-x | Prompt polos |
+|---|---|---|---|---|
+| desklib | 96 teks baru | 41.7% | 8.3% | 25.0% |
+| desklib | 84 teks sebelumnya | 41.7% | 25.0% | 33.3% |
+| tropa-mini | 84 teks sebelumnya | 50.0% | 41.7% | 33.3% |
+| greyscope | 84 teks sebelumnya | 91.7% | 83.3% | 83.3% |
+| vanguard (held out) | 84 teks sebelumnya | 83.3% | 83.3% | 75.0% |
 
-Empat dari 12 pasang turun melewati ambang dan tidak ada yang naik (McNemar eksak p=0.125), dengan perubahan skor median -4.14 (interval 95% -5.57 sampai -2.83). Detektor bahasa Inggris yang lebih besar masih memerlukan GPU untuk set ini; pada perbandingan Claude Code sebelumnya not-just-x menggerakkan desklib dari 41.7% ke 25.0%, tropa-mini dari 50.0% ke 41.7%, dan greyscope dari 91.7% ke 83.3%. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
+Desklib dijalankan ulang di CPU pada 96 teks bahasa Inggris dari perbandingan held-out 28 Desember: empat dari 12 pasang turun melewati ambang dan tidak ada yang naik (McNemar eksak p=0.125), perubahan skor median -4.14 (interval 95% -5.57 sampai -2.83). Detektor Inggris yang lebih besar berjalan pada perbandingan 84 teks sebelumnya dan masih memerlukan GPU untuk set baru. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%; indobert-platina menemukan 39.5% dan saksara 27.0% pada 5% false alarm. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
+
 ### Model dan harness yang sudah diuji
 
-Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada matriks behaviour 46 kasus yang selesai, check lulus 98% Inggris dan 96% Indonesia untuk Claude Code, serta 99% Inggris dan 94% Indonesia untuk model default OpenCode. Suite sekarang punya 61 kasus (termasuk 3 kasus Mandarin beta); rerun masih menunggu dan belum ada angka baru yang diklaim. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
+Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta), run Claude Code pada file 0.19.0 mendapat 22/29 run bersih Inggris dan 22/29 run bersih Indonesia, 96% check lulus di kedua bahasa, dan 3/3 run bersih Mandarin beta (28/28 check); empat jawaban tidak memanggil skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). Baris OpenCode default masih dari suite 46 kasus sebelumnya (99% Inggris / 94% Indonesia); rerun 61 kasus OpenCode masih menunggu. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
 
 ## Data dan bukti
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 241 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 242 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
 
 ## Rencana pengembangan
 

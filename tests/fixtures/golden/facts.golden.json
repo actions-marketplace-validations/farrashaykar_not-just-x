@@ -1,0 +1,58 @@
+{
+  "changed": 4,
+  "check": 4,
+  "items": [
+    {
+      "level": "changed",
+      "kind": "link",
+      "message": "link is gone or altered",
+      "from": "https://example.org/returns"
+    },
+    {
+      "level": "changed",
+      "kind": "link",
+      "message": "link was not in the original",
+      "to": "https://example.org/faq"
+    },
+    {
+      "level": "changed",
+      "kind": "date",
+      "message": "date is gone or altered",
+      "from": "friday"
+    },
+    {
+      "level": "changed",
+      "kind": "date",
+      "message": "date was not in the original",
+      "to": "thursday"
+    },
+    {
+      "level": "check",
+      "kind": "number",
+      "message": "\"exact\" became \"about\"",
+      "from": "12%",
+      "to": "12%"
+    },
+    {
+      "level": "check",
+      "kind": "negation",
+      "message": "the number of negations changed",
+      "from": "1",
+      "to": "0"
+    },
+    {
+      "level": "check",
+      "kind": "qualifier",
+      "message": "a precision or expectation marker changed",
+      "from": "just",
+      "to": "about"
+    },
+    {
+      "level": "check",
+      "kind": "modality",
+      "message": "an obligation became a recommendation",
+      "from": "must",
+      "to": "should"
+    }
+  ]
+}

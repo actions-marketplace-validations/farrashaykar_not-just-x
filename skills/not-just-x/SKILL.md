@@ -2,12 +2,12 @@
 name: not-just-x
 description: >-
   Anti-slop and humanizer skill for English, Indonesian and Mandarin text that people will read: posts, captions, emails, articles, product and
-  landing pages, CV bullets, cover letters, papers, theses, READMEs, commit messages, code comments, error messages, UI strings, prompts,
+  landing pages, shop listings and product descriptions, marketplace replies, CV bullets, cover letters, papers, theses, READMEs, commit messages, code comments, error messages, UI strings, prompts,
   data narratives, drafts from notes, and corrections of someone's English. Use it when the user asks to write or edit text (even one sentence,
   and even if you could do it without help), when text sounds like AI, corporate, stiff, generic or translated, when it should sound like the
-  user, or when it must be checked: is this AI-written, will it pass an AI detector. It detects machine habits with reasons, scores a text,
+  user, or when it must be checked: is this AI-written, will it pass an AI detector. When the request asks to hide AI use or beat an AI detector, load it to refuse the evasion and offer an honest edit or disclosure wording. It detects machine habits with reasons, scores a text,
   retells or rewrites it while keeping voice and register, matches a voice, and guards numbers, dates, names, quotes, citations, qualifiers, duties and hedges. Also use for
-  Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然").
+  Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然", "帮我整理一下这段文字"). Also use when the user asks to write a commit message in Indonesian ("tulisin pesan commit").
   Pakai juga untuk "bikinin caption", "rapiin tulisan ini", "bikin lebih natural", "jangan kayak AI", "kaku banget", "samain sama gaya gue",
   "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Skip when the request is not about how
   the text reads: subject questions, which statistical test to use, translating, summarising, spelling checks alone, scheduling or posting plans,
@@ -123,9 +123,9 @@ beat was saved elsewhere.
    them into a denser block.
 7. **Remove the machine skeleton, not the writer's voice.** Stock frames survive word swaps: "Half marathon: done.", "Not bad for someone who...",
    "Here's what happened since.", "Easier on your eyes at night", "Omzet ikut naik nggak? Jujur, ...", "Selamat menikmati dengan nasi hangat!".
-   Cut them or replace them with the plain fact. Do not confuse them with a real sign-off: "Wish me luck. 🤞", "Doain gue, guys", "Semoga kali ini
+   Cut them or replace them with the plain fact. Cut the "not just X but Y" / "bukan cuma X, tapi Y" frame in any register, including casual mixed text; keep the contrast only when someone really holds the other view. Do not confuse a stock frame with a real sign-off: "Wish me luck. 🤞", "Doain gue, guys", "Semoga kali ini
    betah lama" or one emoji that closes a personal beat belong to the writer and stay. A hook question the reader really asks ("Jahit rok sendiri,
-   mulai dari nol...?") can open a post; a staged question that the next line answers ("Hasilnya? Luar biasa.") goes.
+   mulai dari nol...?") can open a post; a staged question that the next line answers ("Hasilnya? Luar biasa.") goes. Never add a metaphor or joke the draft does not have.
 
 **In both cases:**
 
@@ -175,7 +175,8 @@ Nobody hears a bad sentence before it is written down. So an edit takes two roun
    - the wrong speaker: an owner says "we have four machines", not "four machines are provided there"
    - a feeling, an aside or a judgement from the draft that is gone. Change its form, keep the thought
    - the register moved: chatty words in a formal letter, clipped fragments where the text used full sentences, "I" in a CV bullet
-   - your own habits: "X, not Y", "rather than", groups of three, a drum-roll colon, a short punch at the end of each paragraph
+   - your own habits: "X, not Y", "rather than", groups of three, a drum-roll colon, a short punch at the end of each paragraph, or a doubled "I like X and I like Y" that should be "I like X and Y"
+   - a phrase from the Avoid list of the chosen medium file that survived, a stock ending or a repeated body detail in the closing line
    - **a run of short, flat sentences.** Read it aloud. If three sentences in a row stop dead, or a letter reads like a list of notes, join the
      ones that continue one thought. Choppiness is the most common mark an edit leaves.
 Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.

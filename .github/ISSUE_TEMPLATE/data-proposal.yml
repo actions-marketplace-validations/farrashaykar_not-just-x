@@ -1,0 +1,52 @@
+name: Data proposal
+description: Suggest a shareable, licence-clear text dataset or correct a source record.
+labels: ["data"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: ["new dataset", "correction to an existing source", "licence or privacy question"]
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: ["English", "Indonesian", "Mandarin Chinese (beta)", "other or mixed (name it below)"]
+  - type: input
+    id: source
+    attributes:
+      label: Source and link
+      placeholder: "Title, author or organisation, URL, date accessed"
+    validations:
+      required: true
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Licence
+      options: ["CC0 / public domain", "CC BY", "CC BY-SA", "MIT", "other open licence (name below)", "not sure, needs a check"]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What is in it
+      description: Genre, human or machine label, approximate size, language variety and why it fills a gap. For machine texts, name the model and prompt when known.
+      placeholder: "Example: 120 human Indonesian product reviews from an MIT-licensed dataset; mixed casual and formal; 2022 to 2025."
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: One or two short sample rows (optional)
+      description: Paste only text you have permission to share. Remove names, emails, phone numbers, handles, addresses and private links.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and permission
+      options:
+        - label: I removed personal data, emails, phone numbers, private links and handles from any sample.
+          required: true
+        - label: I checked that the licence allows sharing and attributed the source if the licence requires it.
+          required: true

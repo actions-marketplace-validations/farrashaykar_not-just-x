@@ -1,0 +1,13 @@
+## Abstract
+
+The groups differed (t(37) = 4.93, p = .20). Of these, 42 of 80 students (55.0%) agreed.
+
+## Introduction
+
+Sleep matters (Walker, 2017). Memory suffers (Diekelmann & Born, 2010).
+
+## References
+
+Walker, M. (2017). Why we sleep. Scribner.
+
+Diekelmann, S., & Born, J. (2011). The memory function of sleep. Nature Reviews.

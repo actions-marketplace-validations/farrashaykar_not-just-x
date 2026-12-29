@@ -37,7 +37,7 @@ The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next relea
 - [x] Manifest shared entry, `SKILL.md` routing, `register.md` cross-link, six README links and reference tests.
 - [x] Added eight practice tasks covering slang and abbreviations, short video scripts, speeches and help center guides in English and Indonesian (`evals/compare/practice/`).
 - [x] Add EN/ID/ZH behaviour cases for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations, plus EN/ID cases for content/script, formal/speech and docs/guide.
-- [ ] Rerun the behaviour matrix after those cases exist and after the 0.19.0 fact-guard and Mandarin rule changes (provider credits were exhausted in the last attempt; no new matrix numbers are claimed).
+- [x] Rerun the 61-case behaviour matrix with Claude Code on 29 December 2026: EN 22/29 clean (212/220 checks, 96%), ID 22/29 clean (218/228 checks, 96%), ZH beta 3/3 clean (28/28 checks); four answers skipped the skill. Results and failures are in [MODELS.md](MODELS.md); a 61-case OpenCode default-model rerun is still pending.
 
 ---
 
@@ -151,7 +151,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 - **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; `skills/not-just-x/VERSION` and `scripts/update.mjs` (`npm run update`) let copied folders check or apply updates; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
 - **Routing helper**: optional `scripts/route.mjs` (BM25 over the reference manifest, aliases stored with the references) suggests a domain core and sub-medium; `experiments/` keeps its evaluation and the classifier experiment (not applied while genre confounds dominate).
 - **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
-- **Community**: rule-proposal template now lists Mandarin Chinese (beta) and an other/new language option; repository labels (`rule`, `false-positive`, `domain`, `data`, `bug`) exist. A data template is still planned.
+- **Community**: rule-proposal template now lists Mandarin Chinese (beta) and an other/new language option; a data-proposal template covers source, licence, privacy and sample checks; repository labels (`rule`, `false-positive`, `domain`, `data`, `bug`) exist.
 - **Multilingual expansion** beyond EN/ID/ZH after those are proven.
 
 ---
@@ -175,7 +175,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 ## Engineering hardening
 
 - [x] Lightweight zero-dependency lint `tools/lint.mjs` (Node syntax, JSON/JSONL parse, version sync, public-doc provider names, README em dash and dash-bullet guard) runs in CI; JSDoc/`jsconfig.json` types are still open.
-- Test coverage target ≥80% for core scripts; add golden outputs for `check.mjs`, `facts.mjs`, `paper.mjs`, `voice.mjs`.
+- [x] Golden outputs for `facts.mjs`, `check.mjs`, `paper.mjs` and `voice.mjs` are checked by `tests/golden.test.mjs` (0.20.0). Test coverage target ≥80% for core scripts is still open (no dependency-based coverage tool yet).
 - [x] Performance: `tools/bench.mjs` runs 100k-word English, Indonesian, Mandarin and code inputs plus adversarial text; lookbehind hot spots in boundary rules and O(n²) line lookup were fixed in 0.18.0, and a whitespace regression test runs with the suite. Zero dependencies kept.
 - Security: timeout/rate-limit DOI lookup, no network elsewhere, prompt-injection cases, PII/secret redaction in reports.
 - [x] Data validation in CI: lint checks JSON/JSONL encoding and version sync; tests check schema, duplicate ids and encoding; deterministic measure stays checked in `docs/evidence.md`.

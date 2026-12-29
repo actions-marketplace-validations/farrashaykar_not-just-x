@@ -14,7 +14,7 @@ Use when: LinkedIn or portfolio About sections, profile summaries, personal bios
 - "Passionate about results", "dynamic professional with a proven track record", "seeking opportunities to leverage my skills", "results-driven", "innovative thinker".
 - Switching a first-person About into third person ("Farras is a...") or the reverse without being asked.
 - Replacing the person's plain wish with a grander career statement.
-- Turning "I enjoy A and B" into "I like A, and I like B", or pairing "keen to" with "build on that experience" instead of saying what the person wants.
+- Turning "I enjoy A and B" into "I like A, and I like B", or pairing "keen to" with "build on that experience" instead of saying what the person wants. Before handing over, search the result for "keen to", "build on that experience" and doubled "I like"; rewrite them to the plain want ("want to do more solar work").
 
 ## Example
 Before: "I am a passionate and results-driven administrative professional with a proven track record of excellence. I check incoming goods and reconcile the daily stock count for three storage rooms. I enjoy practical work and want to keep learning as the trade changes. Seeking opportunities to leverage my skills in a dynamic organization."

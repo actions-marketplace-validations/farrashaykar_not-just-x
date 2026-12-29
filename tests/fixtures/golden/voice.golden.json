@@ -1,0 +1,65 @@
+{
+  "sample": {
+    "language": "en",
+    "words": 153,
+    "sentences": 11,
+    "sentenceLength": 13.9,
+    "shortest": 8,
+    "longest": 17,
+    "variation": 0.31,
+    "sentencesPerParagraph": 2.8,
+    "pronouns": [
+      "i",
+      "we",
+      "you"
+    ],
+    "pronounRate": 6.54,
+    "questions": 0,
+    "exclamations": 0,
+    "emoji": 0,
+    "dashes": 0,
+    "parentheses": 0,
+    "semicolons": 0,
+    "hashtags": 0,
+    "lists": 0,
+    "lowercaseStarts": 0,
+    "contractions": null
+  },
+  "draft": {
+    "language": "en",
+    "words": 33,
+    "sentences": 3,
+    "sentenceLength": 10.7,
+    "shortest": 10,
+    "longest": 12,
+    "variation": 0.09,
+    "sentencesPerParagraph": 3,
+    "pronouns": [
+      "we"
+    ],
+    "pronounRate": 3.03,
+    "questions": 0,
+    "exclamations": 0,
+    "emoji": 0,
+    "dashes": 0,
+    "parentheses": 0,
+    "semicolons": 0,
+    "hashtags": 0,
+    "lists": 0,
+    "lowercaseStarts": 0,
+    "contractions": null
+  },
+  "differences": [
+    {
+      "habit": "variation in sentence length",
+      "sample": 0.31,
+      "draft": 0.09
+    },
+    {
+      "habit": "personal pronouns per 100 words",
+      "sample": 6.54,
+      "draft": 3.03
+    }
+  ],
+  "warning": "Only 153 words of samples. Below about 300 the numbers are unreliable, so trust your reading more."
+}

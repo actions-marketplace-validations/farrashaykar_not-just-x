@@ -2,6 +2,20 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.20.0] — 2026-12-29
+
+### Added
+- 61-case behaviour matrix rerun on Claude Code (EN/ID/ZH beta) on 29 December 2026: EN 22/29 clean (212/220 checks, 96%), ID 22/29 clean (218/228 checks, 96%), ZH beta 3/3 clean (28/28 checks); four answers skipped the skill. `docs/MODELS.md` and the six READMEs now report the 61-case result alongside the earlier 46-case OpenCode row.
+- Full detector before/after table in the six READMEs and `docs/BENCHMARKS.md`: desklib on the new 96-text comparison, desklib, tropa-mini, greyscope and held-out vanguard on the earlier 84-text comparison, plus plain-prompt values and the full English calibration.
+- `tests/golden.test.mjs` with golden JSON fixtures for `facts.mjs`, `check.mjs`, `paper.mjs` and `voice.mjs`; the suite now has 242 tests.
+- Data-proposal issue template with source, licence, privacy, sample and genre checks; `CONTRIBUTING.md` points to it.
+- Reference refinements from the 61-case failures and practice tuning: generic praise in education feedback, formal-notice padding, story order and Indonesian passive examples in content, script CTA piles, cover-letter self-description stacks, profile "keen to" phrasing, product listing bullets/stock closers/closing benefit, dry-voice samples, and core rules for units, pronouns and invented metaphors. `SKILL.md` also routes shop listings, commit messages and detector-evasion requests to the skill.
+- Regression coverage in eval cases for winner-style wording: `[Vv]olunteers`, "larger than 25 MB", translated subscribe piles and the Indonesian slang-keep judge.
+
+### Changed
+- CI workflow pins the macOS job to `macos-15` after GitHub-hosted macOS runner capacity cancellations queued jobs for 15 minutes (actions/runner#4833).
+- Roadmap, audit, FAQ, MCP docs, architecture and benchmarks updated; all six READMEs keep the detector matrix and current test counts.
+
 ## [0.19.0] — 2026-12-29
 
 ### Added

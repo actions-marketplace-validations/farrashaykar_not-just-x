@@ -10,7 +10,7 @@
   <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggeris, Indonesia dan Mandarin"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="versi 0.19.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.20.0-0f172a.svg" alt="versi 0.20.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
@@ -32,7 +32,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 | Isyarat | Hasil |
 |---|---|
-| Ujian dan saiz | 241 ujian, sifar kebergantungan, CI di Linux, Windows dan macOS; 11 domain, 39 sub-medium dan 131 peraturan untuk Inggeris, Indonesia dan Mandarin |
+| Ujian dan saiz | 242 ujian, sifar kebergantungan, CI di Linux, Windows dan macOS; 11 domain, 39 sub-medium dan 131 peraturan untuk Inggeris, Indonesia dan Mandarin |
 | Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 99% dalam bahasa Indonesia pada perbandingan rasmi; 0 pernyataan ditambah setiap teks dalam kedua-dua bahasa |
 | Skor peraturan | AUC held-out 0.920 dalam bahasa Indonesia dan 0.795 dalam bahasa Inggeris |
 | Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; 94% hingga 99% semakan tingkah laku lulus pada kedua-dua model |
@@ -195,9 +195,9 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 | Penilaian | Skop | Keputusan terkini | Butiran |
 |---|---|---|---|
-| Ujian unit dan peraturan | `tests/`, tanpa model | 241 ujian lulus | `npm test` |
+| Ujian unit dan peraturan | `tests/`, tanpa model | 242 ujian lulus | `npm test` |
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kes tingkah laku | 61 kes (29 Inggeris, 29 Indonesia, 3 Mandarin beta) | Matriks 46 kes selesai: Claude Code 98% Inggeris / 96% Indonesia, OpenCode lalai 99% / 94%; jalankan semula 61 kes masih menunggu | [docs/MODELS.md](docs/MODELS.md) |
+| Kes tingkah laku | 61 kes (29 Inggeris, 29 Indonesia, 3 Mandarin beta) | Claude Code: 22/29 bersih Inggeris dan 22/29 Indonesia, 96% semakan lulus dalam kedua-duanya, 3/3 Mandarin beta; matriks 46 kes OpenCode lalai terdahulu 99% / 94%; jalankan semula 61 kes OpenCode masih menunggu | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 4.3/7 Inggeris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Penanda aras pengesan | 7 pengesan terbuka, ambang amaran palsu 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan semula pada set baharu: 41.7% ke 8.3% sebelum/selepas (12 pasangan); pengesan lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | keputusan pencetus dan tingkah laku setiap model | [docs/MODELS.md](docs/MODELS.md) |
@@ -225,22 +225,27 @@ Skill ini telah berubah sejak larian itu melalui penalaan pada practice set bera
 
 ### Pengesan
 
-Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Pada 96 teks bahasa Inggeris dalam perbandingan held-out 28 Disember, desklib dijalankan semula di CPU: bahagian melebihi ambang 5% berubah seperti ini:
+Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Bahagian teks melebihi ambang ralat palsu 5% setiap pengesan:
 
-| Pengesan | Sebelum | Selepas not-just-x | Prompt biasa |
-|---|---|---|---|
-| desklib | 41.7% | 8.3% | 25.0% |
+| Pengesan | Set teks | Sebelum | Selepas not-just-x | Prompt kosong |
+|---|---|---|---|---|
+| desklib | 96 teks baharu | 41.7% | 8.3% | 25.0% |
+| desklib | 84 teks terdahulu | 41.7% | 25.0% | 33.3% |
+| tropa-mini | 84 teks terdahulu | 50.0% | 41.7% | 33.3% |
+| greyscope | 84 teks terdahulu | 91.7% | 83.3% | 83.3% |
+| vanguard (held out) | 84 teks terdahulu | 83.3% | 83.3% | 75.0% |
 
-Empat daripada 12 pasangan turun melepasi ambang dan tiada yang naik (McNemar tepat p=0.125), dengan perubahan skor median -4.14 (selang 95% -5.57 hingga -2.83). Pengesan bahasa Inggeris yang lebih besar masih memerlukan GPU untuk set ini; dalam perbandingan Claude Code terdahulu not-just-x menggerakkan desklib daripada 41.7% ke 25.0%, tropa-mini daripada 50.0% ke 41.7%, dan greyscope daripada 91.7% ke 83.3%. Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati greyscope 96.0% pada 5% amaran palsu (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) dan fast-detectgpt 12.0% (0.533, tidak digunakan dalam sebelum/selepas). Tiada pengesan bahasa Indonesia yang mencapai ambang 50%. Jadual penuh dan hadnya ada di [evals/detectors/README.md](evals/detectors/README.md).
+Desklib dijalankan semula di CPU pada 96 teks bahasa Inggeris perbandingan held-out 28 Disember: empat daripada 12 pasangan turun melepasi ambang dan tiada yang naik (McNemar tepat p=0.125), perubahan skor median -4.14 (interval 95% -5.57 hingga -2.83). Pengesan Inggeris yang lebih besar berjalan pada perbandingan 84 teks terdahulu dan masih memerlukan GPU untuk set baharu. Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% ralat palsu (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) dan fast-detectgpt 12.0% (0.533, tidak dipakai dalam sebelum/selepas). Tiada pengesan Indonesia mencapai ambang 50%; indobert-platina menemukan 39.5% dan saksara 27.0% pada 5% ralat palsu. Jadual penuh dan had ada di [evals/detectors/README.md](evals/detectors/README.md).
+
 ### Model dan harness yang telah diuji
 
-Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite cetusan 20 prompt, Claude Code dan model lalai OpenCode kedua-duanya lulus 20/20. Pada matriks tingkah laku 46 kes yang selesai, semakan lulus 98% Inggeris dan 96% Indonesia untuk Claude Code, serta 99% Inggeris dan 94% Indonesia untuk model lalai OpenCode. Suite kini mempunyai 61 kes (termasuk 3 kes Mandarin beta); jalankan semula masih menunggu dan tiada nombor baharu didakwa. Nombor dan kegagalan penuh ada di [docs/MODELS.md](docs/MODELS.md).
+Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite cetusan 20 prompt, Claude Code dan model lalai OpenCode kedua-duanya lulus 20/20. Pada suite tingkah laku 61 kes (29 Inggeris, 29 Indonesia, 3 Mandarin beta), larian Claude Code pada fail 0.19.0 mendapat 22/29 larian bersih Inggeris dan 22/29 larian bersih Indonesia, 96% semakan lulus dalam kedua-dua bahasa, dan 3/3 larian bersih Mandarin beta (28/28 semakan); empat jawapan tidak memanggil skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). Baris OpenCode lalai masih daripada suite 46 kes terdahulu (99% Inggeris / 94% Indonesia); jalankan semula 61 kes OpenCode masih menunggu. Nombor dan kegagalan penuh ada di [docs/MODELS.md](docs/MODELS.md).
 
 ## Data dan bukti
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan Wikipedia 2022 hingga 2026, ulasan IndoNLU yang dikurasi, 29 transkrip spoken Karya dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 33 bahasa Mandarin. Mandarin masih beta: peraturannya diuji pada 12 draf fokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 241 ujian dan berjalan di Linux, Windows serta macOS melalui CI.
+Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 33 bahasa Mandarin. Mandarin masih beta: peraturannya diuji pada 12 draf fokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 242 ujian dan berjalan di Linux, Windows serta macOS melalui CI.
 
 ## Peta jalan
 

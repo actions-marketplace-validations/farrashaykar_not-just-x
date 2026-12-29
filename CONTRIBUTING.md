@@ -7,7 +7,7 @@ Thanks for helping improve the skill. The best contributions are small, testable
 - **Report a false alarm.** Give the sentence, why it is fine, and the language and medium. This is the most useful report of all.
 - **Propose a rule.** Open the rule-proposal issue template with the bad pattern, a good example, a bad-before example and which language it belongs to.
 - **Improve a reference.** Clarify an example or guidance in `skills/not-just-x/references/` (language files, a medium core, or a sub-medium file) and keep `manifest.json` in sync.
-- **Add data.** Only texts with a clear licence that can be linked and shared. See `data/README.md` for fields, privacy rules and how to refit weights.
+- **Add data.** Open the data proposal template or a pull request with only texts that have a clear licence and can be linked and shared. See `data/README.md` for fields, privacy rules and how to refit weights.
 - **Fix code or docs.** Keep the zero-dependency rule for runtime code.
 
 ## Before you open a pull request

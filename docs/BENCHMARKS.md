@@ -37,9 +37,9 @@ never published as final results.
 
 - Source: [evals/detectors/README.md](../evals/detectors/README.md)
 - Calibration: 200 human + 200 machine texts per language, threshold set at 5% false alarms on human texts.
-- English calibration: greyscope 96.0% found (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870), fast-detectgpt 12.0%
-  (0.533, excluded from before/after), vanguard held out.
-- Indonesian calibration: indobert-platina 39.5%, saksara 27.0% — neither reached the 50% bar, so no Indonesian before/after table.
+- English calibration: greyscope 96.0% found (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), fast-detectgpt 12.0%
+  (0.533, excluded from before/after).
+- Indonesian calibration: indobert-platina 39.5%, saksara 27.0% at 5% false alarms, neither reached the 50% bar, so no Indonesian before/after table.
 
 On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new held-out comparison (12 pairs per arm):
 
@@ -50,14 +50,14 @@ On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new
 
 Four texts crossed down and none crossed up (exact McNemar p=0.125); the median score change was -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set.
 
-The earlier Claude Code comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the reference for them:
+The earlier comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the reference for the larger detectors:
 
-| Detector | Before above threshold | After not-just-x |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% |
+| Detector | Before above threshold | After not-just-x | Plain prompt |
+|---|---|---|---|
+| desklib | 41.7% | 25.0% | 33.3% |
+| tropa-mini | 50.0% | 41.7% | 33.3% |
+| greyscope | 91.7% | 83.3% | 83.3% |
+| vanguard (held out) | 83.3% | 83.3% | 75.0% |
 
 Every arm lowered scores a little and the plain prompt did about as much. Detector scores show how text looks to these tools at this
 date; they do not prove who wrote it, and the skill does not promise a pass rate.

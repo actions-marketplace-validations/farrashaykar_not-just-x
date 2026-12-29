@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "level": "important",
+      "kind": "p-value",
+      "message": "t(37) = 4.93, p = .20: the statistic gives p < .001. This moves the result across .05",
+      "line": 3
+    },
+    {
+      "level": "important",
+      "kind": "references",
+      "message": "Diekelmann 2010 is cited, but the list gives 2011",
+      "line": 7
+    },
+    {
+      "level": "check",
+      "kind": "percentage",
+      "message": "42 of 80 students (55.0%: 42 of 80 is 52.5%",
+      "line": 3
+    },
+    {
+      "level": "check",
+      "kind": "references",
+      "message": "never cited in the text: Diekelmann, S., & Born, J. (2011). The memory function of sleep. Nature Reviews.",
+      "line": 13
+    }
+  ],
+  "references": [
+    {
+      "text": "Walker, M. (2017). Why we sleep. Scribner.",
+      "studied": false,
+      "index": 207,
+      "year": "2017",
+      "laws": [],
+      "author": "Walker"
+    },
+    {
+      "text": "Diekelmann, S., & Born, J. (2011). The memory function of sleep. Nature Reviews.",
+      "studied": false,
+      "index": 252,
+      "year": "2011",
+      "laws": [],
+      "author": "Diekelmann"
+    }
+  ],
+  "dois": []
+}

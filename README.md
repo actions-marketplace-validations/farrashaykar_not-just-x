@@ -10,7 +10,7 @@
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="version 0.19.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.20.0-0f172a.svg" alt="version 0.20.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -32,7 +32,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 241 tests, zero dependencies, CI on Linux, Windows and macOS; 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 242 tests, zero dependencies, CI on Linux, Windows and macOS; 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 94% to 99% of behaviour checks passed across both models |
@@ -195,9 +195,9 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 241 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 242 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Completed 46-case matrix: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94%; the 61-case rerun is pending | [docs/MODELS.md](docs/MODELS.md) |
+| Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Claude Code: 22/29 clean English and 22/29 Indonesian, 96% of checks passed in both, 3/3 Chinese beta; default OpenCode earlier 46-case matrix 99% / 94%; 61-case OpenCode rerun pending | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); desklib rerun on the new set: 41.7% to 8.3% before/after (12 pairs); larger detectors need GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
@@ -225,22 +225,27 @@ The skill has changed since that run through tuning on a separate practice set, 
 
 ### Detectors
 
-Detectors are a secondary measure, not proof of authorship. On the 96 English texts of the 28 December held-out comparison, desklib was rerun on CPU: the share above its 5% threshold moved like this:
+Detectors are a secondary measure, not proof of authorship. Share of texts above each detector's 5% false-alarm threshold:
 
-| Detector | Before | After not-just-x | Plain prompt |
-|---|---|---|---|
-| desklib | 41.7% | 8.3% | 25.0% |
+| Detector | Text set | Before | After not-just-x | Plain prompt |
+|---|---|---|---|---|
+| desklib | new 96 texts | 41.7% | 8.3% | 25.0% |
+| desklib | earlier 84 texts | 41.7% | 25.0% | 33.3% |
+| tropa-mini | earlier 84 texts | 50.0% | 41.7% | 33.3% |
+| greyscope | earlier 84 texts | 91.7% | 83.3% | 83.3% |
+| vanguard (held out) | earlier 84 texts | 83.3% | 83.3% | 75.0% |
 
-Four of the 12 pairs crossed down and none crossed up (exact McNemar p=0.125), with a median score change of -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set; in the earlier Claude Code comparison, not-just-x moved desklib from 41.7% to 25.0%, tropa-mini from 50.0% to 41.7% and greyscope from 91.7% to 83.3%. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
+Desklib was rerun on CPU on the 96 English texts of the 28 December held-out comparison: four of 12 pairs crossed down and none crossed up (exact McNemar p=0.125), median score change -4.14 (95% interval -5.57 to -2.83). The larger English detectors ran on the earlier 84-text comparison and still need a GPU for the new set. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar; indobert-platina found 39.5% and saksara 27.0% at 5% false alarms. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
+
 ### Tested models and harnesses
 
-The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the completed 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. The suite now has 61 cases (including 3 Mandarin beta cases); the rerun is pending and no new numbers are claimed. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
+The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 61-case behaviour suite (29 English, 29 Indonesian, 3 Chinese beta), the Claude Code run on the 0.19.0 files had 22/29 clean English runs and 22/29 clean Indonesian runs, 96% of checks passed in both languages, and 3/3 clean Chinese beta runs (28/28 checks); four answers did not call the skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). The default OpenCode rows still come from the earlier 46-case suite (99% English / 94% Indonesian checks); the 61-case OpenCode rerun is pending. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
 
 ## Data and evidence
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 241 tests and runs on Linux, Windows and macOS in CI.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 242 tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

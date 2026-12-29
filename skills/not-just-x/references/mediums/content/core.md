@@ -88,10 +88,10 @@ It is short because the draft held four facts. A better caption needs a fifth, s
 
 ## Personal captions, threads and updates
 
-- In a caption or personal post, keep the writer's line breaks and punchlines. One-line paragraphs are rhythm; do not merge them into a denser block to look tidy.
-- Keep one joke, one emoji and one sign-off if the draft uses them; add none the writer did not use. Do not invent a feeling, a memory or a reaction to sound human.
+- In a caption or personal post, keep the writer's line breaks and punchlines. One-line paragraphs are rhythm; do not merge them into a denser block to look tidy. Keep a story's setup, turn and payoff in the order the writer told it; do not move the reveal to the opening.
+- Keep one joke, one emoji and one sign-off if the draft uses them; add none the writer did not use. Do not invent a feeling, a memory, a reaction or a new metaphor to sound human.
 - A thread is not a table of contents. The first line says the concrete thing; each part makes sense alone. Cut "a thread 🧵", "let that sink in" and numbered filler unless the writer's own format uses them.
-- A newsletter to neighbours, members or a small team says "we" and "you" from the first line, thanks people directly, and rewrites "It was installed" or "paid for in full by a grant" as "We installed it" / "a grant paid for it". Keep names, dates, amounts and deadlines exactly.
+- A newsletter to neighbours, members or a small team says "we" and "you" from the first line, thanks people directly, and rewrites "It was installed" or "paid for in full by a grant" as "We installed it" / "a grant paid for it". In Indonesian, "yang dipasang pada 3 Mei" or "acara akan diadakan pada 14 Juni" becomes "kami memasang bangku pada 3 Mei" / "kami mengadakan acara pada 14 Juni". Keep names, dates, amounts and deadlines exactly. A group's stated belief or purpose sentence ("kami percaya setiap anak...") and its schedule are content, not filler.
 - A difficult email says what happened, what happens now, what the reader must do and by when. Apologise once; do not promise dates, refunds or causes the draft does not give.
 
 ## Second pass for this medium

@@ -10,7 +10,7 @@
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="versión 0.19.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.20.0-0f172a.svg" alt="versión 0.20.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -32,7 +32,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 241 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 242 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 94% a 99% de comprobaciones de comportamiento superadas en ambos modelos |
@@ -195,9 +195,9 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 241 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 242 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | Matriz completada de 46 casos: Claude Code 98% inglés / 96% indonesio, OpenCode predeterminado 99% / 94%; la nueva ejecución de 61 casos está pendiente | [docs/MODELS.md](docs/MODELS.md) |
+| Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | Claude Code: 22/29 ejecuciones limpias en inglés y 22/29 en indonesio, 96% de comprobaciones superadas en ambos, 3/3 en chino beta; matriz anterior de 46 casos con OpenCode predeterminado 99% / 94%; la nueva ejecución de 61 casos con OpenCode está pendiente | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); desklib se repitió en el conjunto nuevo: 41.7% a 8.3% antes/después (12 pares); los detectores mayores necesitan GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
@@ -225,22 +225,27 @@ La skill ha cambiado desde esa corrida mediante ajustes en un practice set separ
 
 ### Detectores
 
-Los detectores son una medida secundaria, no una prueba de autoría. En los 96 textos en inglés de la comparación reservada del 28 de diciembre, desklib se volvió a ejecutar en CPU: la proporción por encima de su umbral del 5% se movió así:
+Los detectores son una medida secundaria, no una prueba de quién escribió el texto. Porcentaje de textos por encima del umbral de 5% de falsas alarmas de cada detector:
 
-| Detector | Antes | Después de not-just-x | Prompt simple |
-|---|---|---|---|
-| desklib | 41.7% | 8.3% | 25.0% |
+| Detector | Conjunto | Antes | Después de not-just-x | Prompt simple |
+|---|---|---|---|---|
+| desklib | 96 textos nuevos | 41.7% | 8.3% | 25.0% |
+| desklib | 84 textos anteriores | 41.7% | 25.0% | 33.3% |
+| tropa-mini | 84 textos anteriores | 50.0% | 41.7% | 33.3% |
+| greyscope | 84 textos anteriores | 91.7% | 83.3% | 83.3% |
+| vanguard (held out) | 84 textos anteriores | 83.3% | 83.3% | 75.0% |
 
-Cuatro de los 12 pares cruzaron hacia abajo y ninguno hacia arriba (McNemar exacto p=0.125), con un cambio mediano de -4.14 (intervalo del 95% -5.57 a -2.83). Los detectores más grandes aún necesitan GPU para este conjunto; en la comparación anterior con Claude Code, not-just-x movió desklib de 41.7% a 25.0%, tropa-mini de 50.0% a 41.7% y greyscope de 91.7% a 83.3%. La calibración en inglés con 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsos positivos (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector en indonesio alcanzó el umbral del 50%. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
+Desklib se volvió a ejecutar en CPU sobre los 96 textos en inglés de la comparación reservada del 28 de diciembre: cuatro de 12 pares bajaron del umbral y ninguno subió (McNemar exacto p=0.125), cambio mediano de puntuación -4.14 (intervalo 95% -5.57 a -2.83). Los detectores ingleses más grandes se ejecutaron sobre la comparación anterior de 84 textos y aún necesitan una GPU para el conjunto nuevo. La calibración inglesa sobre 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsas alarmas (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector indonesio alcanzó el listón del 50%; indobert-platina encontró 39.5% y saksara 27.0% con 5% de falsas alarmas. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
+
 ### Modelos y harness probados
 
-La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la matriz de comportamiento completada de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. La suite tiene ahora 61 casos (incluidos 3 de chino beta); la nueva ejecución está pendiente y no se afirma ninguna cifra nueva. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
+La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 61 casos (29 inglés, 29 indonesio, 3 chino beta), la ejecución de Claude Code sobre los archivos 0.19.0 tuvo 22/29 ejecuciones limpias en inglés y 22/29 en indonesio, 96% de comprobaciones superadas en ambos idiomas y 3/3 ejecuciones limpias en chino beta (28/28 comprobaciones); cuatro respuestas no llamaron a la skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). Las filas de OpenCode predeterminado siguen siendo de la suite anterior de 46 casos (99% inglés / 94% indonesio); la nueva ejecución de 61 casos con OpenCode está pendiente. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
 
 ## Datos y evidencia
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 241 pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 242 pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 

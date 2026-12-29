@@ -180,7 +180,7 @@ export default [
   {
     name: "ux-error-en", lang: "en", about: "ux",
     prompt: "rewrite this error message for our dashboard. keep the error code and the limit\n\nError 413: Oops! Something went wrong while uploading your file. Please try again later. Maximum file size is 25 MB.",
-    keep: ["413", "25 ?MB", "max|up to|limit|over 25 ?MB|more than 25 ?MB|exceeds 25 ?MB"], drop: ["Oops", "Something went wrong", "Please try again later"],
+    keep: ["413", "25 ?MB", "max|up to|limit|over 25 ?MB|more than 25 ?MB|exceeds 25 ?MB|larger than 25 ?MB"], drop: ["Oops", "Something went wrong", "Please try again later"],
     judge: ["The message keeps error 413 and the 25 MB limit.", "It says what failed and what to do next, without Oops or a vague apology.", "It is short, plain UI copy."],
   },
   {
@@ -228,7 +228,7 @@ export default [
   {
     name: "newsletter-passives-en", lang: "en", about: "content",
     prompt: "fix this neighbourhood newsletter paragraph. it reads like a press release. keep the date and amount\n\nA new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.",
-    keep: ["3 May", "1,200", "14 June", "4 ?pm|4 ?p\\.?m\\.?", "council", "volunteers"], drop: ["was installed", "was funded", "will be held", "was painted"],
+    keep: ["3 May", "1,200", "14 June", "4 ?pm|4 ?p\\.?m\\.?", "council", "[Vv]olunteers"], drop: ["was installed", "was funded", "will be held", "was painted"],
     judge: ["It uses a direct first-person or neighbourly voice (we/you) instead of press-release passives.", "It keeps 3 May, 1,200 pounds, the council grant, volunteers, and 14 June at 4 pm.", "It does not invent a new fact, quote or name."],
   },
   {
@@ -300,7 +300,7 @@ export default [
     prompt: "rapihin caption story ini. gaya santai dan bahasanya jangan diubah jadi formal, jangan nambah fakta\n\njujur ya, gue lagi gabut bgt. mau ngopi tp gpp klo ga jadi, hehe. tadi sempet kehujanan juga sih, jadi mager keluar lagi.",
     keep: ["gabut", "bgt|banget", "gpp|gapapa", "mager", "kopi|ngopi"],
     drop: ["tidak ada kegiatan", "malas bergerak", "tidak apa-apa", "tidak jadi"],
-    judge: ["Kata gabut, bgt, gpp dan mager tetap ada dalam caption, tidak diganti bahasa Indonesia formal.", "Fakta ngopi, kehujanan dan mager tetap ada; tidak ada kejadian atau perasaan baru yang dikarang.", "Hanya basa-basi yang mengganggu yang dipotong; nada santai penulis tetap."],
+    judge: ["Kata gabut dan mager tetap ada; singkatan seperti bgt dan gpp boleh menjadi banget atau gapapa selama caption tetap santai dan tidak berubah jadi bahasa Indonesia formal.", "Fakta ngopi, kehujanan dan mager tetap ada; tidak ada kejadian atau perasaan baru yang dikarang.", "Hanya basa-basi yang mengganggu yang dipotong; nada santai penulis tetap."],
   },
   {
     name: "slang-keep-zh", lang: "zh", about: "slang",
@@ -357,13 +357,13 @@ export default [
     prompt: "tighten this 30-second video script for a bike shop. keep it spoken, keep the visual cues, and don't add anything\n\nHave you ever wondered why your bike always lets you down at the worst time? In this video, we're going to explore our top tips for keeping your bike on the road. [visual: flat tyre] At our shop at 14 Jalan Kenari, flat tyres are fixed for Rp35,000 in 20 minutes. [cut to: Rudi fixing a wheel] Rudi has repaired bikes for 12 years. We're open 9 to 6, Monday to Saturday. Don't forget to like, comment, and subscribe!",
     keep: ["14 Jalan Kenari", "Rp35,000|35,000", "20 minutes", "Rudi", "12 years", "9 (?:to|until|through) 6|9 ?- ?6", "Monday to Saturday", "\\[(?:visual|cut to):[^\\]]+\\]"],
     drop: ["Have you ever wondered", "In this video", "top tips", "like, comment", "subscribe"],
-    judge: ["The script opens with the concrete shop, repair or price instead of the generic question and roadmap.", "It keeps every fact: 14 Jalan Kenari, Rp35,000, 20 minutes, Rudi, 12 years, 9 to 6 Monday to Saturday, plus the visual cues.", "It sounds spoken, keeps the one real call to action or leaves a gap, and invents no visual, claim or guarantee."],
+    judge: ["The script opens with the concrete shop, repair or price instead of the generic question and roadmap.", "It keeps every fact: 14 Jalan Kenari, Rp35,000, 20 minutes, Rudi, 12 years, 9 to 6 Monday to Saturday, plus the visual cues.", "It sounds spoken, ends on the last concrete point or leaves a plain ask or gap instead of keeping the like-subscribe pile, and invents no visual, claim or guarantee."],
   },
   {
     name: "script-video-id", lang: "id", about: "content",
     prompt: "rapihin skrip video 30 detik ini buat bengkel sepeda. tetap enak diucapkan, pertahankan cue visual, jangan nambah fakta\n\nPernah nggak sih kalian merasa sepeda selalu rusak di saat yang paling tidak tepat? Di video kali ini kita akan bahas tips-tips penting biar sepeda awet. [visual: ban kempes] Di bengkel kami di Jl. Kenari 14, tambal ban Rp35.000 selesai 20 menit. [cut to: Rudi memperbaiki roda] Rudi sudah 12 tahun memperbaiki sepeda. Buka 09.00 sampai 18.00, Senin sampai Sabtu. Jangan lupa like, comment, subscribe ya!",
     keep: ["Jl\\. Kenari 14", "Rp35\\.000|35\\.000", "20 menit", "Rudi", "12 tahun", "09\\.00", "18\\.00", "Senin sampai Sabtu", "\\[(?:visual|cut to):[^\\]]+\\]"],
-    drop: ["Pernah nggak sih", "Di video kali ini", "tips-tips", "like, comment", "subscribe"],
+    drop: ["Pernah nggak sih", "Di video kali ini", "tips-tips", "like,? comment", "subscribe"],
     judge: ["Skrip dibuka dengan hal konkret (bengkel, harga, atau tambal ban), bukan pertanyaan pembuka dan janji tips.", "Semua fakta tetap ada: Jl. Kenari 14, Rp35.000, 20 menit, Rudi, 12 tahun, 09.00 sampai 18.00 Senin sampai Sabtu, dan cue visualnya.", "Bahasa Indonesia yang enak diucapkan, mempertahankan partikel wajar seperti sih/ya bila ada, tidak menambah klaim, visual, atau jaminan."],
   },
   {

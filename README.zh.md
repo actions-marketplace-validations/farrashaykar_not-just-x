@@ -10,7 +10,7 @@
   <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="版本 0.19.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.20.0-0f172a.svg" alt="版本 0.20.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -32,7 +32,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 241 项测试，零依赖，在 Linux、Windows 和 macOS 上运行 CI；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
+| 测试与规模 | 242 项测试，零依赖，在 Linux、Windows 和 macOS 上运行 CI；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
 | 事实与含义 | 官方对比中英文保留 100% 列出事实，印尼文保留 99%；两种语言每篇文本平均新增陈述 0 条 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；两个模型的行为检查通过率均为 94% 到 99% |
@@ -195,9 +195,9 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 241 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 242 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | 已完成的 46 用例矩阵：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94%；61 用例重跑待定 | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | Claude Code：英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3；OpenCode 默认模型仍是早期 46 用例矩阵的 99% / 94%，61 用例重跑待定 | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；desklib 在新集合重跑：修改前 41.7% 到修改后 8.3%（12 对）；较大检测工具需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
@@ -225,22 +225,27 @@ humanize these three prompts without making them vague
 
 ### 检测工具
 
-检测工具是次要指标，不能证明作者是谁。在 12 月 28 日留出对比的 96 篇英文文本上，desklib 在 CPU 上重跑：超过 5% 阈值的比例变化如下：
+检测工具是次要指标，不是作者身份的证明。下表是超过各检测工具 5% 误报阈值的文本占比：
 
-| 检测工具 | 修改前 | not-just-x 修改后 | 普通提示 |
-|---|---|---|---|
-| desklib | 41.7% | 8.3% | 25.0% |
+| 检测工具 | 文本集 | 修改前 | not-just-x 后 | 纯提示词 |
+|---|---|---|---|---|
+| desklib | 新 96 篇 | 41.7% | 8.3% | 25.0% |
+| desklib | 早期 84 篇 | 41.7% | 25.0% | 33.3% |
+| tropa-mini | 早期 84 篇 | 50.0% | 41.7% | 33.3% |
+| greyscope | 早期 84 篇 | 91.7% | 83.3% | 83.3% |
+| vanguard (held out) | 早期 84 篇 | 83.3% | 83.3% | 75.0% |
 
-12 对中有 4 对向下越过阈值，没有一对向上（精确 McNemar p=0.125），得分变化中位数为 -4.14（95% 区间 -5.57 至 -2.83）。较大的英文检测工具在该集合上仍需要 GPU；在此前的 Claude Code 对比中，not-just-x 把 desklib 从 41.7% 降到 25.0%，tropa-mini 从 50.0% 降到 41.7%，greyscope 从 91.7% 降到 83.3%。英文校准使用 200 篇人类文本和 200 篇机器文本：greyscope 检出 96.0%，5% 误报（AUC 0.991）；tropa-mini 80.0%（0.945）；desklib 56.5%（0.870）；fast-detectgpt 12.0%（0.533，不进入前后对比）。没有印尼文检测工具达到 50% 的标准。完整表格和限制见 [evals/detectors/README.md](evals/detectors/README.md)。
+Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：12 对中有 4 对降到阈值以下，没有一对升上去（精确 McNemar p=0.125），分数中位变化 -4.14（95% 区间 -5.57 到 -2.83）。较大的英文检测工具跑的是早期 84 篇对比，新文本集仍需 GPU。英文校准使用 200 篇人类和 200 篇机器文本，5% 误报时 greyscope 96.0%（AUC 0.991），tropa-mini 80.0%（0.945），vanguard 69.5%（0.896，held out），desklib 56.5%（0.870），fast-detectgpt 12.0%（0.533，未进入前后对比）。印尼文检测工具都没有达到 50% 的门槛；indobert-platina 为 39.5%，saksara 为 27.0%（5% 误报）。完整表格和局限见 [evals/detectors/README.md](evals/detectors/README.md)。
+
 ### 已测试的模型和运行环境
 
-本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在已完成的 46 用例行为矩阵中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。套件现在有 61 个用例（含 3 个中文 beta 用例）；重跑仍待进行，因此不声称新的数字。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
+本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 61 个用例的行为套件（英文 29，印尼文 29，中文 beta 3）中，使用 0.19.0 文件的 Claude Code 运行得到英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3（28/28 项检查）；有 4 个回答没有调用技能（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。OpenCode 默认模型的行仍来自早期 46 用例套件（英文 99% / 印尼文 94%），61 用例的 OpenCode 重跑待定。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
 ## 数据与证据
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 241 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
+规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 242 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
 
 ## 路线图
 
