@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
   <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.1-0f172a.svg" alt="バージョン 0.5.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.2-0f172a.svg" alt="バージョン 0.5.2"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -53,39 +53,21 @@
 
 ## 対応メディア
 
-| メディア | 状態 | 内容 | リファレンス |
+すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 36 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
+
+| メディア | 状態 | Core | サブメディア |
 |---|---|---|---|
-| **コンテンツ** | 対応済み | 投稿、キャプション、スレッド、ニュースレター、メール、記事、広告 | [content core](skills/not-just-x/references/mediums/content/core.md) |
-| **プロダクト** | 対応済み | ランディングページ、ショップ出品、価格、FAQ、UI 文言、サポート返信 | [product core](skills/not-just-x/references/mediums/product/core.md) |
-| **キャリア** | 対応済み | CV、カバーレター、surat lamaran、プロフィール、レビュー、面接 | [career core](skills/not-just-x/references/mediums/career/core.md) |
-| **学術** | 対応済み | 論文、学位論文、要旨、引用、図、AI 利用の開示 | [academic core](skills/not-just-x/references/mediums/academic/core.md) |
-| **コード** | 対応済み | コメント、コミット、PR、レビュー、README、エラー、ログ、変更メモ | [code core](skills/not-just-x/references/mediums/code/core.md) |
-| **UI/UX** | ベータ | マイクロコピー、エラー、空/読み込み/成功状態、オンボーディング、通知、アクセシビリティ | [ux core](skills/not-just-x/references/mediums/ux/core.md) |
-| **ドキュメント** | ベータ | 技術文書、API リファレンス、ADR、ランブック、ポストモーテム、チェンジログ | [docs core](skills/not-just-x/references/mediums/docs/core.md) |
-| **プロンプト** | ベータ | システムプロンプト、エージェント指示、ツール説明、RAG 引用、出力契約 | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) |
-| **データ** | ベータ | ダッシュボードの説明、グラフのキャプション、指標の語り、データ辞書 | [data core](skills/not-just-x/references/mediums/data/core.md) |
-| **教育** | ベータ | フィードバック、ルーブリック、授業案、説明、クイズ問題 | [education core](skills/not-just-x/references/mediums/education/core.md) |
-| **フォーマル** | ベータ | 正式な手紙、告知、SOP、方針、通知 | [formal core](skills/not-just-x/references/mediums/formal/core.md) |
-
-英語、インドネシア語、中国語にはそれぞれ専用のリファレンスがあります。[english.md](skills/not-just-x/references/language/english.md)、[indonesian.md](skills/not-just-x/references/language/indonesian.md)、[chinese.md](skills/not-just-x/references/language/chinese.md)、[register.md](skills/not-just-x/references/language/register.md)、[voice.md](skills/not-just-x/references/language/voice.md) です。
-
-### Core とサブメディア
-
-すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、上の言語ファイル、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 36 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
-
-| ドメイン | Core | サブメディア |
-|---|---|---|
-| コンテンツ | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
-| プロダクト | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
-| キャリア | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
-| 学術 | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
-| コード | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
-| UI/UX | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
-| ドキュメント | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
-| プロンプト | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
-| データ | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
-| 教育 | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| フォーマル | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+| **コンテンツ** | 対応済み | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| **プロダクト** | 対応済み | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| **キャリア** | 対応済み | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| **学術** | 対応済み | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| **コード** | 対応済み | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| **UI/UX** | ベータ | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
+| **ドキュメント** | ベータ | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| **プロンプト** | ベータ | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| **データ** | ベータ | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| **教育** | ベータ | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| **フォーマル** | ベータ | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
 
 ## インストール
 
