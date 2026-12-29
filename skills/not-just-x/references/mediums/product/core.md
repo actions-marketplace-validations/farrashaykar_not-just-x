@@ -58,7 +58,7 @@ word for word.
 
 Keep a drawback the seller mentions, such as a colour that differs from the photo or a size that runs small. It saves them a return.
 
-The seller's voice stays. If the notes say Kak, Bunda or "ready", or have a few emoji, keep them. If they do not, add none. An emoji in front of every
+Cut generic sales closers ("Order yours today", "Don't miss out", "checkout now!") unless the offer needs one plain next step ("Order through the link", "Pesan lewat DM"). The seller's voice stays. If the notes say Kak, Bunda or "ready", or have a few emoji, keep them. If they do not, add none. An emoji in front of every
 heading or line is layout, not voice, and every other shop has it. Take those out and let short headings and plain lines do the work; keep the
 bullets. Keep a warm closer the seller wrote ("Yuk, siapkan satu di tas...", "Hubungi kami kalau mau tanya warna") and keep an explicit call to
 action ("checkout sekarang", "Pilih warna favoritmu dan checkout sekarang"): reword it if it sounds like a template, but do not replace it with a

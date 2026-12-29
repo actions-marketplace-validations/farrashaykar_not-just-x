@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Changed
+- Skill quality pass after the official comparison: stock closers and template CTAs go (READMEs, product listings, emails, newsletters), time/tense stays ("a decision to withdraw" is not "has withdrawn"), academic prose keeps topic sentences/quantifiers/formal verbs and avoids generic closing tails, and ready-to-use/check-only text is not retold.
+
 ## [0.5.3] — 2026-12-29
 
 ### Fixed

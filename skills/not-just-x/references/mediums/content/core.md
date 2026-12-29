@@ -39,7 +39,7 @@ A question opens well only if the reader is already asking it. Do not promise mo
 
 ## Ending
 
-Stop after the last real point. If a reply would help the writer, ask one thing that only someone with experience could answer: "Yang pernah pegang sif
+Cut corporate empathy and marketing template lines ("We know change can be hard", "we are committed to", "friendly team") unless they name something real; keep the concrete fact or action. Stop after the last real point. If a reply would help the writer, ask one thing that only someone with experience could answer: "Yang pernah pegang sif
 malam: serah terima tiket yang belum selesai biasanya lewat apa?" *Agree?*, *Thoughts?*, *Bagaimana menurutmu?*, *Setuju?* and template
 questions such as "Omzet ikut naik nggak? Jujur, ..." ask nothing. A short personal sign-off the writer would really say ("Wish me luck. 🤞",
 "Doain gue, guys", "Semoga betah lama ya, amin") is not a template CTA: keep it. Only a stock sales line or a wish that repeats a moral goes.
