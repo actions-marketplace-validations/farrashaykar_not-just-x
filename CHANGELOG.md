@@ -9,6 +9,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 
 ### Changed
 - Router `chosen` now pairs the top domain with its own best sub-medium, and manifest aliases separate video-script requests from captions for TikTok or YouTube and from code work on scripts. Reference test allows up to five sub-mediums under one core.
+- Practice-review tuning: profile guidance leaves a plain "I enjoy A and B" sentence alone and turns stacked formal wishes into one plain want; shop listings keep the closing action to one line without restating a price, distance or promise from the body, and keep the direct answer to an opening question.
 
 ## [0.6.0] — 2026-12-29
 
