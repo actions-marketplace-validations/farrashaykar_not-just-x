@@ -57,7 +57,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | P1 | Data for the real gaps | 300 to 500 everyday Indonesian casual texts, 100 to 200 human Indonesian academic/career/code texts, English docs/UI sample, Mandarin corpus plan |
 | P1 | Full detector run | English detector matrix on GPU; Indonesian calibration rerun; published limitations updated |
 | P1 | CLI and docs distribution | `--stdin`, `--lang` and `.notjustx.json` added in 0.16.0; multi-file batch `check.mjs` added in 0.19.0; static playground and one-command install examples still open |
-| P2 | Engineering hardening | Lint added in 0.17.0; benchmark and ReDoS fixes added in 0.18.0; qualifier/modality/date locks and 22 new Mandarin rules with a focused draft suite added in 0.19.0; golden CLI tests and a data-proposal template added in 0.20.0; JSDoc/jsconfig, coverage target, prompt-injection cases and PII redaction still open |
+| P2 | Engineering hardening | Lint added in 0.17.0; benchmark and ReDoS fixes added in 0.18.0; qualifier/modality/date locks and 22 new Mandarin rules with a focused draft suite added in 0.19.0; golden CLI tests, a data-proposal template and Node built-in coverage baseline (87.8% lines) added in 0.20.x; `update.mjs` coverage, JSDoc/jsconfig, prompt-injection cases and PII redaction still open |
 | P2 | Medium expansion | Slide decks, alt text/image prompts, marketing/SEO and localization reference work after the current mediums have coverage |
 | P3 | Community and packaging | Rule/data templates and issue labels exist; optional npm package remains open. Language queue documented in ROADMAP: French (#1), Brazilian Portuguese (#2) and Korean (owner request), all deferred until EN/ID/ZH are measured |
 
