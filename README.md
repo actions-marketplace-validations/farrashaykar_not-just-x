@@ -11,7 +11,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="version 0.8.1"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.9.0-0f172a.svg" alt="version 0.9.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -55,7 +55,7 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 ## What it handles
 
-Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 37 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
+Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 38 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
 
 | Medium | Status | Sub-mediums |
 |---|---|---|
@@ -69,7 +69,7 @@ Every request starts from the universal contract [core.md](skills/not-just-x/ref
 | **[Prompts](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
 | **[Data](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[Education](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+| **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
 
 ## Install
 
@@ -161,7 +161,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 37 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 200 tests and runs on Linux, Windows and macOS in CI.
+The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 38 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 200 tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

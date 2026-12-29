@@ -28,7 +28,7 @@ skills/not-just-x/
 │       ├── prompt/              core.md + system, tools, rag-structured
 │       ├── data/                core.md + dashboard, charts, metrics-dictionary
 │       ├── education/           core.md + feedback, rubric-lesson, quiz
-│       └── formal/              core.md + letters, notices, policy-sop
+│       └── formal/              core.md + letters, notices, policy-sop, speech
 ├── rules/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules

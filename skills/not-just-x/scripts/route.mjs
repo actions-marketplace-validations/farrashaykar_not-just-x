@@ -129,18 +129,17 @@ export function routeQuery(text, { drafts = [], refsDir = DEFAULT_REFS, top = 3 
   const margin = topDomain ? topDomain.score - (secondDomain?.score ?? 0) : 0;
   const relative = topDomain?.score ? margin / topDomain.score : 0;
   const needsReview = !queryTokens.length || !topDomain || relative < 0.08;
-  const pack = (x, i) => ({ ...x, margin: i === 0 ? margin : undefined });
-  const ownSub = topDomain ? subs.find((x) => x.doc.domain === topDomain.doc.id) : null;
-  const subResult = subs.slice(0, top).map((x, i) => ({
+  const topSubs = topDomain ? subs.filter((x) => x.doc.domain === topDomain.doc.id) : [];
+  const subResult = topSubs.slice(0, top).map((x, i) => ({
     domain: x.doc.domain, sub: x.doc.sub, key: x.doc.key, title: x.doc.title,
-    score: Number(x.score.toFixed(3)), margin: i === 0 && subs[1] ? Number((x.score - subs[1].score).toFixed(3)) : undefined,
+    score: Number(x.score.toFixed(3)), margin: i === 0 && topSubs[1] ? Number((x.score - topSubs[1].score).toFixed(3)) : undefined,
     file: `references/${x.doc.file}`, core: `references/${index.manifest.domains[x.doc.domain].core}`,
   }));
   return {
     query: String(text ?? ""),
     domains: domains.slice(0, top).map((x, i) => ({ id: x.doc.id, title: x.doc.title, score: Number(x.score.toFixed(3)), margin: i === 0 ? Number(margin.toFixed(3)) : undefined, core: `references/${x.doc.core}` })),
     subs: subResult,
-    chosen: topDomain && ownSub ? { domain: topDomain.doc.id, core: `references/${topDomain.doc.core}`, sub: ownSub.doc.key, subFile: `references/${ownSub.doc.file}` } : null,
+    chosen: topDomain && topSubs[0] ? { domain: topDomain.doc.id, core: `references/${topDomain.doc.core}`, sub: topSubs[0].doc.key, subFile: `references/${topSubs[0].doc.file}` } : null,
     needsReview,
     checkOnly: CHECK_ONLY.test(String(text ?? "")),
     registerOnly: REGISTER_ONLY.test(String(text ?? "")),

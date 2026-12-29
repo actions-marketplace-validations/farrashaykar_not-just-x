@@ -113,6 +113,7 @@ tasks per language; all tests pass; practice ranking stays top-group in both lan
   do not do the student's homework; keep encouragement honest.
 - **Formal & public writing (`references/mediums/formal/core.md`)**: surat resmi, announcements, SOPs, policies, notices; keep legal template
   frames and formal Indonesian; never add commitments.
+- [x] Added the `formal/speech` sub-medium for speeches, toasts, formal remarks and MC scripts.
 - **Wave 3 exploratory**: slide decks, alt text/image prompts, marketing/SEO, localization and more languages.
 
 Each medium requires: reference file, rules if mechanical, examples EN+ID, behaviour cases, practice tasks and README update.

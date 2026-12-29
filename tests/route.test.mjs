@@ -19,6 +19,9 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["tighten this podcast intro script", "content", "script"],
     ["caption for a tiktok video", "content", "caption"],
     ["clean up the comments in this bash script", "code", "comments"],
+    ["bikinin pidato perpisahan singkat untuk ketua RT", "formal", "speech"],
+    ["rapihin sambutan pembukaan acara", "formal", "speech"],
+    ["write a short wedding toast", "formal", "speech"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);
@@ -27,6 +30,7 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     assert.ok(r.subs.some((s) => s.key === `${dom}/${sub}`), `${q} -> ${r.subs.map((s) => s.key)}`);
     assert.ok(r.chosen && existsSync(join(ROOT, "skills/not-just-x", r.chosen.core.replace(/^references\//, "references/"))));
     assert.equal(r.chosen.sub, `${dom}/${sub}`, `${q} -> chosen ${r.chosen.sub}`);
+    assert.equal(r.subs[0].key, r.chosen.sub, `${q} -> top sub ${r.subs[0].key}`);
     assert.ok(existsSync(join(ROOT, "skills/not-just-x", r.subs[0].file.replace(/^references\//, "references/"))));
   }
 });
@@ -36,6 +40,7 @@ test("routeQuery reports review, check-only and register-only flags instead of f
   assert.equal(none.chosen, null);
   assert.equal(route("ini kerasa AI ga? tandain aja, jangan diubah dulu").checkOnly, true);
   assert.equal(route("bikin lebih santai").registerOnly, true);
+  assert.equal(route("buat caption tentang acara pembukaan").chosen.sub, "content/caption");
 });
 test("route CLI returns JSON and reads a draft file", () => {
   const r = spawnSync(process.execPath, [join(ROOT, "skills/not-just-x/scripts/route.mjs"), "rapihin cover letter ini", "--json", "--top", "2"], { encoding: "utf8" });

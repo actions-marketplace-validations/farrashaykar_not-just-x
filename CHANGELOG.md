@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.9.0] — 2026-12-29
+
+### Added
+- `formal/speech` sub-medium (11 domains, 38 sub-mediums): farewell and welcome remarks, opening or closing speeches, wedding toasts, formal MC scripts. Coverage includes spoken cadence, required protocol openings and closings, concrete tributes instead of adjective stacks, stage cues in square brackets, and no invented guests or memories, with an Indonesian example. Formal core, `SKILL.md` routing, manifest aliases, all six README tables, architecture and roadmap updated.
+
+### Changed
+- Router `subs` now ranks only sub-mediums of the top domain, so CLI and MCP suggestions always match `chosen`. Speech aliases avoid generic `acara`, `opening` and `closing` tokens that could hijack caption requests. Tests cover speech routing, caption disambiguation and router consistency.
+
 ## [0.8.1] — 2026-12-29
 
 ### Changed
