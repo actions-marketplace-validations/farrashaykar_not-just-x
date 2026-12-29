@@ -51,6 +51,24 @@ test("Karya spoken Indonesian rows are clean, private and licensed", () => {
   }
   assert.match(readFileSync(join(ROOT, "data/README.md"), "utf8"), /karya-id-spoken[\s\S]*29/);
 });
+test("recent Wikimedia discussion rows are clean, private and licensed", () => {
+  assert.ok(files.includes("talk-id-recent.jsonl"));
+  const rows = readRows("talk-id-recent.jsonl");
+  assert.equal(rows.length, 343);
+  assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 343);
+  for (const r of rows) {
+    assert.equal(r.lang, "id"); assert.equal(r.label, "human"); assert.equal(r.genre, "discussion"); assert.equal(r.licence, "CC-BY-SA-4.0");
+    assert.equal(r.credit, "Indonesian Wikipedia contributors");
+    assert.match(r.ref, /^https:\/\/id\.wikipedia\.org\/w\/index\.php\?oldid=\d+$/);
+    assert.match(r.pair, /^Wikipedia:Warung Kopi \((?:Bahasa|Teknis|Lain-lain)\)\/Arsip\/202[2-6]/);
+    assert.ok(r.id.startsWith("talkr-"));
+    assert.ok(!/https?:\/\/|www\.|@[\w.]+|\b0\d{8,}\b|\b\d{10,}\b|[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(r.text), `unsafe text in ${r.id}`);
+    assert.ok(!/\{\{|\}\}|\[\[|\]\]|<\/?[a-z]/i.test(r.text), `markup in ${r.id}`);
+    assert.ok(!/\b(?:tuduhan|menuduh|blokir|vandal)\b/i.test(r.text), `conflict word in ${r.id}`);
+    assert.ok(r.text.split(/\s+/).length >= 35, `too short ${r.id}`);
+  }
+  assert.match(readFileSync(join(ROOT, "data/README.md"), "utf8"), /talk-id-recent[\s\S]*343/);
+});
 test("social-media curation docs and subagent are present and wired", () => {
   for (const f of ["agents/social-data-curator.md", "docs/DATASETS.md", "tools/social-curate.mjs", "tools/curate-indonlu.mjs"]) assert.ok(existsSync(join(ROOT, f)), f);
   const agent = readFileSync(join(ROOT, "agents/social-data-curator.md"), "utf8");

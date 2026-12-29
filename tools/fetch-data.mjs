@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { inspect } from "../skills/not-just-x/scripts/slop.mjs";
+import { AI_TEMPLATES, SENSITIVE } from "./social-curate.mjs";
 
 const DATA = join(import.meta.dirname, "../data"), HF = "https://datasets-server.huggingface.co";
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -97,13 +98,62 @@ const SOURCES = {
     }
     return out;
   },
+  "talk-id-recent": async () => {
+    // 2022-2026 comments in the Bahasa, Teknis and Lain-lain Warung Kopi archives. Shareable under CC-BY-SA-4.0.
+    // Policy, proposal and user-talk pages are left out; pings, signatures, handles, personal disputes and sensitive topics are removed.
+    const api = async (q) => { await wait(1500); return get(`https://id.wikipedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", formatversion: "2", ...q })}`); };
+    const titles = []; let cont;
+    for (let i = 0; i < 5; i++) {
+      const j = await api({ list: "allpages", apprefix: "Warung Kopi", apnamespace: "4", aplimit: "500", ...(cont ?? {}) });
+      titles.push(...j.query.allpages.map((x) => x.title));
+      if (!j.continue) break; cont = j.continue;
+    }
+    const selected = titles.filter((t) => /\/Arsip\/(?:202[2-6])(?:\/|$)/.test(t) && !/\((?:Kebijakan|Usulan)\)/.test(t) && !/Semua|Pesan global/i.test(t));
+    const clean = (raw) => {
+      let s = raw.replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>|<ref[\s\S]*?<\/ref>/gi, "").replace(/<(gallery|math|table|div|timeline|syntaxhighlight|source)[\s\S]*?<\/\1>/gi, "").replace(/\{\|[\s\S]*?\n\|\}/g, "");
+      for (let old; old !== s; ) { old = s; s = s.replace(/\{\{[^{}]*\}\}/g, "").replace(/\[\[(?:Berkas|File|Gambar|Image|Kategori|Category):(?:[^[\]]|\[\[[^\]]*\]\])*\]\]/gi, ""); }
+      return s.replace(/\[\[(?:Pengguna|User|Pembicaraan Pengguna|Pembicaraan pengguna|User talk|Pembicaraan|Talk|Istimewa|Special|Wikipedia|Templat|Template):[^\]]*\]\]/gi, "").replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1").replace(/\[https?:\/\/\S+ ?([^\]]*)\]/g, "$1").replace(/https?:\/\/\S+|www\.\S+/gi, "").replace(/<[^>]+>/g, " ").replace(/&(?:nbsp|middot|amp|lt|gt|quot|#\d+|#x[\da-f]+);/gi, " ").replace(/'{2,}/g, "").replace(/^[:*#;]+\s*/gm, "").replace(/^=+.*=+\s*$/gm, "").replace(/[ \t]*\(?(?:bicara|talk|kontrib|bicara kontrib|contribs)\)?[ \t]*/gi, " ").replace(/\(\s*\)/g, "").replace(/(^|\s)@(?=\s|[.,!?;:]|$)/g, "$1").replace(/\s+([,.;:!?])/g, "$1").replace(/[ \t]*(?:--|—|–)?[ \t]*$/gm, "").replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").replace(/^[\s,.;:!?]+/, "").trim();
+    };
+    const SIGN = /\d{1,2}\s+\p{L}+\s+(20(?:2[2-6]))\s+\d{1,2}[.:]\d{2}\s+\((?:UTC|WIB|WITA|WIT)\)/u;
+    const MASS = /(MediaWiki message delivery|Pesan massal|Tech News|WMF|Wikimedia Foundation|Special:MyLanguage|Baca pesan ini dalam bahasa lain|Newsletter|surat berita|Pengiriman pesan|MassMessage|Undangan untuk|WikiCon|WikiNusantara|Wiki Loves|WikiGap|Artikels? bulan ini|Mohon baca|This is a message from)/i;
+    const HANDLE = /\b(?:bung|mas|pak|bu|bang|sdr)\.?\s+[A-Z][\p{L}\p{N}]+|\bpengguna\s+(?:Ozakinesia|HaikalFK|Alamnirvana|Thehayeaway|WBI)\b|\b(?:RianHS|HaEr48|HaikalFK|GuerraSucia|Ozakinesia|Alamnirvana|Thehayeaway)\b/iu;
+    const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+    const seen = new Set(), out = [];
+    for (let i = 0; i < selected.length; i += 3) {
+      const j = await api({ prop: "revisions", titles: selected.slice(i, i + 3).join("|"), rvprop: "ids|timestamp|content", rvslots: "main" });
+      for (const page of j.query.pages ?? []) {
+        if (page.missing) continue;
+        const rev = page.revisions?.[0], raw = rev?.slots?.main?.content ?? "";
+        for (const part of raw.split(/\n(?=[:*]*[^\n]{0,60}==)|(?<=\((?:UTC|WIB|WITA|WIT)\))/)) {
+          const sign = part.match(SIGN); if (!sign) continue;
+          const text = clean(part.slice(0, sign.index)); if (!text) continue;
+          const w = words(text), key = text.toLowerCase().replace(/\s+/g, " ");
+          const bad = w < 35 || w > 450 || seen.has(key) || !/[.!?…]["”)]?\s*$/.test(text) || inspect(text).language !== "id"
+            || MASS.test(part.slice(0, sign.index)) || SENSITIVE.test(text) || AI_TEMPLATES.test(text) || EMOJI.test(text)
+            || /https?:\/\/|www\.|\[\[|\]\]|\{\{|\}\}|\||<[a-z/]|@|[<>]|&[a-z#0-9]+;|▪|꧋|\(\s*\)/i.test(text)
+            || /(?:\+?62|0)8\d{7,12}/.test(text)
+            || /\b(?:pengguna|user|pembicaraan|talk):/i.test(text)
+            || /\b(?:menuduh|dituduh|tuduhan|blokir|diblokir|memblokir|vandal|sok|bodoh|goblok|tolol|bangsat|pembicaraan|halaman pem)\b/i.test(text)
+            || HANDLE.test(text)
+            || /\b(?:di|ke|dari|pada|untuk|dengan|lihat|menjadi|adalah|yaitu|seperti|misalnya|atau|dan|yang)\s*[.,?!]/i.test(text)
+            || /(.)\1{5,}/.test(text) || /\b([\p{L}\p{N}]+)(?:\s+\1\b){2,}/iu.test(text)
+            || (text.match(/[^\p{L}\p{N}\s.,!?;:()'’"“”%\-–—/…]/gu) ?? []).length > Math.max(1, w * 0.03)
+            || new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).size / w < 0.38;
+          if (bad) continue;
+          seen.add(key);
+          out.push({ id: `talkr-${rev.revid}-${createHash("sha256").update(text).digest("hex").slice(0, 12)}`, pair: page.title, lang: "id", label: "human", genre: "discussion", model: null, licence: "CC-BY-SA-4.0", credit: "Indonesian Wikipedia contributors", ref: `https://id.wikipedia.org/w/index.php?oldid=${rev.revid}`, text });
+        }
+      }
+    }
+    return out;
+  },
 };
 
 if (process.argv[1]?.endsWith("fetch-data.mjs")) {
   const wanted = process.argv.slice(2), missing = (s) => !["texts", "cache"].some((d) => existsSync(join(DATA, d, `${s}.jsonl`)));
   await Promise.all(Object.keys(SOURCES).filter((s) => (wanted.length ? wanted.includes(s) : missing(s))).map(async (s) => {
     try {
-      const seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= 60 && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
+      const min = s === "talk-id-recent" ? 35 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
       console.log(`${s}: ${list.filter((r) => r.label === "human").length} human, ${list.filter((r) => r.label === "ai").length} ai; ${n.free} free to share, ${n.rest} only for measuring`);
     } catch (e) { console.error(`${s}: ${e.message}`); process.exitCode = 1; }
   }));

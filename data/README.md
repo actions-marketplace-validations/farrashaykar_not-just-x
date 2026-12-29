@@ -20,6 +20,7 @@ One JSON object per line: `id`, `lang` (`en` or `id`), `label` (`human` or `ai`)
 | `globalvoices-id` | Indonesian journalism before November 2022 | CC-BY-3.0 | [Global Voices bahasa Indonesia](https://id.globalvoices.org), link per line |
 | `wiki-id` | Featured and good articles as they stood on 31 October 2022 | CC-BY-SA-4.0 | [Indonesian Wikipedia](https://id.wikipedia.org), revision per line |
 | `talk-id` | Discussions among editors, up to 2021 | CC-BY-SA-4.0 | Archives of Warung Kopi, Indonesian Wikipedia, revision per line |
+| `talk-id-recent` | 343 recent discussions among editors, 2022 to 2026 | CC-BY-SA-4.0 | Bahasa, Teknis and Lain-lain archives of Warung Kopi, Indonesian Wikipedia; signatures, pings, handles, policy disputes and sensitive topics filtered out; revision per line |
 | `casual-id-human` | Casual Indonesian blog posts, 2005 to 2012 | Per line: CC-BY-3.0, CC-BY-4.0, CC-BY-SA-2.5, CC-BY-SA-4.0 | Five personal blogs, credit and link per line. The licences were read in the archived pages of February 2016 |
 | `generated-id` | Indonesian, machine, eight genres | CC0-1.0 | Our prompts in `prompts-id.json`, `node tools/generate.mjs` |
 | `casual-generated` | Casual posts, reviews and messages in both languages, machine | CC0-1.0 | Our prompts in `prompts-casual.json` |
@@ -37,7 +38,7 @@ numbers were masked. The casual blog posts were also cut to about 220 words, and
 ## What is missing
 
 - **Casual Indonesian by people, from the last ten years.** We may share 16 blog posts by 5 writers, none newer than 2012, and only count 820 more.
-  Threads, captions and chats with a clear licence are hard to find. Do you have some of your own? See below.
+  Threads, captions and chats with a clear licence are hard to find. Recent discussion prose is in `talk-id-recent` (343 comments from 2022 to 2026), but those are Wikipedia technical and language discussions, not everyday casual writing. Do you have some of your own? See below.
 - **Spoken Indonesian is only a small supplement.** `karya-id-spoken` has 29 verbatim picture-description transcripts: disfluent speech, not
   typed posts, and the public sample has no recording dates. It does not close the written casual gap.
 - **Human texts in Indonesian for academic, career and code.** Product and service reviews are now covered by `indonlu-id` (800 texts), but the

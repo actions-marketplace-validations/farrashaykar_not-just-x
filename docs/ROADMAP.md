@@ -139,7 +139,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 | Priority | Data | Status / source |
 |---|---|---|
 | P0 | Human Indonesian product/service reviews | Done: `data/texts/indonlu-id.jsonl` (800, MIT) |
-| P1 | Human Indonesian casual, 2016–2026 | Curate licence-clear; target 300–500 texts |
+| P1 | Human Indonesian casual, 2016–2026 | Partial: `talk-id-recent` adds 343 discussion comments from 2022 to 2026; everyday casual writing still open |
 | P2 | Mandarin Chinese human and machine texts | No corpus yet; rules use default weights |
 | P1 | Human Indonesian academic, career, code | Open theses/articles with clear licences, code docs; target 100–200 each |
 | P1 | Human English UI/UX, docs, prompts | Public docs repositories (MIT/CC), attributed StackExchange data |

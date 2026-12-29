@@ -55,11 +55,11 @@ See the last section of [data/README.md](../data/README.md): human casual Indone
 
 ## Candidate sources for the next data round (checked 28 December 2026)
 
-These are leads, not accepted data. Check licence, privacy and ToS again before downloading and run everything through `tools/social-curate.mjs`.
+These are leads, not accepted data. Check licence, privacy and ToS again before downloading and run everything through `tools/social-curate.mjs`. The Indonesian Wikipedia discussion lead was applied in 0.8.0 as `talk-id-recent` (`tools/fetch-data.mjs talk-id-recent`).
 
 | Source | Licence | Fit and risks |
 |---|---|---|
-| Indonesian Wikimedia discussion pages (`id.wikipedia`, `id.wiktionary` dumps or API) | CC-BY-SA-4.0 | Strong licence and direct download; real informal discussion. Strip signatures, handles, pings and links; skip User talk; audit personal comments; avoid duplicating `talk-id` (use 2022-2026, other talk namespaces and Wiktionary) |
+| Indonesian Wikimedia discussion pages (`id.wikipedia`, `id.wiktionary` dumps or API) | CC-BY-SA-4.0 | Applied as `talk-id-recent`: 343 comments from 2022 to 2026 in the Bahasa, Teknis and Lain-lain Warung Kopi archives. Signatures, pings, handles, personal disputes and sensitive topics are filtered out; Kebijakan/Usulan and User talk are skipped. Wiktionary and other namespaces remain open for a later round |
 | Mozilla Data Collective Indonesian podcast transcripts (Homostoria, Hari Minggoean) | CC-BY-SA-4.0 | Consented, compensated, natural casual Indonesian with code-switching. Free account plus request access; strip speaker metadata, ads and personal stories |
 | Karya Bahasa Indonesia Spontaneous Speech sample | CC-BY-4.0 | Strong consent and compensation; only 50 free JSON transcripts (full corpus paid); filter names, ads and personal data |
 | Ubuntu IRC public logs | Public domain (English) | Direct daily logs 2016-2026; casual technical chat. Strip nicknames, bots and links; support messages can disclose personal details |

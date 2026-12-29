@@ -2,6 +2,15 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.8.0] — 2026-12-29
+
+### Added
+- `data/texts/talk-id-recent.jsonl`: 343 curated Indonesian human discussion comments from 2022 to 2026 (CC-BY-SA-4.0), from the Bahasa, Teknis and Lain-lain Warung Kopi archives on Indonesian Wikipedia. Fetch with `node tools/fetch-data.mjs talk-id-recent`; signatures, pings, handles, personal disputes and sensitive topics are filtered out, and each row links to its revision.
+- Data test for the recent discussion rows (privacy, markup, licence and schema).
+
+### Changed
+- Weights refitted on 1,751 shareable human Indonesian texts: held-out AUC 0.920 (was 0.919) for Indonesian and 0.795 for English. Data docs, datasets page, roadmap, benchmarks and all six READMEs updated; the suite now has 200 tests.
+
 ## [0.7.0] — 2026-12-29
 
 ### Added
