@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="version 0.5.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.1-0f172a.svg" alt="version 0.5.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -69,6 +69,24 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 English, Indonesian and Mandarin Chinese keep their own reference files: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) and [voice.md](skills/not-just-x/references/language/voice.md).
 
+### Core and sub-mediums
+
+Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files above, one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 36 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
+
+| Domain | Core | Sub-mediums |
+|---|---|---|
+| Content | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| Product | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| Career | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| Academic | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| Code | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| UI/UX | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
+| Docs | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| Prompts | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| Data | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| Education | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| Formal | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+
 ## Install
 
 Claude Code plugin:
@@ -110,6 +128,20 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 ## How well it works
 
+### Evaluation overview
+
+| Evaluation | Scope | Latest result | Details |
+|---|---|---|---|
+| Unit and rule tests | `tests/`, no model | 197 tests pass | `npm test` |
+| Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
+| Behaviour cases | 46 cases (23 English, 23 Indonesian) | Checks passed: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); before/after table from the earlier Claude Code run, rerun pending | [evals/detectors/README.md](evals/detectors/README.md) |
+| Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
+| Routing and classifier experiments | BM25 router, TF-IDF classifier | router applied as an optional helper; classifier rejected after the confound audit | [experiments/README.md](experiments/README.md) |
+
+### Peer comparison
+
 The comparison had 24 held-out drafts, 12 English and 12 Indonesian. A plain prompt, not-just-x and the peer skills edited each draft, and a judge who did not know which arm made which version ranked every version three times. This is the 28 December 2026 run with editor `deepseek/deepseek-v4.1-flash-1214` and judge `deepseek/deepseek-v4.1-flash-1214`.
 
 | English arm | Mean rank | Indonesian arm | Mean rank |
@@ -147,9 +179,9 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 ## Data and evidence
 
-Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,379 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, discussions, curated IndoNLU reviews and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
+Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,408 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, discussions, curated IndoNLU reviews and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 36 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.796 in English and 0.919 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 190+ tests and runs on Linux, Windows and macOS in CI.
+The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 36 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.919 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 197 tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

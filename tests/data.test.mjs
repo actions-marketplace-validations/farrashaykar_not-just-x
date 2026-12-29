@@ -37,6 +37,20 @@ test("curated IndoNLU reviews keep 800 clean unique human Indonesian rows", () =
   assert.match(readFileSync(join(ROOT, "data/README.md"), "utf8"), /indonlu-id[\s\S]*800|indonlu-id[\s\S]*320 restaurant/);
 });
 
+test("Karya spoken Indonesian rows are clean, private and licensed", () => {
+  assert.ok(files.includes("karya-id-spoken.jsonl"));
+  const rows = readRows("karya-id-spoken.jsonl");
+  assert.equal(rows.length, 29);
+  assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 29);
+  for (const r of rows) {
+    assert.equal(r.lang, "id"); assert.equal(r.label, "human"); assert.equal(r.genre, "spoken"); assert.equal(r.licence, "CC-BY-4.0");
+    assert.match(r.credit, /^Karya Bahasa Indonesia Spontaneous Speech/);
+    assert.equal(r.ref, "https://www.karya.in/data-catalogue/2");
+    assert.ok(!/https?:\/\/|www\.|@[\w.]+|\b0\d{8,}\b|\b\d{10,}\b|[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(r.text), `unsafe text in ${r.id}`);
+    assert.ok(!/\[(?:inaudible|unintelligible)\]|usia kandungan|pereda nyeri/i.test(r.text), `audit miss in ${r.id}`);
+  }
+  assert.match(readFileSync(join(ROOT, "data/README.md"), "utf8"), /karya-id-spoken[\s\S]*29/);
+});
 test("social-media curation docs and subagent are present and wired", () => {
   for (const f of ["agents/social-data-curator.md", "docs/DATASETS.md", "tools/social-curate.mjs", "tools/curate-indonlu.mjs"]) assert.ok(existsSync(join(ROOT, f)), f);
   const agent = readFileSync(join(ROOT, "agents/social-data-curator.md"), "utf8");

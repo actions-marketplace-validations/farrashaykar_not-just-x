@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
   <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggeris, Indonesia dan Mandarin"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="versi 0.5.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.1-0f172a.svg" alt="versi 0.5.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
@@ -69,6 +69,24 @@ Jurang di hujung memang disengajakan. Draf tidak menyatakan apa yang diberitahu 
 
 Bahasa Inggeris, Indonesia dan Mandarin mempunyai fail rujukan sendiri: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) dan [voice.md](skills/not-just-x/references/language/voice.md).
 
+### Core dan sub-medium
+
+Setiap permintaan bermula daripada kontrak universal [core.md](skills/not-just-x/references/core.md), fail bahasa di atas, satu core domain dan fail sub-medium yang paling hampir. [Manifest](skills/not-just-x/references/manifest.json) menyenaraikan 11 domain dan 36 sub-medium, dan `route.mjs` membacanya untuk mencadangkan domain dan sub fail.
+
+| Domain | Core | Sub-medium |
+|---|---|---|
+| Kandungan | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| Produk | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| Kerjaya | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| Akademik | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| Kod | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| UI/UX | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
+| Dokumentasi | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| Prompt | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| Data | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| Pendidikan | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| Formal | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+
 ## Pemasangan
 
 Plugin Claude Code:
@@ -110,6 +128,20 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 ## Seberapa baik ia berfungsi
 
+### Ringkasan penilaian
+
+| Penilaian | Skop | Keputusan terkini | Butiran |
+|---|---|---|---|
+| Ujian unit dan peraturan | `tests/`, tanpa model | 197 ujian lulus | `npm test` |
+| Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
+| Kes tingkah laku | 46 kes (23 Inggeris, 23 Indonesia) | Semakan lulus: Claude Code 98% Inggeris / 96% Indonesia, OpenCode lalai 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 4.3/7 Inggeris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| Penanda aras pengesan | 7 pengesan terbuka, ambang amaran palsu 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); jadual sebelum/selepas daripada larian Claude Code terdahulu, jalankan semula belum selesai | [evals/detectors/README.md](evals/detectors/README.md) |
+| Matriks model dan harness | Claude Code, OpenCode, 7 model | keputusan pencetus dan tingkah laku setiap model | [docs/MODELS.md](docs/MODELS.md) |
+| Eksperimen routing dan classifier | router BM25, classifier TF-IDF | router digunakan sebagai pembantu pilihan; classifier ditolak selepas audit confound | [experiments/README.md](experiments/README.md) |
+
+### Perbandingan rakan
+
 Perbandingan menggunakan 24 draf held-out, 12 bahasa Inggeris dan 12 bahasa Indonesia. Prompt biasa, not-just-x dan skill rakan menyunting setiap draf, dan hakim yang tidak tahu arm mana menghasilkan versi mana memberi kedudukan setiap versi tiga kali. Ini larian 28 Disember 2026 dengan editor `deepseek/deepseek-v4.1-flash-1214` dan hakim `deepseek/deepseek-v4.1-flash-1214`.
 
 | Arm Inggeris | Purata kedudukan | Arm Indonesia | Purata kedudukan |
@@ -147,9 +179,9 @@ Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode
 
 ## Data dan bukti
 
-Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 1,379 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan, ulasan IndoNLU yang dikurasi dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
+Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 1,408 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan, ulasan IndoNLU yang dikurasi dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 109, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 11 bahasa Mandarin. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 36 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.796 dalam bahasa Inggeris dan 0.919 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 190+ ujian dan berjalan di Linux, Windows serta macOS melalui CI.
+Bilangan peraturannya 109, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 11 bahasa Mandarin. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 36 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.919 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 197 ujian dan berjalan di Linux, Windows serta macOS melalui CI.
 
 ## Peta jalan
 

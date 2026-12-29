@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="versión 0.5.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.1-0f172a.svg" alt="versión 0.5.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -69,6 +69,24 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 El inglés, el indonesio y el chino mandarín tienen sus propios archivos de referencia: [english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md) y [voice.md](skills/not-just-x/references/language/voice.md).
 
+### Core y submedios
+
+Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma anteriores, un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 36 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
+
+| Dominio | Core | Submedios |
+|---|---|---|
+| Contenido | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| Producto | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| Carrera | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| Académico | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| Código | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| UI/UX | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
+| Docs | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| Prompts | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| Datos | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| Educación | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| Formal | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+
 ## Instalación
 
 Plugin de Claude Code:
@@ -110,6 +128,20 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 ## Qué tan bien funciona
 
+### Resumen de evaluación
+
+| Evaluación | Alcance | Último resultado | Detalles |
+|---|---|---|---|
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 197 pruebas pasan | `npm test` |
+| Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
+| Casos de comportamiento | 46 casos (23 inglés, 23 indonesio) | Comprobaciones superadas: Claude Code 98% inglés / 96% indonesio, OpenCode predeterminado 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); tabla antes/después de la corrida anterior con Claude Code, nueva corrida pendiente | [evals/detectors/README.md](evals/detectors/README.md) |
+| Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
+| Experimentos de routing y clasificador | router BM25, clasificador TF-IDF | router aplicado como ayuda opcional; clasificador rechazado tras la auditoría de confusión | [experiments/README.md](experiments/README.md) |
+
+### Comparación con pares
+
 La comparación usó 24 borradores reservados, 12 en inglés y 12 en indonesio. Un prompt simple, not-just-x y las skills pares editaron cada borrador, y un juez que no sabía qué brazo había hecho cada versión las ordenó tres veces. Esta es la corrida del 28 de diciembre de 2026 con editor `deepseek/deepseek-v4.1-flash-1214` y juez `deepseek/deepseek-v4.1-flash-1214`.
 
 | Brazo en inglés | Puesto medio | Brazo en indonesio | Puesto medio |
@@ -147,9 +179,9 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 ## Datos y evidencia
 
-Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,379 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
+Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,408 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 36 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.796 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 190+ pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 36 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 197 pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 

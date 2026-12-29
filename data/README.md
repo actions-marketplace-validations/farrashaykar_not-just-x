@@ -24,6 +24,7 @@ One JSON object per line: `id`, `lang` (`en` or `id`), `label` (`human` or `ai`)
 | `generated-id` | Indonesian, machine, eight genres | CC0-1.0 | Our prompts in `prompts-id.json`, `node tools/generate.mjs` |
 | `casual-generated` | Casual posts, reviews and messages in both languages, machine | CC0-1.0 | Our prompts in `prompts-casual.json` |
 | `indonlu-id` | Indonesian human reviews: 320 restaurant/place, 240 hotel, 240 car | MIT | [IndoNLU](https://github.com/IndoNLP/indonlu) SmSA, HoASA and CASA; credit and link per line. Curated by `tools/curate-indonlu.mjs`; links, handles, contact details, emoji, politics and personal topics are filtered out |
+| `karya-id-spoken` | 29 Indonesian human spoken transcripts | CC-BY-4.0 | [Karya Bahasa Indonesia Spontaneous Speech](https://www.karya.in/data-catalogue/2) public 50-clip sample; `social-curate.mjs` plus manual audit, speaker IDs and audio removed, Javanese-only and health/inaudible rows dropped. Read the caveats below |
 | `arena-id`, `news-id` (cache) | Indonesian chat answers and news | Measured only | [Arena](https://huggingface.co/datasets/lmarena-ai/arena-human-preference-140k), [COLING 2025 task](https://huggingface.co/datasets/Jinyan1/COLING_2025_MGT_multingual) |
 | `casual-id-human` (cache) | 820 casual Indonesian blog pages | Measured only | Common Crawl, February 2016, found through C4Corpus |
 
@@ -37,6 +38,8 @@ numbers were masked. The casual blog posts were also cut to about 220 words, and
 
 - **Casual Indonesian by people, from the last ten years.** We may share 16 blog posts by 5 writers, none newer than 2012, and only count 820 more.
   Threads, captions and chats with a clear licence are hard to find. Do you have some of your own? See below.
+- **Spoken Indonesian is only a small supplement.** `karya-id-spoken` has 29 verbatim picture-description transcripts: disfluent speech, not
+  typed posts, and the public sample has no recording dates. It does not close the written casual gap.
 - **Human texts in Indonesian for academic, career and code.** Product and service reviews are now covered by `indonlu-id` (800 texts), but the
   machine side has academic, career and code texts that have no human counterpart yet. False alarms in those genres are therefore unknown.
 - **Social media texts.** We do not yet have a shareable social-media set with consent and a clear licence. Use the `social-data-curator` subagent

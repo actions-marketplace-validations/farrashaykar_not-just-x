@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
   <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-0f172a.svg" alt="版本 0.5.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.1-0f172a.svg" alt="版本 0.5.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -69,6 +69,24 @@
 
 英文、印尼文和中文各有自己的参考文件：[english.md](skills/not-just-x/references/language/english.md)、[indonesian.md](skills/not-just-x/references/language/indonesian.md)、[chinese.md](skills/not-just-x/references/language/chinese.md)，另有 [register.md](skills/not-just-x/references/language/register.md) 和 [voice.md](skills/not-just-x/references/language/voice.md)。
 
+### Core 与子媒介
+
+每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、上面的语言文件、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 36 个子媒介，`route.mjs` 读取它来建议领域和子文件。
+
+| 领域 | Core | 子媒介 |
+|---|---|---|
+| 内容 | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| 产品 | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| 求职 | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| 学术 | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| 代码 | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| UI/UX | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
+| 文档 | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| 提示词 | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| 数据 | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| 教育 | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| 正式文书 | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+
 ## 安装
 
 Claude Code 插件：
@@ -110,6 +128,20 @@ humanize these three prompts without making them vague
 
 ## 效果如何
 
+### 评估概览
+
+| 评估 | 范围 | 最新结果 | 详情 |
+|---|---|---|---|
+| 单元与规则测试 | `tests/`，不调用模型 | 197 项测试通过 | `npm test` |
+| 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 46 个用例（英文 23，印尼文 23） | 检查通过率：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；前后表来自此前的 Claude Code 运行，重跑待定 | [evals/detectors/README.md](evals/detectors/README.md) |
+| 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
+| 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
+
+### 同行对比
+
 对比使用 24 份保留草稿，英文 12 份、印尼文 12 份。一个普通提示词、not-just-x 以及其他同行技能分别修改同一份草稿，再由不知道每个版本来自哪个技能的评审对每个版本进行三轮排序。以下是 2026 年 12 月 28 日的运行结果，编辑模型为 `deepseek/deepseek-v4.1-flash-1214`，评审模型为 `deepseek/deepseek-v4.1-flash-1214`。
 
 | 英文技能 | 平均排名 | 印尼文技能 | 平均排名 |
@@ -147,9 +179,9 @@ humanize these three prompts without making them vague
 
 ## 数据与证据
 
-`data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,379 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、讨论、精挑的 IndoNLU 评论以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
+`data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,408 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、讨论、精挑的 IndoNLU 评论以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 36 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.796，印尼文为 0.919。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 190+ 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
+规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 36 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.919。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 197 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
 
 ## 路线图
 

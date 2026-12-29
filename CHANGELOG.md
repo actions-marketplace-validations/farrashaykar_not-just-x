@@ -2,9 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.5.1] — 2026-12-29
 
 ### Added
+- All six READMEs now show the core + 36 sub-medium reference map and an evaluation overview table (197 tests, trigger, behaviour, peer comparison, detector status, model matrix, experiments).
+- Added `data/texts/karya-id-spoken.jsonl`: 29 curated Indonesian human spoken transcripts from the public Karya Bahasa Indonesia Spontaneous Speech sample (CC-BY-4.0), speaker IDs and audio excluded; weights refitted, ID AUC stays 0.919, EN 0.795. The written casual Indonesian gap remains open.
 - `docs/RELEASE_CHECKLIST.md` for version, root-file, README and GitHub metadata updates; `docs/BRAND.md` for logo, palette and public-file voice rules; candidate data sources documented in `docs/DATASETS.md`; `npm run route`.
 
 ## [0.5.0] — 2026-12-28
