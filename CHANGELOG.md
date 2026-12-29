@@ -2,6 +2,15 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.13.0] — 2026-12-29
+
+### Added
+- Shared language reference `references/language/slang-abbreviations.md`: keep the writer's slang, never add slang, expand chat spelling only for a higher register or outside reader, contractions, acronym and initialism rules, ambiguous abbreviations, units, titles and identifiers, Mandarin internet shorthand, plus English and Indonesian tables and examples.
+- Full repository audit `docs/AUDIT.md` with findings, evidence and a revised development plan in `docs/ROADMAP.md`, including evaluation coverage, data gaps, detector GPU run and CLI priorities.
+
+### Changed
+- Manifest shared entries, `SKILL.md` language routing, `register.md` cross-link, six README language-file lists and reference tests updated. The suite remains at 203 tests.
+
 ## [0.12.0] — 2026-12-29
 
 ### Added

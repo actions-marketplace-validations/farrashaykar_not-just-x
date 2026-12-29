@@ -10,7 +10,7 @@
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-0f172a.svg" alt="version 0.12.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="version 0.13.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -54,7 +54,7 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 ## What it handles
 
-Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 39 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
+Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 39 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
 
 | Medium | Status | Sub-mediums |
 |---|---|---|

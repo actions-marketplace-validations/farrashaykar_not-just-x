@@ -10,7 +10,7 @@
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-0f172a.svg" alt="versión 0.12.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="versión 0.13.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -54,7 +54,7 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 ## Qué cubre
 
-Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 39 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
+Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 39 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
 
 | Medio | Estado | Submedios |
 |---|---|---|

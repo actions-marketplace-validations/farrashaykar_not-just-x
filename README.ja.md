@@ -10,7 +10,7 @@
   <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-0f172a.svg" alt="バージョン 0.12.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="バージョン 0.13.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -54,7 +54,7 @@
 
 ## 対応メディア
 
-すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 39 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
+すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 39 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
 
 | メディア | 状態 | サブメディア |
 |---|---|---|

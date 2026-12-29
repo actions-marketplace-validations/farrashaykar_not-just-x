@@ -118,6 +118,13 @@ test("core and language files are non-empty", () => {
     const entry = readRef(file, label);
     assert.ok(entry.text.trim().length > 0, `${entry.rel} is empty`);
   }
+  const slang = readRef("language/slang-abbreviations.md", "slang and abbreviations");
+  assert.match(slang.text, /Indonesian/i);
+  assert.match(slang.text, /English/i);
+  assert.match(slang.text, /Mandarin/i);
+  assert.match(slang.text, /`yg`[\s\S]*`bgt`/);
+  assert.match(slang.text, /Never invent an expansion/i);
+  assert.match(slang.text, /Ambiguous forms need context/i);
 });
 
 test("every sub file has a '# ' heading and a 'Use when' line", () => {

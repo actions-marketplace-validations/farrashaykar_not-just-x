@@ -17,7 +17,26 @@ tasks exist.
 | 1 | Harden the five existing mediums + evaluation reliability | In progress |
 | 2 | New mediums: UI/UX, Docs, Prompts | Beta: references, behaviour cases and practice tasks |
 | 3 | New mediums: Data, Education, Formal | Beta: references, behaviour cases and practice tasks |
-| 4 | Productisation, ecosystem, multilingual | Ongoing: MCP server, EN/ID/ZH |
+| 4 | Productisation, ecosystem, multilingual | Ongoing: MCP server, EN/ID/ZH, GitHub Action |
+| Audit | Full audit and revised plan (29 December 2026) | [docs/AUDIT.md](AUDIT.md) |
+
+---
+
+## Audit and revised priorities (29 December 2026)
+
+The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next releases:
+
+- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill.
+- **P1**: close the data gaps that change decisions: everyday Indonesian casual writing, human Indonesian academic/career/code texts, English docs/UI samples and a Mandarin corpus; finish the English detector matrix on a GPU and recalibrate Indonesian.
+- **P1**: CLI and distribution: `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`, static playground.
+- **P2**: engineering hardening (JSDoc/jsconfig, lint, golden tests, performance/ReDoS audit, prompt-injection cases, PII redaction), then medium expansion and community templates.
+
+## Language capability: slang and abbreviations
+
+- [x] Shared reference `references/language/slang-abbreviations.md` for English, Indonesian and Mandarin slang, chat spelling, contractions, acronyms, ambiguous forms and examples.
+- [x] Manifest shared entry, `SKILL.md` routing, `register.md` cross-link, six README links and reference tests.
+- [ ] Add EN/ID/ZH behaviour cases and practice tasks for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations.
+- [ ] Rerun the behaviour matrix after those cases exist.
 
 ---
 
@@ -71,7 +90,7 @@ Markdown tables, and knows what is ready vs planned.
 - **Facts guard v2**: normalize numbers, units, ranges, dates and entities; flag lost qualifiers; `--json` output.
 - **Prompt injection suite**: hidden instructions in drafts, code comments, UI strings, notes and tool output.
 - **Voice engine**: short samples, rhythm/length metrics, JSON output.
-- **Register**: explicit matrix for formal / neutral / relaxed / slang / chat in EN and ID; more rows in `register.md`.
+- **Register**: [x] explicit matrix for formal / neutral / relaxed / slang / chat in EN and ID in `register.md`, plus the shared `language/slang-abbreviations.md` reference for slang, chat spelling, acronyms and ambiguity.
 - **Eval reliability**:
   - [x] Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
   - [x] Judge protocol: three readings (an order, its reverse and a mixed order), record judge model, report agreement in `report.mjs`.

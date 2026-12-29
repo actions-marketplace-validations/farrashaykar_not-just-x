@@ -16,6 +16,7 @@ skills/not-just-x/
 │   │   ├── indonesian.md        Indonesian habits, register, particles, examples
 │   │   ├── chinese.md           Mandarin habits, register, examples
 │   │   ├── register.md          formal / neutral / relaxed / slang / chat
+│   │   ├── slang-abbreviations.md slang, chat spelling, acronyms and ambiguity
 │   │   └── voice.md             matching a person's voice from samples
 │   └── mediums/
 │       ├── content/             core.md + caption, email, long-form, ads, script

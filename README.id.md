@@ -10,7 +10,7 @@
   <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-0f172a.svg" alt="versi 0.12.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="versi 0.13.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
@@ -54,7 +54,7 @@ Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens,
 
 ## Yang ditangani
 
-Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/references/core.md), file bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), satu core domain, dan file sub-medium yang paling cocok. [Manifest](skills/not-just-x/references/manifest.json) mencantumkan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk menyarankan domain dan sub file.
+Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/references/core.md), file bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), satu core domain, dan file sub-medium yang paling cocok. [Manifest](skills/not-just-x/references/manifest.json) mencantumkan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk menyarankan domain dan sub file.
 
 | Medium | Status | Sub-medium |
 |---|---|---|
