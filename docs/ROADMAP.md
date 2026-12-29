@@ -94,9 +94,10 @@ tasks per language; all tests pass; practice ranking stays top-group in both lan
 - Eval: 4 EN + 4 ID tasks.
 
 ### Docs and developer writing (`references/mediums/docs/core.md`)
-- Scope: README, API reference, ADR, runbook, postmortem, changelog, release notes, migration guide.
+- Scope: README, API reference, ADR, runbook, postmortem, changelog, release notes, migration guide, how-to guides, tutorials, help center articles.
 - Checks: unsupported claims, missing version/scope, inconsistent names, filler sections, false "production-ready".
 - Eval: 4 EN + 4 ID tasks.
+- [x] Added the `docs/guide` sub-medium for how-to guides, tutorials and help center articles.
 
 ### Prompts and agents (`references/mediums/prompt/core.md`)
 - Scope: system prompts, tool descriptions, RAG citations, output contracts, refusals, uncertainty.

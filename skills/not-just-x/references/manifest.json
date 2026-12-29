@@ -466,6 +466,25 @@
             "rilis",
             "developer release notes"
           ]
+        },
+        "guide": {
+          "file": "mediums/docs/guide.md",
+          "when": "how-to guides, tutorials, help center articles",
+          "aliases": [
+            "how-to guide",
+            "how to guide",
+            "tutorial",
+            "tutorials",
+            "panduan cara",
+            "panduan pengguna",
+            "user guide",
+            "help center",
+            "help center article",
+            "knowledge base",
+            "knowledge base article",
+            "artikel bantuan",
+            "pusat bantuan"
+          ]
         }
       }
     },

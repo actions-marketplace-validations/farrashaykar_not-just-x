@@ -22,6 +22,8 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["bikinin pidato perpisahan singkat untuk ketua RT", "formal", "speech"],
     ["rapihin sambutan pembukaan acara", "formal", "speech"],
     ["write a short wedding toast", "formal", "speech"],
+    ["buat panduan cara reset password untuk pengguna", "docs", "guide"],
+    ["write a help center article about refunds", "docs", "guide"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);
@@ -41,6 +43,7 @@ test("routeQuery reports review, check-only and register-only flags instead of f
   assert.equal(route("ini kerasa AI ga? tandain aja, jangan diubah dulu").checkOnly, true);
   assert.equal(route("bikin lebih santai").registerOnly, true);
   assert.equal(route("buat caption tentang acara pembukaan").chosen.sub, "content/caption");
+  assert.equal(route("bikin tutorial video pendek").chosen.sub, "content/script");
 });
 test("route CLI returns JSON and reads a draft file", () => {
   const r = spawnSync(process.execPath, [join(ROOT, "skills/not-just-x/scripts/route.mjs"), "rapihin cover letter ini", "--json", "--top", "2"], { encoding: "utf8" });

@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.10.0] — 2026-12-29
+
+### Added
+- `docs/guide` sub-medium (11 domains, 39 sub-mediums): task-focused how-to guides, tutorials, help center and knowledge base articles. Covers prerequisites before the step they affect, numbered single-action steps, exact UI labels and commands, a success check, troubleshooting next to the likely error, and no invented screens or limits, with an Indonesian example. Docs core, `SKILL.md` routing, manifest aliases, all six README tables, architecture and roadmap updated.
+
+### Changed
+- Guide aliases use compound Indonesian phrases (`panduan cara`, `panduan pengguna`) and tutorials stay separate from video scripts; tests cover guide routing, caption disambiguation and tutorial/script disambiguation.
+
 ## [0.9.0] — 2026-12-29
 
 ### Added
