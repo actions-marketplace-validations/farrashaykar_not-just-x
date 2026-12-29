@@ -11,7 +11,7 @@
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-0f172a.svg" alt="versión 0.6.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-0f172a.svg" alt="versión 0.7.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -55,11 +55,11 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 ## Qué cubre
 
-Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 36 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
+Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 37 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
 
 | Medio | Estado | Submedios |
 |---|---|---|
-| **[Contenido](skills/not-just-x/references/mediums/content/core.md)** | Listo | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| **[Contenido](skills/not-just-x/references/mediums/content/core.md)** | Listo | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md), [script](skills/not-just-x/references/mediums/content/script.md) |
 | **[Producto](skills/not-just-x/references/mediums/product/core.md)** | Listo | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
 | **[Carrera](skills/not-just-x/references/mediums/career/core.md)** | Listo | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
 | **[Académico](skills/not-just-x/references/mediums/academic/core.md)** | Listo | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
@@ -165,7 +165,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,408 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones, reseñas curadas de IndoNLU y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 36 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 199 pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 37 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.919 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 199 pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 

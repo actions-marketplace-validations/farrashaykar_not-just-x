@@ -18,7 +18,7 @@ skills/not-just-x/
 │   │   ├── register.md          formal / neutral / relaxed / slang / chat
 │   │   └── voice.md             matching a person's voice from samples
 │   └── mediums/
-│       ├── content/             core.md + caption, email, long-form, ads
+│       ├── content/             core.md + caption, email, long-form, ads, script
 │       ├── product/             core.md + landing, listing, pricing-support
 │       ├── career/              core.md + cv, cover-letter, profile, reviews
 │       ├── academic/            core.md + abstract, paper, citations-stats

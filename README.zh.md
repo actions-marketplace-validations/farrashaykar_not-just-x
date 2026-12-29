@@ -11,7 +11,7 @@
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-0f172a.svg" alt="版本 0.6.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-0f172a.svg" alt="版本 0.7.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -55,11 +55,11 @@
 
 ## 适用媒介
 
-每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 36 个子媒介，`route.mjs` 读取它来建议领域和子文件。
+每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 37 个子媒介，`route.mjs` 读取它来建议领域和子文件。
 
 | 媒介 | 状态 | 子媒介 |
 |---|---|---|
-| **[内容](skills/not-just-x/references/mediums/content/core.md)** | 就绪 | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| **[内容](skills/not-just-x/references/mediums/content/core.md)** | 就绪 | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md), [script](skills/not-just-x/references/mediums/content/script.md) |
 | **[产品](skills/not-just-x/references/mediums/product/core.md)** | 就绪 | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
 | **[求职](skills/not-just-x/references/mediums/career/core.md)** | 就绪 | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
 | **[学术](skills/not-just-x/references/mediums/academic/core.md)** | 就绪 | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
@@ -165,7 +165,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,408 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、讨论、精挑的 IndoNLU 评论以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 36 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.919。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 199 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
+规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 37 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.919。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 199 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
 
 ## 路线图
 

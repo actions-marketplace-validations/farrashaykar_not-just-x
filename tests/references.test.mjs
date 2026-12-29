@@ -95,14 +95,14 @@ test("core, language, shared, domain core and sub paths exist and are non-empty 
   }
 });
 
-test("each domain has a title, mode, core and 2-4 subs with when", () => {
+test("each domain has a title, mode, core and 2-5 subs with when", () => {
   assert.deepEqual(Object.keys(manifest.domains ?? {}).sort(), DOMAINS);
   for (const [id, domain] of domains()) {
     assert.ok(filled(domain.title), `domains.${id}.title is missing`);
     assert.ok(filled(domain.mode), `domains.${id}.mode is missing`);
     assert.ok(filled(fileOf(domain.core)), `domains.${id}.core is missing`);
     const entries = subs(id, domain);
-    assert.ok(entries.length >= 2 && entries.length <= 4, `domains.${id} has ${entries.length} subs, expected 2 to 4`);
+    assert.ok(entries.length >= 2 && entries.length <= 5, `domains.${id} has ${entries.length} subs, expected 2 to 5`);
     for (const [sub, entry] of entries) {
       assert.ok(entry && typeof entry === "object", `domains.${id}.subs.${sub} must be an object`);
       assert.ok(filled(fileOf(entry.file)), `domains.${id}.subs.${sub}.file is missing`);

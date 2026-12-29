@@ -11,7 +11,7 @@
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-0f172a.svg" alt="バージョン 0.6.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-0f172a.svg" alt="バージョン 0.7.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -55,11 +55,11 @@
 
 ## 対応メディア
 
-すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 36 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
+すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 37 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
 
 | メディア | 状態 | サブメディア |
 |---|---|---|
-| **[コンテンツ](skills/not-just-x/references/mediums/content/core.md)** | 対応済み | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| **[コンテンツ](skills/not-just-x/references/mediums/content/core.md)** | 対応済み | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md), [script](skills/not-just-x/references/mediums/content/script.md) |
 | **[プロダクト](skills/not-just-x/references/mediums/product/core.md)** | 対応済み | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
 | **[キャリア](skills/not-just-x/references/mediums/career/core.md)** | 対応済み | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
 | **[学術](skills/not-just-x/references/mediums/academic/core.md)** | 対応済み | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
@@ -165,7 +165,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,408 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。リファレンスは共通 core、言語ファイル、11 ドメインと 36 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 199 件あり、CI で Linux、Windows、macOS 上で動きます。
+ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。リファレンスは共通 core、言語ファイル、11 ドメインと 37 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 199 件あり、CI で Linux、Windows、macOS 上で動きます。
 
 ## ロードマップ
 

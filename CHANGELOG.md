@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.7.0] — 2026-12-29
+
+### Added
+- `content/script` sub-medium (11 domains, 37 sub-mediums): short-form and YouTube scripts, podcast intros and outros, voiceovers and explainer narration. Checks cover read-aloud lines, spoken contractions and particles, bracketed visual and sound cues, sponsor disclosures, one plain ask, and a before/after example. Content core, `SKILL.md` routing, manifest aliases and all six README medium tables updated.
+
+### Changed
+- Router `chosen` now pairs the top domain with its own best sub-medium, and manifest aliases separate video-script requests from captions for TikTok or YouTube and from code work on scripts. Reference test allows up to five sub-mediums under one core.
+
 ## [0.6.0] — 2026-12-29
 
 ### Changed

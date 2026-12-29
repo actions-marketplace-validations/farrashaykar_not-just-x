@@ -44,6 +44,7 @@ Markdown tables, and knows what is ready vs planned.
 - Sub-guides: personal caption, thread, newsletter, hard email, long-form article, ad.
 - Checks: emoji decoration, hashtags, engagement bait, pusher CTA, paragraph rhythm, punchlines.
 - Add 6–8 behaviour cases covering short captions, threads and newsletter passives.
+- [x] Added the `script` sub-medium for video and podcast scripts, voiceovers and intros.
 
 ### Product
 - Split shop listing / selectable marketplace layout vs landing page vs pricing/FAQ/support.

@@ -32,7 +32,11 @@
             "unggahan",
             "thread",
             "utas",
-            "post"
+            "post",
+            "caption tiktok",
+            "tiktok caption",
+            "caption youtube",
+            "youtube caption"
           ]
         },
         "email": {
@@ -80,6 +84,29 @@
             "campaign",
             "kampanye",
             "marketing copy"
+          ]
+        },
+        "script": {
+          "file": "mediums/content/script.md",
+          "when": "video and podcast scripts, voiceovers, intros",
+          "aliases": [
+            "skrip video",
+            "naskah",
+            "naskah video",
+            "teks video",
+            "video script",
+            "youtube script",
+            "tiktok script",
+            "reels script",
+            "short video",
+            "short-form video",
+            "podcast script",
+            "podcast intro",
+            "intro podcast",
+            "podcast",
+            "voiceover",
+            "voice over",
+            "narration"
           ]
         }
       }

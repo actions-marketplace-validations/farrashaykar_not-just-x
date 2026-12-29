@@ -38,7 +38,7 @@ Then read the files that fit, and only those:
   as it is.
 - Domain: `references/core.md` first, then `references/mediums/<domain>/core.md` and the one matching sub file
   `references/mediums/<domain>/<sub>.md` (the core alone if none fits). Domains and subs:
-  - `content` (posts, captions, threads, newsletters, email, articles, ads): `caption` (social posts, captions, threads), `email` (updates, replies, difficult emails), `long-form` (articles, newsletters, essays), `ads` (ad copy, campaign lines, promos)
+  - `content` (posts, captions, threads, newsletters, email, articles, ads, video and podcast scripts): `caption` (social posts, captions, threads), `email` (updates, replies, difficult emails), `long-form` (articles, newsletters, essays), `ads` (ad copy, campaign lines, promos), `script` (short-form video, YouTube, podcast intros, voiceovers)
   - `product` (landing pages, product descriptions, shop listings, pricing, support, release notes): `landing` (landing pages, sales pages, hero and CTA copy), `listing` (marketplace and shop listings, product descriptions), `pricing-support` (pricing, FAQ, support replies, release notes)
   - `career` (CV, letters, profiles, reviews): `cv` (CVs, resumes, ATS bullets), `cover-letter` (cover letters, surat lamaran, application emails), `profile` (LinkedIn and About sections, profile summaries), `reviews` (performance reviews, recommendation letters, interview prep)
   - `academic` (papers, theses, research): `abstract` (abstracts, titles, keywords, lay summaries), `paper` (papers, theses, literature reviews, reviewer replies), `citations-stats` (citations, p-values, numbers, AI-use disclosure)

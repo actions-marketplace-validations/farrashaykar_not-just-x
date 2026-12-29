@@ -15,6 +15,10 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["make the error message in this upload form clearer", "ux", "errors"],
     ["tighten this system prompt and keep the JSON keys", "prompt", "system"],
     ["buat pengumuman kantor tentang libur 17 Desember", "formal", "notices"],
+    ["bikinin naskah video pendek dari catatan ini", "content", "script"],
+    ["tighten this podcast intro script", "content", "script"],
+    ["caption for a tiktok video", "content", "caption"],
+    ["clean up the comments in this bash script", "code", "comments"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);
@@ -22,6 +26,7 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     assert.ok(r.domains.some((d) => d.id === dom), `${q} -> ${r.domains.map((d) => d.id)}`);
     assert.ok(r.subs.some((s) => s.key === `${dom}/${sub}`), `${q} -> ${r.subs.map((s) => s.key)}`);
     assert.ok(r.chosen && existsSync(join(ROOT, "skills/not-just-x", r.chosen.core.replace(/^references\//, "references/"))));
+    assert.equal(r.chosen.sub, `${dom}/${sub}`, `${q} -> chosen ${r.chosen.sub}`);
     assert.ok(existsSync(join(ROOT, "skills/not-just-x", r.subs[0].file.replace(/^references\//, "references/"))));
   }
 });
