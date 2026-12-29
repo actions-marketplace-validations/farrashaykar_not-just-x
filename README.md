@@ -11,7 +11,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.11.0-0f172a.svg" alt="version 0.11.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-0f172a.svg" alt="version 0.12.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -98,6 +98,8 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 
 `check.mjs` and `slop.mjs` also accept `--fail-on <score>`: the process exits with code 2 when the score reaches that threshold, so a CI step can stop on it.
 
+For GitHub Actions, the composite action in [docs/ACTION.md](docs/ACTION.md) checks changed docs and UI strings and fails at a chosen score; the same helper works as a local pre-commit check.
+
 Everything runs on your computer. Only `paper.mjs --lookup` (sends the DOI) and `scripts/update.mjs` (checks GitHub for a new release) use the network. You can ask in your own words:
 
 ```
@@ -118,7 +120,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 201 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 203 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 46 cases (23 English, 23 Indonesian) | Checks passed: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -163,7 +165,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 201 tests and runs on Linux, Windows and macOS in CI.
+The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 203 tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

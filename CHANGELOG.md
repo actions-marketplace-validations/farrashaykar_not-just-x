@@ -2,6 +2,15 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.12.0] — 2026-12-29
+
+### Added
+- Composite GitHub Action (`action.yml`, `tools/action.mjs`, docs in `docs/ACTION.md`): checks changed docs, UI strings and prose, or explicit files and globs, with `files`, `mode` and `fail-on` inputs. It writes GitHub annotations and a job summary, stays zero-dependency, and also works as a local pre-commit helper.
+- `tests/action.test.mjs`: validates the action metadata and helper behaviour for files, globs, environment inputs, summaries and exit codes; the suite now has 203 tests.
+
+### Changed
+- All six READMEs link to `docs/ACTION.md`; architecture and roadmap updated for the action and pre-commit integration.
+
 ## [0.11.0] — 2026-12-29
 
 ### Added

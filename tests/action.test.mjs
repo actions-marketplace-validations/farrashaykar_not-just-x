@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const ROOT = join(import.meta.dirname, ".."), ACTION = join(ROOT, "tools/action.mjs");
+const BAD = "It's not just a shop, it's a movement. In today's fast-paced world, we must unlock seamless solutions for every customer. It isn't just service, it's a passion. Let's dive in.";
+
+test("action.yml is a zero-dependency composite action", () => {
+  const yml = readFileSync(join(ROOT, "action.yml"), "utf8");
+  assert.match(yml, /using: "composite"/);
+  assert.match(yml, /INPUT_FILES: \$\{\{ inputs\.files \}\}/);
+  assert.match(yml, /INPUT_FAIL_ON: \$\{\{ inputs\.fail-on \}\}/);
+  assert.match(yml, /tools\/action\.mjs/);
+  assert.match(yml, /default: "60"/);
+  assert.ok(existsSync(join(ROOT, "docs/ACTION.md")));
+});
+
+test("the action helper checks files, writes a summary and fails on the threshold", () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-action-"));
+  try {
+    const summary = join(dir, "summary.md");
+    mkdirSync(join(dir, "docs"), { recursive: true });
+    writeFileSync(join(dir, "bad.md"), BAD);
+    writeFileSync(join(dir, "clean.md"), "We sold 40 loaves on Monday.");
+    writeFileSync(join(dir, "docs/guide.md"), "Buka app.acme.id lalu pilih Lupa kata sandi. Tautan dikirim dalam 10 menit.");
+    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_FAIL_ON: "", GITHUB_STEP_SUMMARY: summary };
+    const run = (...args) => spawnSync(process.execPath, [ACTION, ...args], { cwd: dir, env, encoding: "utf8" });
+    const bad = run("--fail-on", "70", "bad.md");
+    assert.equal(bad.status, 2);
+    assert.match(bad.stdout, /slop score \d+ of 100/);
+    assert.match(bad.stdout, /bad\.md/);
+    assert.match(bad.stdout, /::error file=bad\.md/);
+    assert.match(readFileSync(summary, "utf8"), /\| `bad\.md` \| general \| \d+ \|/);
+    const clean = run("--fail-on", "70", "clean.md");
+    assert.equal(clean.status, 0);
+    const glob = run("--fail-on", "100", "docs/**/*.md");
+    assert.equal(glob.status, 0);
+    assert.match(glob.stdout, /docs\/guide\.md:/);
+    const multi = spawnSync(process.execPath, [ACTION, "--fail-on", "70"], { cwd: dir, env: { ...env, INPUT_FILES: "clean.md\nbad.md" }, encoding: "utf8" });
+    assert.equal(multi.status, 2);
+    assert.match(multi.stdout, /bad\.md/);
+    assert.equal(run("--mode", "poem", "clean.md").status, 1);
+    assert.equal(run("missing.md").status, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

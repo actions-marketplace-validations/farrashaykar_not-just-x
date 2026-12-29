@@ -102,6 +102,9 @@ README and docs/BENCHMARKS.md tables
 clients over newline-delimited JSON-RPC on standard input and output. It imports the same script exports as the CLI, changes no files
 and makes no network calls. See [MCP.md](MCP.md).
 
+`action.yml` and `tools/action.mjs` run the deterministic rules in GitHub Actions or a local pre-commit hook, write annotations and a
+job summary, and exit with code 2 when a scored file reaches the fail-on threshold. See [ACTION.md](ACTION.md).
+
 ## Zero-dependency rule
 
 Runtime scripts use only Node built-ins (`fs`, `path`, `url`, `crypto`, `child_process` in eval only). This keeps installation to

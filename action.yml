@@ -1,0 +1,30 @@
+name: "not-just-x check"
+description: "Check changed docs, UI strings and prose for AI slop patterns and fail when a score reaches the threshold."
+inputs:
+  files:
+    description: "Files or globs to check, one per line. Empty checks files changed in the pull request or push."
+    required: false
+    default: ""
+  mode:
+    description: "Reference mode: general, content, product, career, academic, code, ux, docs, prompt, data, education, formal. Empty infers code from extension and uses general otherwise."
+    required: false
+    default: ""
+  fail-on:
+    description: "Exit with code 2 when a scored file reaches this score (0-100). Set empty to report without failing."
+    required: false
+    default: "60"
+runs:
+  using: "composite"
+  steps:
+    - name: Run not-just-x
+      shell: bash
+      env:
+        INPUT_FILES: ${{ inputs.files }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        HEAD_SHA: ${{ github.sha }}
+      run: node "$GITHUB_ACTION_PATH/tools/action.mjs"
+branding:
+  icon: "edit-3"
+  color: "purple"
