@@ -120,6 +120,25 @@ test(".notjustx.json accepts preset, only and skip, and CLI flags override", () 
   }
 });
 
+test("the script-only demo stays reproducible without a model", () => {
+  const before = join(ROOT, "examples/script-only/before.md"), after = join(ROOT, "examples/script-only/after.md");
+  const r = run(CHECK, [before, after, "--preset", "listing", "--fail-on-facts"]);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /slop score 82 -> 0/);
+  assert.match(r.stdout, /No known pattern left\./);
+  assert.match(r.stdout, /Fact gate: passed/);
+  const json = JSON.parse(run(CHECK, [before, after, "--preset", "listing", "--json"]).stdout);
+  assert.equal(json.facts.changed, 0);
+});
+
+test("short texts warn with the right unit for English and Mandarin", () => {
+  const en = run(SLOP, [file("short-en.md", "It's not just a tool, it's a mindset.")]);
+  assert.match(en.stdout, /unreliable below about 80 words/);
+  const zh = run(SLOP, [file("short-zh.md", "这次改版实现了质的飞跃。"), "--lang", "zh"]);
+  assert.match(zh.stdout, /unreliable below about 80 characters/);
+  assert.match(zh.stdout, /zh-stock-metaphor/);
+});
+
 test("check.mjs carries the rule subset through single, comparison and batch JSON", () => {
   const a = file("check-a.md", BAD), b = file("check-b.md", "We sold 40 loaves on Monday."), c = file("check-c.md", "It's not just a tool, it's a mindset. The shop opens at seven.");
   const pairBad = file("check-pair-a.md", `${BAD} We sold 40 loaves on Monday.`);

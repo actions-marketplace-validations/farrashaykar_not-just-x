@@ -59,3 +59,30 @@ test("three or more files get one report each, per-file code mode and batch fail
   const missing = run(bad, good, join(dir, "nope.md"));
   assert.equal(missing.status, 1); assert.match(missing.stderr, /cannot read .*nope\.md/);
 });
+
+test("--fail-on-facts exits 3 for changed facts and accepts an allow-facts whitelist", () => {
+  const a = file("gate-a.md", "We sold 40 loaves on Monday."), b = file("gate-b.md", "We sold 50 loaves on Monday."), c = file("gate-c.md", "We sold 40 loaves on Monday and opened at seven.");
+  const blocked = run(a, b, "--fail-on-facts");
+  assert.equal(blocked.status, 3, blocked.stderr);
+  assert.match(blocked.stdout, /Fact gate: blocked 2 changed facts outside the allow-facts list\./);
+  const partial = JSON.parse(run(a, b, "--fail-on-facts", "--allow-facts", "50", "--json").stdout);
+  assert.equal(partial.factsGate.enabled, true);
+  assert.equal(partial.factsGate.blocked, 1);
+  assert.deepEqual(partial.factsGate.allow, ["50"]);
+  assert.equal(run(a, b, "--fail-on-facts", "--allow-facts", "50").status, 3);
+  const passed = JSON.parse(run(a, b, "--fail-on-facts", "--allow-facts", "40,50", "--json").stdout);
+  assert.equal(passed.factsGate.blocked, 0);
+  const human = run(a, b, "--fail-on-facts", "--allow-facts", "40,50");
+  assert.equal(human.status, 0, human.stderr);
+  assert.match(human.stdout, /Fact gate: passed/);
+
+  const soft = file("gate-soft.md", "Applicants must submit by Friday."), softer = file("gate-softer.md", "Applicants should submit by Friday.");
+  const softRun = run(soft, softer, "--fail-on-facts", "--json");
+  assert.equal(softRun.status, 0);
+  assert.ok(JSON.parse(softRun.stdout).facts.items.some((x) => x.level === "check"));
+  assert.equal(run(a, "--fail-on-facts").status, 1);
+  const batch = run(a, b, c, "--fail-on-facts");
+  assert.equal(batch.status, 1);
+  assert.match(batch.stderr, /needs a before and after text/);
+  assert.equal(run(a, b, "--fail-on-facts", "--fail-on", "100").status, 3);
+});

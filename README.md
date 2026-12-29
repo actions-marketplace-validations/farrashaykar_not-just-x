@@ -46,7 +46,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 250 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 257 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of 61-case behaviour checks passed across both models |
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults.
+`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md).
 
 For GitHub Actions, the composite action in [docs/ACTION.md](docs/ACTION.md) checks changed docs and UI strings and fails at a chosen score; the same helper works as a local pre-commit check.
 
@@ -210,7 +210,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 250 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 257 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +249,6 @@ Detectors are a secondary measure, not proof of authorship. Share of texts above
 | Detector | Text set | Before | After not-just-x | Plain prompt |
 |---|---|---|---|---|
 | desklib | new 96 texts | 41.7% | 8.3% | 25.0% |
-| desklib | earlier 84 texts | 41.7% | 25.0% | 33.3% |
 | tropa-mini | earlier 84 texts | 50.0% | 41.7% | 33.3% |
 | greyscope | earlier 84 texts | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | earlier 84 texts | 83.3% | 83.3% | 75.0% |
@@ -264,7 +263,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 250 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 257 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 
@@ -289,6 +288,7 @@ Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 | It is less proven in casual text | We have few human-written casual texts with a licence that lets us share them. See [data/README.md](data/README.md). |
 | It is mid-pack on English quality | In the 28 December 2026 official comparison it ranked mean 4.3/7 in English and 4.6/9 in Indonesian, on 12 drafts per language and three judge readings. That is behind the best peer skills in English. The sample is small and the run used an older skill snapshot. |
 | Its rules are curated heuristics | The 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin beta) catch known habits; every language can miss one or flag a plain sentence. Mandarin has no corpus yet and is tested on rule examples and 12 focused drafts. |
+| It checks fidelity, not truth | The fact guard reports what changed between a draft and its edit, or between two texts you pass to it. It cannot tell whether the original source is right. Verify sources yourself and use `paper.mjs` for citations and lookups. |
 
 Where it is strongest: exactness. The fact guard tracks numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges, and reports changes in all three languages. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin is beta.
 
@@ -300,16 +300,19 @@ If your school or journal asks you to say that you used AI, say so. The skill ne
 Yes. [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) shows three licensed before/after edits with slop scores, changed facts and timings, including a CC-BY-4.0 English product page and a CC0 Indonesian academic paragraph. The official comparison used 24 held-out drafts, and the shareable texts in `data/texts/` are public. You can rerun any case or test your own text with `node skills/not-just-x/scripts/repro.mjs before.md after.md --json`.
 
 **Do I need Claude Code or Node?**
-No. The skill is plain Markdown and works without Node. The scripts need Node 20 or newer and zero packages. It has been tested in Claude Code and OpenCode and works in any agent that reads `SKILL.md`.
+No. The skill is plain Markdown and works without Node. The scripts need Node 20 or newer and zero packages. It has been tested in Claude Code and OpenCode and works in any agent that reads `SKILL.md`. A script-only demo that uses no model is in [examples/script-only-demo.md](examples/script-only-demo.md).
 
 **Does it prove who wrote a text, or help pass an AI detector?**
-No. It counts habits, and people write like this too. It never promises a detector pass and refuses requests to hide AI use; it offers an honest edit and disclosure wording instead.
+No. It counts habits, and people write like this too. It never promises a detector pass and refuses requests to hide AI use; it offers an honest edit and disclosure wording instead. The fact guard checks fidelity to your draft, not whether the facts in it are true.
 
 **Which languages are strongest?**
 English and Indonesian have corpus evidence, 61-case behaviour runs and complete references. English has 44 language-specific rules and Indonesian 35, with 19 shared rules running on both. Mandarin is beta: 33 rules tested on examples and 12 focused drafts, but no corpus yet. The fact guard is the part we would rely on most in all three languages.
 
 **How good is it compared with other skills?**
-Mid-pack in the 28 December 2026 official comparison: mean rank 4.3/7 in English and 4.6/9 in Indonesian, with 12 tasks per language and three judge readings. Fact keeping held up better than style rank (100% of listed facts in English, 99% in Indonesian). Treat the numbers as a small sample from an older snapshot, not a leaderboard.
+Mid-pack in the 28 December 2026 official comparison: mean rank 4.3/7 in English and 4.6/9 in Indonesian, with 12 tasks per language and three judge readings. Fact keeping held up better than style rank (100% of listed facts in English, 99% in Indonesian). Treat the numbers as a small sample from an older snapshot, not a leaderboard. Scores on short texts (under about 80 words, or 80 characters in Chinese) are flagged as unreliable.
+
+**Can I block a publish when a fact changes?**
+Yes. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a changed fact falls outside the allowlist. In `.notjustx.json`, set `failOnFacts` and `allowFacts`. Changed numbers, names, dates, quotes, links and citations trigger the gate; check-level warnings such as a removed hedge are reported without failing it.
 
 **Can I run only a few rules?**
 Yes. Pick a preset such as `caption`, `paper` or `code-comment`, then use `--only` or `--skip`, or set `preset`, `only` and `skip` in `.notjustx.json`. `--list-rules` shows what applies and `--json` returns `ruleHits` with counts. [docs/RULES.md](docs/RULES.md) explains the packs.

@@ -46,7 +46,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 | Isyarat | Hasil |
 |---|---|
-| Ujian dan saiz | 250 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 39 sub-medium dan 131 peraturan untuk Inggeris, Indonesia dan Mandarin |
+| Ujian dan saiz | 257 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 39 sub-medium dan 131 peraturan untuk Inggeris, Indonesia dan Mandarin |
 | Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 99% dalam bahasa Indonesia pada perbandingan rasmi; 0 pernyataan ditambah setiap teks dalam kedua-dua bahasa |
 | Skor peraturan | AUC held-out 0.920 dalam bahasa Indonesia dan 0.795 dalam bahasa Inggeris |
 | Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; 96% hingga 100% semakan tingkah laku 61 kes lulus pada kedua-dua model |
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [Pelayan MCP](tools/mcp-server.mjs) | Enam alat melalui stdio untuk klien MCP; lihat [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Menyemak dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`, `check.mjs` dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mengecilkan pek peraturan, serta `--lang <en|id|zh>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan peraturan yang terpakai untuk mod dan bahasa anda, dan `--json` menyertakan `ruleHits` dengan id dan bilangan setiap peraturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga fail atau lebih sebagai kelompok dengan satu laporan setiap fail dan keluar dengan kod 2 jika mana-mana fail berskor mencapai ambang. Fail `.notjustx.json` dalam direktori kerja atau induknya boleh menetapkan `mode` atau `preset`, `lang`, `failOn`, `only` dan `skip`. [Panduan peraturan](docs/RULES.md) mengandungi jadual preset, bilangan peraturan setiap mod dan cadangan lalai.
+`slop.mjs`, `check.mjs` dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mengecilkan pek peraturan, serta `--lang <en|id|zh>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan peraturan yang terpakai untuk mod dan bahasa anda, dan `--json` menyertakan `ruleHits` dengan id dan bilangan setiap peraturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga fail atau lebih sebagai kelompok dengan satu laporan setiap fail dan keluar dengan kod 2 jika mana-mana fail berskor mencapai ambang. Fail `.notjustx.json` dalam direktori kerja atau induknya boleh menetapkan `mode` atau `preset`, `lang`, `failOn`, `only` dan `skip`. [Panduan peraturan](docs/RULES.md) mengandungi jadual preset, bilangan peraturan setiap mod dan cadangan lalai. Untuk get fakta yang keras, `check.mjs original.md edited.md --fail-on-facts` keluar dengan kod 3 jika fakta `changed` di luar `--allow-facts`; tetapkan `failOnFacts` dan `allowFacts` dalam `.notjustx.json` untuk menyimpannya. Demo skrip sahaja tanpa model ada di [examples/script-only-demo.md](examples/script-only-demo.md).
 
 Untuk GitHub Actions, tindakan komposit dalam [docs/ACTION.md](docs/ACTION.md) menyemak dokumen dan teks UI yang berubah serta gagal pada skor yang dipilih; pembantu yang sama boleh digunakan sebagai semakan pre-commit tempatan.
 
@@ -210,7 +210,7 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 | Penilaian | Skop | Keputusan terkini | Butiran |
 |---|---|---|---|
-| Ujian unit dan peraturan | `tests/`, tanpa model | 250 ujian lulus | `npm test` |
+| Ujian unit dan peraturan | `tests/`, tanpa model | 257 ujian lulus | `npm test` |
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kes tingkah laku | 61 kes (29 Inggeris, 29 Indonesia, 3 Mandarin beta) | OpenCode lalai (fail 0.21.0): 25/29 bersih Inggeris, 22/29 Indonesia, 2/3 Mandarin beta; semakan 97% / 96% / 96%. Claude Code (fail 0.19.0): 22/29, 22/29, 3/3; semakan 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 4.3/7 Inggeris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +249,6 @@ Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Bahagian teks mele
 | Pengesan | Set teks | Sebelum | Selepas not-just-x | Prompt kosong |
 |---|---|---|---|---|
 | desklib | 96 teks baharu | 41.7% | 8.3% | 25.0% |
-| desklib | 84 teks terdahulu | 41.7% | 25.0% | 33.3% |
 | tropa-mini | 84 teks terdahulu | 50.0% | 41.7% | 33.3% |
 | greyscope | 84 teks terdahulu | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 84 teks terdahulu | 83.3% | 83.3% | 75.0% |
@@ -264,7 +263,7 @@ Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan Wikipedia 2022 hingga 2026, ulasan IndoNLU yang dikurasi, 29 transkrip spoken Karya dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 33 bahasa Mandarin. Mandarin masih beta: peraturannya diuji pada 12 draf fokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 250 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
+Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 33 bahasa Mandarin. Mandarin masih beta: peraturannya diuji pada 12 draf fokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 257 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
 
 ## Peta jalan
 
@@ -289,6 +288,7 @@ Pelan terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 | Kurang terbukti dalam teks kasual | Teks kasual manusia yang lesennya boleh dikongsi masih sedikit. Lihat [data/README.md](data/README.md). |
 | Kedudukannya di tengah untuk kualiti bahasa Inggeris | Dalam perbandingan rasmi 28 Disember 2026, mean rank ialah 4.3/7 dalam bahasa Inggeris dan 4.6/9 dalam bahasa Indonesia, daripada 12 draf setiap bahasa dan tiga bacaan hakim. Dalam bahasa Inggeris ia masih di belakang skill rakan terbaik. Sampelnya kecil dan larian menggunakan snapshot skill yang lebih lama. |
 | Peraturannya ialah heuristik yang dikurasi | 131 peraturan (19 bersama, 44 Inggeris, 35 Indonesia, 33 Mandarin beta) menangkap kebiasaan yang dikenali; setiap bahasa boleh terlepas satu kebiasaan atau menandai ayat yang wajar. Mandarin belum ada korpus dan diuji melalui contoh peraturan serta 12 draf fokus. |
+| Ia menyemak kesetiaan, bukan kebenaran | Fact guard melaporkan apa yang berubah antara draf dan suntingannya, atau antara dua teks yang anda berikan. Ia tidak boleh tahu sama ada sumber asal itu betul. Semak sumber sendiri dan gunakan `paper.mjs` untuk sitasi dan carian. |
 
 Yang paling kuat: ketepatan. Fact guard menjejak nombor, unit, tarikh, nama, petikan, pautan, sitasi, qualifier, had, kewajiban dan hedge, lalu melaporkan perubahannya dalam ketiga-tiga bahasa. Inggeris dan Indonesia mempunyai bukti korpus dan larian tingkah laku 61 kes pada dua harness; Indonesia juga mempunyai peraturan untuk kebiasaan tempatan yang tidak diliputi skill berbahasa Inggeris. Mandarin masih beta.
 
@@ -300,16 +300,19 @@ Jika kampus atau jurnal anda meminta anda menyatakan penggunaan AI, nyatakan. Sk
 Ya. [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) memaparkan tiga suntingan sebelum/selepas berlesen dengan skor slop, fakta yang berubah dan masa, termasuk halaman produk Inggeris CC-BY-4.0 dan perenggan akademik Indonesia CC0. Perbandingan rasmi menggunakan 24 draf held-out, dan teks yang boleh dikongsi dalam `data/texts/` adalah awam. Anda boleh menjalankan semula mana-mana kes atau menguji teks anda sendiri dengan `node skills/not-just-x/scripts/repro.mjs before.md after.md --json`.
 
 **Adakah saya perlukan Claude Code atau Node?**
-Tidak. Skill ini Markdown biasa dan berfungsi tanpa Node. Skripnya memerlukan Node 20 atau lebih baharu dan sifar pakej. Ia telah diuji dalam Claude Code dan OpenCode serta berfungsi dalam mana-mana agen yang membaca `SKILL.md`.
+Tidak. Skill ini Markdown biasa dan berfungsi tanpa Node. Skripnya memerlukan Node 20 atau lebih baharu dan sifar pakej. Ia telah diuji dalam Claude Code dan OpenCode serta berfungsi dalam mana-mana agen yang membaca `SKILL.md`. Demo skrip sahaja yang tidak menggunakan model ada di [examples/script-only-demo.md](examples/script-only-demo.md).
 
 **Adakah ini membuktikan siapa yang menulis teks, atau membantu lulus pengesan AI?**
-Tidak. Ia mengira kebiasaan, dan manusia juga menulis seperti ini. Skill tidak pernah menjanjikan lulus pengesan dan menolak permintaan untuk menyembunyikan penggunaan AI; sebaliknya ia menawarkan suntingan jujur dan ayat pendedahan.
+Tidak. Ia mengira kebiasaan, dan manusia juga menulis seperti ini. Skill tidak pernah menjanjikan lulus pengesan dan menolak permintaan untuk menyembunyikan penggunaan AI; sebaliknya ia menawarkan suntingan jujur dan ayat pendedahan. Fact guard menyemak kesetiaan kepada draf anda, bukan sama ada fakta di dalamnya benar.
 
 **Bahasa mana yang paling kuat?**
 Inggeris dan Indonesia mempunyai bukti korpus, larian tingkah laku 61 kes dan rujukan lengkap. Inggeris mempunyai 44 peraturan khusus bahasa dan Indonesia 35, dengan 19 peraturan bersama berjalan pada kedua-duanya. Mandarin masih beta: 33 peraturan diuji pada contoh dan 12 draf fokus, tetapi belum ada korpus. Fact guard ialah bahagian yang paling kami percayai dalam ketiga-tiga bahasa.
 
 **Seberapa baik berbanding skill lain?**
-Di tengah dalam perbandingan rasmi 28 Disember 2026: mean rank 4.3/7 dalam bahasa Inggeris dan 4.6/9 dalam bahasa Indonesia, dengan 12 tugasan setiap bahasa dan tiga bacaan hakim. Penjagaan fakta lebih kukuh daripada kedudukan gaya (100% fakta tersenarai dalam bahasa Inggeris, 99% dalam bahasa Indonesia). Anggap nombor ini sampel kecil daripada snapshot lama, bukan papan kedudukan.
+Di tengah dalam perbandingan rasmi 28 Disember 2026: mean rank 4.3/7 dalam bahasa Inggeris dan 4.6/9 dalam bahasa Indonesia, dengan 12 tugasan setiap bahasa dan tiga bacaan hakim. Penjagaan fakta lebih kukuh daripada kedudukan gaya (100% fakta tersenarai dalam bahasa Inggeris, 99% dalam bahasa Indonesia). Anggap nombor ini sampel kecil daripada snapshot lama, bukan papan kedudukan. Skor pada teks pendek (di bawah kira-kira 80 patah perkataan, atau 80 aksara Mandarin) ditandakan tidak stabil.
+
+**Bolehkah saya menyekat penerbitan jika fakta berubah?**
+Boleh. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` keluar dengan kod 3 jika fakta `changed` di luar senarai kebenaran. Dalam `.notjustx.json`, tetapkan `failOnFacts` dan `allowFacts`. Nombor, nama, tarikh, petikan, pautan dan sitasi yang berubah mencetuskan get; amaran peringkat `check` seperti hedge yang hilang dilaporkan tanpa menggagalkannya.
 
 **Bolehkah saya menjalankan sebahagian peraturan sahaja?**
 Boleh. Pilih preset seperti `caption`, `paper` atau `code-comment`, kemudian gunakan `--only` atau `--skip`, atau tetapkan `preset`, `only` dan `skip` dalam `.notjustx.json`. `--list-rules` menunjukkan peraturan yang terpakai dan `--json` mengembalikan `ruleHits` dengan bilangan. [docs/RULES.md](docs/RULES.md) menerangkan pek tersebut.

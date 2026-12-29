@@ -46,7 +46,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 250 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
+| 测试与规模 | 257 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
 | 事实与含义 | 官方对比中英文保留 100% 列出事实，印尼文保留 99%；两种语言每篇文本平均新增陈述 0 条 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；61 个用例的行为检查在两个模型上的通过率为 96% 到 100% |
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [MCP 服务器](tools/mcp-server.mjs) | 通过 stdio 为 MCP 客户端提供六个工具；见 [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。
+`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。
 
 在 GitHub Actions 中，[docs/ACTION.md](docs/ACTION.md) 里的复合动作会检查变更的文档和 UI 文案，并在达到指定分数时失败；同一个辅助脚本也可用于本地 pre-commit 检查。
 
@@ -210,7 +210,7 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 250 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 257 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +249,6 @@ humanize these three prompts without making them vague
 | 检测工具 | 文本集 | 修改前 | not-just-x 后 | 纯提示词 |
 |---|---|---|---|---|
 | desklib | 新 96 篇 | 41.7% | 8.3% | 25.0% |
-| desklib | 早期 84 篇 | 41.7% | 25.0% | 33.3% |
 | tropa-mini | 早期 84 篇 | 50.0% | 41.7% | 33.3% |
 | greyscope | 早期 84 篇 | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 早期 84 篇 | 83.3% | 83.3% | 75.0% |
@@ -264,7 +263,7 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 250 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 257 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
 
 ## 路线图
 
@@ -289,6 +288,7 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 | 在随意文体上证据较少 | 可共享许可证的人类随意文本还很少，见 [data/README.md](data/README.md)。 |
 | 英文质量处于中游 | 在 2026 年 12 月 28 日的官方对比中，英文平均排名 4.3/7，印尼文 4.6/9，基于每种语言 12 篇草稿和三轮评审。英文仍落后于最好的同行技能。样本较小，而且那次运行使用的是较旧的技能快照。 |
 | 规则是人工筛选的启发式规则 | 131 条规则（共享 19，英文 44，印尼文 35，中文 beta 33）能抓住已知习惯；每种语言都可能漏掉某种习惯，也可能误标普通句子。中文还没有语料库，目前用规则示例和 12 篇聚焦草稿测试。 |
+| 检查忠实度，不检查真实性 | 事实守卫报告的是草稿与修改版之间，或你传入的两段文本之间改变了什么。它无法判断原始来源是否正确。请自己核实来源，引用与查询用 `paper.mjs`。 |
 
 最强的部分是准确性。事实守卫跟踪数字、单位、日期、姓名、引语、链接、引用、限定词、边界、义务和保留语气，并在三种语言中报告变化。英文和印尼文有语料证据以及在两个运行环境中的 61 用例行为测试；印尼文还有针对本地习惯的规则，这是以英文为中心的技能覆盖不到的。中文仍是 beta。
 
@@ -300,16 +300,19 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 是的。[docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) 展示了三个带许可证的前后修改案例，包含 slop 分数、变化的事实和耗时，其中包括 CC-BY-4.0 的英文产品页和 CC0 的印尼文学术段落。官方对比使用了 24 篇保留草稿，`data/texts/` 中可共享的文本是公开的。你可以重跑任何案例，或用 `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` 测试自己的文本。
 
 **需要 Claude Code 或 Node 吗？**
-不需要。技能是纯 Markdown，没有 Node 也能用。脚本需要 Node 20 或更新版本，零依赖包。它已在 Claude Code 和 OpenCode 中测试，也能在任何读取 `SKILL.md` 的 agent 中使用。
+不需要。技能是纯 Markdown，没有 Node 也能用。脚本需要 Node 20 或更新版本，零依赖包。它已在 Claude Code 和 OpenCode 中测试，也能在任何读取 `SKILL.md` 的 agent 中使用。不用模型的纯脚本演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。
 
 **它能证明文本是谁写的，或帮助通过 AI 检测器吗？**
-不能。它统计的是习惯，人也会这样写。它从不承诺通过检测器，也会拒绝隐藏 AI 使用的请求，而是提供诚实的修改和披露措辞。
+不能。它统计的是习惯，人也会这样写。它从不承诺通过检测器，也会拒绝隐藏 AI 使用的请求，而是提供诚实的修改和披露措辞。事实守卫检查的是对草稿的忠实度，而不是草稿里的事实是否真实。
 
 **哪种语言最强？**
 英文和印尼文有语料证据、61 用例行为测试和完整参考文件。英文有 44 条语言专属规则，印尼文有 35 条，另有 19 条共享规则同时运行。中文仍是 beta：33 条规则用示例和 12 篇聚焦草稿测试，但还没有语料库。三种语言里我们最依赖的是事实守卫。
 
 **和其他技能相比怎么样？**
-在 2026 年 12 月 28 日的官方对比中处于中游：英文平均排名 4.3/7，印尼文 4.6/9，每种语言 12 个任务、三轮评审。事实保留比风格排名更稳（英文保留 100% 列出事实，印尼文 99%）。请把这些数字看作旧快照的小样本，而不是排行榜。
+在 2026 年 12 月 28 日的官方对比中处于中游：英文平均排名 4.3/7，印尼文 4.6/9，每种语言 12 个任务、三轮评审。事实保留比风格排名更稳（英文保留 100% 列出事实，印尼文 99%）。请把这些数字看作旧快照的小样本，而不是排行榜。短文本（英文约 80 词以下，中文约 80 字以下）的分数会标记为不可靠。
+
+**事实变化时能阻止发布吗？**
+可以。`check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` 在允许列表之外出现 `changed` 级事实时以代码 3 退出。在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。改变的数字、姓名、日期、引语、链接和引用会触发门禁；`check` 级提示（如限定词消失）仍会报告，但不会使门禁失败。
 
 **可以只运行部分规则吗？**
 可以。选择 `caption`、`paper` 或 `code-comment` 等预设，再用 `--only` 或 `--skip`，或在 `.notjustx.json` 中设置 `preset`、`only` 和 `skip`。`--list-rules` 显示适用规则，`--json` 返回带次数的 `ruleHits`。[docs/RULES.md](docs/RULES.md) 说明了这些规则包。

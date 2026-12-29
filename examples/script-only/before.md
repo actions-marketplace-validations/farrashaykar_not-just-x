@@ -1,0 +1,1 @@
+It's not just a bike light, it's a movement. Meet the Pella 2, a 400-lumen bike light that weighs 92 grams and runs for 6 hours on a charge. In today's fast-paced world, you deserve to unlock seamless visibility on every ride. Use code RIDE10 for 10% off before 30 November!

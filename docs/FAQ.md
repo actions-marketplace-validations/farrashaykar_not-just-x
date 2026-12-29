@@ -39,6 +39,34 @@ Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases 
 
 Yes. `--preset` (or `--mode`) picks a job profile such as `caption`, `email`, `paper` or `code-comment`; `--only` (alias `--rules`) and `--skip` narrow it with exact rule ids or trailing `*` prefixes; `slop.mjs --list-rules` shows what applies. Put `preset`, `only` and `skip` in `.notjustx.json` to keep the choice. `--json` returns `ruleHits` with each rule id and count, and [RULES.md](RULES.md) has the counts per mode and recommended defaults.
 
+### Does the fact guard check whether a fact is true?
+
+No. The fact guard checks fidelity to the text it was given. It reports numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and negation that differ between two versions, or between a source you pass in and a draft. It cannot tell whether the source itself is right. Check the original source for truth, and use `paper.mjs` for citations, p-values, reference lists and optional DOI lookup. In Mandarin it tracks numbers, degree bounds such as 最高, 最多 and 至多, month and day dates, negation, and names written in Latin script; Han-character personal names and dates without a month still need a human read.
+
+For example, changing `这款套餐最高能省 30%，活动到 9 月 12 日，且不含隐藏费用。` into `这款套餐能省 30%，活动到 9 月 13 日，且含隐藏费用。` reports:
+
+```
+2 changed, 2 to check
+  [changed] date is gone or altered: "9 月 12 日"
+  [changed] date was not in the original: "9 月 13 日"
+  [check] the number of negations changed: "1" -> "0"
+  [check] a qualifier or precision marker is gone: "最高"
+```
+
+The same number 30 stays in place, but the lost 最高, the shifted date and the dropped negation are all flagged.
+
+### Can I block a CI run or pre-commit hook when a fact changes?
+
+Yes. `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a `changed` fact is outside the allowlist. The allowlist is a comma-separated list of case-insensitive substrings matched against the fact kind, message, old value and new value. Items at level `check` (a removed hedge, a softened duty) are still reported but do not trip the gate. Put `"failOnFacts": true` and `"allowFacts": [...]` in `.notjustx.json` to keep the setting. The gate needs two versions to compare; it works in CI or a hook that keeps the original and the edit.
+
+### Does the score work on short texts?
+
+Below about 80 words, or 80 Chinese characters, `slop.mjs` prints a short-text warning and asks you to inspect the findings instead of trusting the score. The score is a heuristic and short captions or headings are often unstable. Longer text gives a more stable number.
+
+### How can I try it without any model at all?
+
+Run the script-only demo in [examples/script-only-demo.md](../examples/script-only-demo.md). It uses `slop.mjs`, `check.mjs`, `repro.mjs` and two local files with no model, no API key and no network, and shows the score drop, the fact diff and the hard fact gate.
+
 ### How do I keep it updated?
 
 In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run

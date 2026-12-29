@@ -2,6 +2,19 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.23.0] — 2026-12-30
+
+### Added
+- Hard fact gate: `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts` (case-insensitive substrings matched against kind, message, old value and new value). `failOnFacts` and `allowFacts` work in `.notjustx.json`; level `check` warnings still report without failing the gate; JSON includes `factsGate` when the gate is on. Documented in `SKILL.md`, `docs/FAQ.md`, `docs/ACTION.md` and the six READMEs.
+- Fact-guard coverage: Mandarin degree bounds (`最高`, plus `最多`/`至多`, and English `up to`/`at most`/`maximum`/`highest`) are tracked when the number stays; Chinese month-day and year-month-day dates are extracted as dates; Chinese negation and certainty markers are matched without Latin word-boundary assumptions. Tests cover `最高能省 30%` to `能省 30%`, date shifts and dropped negation; Han-character personal names and month-less dates are documented as needing a human read.
+- `zh-stock-metaphor` now catches `质的飞跃`; `chinese.md` adds the phrase, `最高`/`至多` to bound checks, minimal-change guidance for casual particles and slang, and a fact-guard fidelity note.
+- Short-text warning now says "characters" for Mandarin (the threshold counts Han characters) and "words" otherwise; documented in `docs/FAQ.md` and `docs/RULES.md`.
+- Script-only demo: `examples/script-only/before.md`, `examples/script-only/after.md` and `examples/script-only-demo.md` with no model, API key or network; a test locks the 82 to 0 score drop and the passing fact gate.
+- README limits and FAQ updated in all six languages: fact guard checks fidelity, not truth; hard fact gate; short-text warning; script-only demo; 257 tests.
+
+### Changed
+- Detector results deduplicated: desklib appears once with its 96-text run; the superseded 84-text desklib row is removed from the six READMEs, `docs/BENCHMARKS.md` and the detector summary. `tropa-mini`, `greyscope` and `vanguard` keep their latest available 84-text results until they are rerun on GPU.
+
 ## [0.22.0] — 2026-12-30
 
 ### Added

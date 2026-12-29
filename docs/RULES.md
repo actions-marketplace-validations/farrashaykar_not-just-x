@@ -104,5 +104,6 @@ Allowed keys are `mode`, `preset`, `lang`, `failOn`, `only` and `skip`. Use eith
 2. Start with the full pack for that mode. Use `--skip` to quiet rules that do not fit your house style (common choices: `en-plain-adjectives`, `triads` and `even-rhythm` for short marketing copy).
 3. Use `--only` for a deliberate small pack in a pipeline, for example `en-contrast-frame,en-inflated-words,en-stock-opening` or an Indonesian checker on a fixed set of business clichés.
 4. For code, the mode has no score; read findings and rule ids. For Mandarin, treat the pack as beta and pair it with a human read because there is no Mandarin corpus yet.
+5. Scores below about 80 words, or 80 Chinese characters, include a short-text warning. Read the findings instead of trusting the number on captions and headings.
 
 Per-rule hit rates on the corpora are in [docs/evidence.md](evidence.md). The full rule source with examples is in `skills/not-just-x/rules/`.

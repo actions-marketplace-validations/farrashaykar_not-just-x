@@ -107,3 +107,41 @@ test("obligations are not flattened into recommendations in any language", () =>
   clean("Applicants must submit by Friday.", "Applicants have to submit by Friday.");
   clean("Peserta wajib membawa KTP.", "Peserta harus membawa KTP.");
 });
+
+test("degree bounds and ceilings stay when the number stays", () => {
+  const cases = [
+    ["You can save up to 30% on every order.", "You can save 30% on every order."],
+    ["You can save a maximum of 30% on every order.", "You can save 30% on every order."],
+    ["The highest saving is 30%.", "The saving is 30%."],
+    ["这款套餐最高能省 30%。", "这款套餐能省 30%。"],
+    ["这款套餐最多能省 30%。", "这款套餐能省 30%。"],
+    ["每天至多 3 次。", "每天 3 次。"],
+  ];
+  for (const [before, after] of cases) {
+    const r = compare(before, after);
+    assert.equal(r.changed, 0, `${before} -> ${after}: ${JSON.stringify(r.items)}`);
+    assert.ok(r.items.some((x) => x.level === "check" && x.kind === "qualifier"), `${before} -> ${after}: ${JSON.stringify(r.items)}`);
+  }
+  clean("You can save up to 30% on every order.", "You can save at most 30% on every order.");
+  clean("最高能省 30%。", "最多能省 30%。");
+});
+
+test("Chinese dates, Latin-script names and negation are tracked", () => {
+  flags("会议定在 9 月 12 日。", "会议定在 9 月 13 日。", "changed:date");
+  flags("报名截止 2025 年 5 月 3 日。", "报名截止 2025 年 6 月 3 日。", "changed:date");
+  flags("下周三交材料。", "下周四交材料。", "changed:date");
+  flags("由 AP 和 MS 负责。", "由 Apple 和 MS 负责。", "changed:name");
+  flags("研究没有发现显著差异。", "研究发现显著差异。", "check:negation");
+  flags("本品不含防腐剂。", "本品含防腐剂。", "check:negation");
+  flags("材料未提交。", "材料已提交。", "check:negation");
+  clean("研究没有发现显著差异，参与者可能不收费。", "研究未发现显著差异，参与者或许不收费。");
+  clean("这家店不错。", "这家店很好。");
+});
+
+test("the fact guard checks fidelity to the draft, not whether the draft is true", () => {
+  const r = compare("The study reports a 42% saving in 2025.", "The study reports a 42% saving in 2025.");
+  assert.deepEqual(r.items, []);
+  const changed = compare("The study reports a 42% saving in 2025.", "The study reports a 45% saving in 2025.");
+  assert.ok(changed.changed >= 1);
+  assert.ok(changed.items.some((x) => x.kind === "number"));
+});

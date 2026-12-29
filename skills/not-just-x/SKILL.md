@@ -58,7 +58,8 @@ If the medium is unclear and Node is available, `node "${CLAUDE_SKILL_DIR}/scrip
 
 ## 2. Protect before you polish
 
-- **Facts stay.** Numbers, units, dates, names, prices, quotes, links, code and citations stay exactly as they are. If one looks wrong or out of
+- **Facts stay.** Numbers, units, dates, names, prices, quotes, links, code and citations stay exactly as they are. This guard checks fidelity to
+  the draft or source you were given, not whether that source is true; check the source itself when truth matters. If one looks wrong or out of
   date, leave it in the text and say so in your note. The user may know something you do not. A quotation stays word for word, including spoken or
   non-standard spelling, even in a clean-up; flag a likely transcription slip, do not correct it.
 - **Every word that narrows a fact stays.** "Liquefied natural gas" is not "natural gas", "diverse learners" are not "learners", "limited data"
@@ -203,6 +204,7 @@ temporary folder and pass both files. Modes: `general`, `content`, `product`, `c
 - Every line under "Facts" needs a reason, or you put the original back.
 - A pattern that remains is a question. Keep it if the sentence needs it; stock praise and distant boilerplate rarely do. A score of 0 is not the goal, and writing for the score makes bad text.
 - If your version has a new pattern that the original did not have, remove it.
+- In CI or a pre-commit hook, `check.mjs` with `--fail-on-facts` exits with code 3 when a fact changed outside the `--allow-facts` whitelist. Approve a line by adding its value or phrase to the whitelist; do not widen the whitelist to hide an accident.
 
 For a check without an edit, `check.mjs draft.md` is enough. `paper.mjs` checks citations, p-values and DOIs, see `references/mediums/academic/core.md`. Without
 Node, go through the tables in the language file by eye and compare the facts line by line.
@@ -227,3 +229,8 @@ Answer in the language the user writes to you in. The text keeps its own languag
 This skill improves text in every medium it covers. It does not promise that a text passes an AI detector, and it does not help to hide AI use
 where a school, publisher or employer asks for it to be declared. Offer honest editing and a truthful disclosure, as described in
 `references/mediums/academic/core.md`. Never remove a note that says AI was used.
+
+The fact guard compares a draft with its edit, or two texts you pass to it. It does not know whether the original is correct. For Mandarin it
+tracks numbers, degree bounds such as 最高, 最多 and 至多, month and day dates, negation, and names written in Latin script; Han-character
+personal names and dates without a month still need a human read. Scores on short texts (under about 80 words, or 80 characters in Mandarin)
+are flagged as unreliable, so read the findings instead of trusting the number.

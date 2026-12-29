@@ -50,11 +50,10 @@ On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new
 
 Four texts crossed down and none crossed up (exact McNemar p=0.125); the median score change was -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set.
 
-The earlier comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the reference for the larger detectors:
+The earlier comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the latest available result for the larger detectors that still need a GPU for the new set:
 
 | Detector | Before above threshold | After not-just-x | Plain prompt |
 |---|---|---|---|
-| desklib | 41.7% | 25.0% | 33.3% |
 | tropa-mini | 50.0% | 41.7% | 33.3% |
 | greyscope | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 83.3% | 83.3% | 75.0% |

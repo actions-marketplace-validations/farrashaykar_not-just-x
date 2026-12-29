@@ -1,5 +1,5 @@
 // Loads the nearest .notjustx.json from the working directory upwards.
-// Allowed keys: mode, preset, lang, failOn, only and skip. Use either mode or preset, not both.
+// Allowed keys: mode, preset, lang, failOn, failOnFacts, allowFacts, only and skip. Use either mode or preset, not both.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
@@ -23,7 +23,7 @@ export const PRESETS = {
 };
 
 // Flags that take a value, so the shared argument reader can tell them from file paths.
-export const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--out"];
+export const VALUE_FLAGS = ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip", "--allow-facts", "--out"];
 
 export function flagValue(args, ...names) {
   for (const name of names) {
@@ -71,7 +71,7 @@ export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   try { raw = JSON.parse(readFileSync(file, "utf8")); }
   catch (e) { throw new Error(`Invalid JSON in ${file}: ${e.message}`); }
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error(`${file} must contain a JSON object`);
-  for (const key of Object.keys(raw)) if (!["mode", "preset", "lang", "failOn", "only", "skip"].includes(key)) throw new Error(`Unknown key "${key}" in ${file}`);
+  for (const key of Object.keys(raw)) if (!["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "only", "skip"].includes(key)) throw new Error(`Unknown key "${key}" in ${file}`);
   const out = { file };
   if (raw.mode !== undefined && raw.preset !== undefined) throw new Error(`Use either mode or preset in ${file}, not both`);
   if (raw.mode !== undefined) {
@@ -89,6 +89,14 @@ export function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   if (raw.failOn !== undefined) {
     if (typeof raw.failOn !== "number" || !Number.isFinite(raw.failOn) || raw.failOn < 0 || raw.failOn > 100) throw new Error(`Invalid failOn in ${file}: ${String(raw.failOn)}`);
     out.failOn = raw.failOn;
+  }
+  if (raw.failOnFacts !== undefined) {
+    if (typeof raw.failOnFacts !== "boolean") throw new Error(`Invalid failOnFacts in ${file}: ${String(raw.failOnFacts)}`);
+    out.failOnFacts = raw.failOnFacts;
+  }
+  if (raw.allowFacts !== undefined) {
+    try { out.allowFacts = parseSelectors(raw.allowFacts); }
+    catch (e) { throw new Error(`Invalid allowFacts in ${file}: ${e.message}`); }
   }
   for (const key of ["only", "skip"]) {
     if (raw[key] === undefined) continue;

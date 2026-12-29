@@ -46,7 +46,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 250 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 257 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento de 61 casos superadas en ambos modelos |
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [Servidor MCP](tools/mcp-server.mjs) | Seis herramientas por stdio para clientes MCP; ver [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Revisa documentos y textos de UI modificados; ver [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`, `check.mjs` y `repro.mjs` aceptan `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` y seis más), `--only <ids>` (alias `--rules`) y `--skip <ids>` para reducir el paquete de reglas, además de `--lang <en|id|zh>` y `--stdin`. `slop.mjs --list-rules` muestra lo que aplica a tu modo e idioma, y `--json` incluye `ruleHits` con el id y el recuento de cada regla más la `selection` activa. `slop.mjs` y `check.mjs` también aceptan `--fail-on <puntuación>`; `check.mjs` acepta tres o más archivos como lote con un informe por archivo y termina con código 2 si algún archivo puntuado alcanza el umbral. Un archivo `.notjustx.json` en el directorio de trabajo o uno superior puede fijar `mode` o `preset`, `lang`, `failOn`, `only` y `skip`. La [guía de reglas](docs/RULES.md) tiene la tabla de presets, los recuentos de reglas por modo y los valores predeterminados recomendados.
+`slop.mjs`, `check.mjs` y `repro.mjs` aceptan `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` y seis más), `--only <ids>` (alias `--rules`) y `--skip <ids>` para reducir el paquete de reglas, además de `--lang <en|id|zh>` y `--stdin`. `slop.mjs --list-rules` muestra lo que aplica a tu modo e idioma, y `--json` incluye `ruleHits` con el id y el recuento de cada regla más la `selection` activa. `slop.mjs` y `check.mjs` también aceptan `--fail-on <puntuación>`; `check.mjs` acepta tres o más archivos como lote con un informe por archivo y termina con código 2 si algún archivo puntuado alcanza el umbral. Un archivo `.notjustx.json` en el directorio de trabajo o uno superior puede fijar `mode` o `preset`, `lang`, `failOn`, `only` y `skip`. La [guía de reglas](docs/RULES.md) tiene la tabla de presets, los recuentos de reglas por modo y los valores predeterminados recomendados. Para una puerta estricta de hechos, `check.mjs original.md edited.md --fail-on-facts` termina con código 3 cuando un hecho `changed` queda fuera de `--allow-facts`; fija `failOnFacts` y `allowFacts` en `.notjustx.json` para conservarlo. Hay una demo solo con scripts y sin modelo en [examples/script-only-demo.md](examples/script-only-demo.md).
 
 Para GitHub Actions, la acción compuesta en [docs/ACTION.md](docs/ACTION.md) revisa documentos y textos de UI modificados y falla en la puntuación elegida; el mismo ayudante sirve como comprobación local de pre-commit.
 
@@ -210,7 +210,7 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 250 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 257 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +249,6 @@ Los detectores son una medida secundaria, no una prueba de quién escribió el t
 | Detector | Conjunto | Antes | Después de not-just-x | Prompt simple |
 |---|---|---|---|---|
 | desklib | 96 textos nuevos | 41.7% | 8.3% | 25.0% |
-| desklib | 84 textos anteriores | 41.7% | 25.0% | 33.3% |
 | tropa-mini | 84 textos anteriores | 50.0% | 41.7% | 33.3% |
 | greyscope | 84 textos anteriores | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 84 textos anteriores | 83.3% | 83.3% | 75.0% |
@@ -264,7 +263,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 250 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 257 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 ## Hoja de ruta
 
@@ -289,6 +288,7 @@ El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
 | Está menos probado en texto casual | Tenemos pocos textos casuales humanos con licencia que permita compartirlos. Mira [data/README.md](data/README.md). |
 | Está en media tabla en calidad de inglés | En la comparación oficial del 28 de diciembre de 2026 obtuvo un puesto medio de 4.3/7 en inglés y 4.6/9 en indonesio, con 12 borradores por idioma y tres lecturas del juez. En inglés queda detrás de las mejores skills pares. La muestra es pequeña y la ejecución usó una instantánea anterior de la skill. |
 | Sus reglas son heurísticas curadas | Las 131 reglas (19 compartidas, 44 de inglés, 35 de indonesio, 33 de mandarín beta) detectan hábitos conocidos; cada idioma puede dejar pasar uno o marcar una oración normal. El mandarín aún no tiene corpus y se prueba con ejemplos de reglas y 12 borradores enfocados. |
+| Comprueba fidelidad, no veracidad | El guardián de hechos informa qué cambió entre un borrador y su edición, o entre dos textos que le pasas. No puede saber si la fuente original es correcta. Verifica las fuentes tú mismo y usa `paper.mjs` para citas y búsquedas. |
 
 Donde es más fuerte: en la exactitud. El guardián de hechos sigue números, unidades, fechas, nombres, citas, enlaces, referencias, matices, límites, obligaciones y hedges, e informa los cambios en los tres idiomas. El inglés y el indonesio tienen evidencia de corpus y ejecuciones de comportamiento de 61 casos en dos harness; el indonesio además tiene reglas para hábitos locales que las skills centradas en inglés no cubren. El mandarín está en beta.
 
@@ -300,16 +300,19 @@ Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca
 Sí. [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) muestra tres ediciones con licencia antes/después con puntuaciones de slop, hechos cambiados y tiempos, incluida una página de producto en inglés CC-BY-4.0 y un párrafo académico en indonesio CC0. La comparación oficial usó 24 borradores reservados, y los textos compartibles de `data/texts/` son públicos. Puedes repetir cualquier caso o probar tu propio texto con `node skills/not-just-x/scripts/repro.mjs before.md after.md --json`.
 
 **¿Necesito Claude Code o Node?**
-No. La skill es Markdown plano y funciona sin Node. Los scripts necesitan Node 20 o más nuevo y cero paquetes. Se ha probado en Claude Code y OpenCode y funciona en cualquier agente que lea `SKILL.md`.
+No. La skill es Markdown plano y funciona sin Node. Los scripts necesitan Node 20 o más nuevo y cero paquetes. Se ha probado en Claude Code y OpenCode y funciona en cualquier agente que lea `SKILL.md`. Hay una demo solo con scripts que no usa modelo en [examples/script-only-demo.md](examples/script-only-demo.md).
 
 **¿Prueba quién escribió un texto o ayuda a pasar un detector de IA?**
-No. Cuenta hábitos, y las personas también escriben así. Nunca promete pasar un detector y rechaza las peticiones para ocultar el uso de IA; en su lugar ofrece una edición honesta y una declaración.
+No. Cuenta hábitos, y las personas también escriben así. Nunca promete pasar un detector y rechaza las peticiones para ocultar el uso de IA; en su lugar ofrece una edición honesta y una declaración. El guardián de hechos comprueba la fidelidad a tu borrador, no si los hechos que contiene son verdaderos.
 
 **¿Qué idiomas son los más fuertes?**
 El inglés y el indonesio tienen evidencia de corpus, ejecuciones de comportamiento de 61 casos y referencias completas. El inglés tiene 44 reglas específicas del idioma y el indonesio 35, con 19 reglas compartidas que corren en ambos. El mandarín está en beta: 33 reglas probadas con ejemplos y 12 borradores enfocados, pero aún sin corpus. El guardián de hechos es la parte en la que más confiaríamos en los tres idiomas.
 
 **¿Qué tan buena es frente a otras skills?**
-En media tabla en la comparación oficial del 28 de diciembre de 2026: puesto medio 4.3/7 en inglés y 4.6/9 en indonesio, con 12 tareas por idioma y tres lecturas del juez. La conservación de hechos resistió mejor que el puesto de estilo (100% de los hechos listados en inglés, 99% en indonesio). Toma los números como una muestra pequeña de una instantánea anterior, no como una tabla de líderes.
+En media tabla en la comparación oficial del 28 de diciembre de 2026: puesto medio 4.3/7 en inglés y 4.6/9 en indonesio, con 12 tareas por idioma y tres lecturas del juez. La conservación de hechos resistió mejor que el puesto de estilo (100% de los hechos listados en inglés, 99% en indonesio). Toma los números como una muestra pequeña de una instantánea anterior, no como una tabla de líderes. Las puntuaciones en textos cortos (menos de unas 80 palabras, u 80 caracteres en chino) se marcan como poco fiables.
+
+**¿Puedo bloquear una publicación cuando cambia un hecho?**
+Sí. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` termina con código 3 cuando un hecho `changed` queda fuera de la lista permitida. En `.notjustx.json`, fija `failOnFacts` y `allowFacts`. Los números, nombres, fechas, citas, enlaces y referencias cambiados activan la puerta; los avisos de nivel `check`, como un matiz eliminado, se informan sin hacerla fallar.
 
 **¿Puedo ejecutar solo unas pocas reglas?**
 Sí. Elige un preset como `caption`, `paper` o `code-comment`, luego usa `--only` o `--skip`, o fija `preset`, `only` y `skip` en `.notjustx.json`. `--list-rules` muestra lo que aplica y `--json` devuelve `ruleHits` con recuentos. [docs/RULES.md](docs/RULES.md) explica los paquetes.

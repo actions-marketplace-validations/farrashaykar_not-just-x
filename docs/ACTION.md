@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: farrashaykar/not-just-x@v0.22.0
+      - uses: farrashaykar/not-just-x@v0.23.0
         with:
           fail-on: 60
 ```
@@ -23,7 +23,7 @@ jobs:
 `fetch-depth: 0` lets the action diff the pull request or push against its base. If the history is shallow or you want a fixed scope, pass files instead:
 
 ```yaml
-      - uses: farrashaykar/not-just-x@v0.22.0
+      - uses: farrashaykar/not-just-x@v0.23.0
         with:
           files: |
             docs/**/*.md
@@ -79,3 +79,5 @@ The path to `tools/action.mjs` depends on where the repository is cloned. For a 
 ## Limits
 
 The action runs the deterministic rules only. It does not call a model, edit files, check facts across an edit or upload your text anywhere. A score is not proof of authorship, and a clean run is not a guarantee of good writing. See [evals/detectors/README.md](../evals/detectors/README.md) for what the scores can and cannot say.
+
+For a hard fact gate between two versions, call `check.mjs` in a separate workflow step after checking out both files: `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "approved value"` exits with code 3 when a `changed` fact is outside the allowlist. It does not rely on a model and fits a content QA gate.

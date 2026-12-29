@@ -59,3 +59,26 @@ test(".notjustx.json applies mode, lang and failOn, and CLI flags override", () 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test(".notjustx.json can turn on the facts gate and whitelist values", () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-config-gate-"));
+  try {
+    writeFileSync(join(dir, "before.md"), "We sold 40 loaves on Monday.");
+    writeFileSync(join(dir, "after.md"), "We sold 50 loaves on Monday.");
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ failOnFacts: true }));
+    const blocked = run(CHECK, ["before.md", "after.md"], { cwd: dir });
+    assert.equal(blocked.status, 3);
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ failOnFacts: true, allowFacts: ["40", "50"] }));
+    const passed = run(CHECK, ["before.md", "after.md", "--json"], { cwd: dir });
+    assert.equal(passed.status, 0);
+    assert.equal(JSON.parse(passed.stdout).factsGate.blocked, 0);
+    const overridden = run(CHECK, ["before.md", "after.md", "--allow-facts", "40"], { cwd: dir });
+    assert.equal(overridden.status, 3);
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ failOnFacts: "yes" }));
+    assert.match(run(CHECK, ["before.md", "after.md"], { cwd: dir }).stderr, /Invalid failOnFacts/);
+    writeFileSync(join(dir, ".notjustx.json"), JSON.stringify({ allowFacts: 5 }));
+    assert.match(run(CHECK, ["before.md", "after.md"], { cwd: dir }).stderr, /Invalid allowFacts/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
