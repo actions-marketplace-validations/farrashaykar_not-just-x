@@ -11,7 +11,7 @@
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.10.0-0f172a.svg" alt="versi 0.10.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.11.0-0f172a.svg" alt="versi 0.11.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
@@ -96,6 +96,8 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
+`check.mjs` dan `slop.mjs` juga menerima `--fail-on <skor>`: proses keluar dengan kode 2 saat skor mencapai ambang itu, sehingga langkah CI bisa berhenti karenanya.
+
 Semuanya berjalan di komputer kamu. Hanya `paper.mjs --lookup` (mengirim DOI) dan `scripts/update.mjs` (mengecek rilis baru di GitHub) yang memakai jaringan. Kamu juga bisa bertanya dengan kata-katamu sendiri:
 
 ```
@@ -116,7 +118,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 200 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 201 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 46 kasus (23 Inggris, 23 Indonesia) | Check lulus: Claude Code 98% Inggris / 96% Indonesia, OpenCode default 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -161,7 +163,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 200 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 201 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
 
 ## Rencana pengembangan
 

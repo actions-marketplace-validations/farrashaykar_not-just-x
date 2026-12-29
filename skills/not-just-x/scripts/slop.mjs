@@ -96,10 +96,11 @@ export function report(r, head = true) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--mode"), mode = at < 0 ? undefined : args[at + 1];
-  const files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1));
-  if (!files.length || (mode && !MODES.includes(mode))) { console.error(`Usage: node slop.mjs <file|-> [second file] [--mode ${MODES.join("|")}] [--json]`); process.exit(1); }
+  const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--mode"), failAt = args.indexOf("--fail-on"), mode = at < 0 ? undefined : args[at + 1], failOn = failAt < 0 ? null : Number(args[failAt + 1]);
+  const files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1) && (failAt < 0 || i !== failAt + 1));
+  if (!files.length || (mode && !MODES.includes(mode)) || (failOn !== null && (!Number.isFinite(failOn) || failOn < 0 || failOn > 100))) { console.error(`Usage: node slop.mjs <file|-> [second file] [--mode ${MODES.join("|")}] [--json] [--fail-on 0..100]`); process.exit(1); }
   const results = files.map((f) => { const ext = extname(f).toLowerCase(); return { file: f, ...inspect(readFileSync(f === "-" ? 0 : f, "utf8"), { file: f, mode: mode ?? (SLASH.has(ext) || HASH.has(ext) ? "code" : "general") }) }; });
   if (json) console.log(JSON.stringify(results.length === 1 ? results[0] : results, null, 2));
   else for (const r of results) console.log(`${results.length > 1 ? `${r.file}: ` : ""}${report(r)}`);
+  if (failOn !== null && results.some((r) => r.score != null && r.score >= failOn)) process.exitCode = 2;
 }

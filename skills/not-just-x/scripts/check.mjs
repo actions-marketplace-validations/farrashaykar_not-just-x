@@ -11,9 +11,10 @@ import { extname, join, resolve } from "node:path";
 import { compare } from "./facts.mjs";
 import { CODE_FILES, MODES, inspect, report } from "./slop.mjs";
 
-const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--mode"), files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1));
+const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--mode"), failAt = args.indexOf("--fail-on"), files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1) && (failAt < 0 || i !== failAt + 1));
+const failOn = failAt < 0 ? null : Number(args[failAt + 1]);
 const mode = at < 0 ? (CODE_FILES.has(extname(files[0] ?? "").toLowerCase()) ? "code" : "general") : args[at + 1];
-if (!files.length || files.length > 2 || !MODES.includes(mode)) { console.error(`Usage: node check.mjs [--start] draft.md | original.md edited.md [--mode ${MODES.join("|")}] [--json]`); process.exit(1); }
+if (!files.length || files.length > 2 || !MODES.includes(mode) || (failOn !== null && (!Number.isFinite(failOn) || failOn < 0 || failOn > 100))) { console.error(`Usage: node check.mjs [--start] draft.md | original.md edited.md [--mode ${MODES.join("|")}] [--json] [--fail-on 0..100]`); process.exit(1); }
 
 const store = join(tmpdir(), "not-just-x"), kept = join(store, `${createHash("sha256").update(resolve(files[0])).digest("hex").slice(0, 24)}.txt`), read = (f) => readFileSync(f, "utf8");
 if (existsSync(store)) for (const f of readdirSync(store)) if (Date.now() - statSync(join(store, f)).mtimeMs > 864e5) rmSync(join(store, f), { force: true });
@@ -42,3 +43,4 @@ if (texts.length === 1) {
 }
 if (!json && gaps.length) console.log(`\nGaps the user has to fill: ${gaps.join(", ")}`);
 if (!json && args.includes("--start")) console.log("\nThe original is kept. After your edit, run the same command without --start.");
+if (failOn !== null && last.score != null && last.score >= failOn) process.exitCode = 2;

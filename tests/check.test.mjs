@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const SCRIPT = join(import.meta.dirname, "../skills/not-just-x/scripts/check.mjs"), run = (...a) => spawnSync(process.execPath, [SCRIPT, ...a], { encoding: "utf8" });
+const SLOP = join(import.meta.dirname, "../skills/not-just-x/scripts/slop.mjs"), runSlop = (...a) => spawnSync(process.execPath, [SLOP, ...a], { encoding: "utf8" });
 const dir = mkdtempSync(join(tmpdir(), "njx-test-")), file = (n, t) => { writeFileSync(join(dir, n), t); return join(dir, n); };
 test.after(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -29,4 +30,12 @@ test("--json gives the same comparison as structured data", () => {
   assert.equal(j.before.score > j.after.score, true);
   assert.equal(j.facts.changed, 0);
   assert.equal(j.after.findings.length, 0);
+});
+test("--fail-on exits with code 2 when the score reaches the threshold", () => {
+  const bad = file("j.md", "It's not just a shop, it's a movement. In today's fast-paced world, we must unlock seamless solutions for every customer. It isn't just service, it's a passion. Let's dive in.");
+  assert.equal(run("--fail-on", "70", bad).status, 2);
+  assert.equal(run("--fail-on", "101", bad).status, 1);
+  assert.equal(runSlop("--fail-on", "70", bad).status, 2);
+  assert.equal(runSlop("--fail-on", "abc", bad).status, 1);
+  assert.equal(run("--fail-on", "100", file("k.md", "We sold 40 loaves on Monday.")).status, 0);
 });

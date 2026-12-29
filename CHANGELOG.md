@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.11.0] — 2026-12-29
+
+### Added
+- `--fail-on <0..100>` for `check.mjs` and `slop.mjs`: output is unchanged, and the process exits with code 2 when a scored text reaches the threshold, for CI and pre-commit use. Invalid values exit 1. Documented in all six READMEs; one test added (201 tests).
+
+### Changed
+- Roadmap refresh: official comparison and practice-isolation items marked done, detector backlog and CLI status reflect the desklib CPU rerun and `--fail-on`, and the MCP tool list includes `route_text`.
+
 ## [0.10.0] — 2026-12-29
 
 ### Added

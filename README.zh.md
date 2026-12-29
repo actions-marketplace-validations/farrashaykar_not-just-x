@@ -11,7 +11,7 @@
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.10.0-0f172a.svg" alt="版本 0.10.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.11.0-0f172a.svg" alt="版本 0.11.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -96,6 +96,8 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
+`check.mjs` 和 `slop.mjs` 也接受 `--fail-on <分数>`：分数达到该阈值时进程以代码 2 退出，CI 步骤可据此停止。
+
 一切都在本机运行。只有 `paper.mjs --lookup`（发送 DOI）和 `scripts/update.mjs`（检查 GitHub 上的新版本）会联网。你也可以用自己的话直接提要求：
 
 ```
@@ -116,7 +118,7 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 200 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 201 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 46 个用例（英文 23，印尼文 23） | 检查通过率：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -161,7 +163,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 200 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
+规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 201 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
 
 ## 路线图
 

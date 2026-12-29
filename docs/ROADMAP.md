@@ -76,8 +76,8 @@ Markdown tables, and knows what is ready vs planned.
   - [x] Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
   - [x] Judge protocol: three readings (an order, its reverse and a mixed order), record judge model, report agreement in `report.mjs`.
   - [x] OpenCode default-model runner for the trigger and behaviour suites, without Claude Code quota, with resumable results and `--model`/`--judge` overrides for model comparisons.
-  - [x] Freeze a **new held-out test set** not used for tuning (12 EN + 12 ID in `evals/compare/tasks/`); the old official tasks moved to `practice/`. Official comparison with the new set is still pending.
-  - [ ] Keep practice results out of README and `RESULTS.md`.
+  - [x] Freeze a **new held-out test set** not used for tuning (12 EN + 12 ID in `evals/compare/tasks/`); the old official tasks moved to `practice/`. Official comparison published in `evals/compare/RESULTS.md` (7 English and 9 Indonesian arms, 3 readings).
+  - [x] Keep practice results out of README and `RESULTS.md`.
 
 **Definition of done:** every existing medium has its own examples, rules where mechanical, behaviour tests and at least two practice
 tasks per language; all tests pass; practice ranking stays top-group in both languages.
@@ -123,9 +123,9 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 
 ## Phase 4 — Productisation and ecosystem
 
-- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`.
-- **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile` and `paper_check`; see [MCP.md](MCP.md).
-- **Packaging**: `package.json` scripts; CLI flag cleanup and config file still planned.
+- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; `--stdin`, `--lang`, remaining flag cleanup and the config file are still planned.
+- **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile`, `paper_check` and `route_text`; see [MCP.md](MCP.md).
+- **Packaging**: `package.json` scripts; config file still planned.
 - **CI integrations**: GitHub Action for changed docs/UI strings; pre-commit hook example.
 - **Docs site / playground**: static page or GitHub Pages generated from same assets.
 - **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; `skills/not-just-x/VERSION` and `scripts/update.mjs` (`npm run update`) let copied folders check or apply updates; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
@@ -181,7 +181,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | P0 | Add accepted fact wording to all practice tasks; rerun report | Done |
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | Done |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | Done |
-| P1 | New held-out test set + official comparison + detector rerun | Done: held-out set, official comparison and RESULTS.md; detector rerun pending (CPU only) |
+| P1 | New held-out test set + official comparison + detector rerun | Partial: held-out set, official comparison and RESULTS.md done; desklib rerun on the new set done (41.7% to 8.3%); larger English detectors and Indonesian calibration still need a GPU or a validated open detector |
 | P1 | Core + sub-medium references, `manifest.json`, `route.mjs` retrieval helper, classifier experiment | Done: 0.4.0 refactor, 0.5.0 routing helper; classifier stays in `experiments/` |
 | P1 | Update script + README/FAQ auto-update guidance + repo metadata sync | Done: `VERSION`, `scripts/update.mjs`, `tools/repo-meta.mjs` |
 | P1 | Multi-model trigger and behaviour matrix across Claude Code and OpenCode with several models | Done for first matrix: [MODELS.md](MODELS.md) |
