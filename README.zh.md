@@ -1,90 +1,90 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="not-just-x：适用于所有媒介的反 AI 味与人性化技能" width="100%">
+﻿<p align="center">
+  <img src="docs/assets/banner.svg" alt="not-just-xï¼šé€‚ç”¨äºŽæ‰€æœ‰åª’ä»‹çš„å AI å‘³ä¸Žäººæ€§åŒ–æŠ€èƒ½" width="100%">
 </p>
 
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml"><img src="https://github.com/farrashaykar/not-just-x/actions/workflows/test.yml/badge.svg" alt="tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证：MIT"></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 或更高"></a>
-  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
-  <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
-  <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="è®¸å¯è¯ï¼šMIT"></a>
+  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 æˆ–æ›´é«˜"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="é›¶ä¾èµ–">
+  <a href="#é€‚ç”¨åª’ä»‹"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="è‹±æ–‡ã€å°å°¼æ–‡å’Œä¸­æ–‡"></a>
+  <a href="#å®‰è£…"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code æ’ä»¶"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-v1.0.0-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.3-0f172a.svg" alt="版本 0.5.3"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
+  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.3-0f172a.svg" alt="ç‰ˆæœ¬ 0.5.3"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="æ¬¢è¿Ž PR"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <strong>简体中文</strong>
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">EspaÃ±ol</a> &middot; <a href="README.ja.md">æ—¥æœ¬èªž</a> &middot; <strong>ç®€ä½“ä¸­æ–‡</strong>
 </p>
 
 # not-just-x
 
-适用于所有媒介的反 AI 味（anti-slop）与人性化（humanizer）技能，支持英文、印尼文和中文。
+é€‚ç”¨äºŽæ‰€æœ‰åª’ä»‹çš„å AI å‘³ï¼ˆanti-slopï¼‰ä¸Žäººæ€§åŒ–ï¼ˆhumanizerï¼‰æŠ€èƒ½ï¼Œæ”¯æŒè‹±æ–‡ã€å°å°¼æ–‡å’Œä¸­æ–‡ã€‚
 
-它会找出让文字听起来像机器写的习惯，解释原因，并改写成认真写作的人会写出的样子。事实保持不变。它适用于文章、社交媒体文案、产品页、求职文档、论文、代码注释和开发者文本、界面文案、文档、提示词以及数据叙事。一个技能文件夹，纯 Markdown 参考文件，小型 Node 脚本，零依赖。
+å®ƒä¼šæ‰¾å‡ºè®©æ–‡å­—å¬èµ·æ¥åƒæœºå™¨å†™çš„ä¹ æƒ¯ï¼Œè§£é‡ŠåŽŸå› ï¼Œå¹¶æ”¹å†™æˆè®¤çœŸå†™ä½œçš„äººä¼šå†™å‡ºçš„æ ·å­ã€‚äº‹å®žä¿æŒä¸å˜ã€‚å®ƒé€‚ç”¨äºŽæ–‡ç« ã€ç¤¾äº¤åª’ä½“æ–‡æ¡ˆã€äº§å“é¡µã€æ±‚èŒæ–‡æ¡£ã€è®ºæ–‡ã€ä»£ç æ³¨é‡Šå’Œå¼€å‘è€…æ–‡æœ¬ã€ç•Œé¢æ–‡æ¡ˆã€æ–‡æ¡£ã€æç¤ºè¯ä»¥åŠæ•°æ®å™äº‹ã€‚ä¸€ä¸ªæŠ€èƒ½æ–‡ä»¶å¤¹ï¼Œçº¯ Markdown å‚è€ƒæ–‡ä»¶ï¼Œå°åž‹ Node è„šæœ¬ï¼Œé›¶ä¾èµ–ã€‚
 
-名字来自每个模型都爱用的句式：“It's not just X, it's Y.”
+åå­—æ¥è‡ªæ¯ä¸ªæ¨¡åž‹éƒ½çˆ±ç”¨çš„å¥å¼ï¼šâ€œIt's not just X, it's Y.â€
 
-**避开 AI 味、写得像个人，不一定非要前沿模型。** 规则、检查和改写指引都在普通文件和小脚本里，所以能配合你正在用的模型一起工作。
+**é¿å¼€ AI å‘³ã€å†™å¾—åƒä¸ªäººï¼Œä¸ä¸€å®šéžè¦å‰æ²¿æ¨¡åž‹ã€‚** è§„åˆ™ã€æ£€æŸ¥å’Œæ”¹å†™æŒ‡å¼•éƒ½åœ¨æ™®é€šæ–‡ä»¶å’Œå°è„šæœ¬é‡Œï¼Œæ‰€ä»¥èƒ½é…åˆä½ æ­£åœ¨ç”¨çš„æ¨¡åž‹ä¸€èµ·å·¥ä½œã€‚
 
-## 看一次真实修改
+## çœ‹ä¸€æ¬¡çœŸå®žä¿®æ”¹
 
-<img src="docs/assets/demo.png" alt="check.mjs 的真实终端输出：slop 分数从 92 降到 0，字词从 41 变成 25，没有已知模式残留，有一项事实需要核对，有一个空白需要用户填写。" width="100%">
+<img src="docs/assets/demo.png" alt="check.mjs çš„çœŸå®žç»ˆç«¯è¾“å‡ºï¼šslop åˆ†æ•°ä»Ž 92 é™åˆ° 0ï¼Œå­—è¯ä»Ž 41 å˜æˆ 25ï¼Œæ²¡æœ‰å·²çŸ¥æ¨¡å¼æ®‹ç•™ï¼Œæœ‰ä¸€é¡¹äº‹å®žéœ€è¦æ ¸å¯¹ï¼Œæœ‰ä¸€ä¸ªç©ºç™½éœ€è¦ç”¨æˆ·å¡«å†™ã€‚" width="100%">
 
-**修改前**
+**ä¿®æ”¹å‰**
 
 > Failure isn't the opposite of success, it's part of it. Last year I launched a course that sold just 7 seats. It taught me the real value of listening to your audience. Most creators skip this step. Don't be most creators.
 
-**修改后**
+**ä¿®æ”¹åŽ**
 
 > Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
 
-最后的空白是故意的。原稿没有说读者后来告诉了他什么，所以技能选择提问，而不是编造。
+æœ€åŽçš„ç©ºç™½æ˜¯æ•…æ„çš„ã€‚åŽŸç¨¿æ²¡æœ‰è¯´è¯»è€…åŽæ¥å‘Šè¯‰äº†ä»–ä»€ä¹ˆï¼Œæ‰€ä»¥æŠ€èƒ½é€‰æ‹©æé—®ï¼Œè€Œä¸æ˜¯ç¼–é€ ã€‚
 
-## 它能做什么
+## å®ƒèƒ½åšä»€ä¹ˆ
 
-**检测。** 标出薄弱句子并给出理由，给出 0 到 100 的 slop 分数。每个得分都能追溯到一条规则和一个句子。
+**æ£€æµ‹ã€‚** æ ‡å‡ºè–„å¼±å¥å­å¹¶ç»™å‡ºç†ç”±ï¼Œç»™å‡º 0 åˆ° 100 çš„ slop åˆ†æ•°ã€‚æ¯ä¸ªå¾—åˆ†éƒ½èƒ½è¿½æº¯åˆ°ä¸€æ¡è§„åˆ™å’Œä¸€ä¸ªå¥å­ã€‚
 
-**改写。** 可以检查、编辑、根据笔记写作，或重述机器味句子，同时保留作者原本的好句子、玩笑、结尾、段落节奏和语体。
+**æ”¹å†™ã€‚** å¯ä»¥æ£€æŸ¥ã€ç¼–è¾‘ã€æ ¹æ®ç¬”è®°å†™ä½œï¼Œæˆ–é‡è¿°æœºå™¨å‘³å¥å­ï¼ŒåŒæ—¶ä¿ç•™ä½œè€…åŽŸæœ¬çš„å¥½å¥å­ã€çŽ©ç¬‘ã€ç»“å°¾ã€æ®µè½èŠ‚å¥å’Œè¯­ä½“ã€‚
 
-**守护。** 在修改前后比较数字、单位、日期、名称、引文、链接、引用和限定词。缺失的事实会变成 `[fill in: ...]` 空白，而不是被编造。
+**å®ˆæŠ¤ã€‚** åœ¨ä¿®æ”¹å‰åŽæ¯”è¾ƒæ•°å­—ã€å•ä½ã€æ—¥æœŸã€åç§°ã€å¼•æ–‡ã€é“¾æŽ¥ã€å¼•ç”¨å’Œé™å®šè¯ã€‚ç¼ºå¤±çš„äº‹å®žä¼šå˜æˆ `[fill in: ...]` ç©ºç™½ï¼Œè€Œä¸æ˜¯è¢«ç¼–é€ ã€‚
 
-**声音与核查。** 从两三个样本中提取作者的声音特征，检查论文引用和 p 值，并把英文、印尼文和中文分别处理，而不是互相翻译。
+**å£°éŸ³ä¸Žæ ¸æŸ¥ã€‚** ä»Žä¸¤ä¸‰ä¸ªæ ·æœ¬ä¸­æå–ä½œè€…çš„å£°éŸ³ç‰¹å¾ï¼Œæ£€æŸ¥è®ºæ–‡å¼•ç”¨å’Œ p å€¼ï¼Œå¹¶æŠŠè‹±æ–‡ã€å°å°¼æ–‡å’Œä¸­æ–‡åˆ†åˆ«å¤„ç†ï¼Œè€Œä¸æ˜¯äº’ç›¸ç¿»è¯‘ã€‚
 
-## 适用媒介
+## é€‚ç”¨åª’ä»‹
 
-每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 36 个子媒介，`route.mjs` 读取它来建议领域和子文件。
+æ¯æ¬¡è¯·æ±‚éƒ½ä»Žé€šç”¨çº¦å®š [core.md](skills/not-just-x/references/core.md)ã€è¯­è¨€æ–‡ä»¶ï¼ˆ[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)ï¼‰ã€ä¸€ä¸ªé¢†åŸŸ core å’Œæœ€æŽ¥è¿‘çš„å­åª’ä»‹æ–‡ä»¶å¼€å§‹ã€‚[manifest](skills/not-just-x/references/manifest.json) åˆ—å‡ºäº† 11 ä¸ªé¢†åŸŸå’Œ 36 ä¸ªå­åª’ä»‹ï¼Œ`route.mjs` è¯»å–å®ƒæ¥å»ºè®®é¢†åŸŸå’Œå­æ–‡ä»¶ã€‚
 
-| 媒介 | 状态 | 子媒介 |
+| åª’ä»‹ | çŠ¶æ€ | å­åª’ä»‹ |
 |---|---|---|
-| **[内容](skills/not-just-x/references/mediums/content/core.md)** | 就绪 | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
-| **[产品](skills/not-just-x/references/mediums/product/core.md)** | 就绪 | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
-| **[求职](skills/not-just-x/references/mediums/career/core.md)** | 就绪 | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
-| **[学术](skills/not-just-x/references/mediums/academic/core.md)** | 就绪 | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
-| **[代码](skills/not-just-x/references/mediums/code/core.md)** | 就绪 | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| **[å†…å®¹](skills/not-just-x/references/mediums/content/core.md)** | å°±ç»ª | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| **[äº§å“](skills/not-just-x/references/mediums/product/core.md)** | å°±ç»ª | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| **[æ±‚èŒ](skills/not-just-x/references/mediums/career/core.md)** | å°±ç»ª | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| **[å­¦æœ¯](skills/not-just-x/references/mediums/academic/core.md)** | å°±ç»ª | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| **[ä»£ç ](skills/not-just-x/references/mediums/code/core.md)** | å°±ç»ª | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
 | **[UI/UX](skills/not-just-x/references/mediums/ux/core.md)** | Beta | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
-| **[文档](skills/not-just-x/references/mediums/docs/core.md)** | Beta | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
-| **[提示词](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
-| **[数据](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
-| **[教育](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+| **[æ–‡æ¡£](skills/not-just-x/references/mediums/docs/core.md)** | Beta | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| **[æç¤ºè¯](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| **[æ•°æ®](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| **[æ•™è‚²](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| **[æ­£å¼æ–‡ä¹¦](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
 
-## 安装
+## å®‰è£…
 
-Claude Code 插件：
+Claude Code æ’ä»¶ï¼š
 
 ```
 claude plugin marketplace add farrashaykar/not-just-x
 claude plugin install not-just-x@not-just-x
 ```
 
-其他智能体：把 [`skills/not-just-x`](skills/not-just-x) 文件夹复制到智能体读取技能的位置，例如 `.claude/skills/`、`.opencode/skills/` 或 `.agents/skills/`。技能只包含 `SKILL.md`、Markdown 参考文件和 Node 脚本，所以任何能读取技能的智能体都能用。脚本需要 Node 20 或更高版本，不需要额外安装包。没有 Node 时仍可阅读参考文件使用。
+å…¶ä»–æ™ºèƒ½ä½“ï¼šæŠŠ [`skills/not-just-x`](skills/not-just-x) æ–‡ä»¶å¤¹å¤åˆ¶åˆ°æ™ºèƒ½ä½“è¯»å–æŠ€èƒ½çš„ä½ç½®ï¼Œä¾‹å¦‚ `.claude/skills/`ã€`.opencode/skills/` æˆ– `.agents/skills/`ã€‚æŠ€èƒ½åªåŒ…å« `SKILL.md`ã€Markdown å‚è€ƒæ–‡ä»¶å’Œ Node è„šæœ¬ï¼Œæ‰€ä»¥ä»»ä½•èƒ½è¯»å–æŠ€èƒ½çš„æ™ºèƒ½ä½“éƒ½èƒ½ç”¨ã€‚è„šæœ¬éœ€è¦ Node 20 æˆ–æ›´é«˜ç‰ˆæœ¬ï¼Œä¸éœ€è¦é¢å¤–å®‰è£…åŒ…ã€‚æ²¡æœ‰ Node æ—¶ä»å¯é˜…è¯»å‚è€ƒæ–‡ä»¶ä½¿ç”¨ã€‚
 
-**保持最新。** 在 Claude Code 中，打开 `/plugin`（Marketplaces）里 `not-just-x` marketplace 的自动更新；也可以运行 `claude plugin marketplace update not-just-x`，再运行 `claude plugin update not-just-x`。如果技能是复制到其他智能体的文件夹，用 `node scripts/update.mjs` 检查 GitHub 上的新版本，`--apply` 会原地更新；在 git clone 里也可以直接 `git pull`。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+**ä¿æŒæœ€æ–°ã€‚** åœ¨ Claude Code ä¸­ï¼Œæ‰“å¼€ `/plugin`ï¼ˆMarketplacesï¼‰é‡Œ `not-just-x` marketplace çš„è‡ªåŠ¨æ›´æ–°ï¼›ä¹Ÿå¯ä»¥è¿è¡Œ `claude plugin marketplace update not-just-x`ï¼Œå†è¿è¡Œ `claude plugin update not-just-x`ã€‚å¦‚æžœæŠ€èƒ½æ˜¯å¤åˆ¶åˆ°å…¶ä»–æ™ºèƒ½ä½“çš„æ–‡ä»¶å¤¹ï¼Œç”¨ `node scripts/update.mjs` æ£€æŸ¥ GitHub ä¸Šçš„æ–°ç‰ˆæœ¬ï¼Œ`--apply` ä¼šåŽŸåœ°æ›´æ–°ï¼›åœ¨ git clone é‡Œä¹Ÿå¯ä»¥ç›´æŽ¥ `git pull`ã€‚ç‰ˆæœ¬è®°å½•è§ [CHANGELOG.md](CHANGELOG.md)ã€‚
 
-也可以直接运行脚本：
+ä¹Ÿå¯ä»¥ç›´æŽ¥è¿è¡Œè„šæœ¬ï¼š
 
 ```
 node skills/not-just-x/scripts/slop.mjs draft.md
@@ -96,7 +96,7 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
-一切都在本机运行。只有 `paper.mjs --lookup`（发送 DOI）和 `scripts/update.mjs`（检查 GitHub 上的新版本）会联网。你也可以用自己的话直接提要求：
+ä¸€åˆ‡éƒ½åœ¨æœ¬æœºè¿è¡Œã€‚åªæœ‰ `paper.mjs --lookup`ï¼ˆå‘é€ DOIï¼‰å’Œ `scripts/update.mjs`ï¼ˆæ£€æŸ¥ GitHub ä¸Šçš„æ–°ç‰ˆæœ¬ï¼‰ä¼šè”ç½‘ã€‚ä½ ä¹Ÿå¯ä»¥ç”¨è‡ªå·±çš„è¯ç›´æŽ¥æè¦æ±‚ï¼š
 
 ```
 this sounds like ChatGPT, fix it but keep the numbers
@@ -106,29 +106,29 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
-## 工作原理
+## å·¥ä½œåŽŸç†
 
-技能先判断你要的是检查、编辑、根据笔记写作，还是匹配某个人的声音。它加载对应的语言和媒介参考文件，在有 Node 时使用确定性规则，然后进行第二遍检查，看编辑破坏了什么：丢失的事实或限定词、删掉的玩笑或结尾、合并的段落、被磨平的说法、语体漂移，或者一连串过短的句子。更多细节见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+æŠ€èƒ½å…ˆåˆ¤æ–­ä½ è¦çš„æ˜¯æ£€æŸ¥ã€ç¼–è¾‘ã€æ ¹æ®ç¬”è®°å†™ä½œï¼Œè¿˜æ˜¯åŒ¹é…æŸä¸ªäººçš„å£°éŸ³ã€‚å®ƒåŠ è½½å¯¹åº”çš„è¯­è¨€å’Œåª’ä»‹å‚è€ƒæ–‡ä»¶ï¼Œåœ¨æœ‰ Node æ—¶ä½¿ç”¨ç¡®å®šæ€§è§„åˆ™ï¼Œç„¶åŽè¿›è¡Œç¬¬äºŒéæ£€æŸ¥ï¼Œçœ‹ç¼–è¾‘ç ´åäº†ä»€ä¹ˆï¼šä¸¢å¤±çš„äº‹å®žæˆ–é™å®šè¯ã€åˆ æŽ‰çš„çŽ©ç¬‘æˆ–ç»“å°¾ã€åˆå¹¶çš„æ®µè½ã€è¢«ç£¨å¹³çš„è¯´æ³•ã€è¯­ä½“æ¼‚ç§»ï¼Œæˆ–è€…ä¸€è¿žä¸²è¿‡çŸ­çš„å¥å­ã€‚æ›´å¤šç»†èŠ‚è§ [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)ã€‚
 
-## 效果如何
+## æ•ˆæžœå¦‚ä½•
 
-### 评估概览
+### è¯„ä¼°æ¦‚è§ˆ
 
-| 评估 | 范围 | 最新结果 | 详情 |
+| è¯„ä¼° | èŒƒå›´ | æœ€æ–°ç»“æžœ | è¯¦æƒ… |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 199 项测试通过 | `npm test` |
-| 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 46 个用例（英文 23，印尼文 23） | 检查通过率：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
-| 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；前后表来自此前的 Claude Code 运行，重跑待定 | [evals/detectors/README.md](evals/detectors/README.md) |
-| 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
-| 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
+| å•å…ƒä¸Žè§„åˆ™æµ‹è¯• | `tests/`ï¼Œä¸è°ƒç”¨æ¨¡åž‹ | 199 é¡¹æµ‹è¯•é€šè¿‡ | `npm test` |
+| è§¦å‘ç”¨ä¾‹ | 20 æ¡æç¤ºï¼ˆ10 æ¡åº”è§¦å‘ï¼Œ10 æ¡åº”ä¿æŒå®‰é™ï¼‰ | Claude Code 20/20ï¼ŒOpenCode é»˜è®¤æ¨¡åž‹ 20/20 | [docs/MODELS.md](docs/MODELS.md) |
+| è¡Œä¸ºç”¨ä¾‹ | 46 ä¸ªç”¨ä¾‹ï¼ˆè‹±æ–‡ 23ï¼Œå°å°¼æ–‡ 23ï¼‰ | æ£€æŸ¥é€šè¿‡çŽ‡ï¼šClaude Code è‹±æ–‡ 98% / å°å°¼æ–‡ 96%ï¼ŒOpenCode é»˜è®¤æ¨¡åž‹ 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| åŒè¡Œå¯¹æ¯” | 24 ä¸ªä¿ç•™ä»»åŠ¡ï¼Œè‹±æ–‡ 7 ä¸ªæŠ€èƒ½ã€å°å°¼æ–‡ 9 ä¸ªæŠ€èƒ½ï¼Œè¯„å®¡ä¸‰è½® | `not-just-x` å¹³å‡æŽ’åè‹±æ–‡ 4.3/7ã€å°å°¼æ–‡ 4.6/9ï¼›äº‹å®žä¿ç•™ 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| æ£€æµ‹å·¥å…·åŸºå‡† | 7 ä¸ªå¼€æ”¾æ£€æµ‹å·¥å…·ï¼Œ5% è¯¯æŠ¥é˜ˆå€¼ | greyscope åœ¨ 5% FPR ä¸‹ä¸º 96.0%ï¼ˆAUC 0.991ï¼‰ï¼›å‰åŽè¡¨æ¥è‡ªæ­¤å‰çš„ Claude Code è¿è¡Œï¼Œé‡è·‘å¾…å®š | [evals/detectors/README.md](evals/detectors/README.md) |
+| æ¨¡åž‹ä¸Žè¿è¡ŒçŽ¯å¢ƒçŸ©é˜µ | Claude Codeã€OpenCodeã€7 ä¸ªæ¨¡åž‹ | å„æ¨¡åž‹çš„è§¦å‘ä¸Žè¡Œä¸ºç»“æžœ | [docs/MODELS.md](docs/MODELS.md) |
+| è·¯ç”±ä¸Žåˆ†ç±»å™¨å®žéªŒ | BM25 è·¯ç”±ã€TF-IDF åˆ†ç±»å™¨ | è·¯ç”±å·²ä½œä¸ºå¯é€‰è¾…åŠ©å·¥å…·é‡‡ç”¨ï¼›åˆ†ç±»å™¨å› æ··æ‚å®¡è®¡è¢«å¦å®š | [experiments/README.md](experiments/README.md) |
 
-### 同行对比
+### åŒè¡Œå¯¹æ¯”
 
-对比使用 24 份保留草稿，英文 12 份、印尼文 12 份。一个普通提示词、not-just-x 以及其他同行技能分别修改同一份草稿，再由不知道每个版本来自哪个技能的评审对每个版本进行三轮排序。以下是 2026 年 12 月 28 日的运行结果，编辑模型为 `deepseek/deepseek-v4.1-flash-1214`，评审模型为 `deepseek/deepseek-v4.1-flash-1214`。
+å¯¹æ¯”ä½¿ç”¨ 24 ä»½ä¿ç•™è‰ç¨¿ï¼Œè‹±æ–‡ 12 ä»½ã€å°å°¼æ–‡ 12 ä»½ã€‚ä¸€ä¸ªæ™®é€šæç¤ºè¯ã€not-just-x ä»¥åŠå…¶ä»–åŒè¡ŒæŠ€èƒ½åˆ†åˆ«ä¿®æ”¹åŒä¸€ä»½è‰ç¨¿ï¼Œå†ç”±ä¸çŸ¥é“æ¯ä¸ªç‰ˆæœ¬æ¥è‡ªå“ªä¸ªæŠ€èƒ½çš„è¯„å®¡å¯¹æ¯ä¸ªç‰ˆæœ¬è¿›è¡Œä¸‰è½®æŽ’åºã€‚ä»¥ä¸‹æ˜¯ 2026 å¹´ 12 æœˆ 28 æ—¥çš„è¿è¡Œç»“æžœï¼Œç¼–è¾‘æ¨¡åž‹ä¸º `deepseek/deepseek-v4.1-flash-1214`ï¼Œè¯„å®¡æ¨¡åž‹ä¸º `deepseek/deepseek-v4.1-flash-1214`ã€‚
 
-| 英文技能 | 平均排名 | 印尼文技能 | 平均排名 |
+| è‹±æ–‡æŠ€èƒ½ | å¹³å‡æŽ’å | å°å°¼æ–‡æŠ€èƒ½ | å¹³å‡æŽ’å |
 |---|---|---|---|
 | humanizer | 2.6 | avoid-ai-writing | 3.7 |
 | avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
@@ -140,74 +140,74 @@ humanize these three prompts without making them vague
 | | | no-ai-slop | 6.0 |
 | | | stop-slop | 6.1 |
 
-`not-just-x` 在英文中保留了 100% 列出的事实，印尼文为 99%，平均每篇新增 0.0 条，英文平均改动 0.2 条，印尼文 0.0 条。最强项是清晰度（英文 4.5/5，印尼文 4.9/5）和含义保留（英文 4.5/5，印尼文 4.3/5）。普通提示词在英文中排名更靠前（4.2 对 4.3）；在印尼文中 not-just-x 在九个技能中排第四。完整表格、区间和评审理由见 [evals/compare/RESULTS.md](evals/compare/RESULTS.md)，摘要见 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。
+`not-just-x` åœ¨è‹±æ–‡ä¸­ä¿ç•™äº† 100% åˆ—å‡ºçš„äº‹å®žï¼Œå°å°¼æ–‡ä¸º 99%ï¼Œå¹³å‡æ¯ç¯‡æ–°å¢ž 0.0 æ¡ï¼Œè‹±æ–‡å¹³å‡æ”¹åŠ¨ 0.2 æ¡ï¼Œå°å°¼æ–‡ 0.0 æ¡ã€‚æœ€å¼ºé¡¹æ˜¯æ¸…æ™°åº¦ï¼ˆè‹±æ–‡ 4.5/5ï¼Œå°å°¼æ–‡ 4.9/5ï¼‰å’Œå«ä¹‰ä¿ç•™ï¼ˆè‹±æ–‡ 4.5/5ï¼Œå°å°¼æ–‡ 4.3/5ï¼‰ã€‚æ™®é€šæç¤ºè¯åœ¨è‹±æ–‡ä¸­æŽ’åæ›´é å‰ï¼ˆ4.2 å¯¹ 4.3ï¼‰ï¼›åœ¨å°å°¼æ–‡ä¸­ not-just-x åœ¨ä¹ä¸ªæŠ€èƒ½ä¸­æŽ’ç¬¬å››ã€‚å®Œæ•´è¡¨æ ¼ã€åŒºé—´å’Œè¯„å®¡ç†ç”±è§ [evals/compare/RESULTS.md](evals/compare/RESULTS.md)ï¼Œæ‘˜è¦è§ [docs/BENCHMARKS.md](docs/BENCHMARKS.md)ã€‚
 
-该次运行之后，技能在单独的练习集上继续调整，练习集数字从不作为正式结果；参考文件随后也重新组织。
+è¯¥æ¬¡è¿è¡Œä¹‹åŽï¼ŒæŠ€èƒ½åœ¨å•ç‹¬çš„ç»ƒä¹ é›†ä¸Šç»§ç»­è°ƒæ•´ï¼Œç»ƒä¹ é›†æ•°å­—ä»Žä¸ä½œä¸ºæ­£å¼ç»“æžœï¼›å‚è€ƒæ–‡ä»¶éšåŽä¹Ÿé‡æ–°ç»„ç»‡ã€‚
 
-### 检测工具
+### æ£€æµ‹å·¥å…·
 
-检测工具是次要指标，不能证明作者是谁。在此前的 Claude Code 对比中的 84 篇英文文本里，超过阈值的比例变化如下：
+æ£€æµ‹å·¥å…·æ˜¯æ¬¡è¦æŒ‡æ ‡ï¼Œä¸èƒ½è¯æ˜Žä½œè€…æ˜¯è°ã€‚åœ¨æ­¤å‰çš„ Claude Code å¯¹æ¯”ä¸­çš„ 84 ç¯‡è‹±æ–‡æ–‡æœ¬é‡Œï¼Œè¶…è¿‡é˜ˆå€¼çš„æ¯”ä¾‹å˜åŒ–å¦‚ä¸‹ï¼š
 
-| 检测工具 | 修改前 | not-just-x 修改后 |
+| æ£€æµ‹å·¥å…· | ä¿®æ”¹å‰ | not-just-x ä¿®æ”¹åŽ |
 |---|---|---|
 | desklib | 41.7% | 25.0% |
 | tropa-mini | 50.0% | 41.7% |
 | greyscope | 91.7% | 83.3% |
-| vanguard（留出） | 83.3% | 83.3% |
+| vanguardï¼ˆç•™å‡ºï¼‰ | 83.3% | 83.3% |
 
-英文校准使用 200 篇人类文本和 200 篇机器文本：greyscope 检出 96.0%，5% 误报（AUC 0.991）；tropa-mini 80.0%（0.945）；desklib 56.5%（0.870）；fast-detectgpt 12.0%（0.533，不进入前后对比）。没有印尼文检测工具达到 50% 的标准。完整表格和限制见 [evals/detectors/README.md](evals/detectors/README.md)。
+è‹±æ–‡æ ¡å‡†ä½¿ç”¨ 200 ç¯‡äººç±»æ–‡æœ¬å’Œ 200 ç¯‡æœºå™¨æ–‡æœ¬ï¼šgreyscope æ£€å‡º 96.0%ï¼Œ5% è¯¯æŠ¥ï¼ˆAUC 0.991ï¼‰ï¼›tropa-mini 80.0%ï¼ˆ0.945ï¼‰ï¼›desklib 56.5%ï¼ˆ0.870ï¼‰ï¼›fast-detectgpt 12.0%ï¼ˆ0.533ï¼Œä¸è¿›å…¥å‰åŽå¯¹æ¯”ï¼‰ã€‚æ²¡æœ‰å°å°¼æ–‡æ£€æµ‹å·¥å…·è¾¾åˆ° 50% çš„æ ‡å‡†ã€‚å®Œæ•´è¡¨æ ¼å’Œé™åˆ¶è§ [evals/detectors/README.md](evals/detectors/README.md)ã€‚
 
-### 已测试的模型和运行环境
+### å·²æµ‹è¯•çš„æ¨¡åž‹å’Œè¿è¡ŒçŽ¯å¢ƒ
 
-本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 46 个行为用例中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
+æœ¬æŠ€èƒ½å·²åœ¨ Claude Codeï¼ˆ`claude-sonnet-5-6`ï¼‰å’Œ OpenCodeï¼ˆ`deepseek-v4.1-flash-1214`ã€`kimi-k3`ã€`deepseek-v4-pro`ã€`particle-1:free`ã€`flint-v1.1:free`ã€`intellect-4:free`ï¼‰ä¸­æµ‹è¯•ã€‚åœ¨ 20 æ¡æç¤ºçš„è§¦å‘æµ‹è¯•ä¸­ï¼ŒClaude Code å’Œ OpenCode é»˜è®¤æ¨¡åž‹éƒ½é€šè¿‡äº† 20/20ã€‚åœ¨ 46 ä¸ªè¡Œä¸ºç”¨ä¾‹ä¸­ï¼Œæ£€æŸ¥é€šè¿‡çŽ‡ä¸ºï¼šClaude Code è‹±æ–‡ 98%ã€å°å°¼æ–‡ 96%ï¼›OpenCode é»˜è®¤æ¨¡åž‹è‹±æ–‡ 99%ã€å°å°¼æ–‡ 94%ã€‚å®Œæ•´æ•°å­—å’Œå¤±è´¥é¡¹è§ [docs/MODELS.md](docs/MODELS.md)ã€‚
 
-## 数据与证据
+## æ•°æ®ä¸Žè¯æ®
 
-`data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,408 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、讨论、精挑的 IndoNLU 评论以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
+`data/texts/` ä¸­å¯å…±äº«çš„æ–‡æœ¬åŒ…æ‹¬è‹±æ–‡ 1,057 ç¯‡äººç±»æ–‡æœ¬å’Œ 1,592 ç¯‡æœºå™¨æ–‡æœ¬ï¼Œå°å°¼æ–‡ 1,408 ç¯‡äººç±»æ–‡æœ¬å’Œ 232 ç¯‡æœºå™¨æ–‡æœ¬ï¼šäººç±»æ–°é—»ã€ç»´åŸºç™¾ç§‘ã€åšå®¢ã€è®¨è®ºã€ç²¾æŒ‘çš„ IndoNLU è¯„è®ºä»¥åŠå¤šä½“è£æœºå™¨æ–‡æœ¬ã€‚æ¯ä¸ªæ¥æºå’Œè®¸å¯è¯éƒ½åˆ—åœ¨ [data/README.md](data/README.md)ã€‚
 
-规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 36 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.919。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 199 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
+è§„åˆ™å…± 109 æ¡ï¼š19 æ¡å…±äº«ï¼Œ44 æ¡è‹±æ–‡ï¼Œ35 æ¡å°å°¼æ–‡ï¼Œ11 æ¡ä¸­æ–‡ã€‚å‚è€ƒæ–‡ä»¶åŒ…æ‹¬é€šç”¨ coreã€è¯­è¨€æ–‡ä»¶ä»¥åŠ 11 ä¸ªé¢†åŸŸå’Œ 36 ä¸ªå­åª’ä»‹ï¼Œå…¨éƒ¨åˆ—åœ¨ `references/manifest.json`ã€‚åœ¨ä¿ç•™æ–‡æœ¬ä¸Šï¼Œè‹±æ–‡ AUC ä¸º 0.795ï¼Œå°å°¼æ–‡ä¸º 0.919ã€‚é€è§„åˆ™è¡¨æ ¼è§ [docs/evidence.md](docs/evidence.md)ã€‚æµ‹è¯•æœ‰ 199 é¡¹ï¼Œåœ¨ Linuxã€Windows å’Œ macOS ä¸Šé€šè¿‡ CI è¿è¡Œã€‚
 
-## 路线图
+## è·¯çº¿å›¾
 
-| 阶段 | 重点 | 状态 |
+| é˜¶æ®µ | é‡ç‚¹ | çŠ¶æ€ |
 |---|---|---|
-| 0 | 品牌重塑、README 视觉、仓库整理、发布 | 完成 |
-| 1 | 加强现有五种媒介与评估可靠性 | 进行中 |
-| 2 | 新媒介：UI/UX、文档、提示词 | Beta |
-| 3 | 新媒介：数据、教育、正式文书 | Beta |
-| 4 | CLI 包、GitHub Action、MCP 服务、多语言 | 持续 |
+| 0 | å“ç‰Œé‡å¡‘ã€README è§†è§‰ã€ä»“åº“æ•´ç†ã€å‘å¸ƒ | å®Œæˆ |
+| 1 | åŠ å¼ºçŽ°æœ‰äº”ç§åª’ä»‹ä¸Žè¯„ä¼°å¯é æ€§ | è¿›è¡Œä¸­ |
+| 2 | æ–°åª’ä»‹ï¼šUI/UXã€æ–‡æ¡£ã€æç¤ºè¯ | Beta |
+| 3 | æ–°åª’ä»‹ï¼šæ•°æ®ã€æ•™è‚²ã€æ­£å¼æ–‡ä¹¦ | Beta |
+| 4 | CLI åŒ…ã€GitHub Actionã€MCP æœåŠ¡ã€å¤šè¯­è¨€ | æŒç»­ |
 
-详细计划见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+è¯¦ç»†è®¡åˆ’è§ [docs/ROADMAP.md](docs/ROADMAP.md)ã€‚
 
-## 它做不到的事
+## å®ƒåšä¸åˆ°çš„äº‹
 
-| 限制 | 含义 |
+| é™åˆ¶ | å«ä¹‰ |
 |---|---|
-| 不能证明是谁写的 | 分数统计的是习惯。人也会有这些习惯，认真的机器文本则较少。不要用它指责学生或求职者。 |
-| 不保证通过 AI 检测器 | 我们测试检测器并公开结果，但不会针对检测器调规则。 |
-| 不知道你的故事 | 缺少细节时，它会提问或留下空白。笔记太少只会得到短文本。 |
-| 不能代替你自己核对 | 重要内容发布前，请自己核对事实。 |
-| 在随意文体上证据较少 | 可共享许可证的人类随意文本还很少，见 [data/README.md](data/README.md)。 |
+| ä¸èƒ½è¯æ˜Žæ˜¯è°å†™çš„ | åˆ†æ•°ç»Ÿè®¡çš„æ˜¯ä¹ æƒ¯ã€‚äººä¹Ÿä¼šæœ‰è¿™äº›ä¹ æƒ¯ï¼Œè®¤çœŸçš„æœºå™¨æ–‡æœ¬åˆ™è¾ƒå°‘ã€‚ä¸è¦ç”¨å®ƒæŒ‡è´£å­¦ç”Ÿæˆ–æ±‚èŒè€…ã€‚ |
+| ä¸ä¿è¯é€šè¿‡ AI æ£€æµ‹å™¨ | æˆ‘ä»¬æµ‹è¯•æ£€æµ‹å™¨å¹¶å…¬å¼€ç»“æžœï¼Œä½†ä¸ä¼šé’ˆå¯¹æ£€æµ‹å™¨è°ƒè§„åˆ™ã€‚ |
+| ä¸çŸ¥é“ä½ çš„æ•…äº‹ | ç¼ºå°‘ç»†èŠ‚æ—¶ï¼Œå®ƒä¼šæé—®æˆ–ç•™ä¸‹ç©ºç™½ã€‚ç¬”è®°å¤ªå°‘åªä¼šå¾—åˆ°çŸ­æ–‡æœ¬ã€‚ |
+| ä¸èƒ½ä»£æ›¿ä½ è‡ªå·±æ ¸å¯¹ | é‡è¦å†…å®¹å‘å¸ƒå‰ï¼Œè¯·è‡ªå·±æ ¸å¯¹äº‹å®žã€‚ |
+| åœ¨éšæ„æ–‡ä½“ä¸Šè¯æ®è¾ƒå°‘ | å¯å…±äº«è®¸å¯è¯çš„äººç±»éšæ„æ–‡æœ¬è¿˜å¾ˆå°‘ï¼Œè§ [data/README.md](data/README.md)ã€‚ |
 
-如果学校或期刊要求声明使用 AI，请如实声明。这个技能不会删除这类声明。
+å¦‚æžœå­¦æ ¡æˆ–æœŸåˆŠè¦æ±‚å£°æ˜Žä½¿ç”¨ AIï¼Œè¯·å¦‚å®žå£°æ˜Žã€‚è¿™ä¸ªæŠ€èƒ½ä¸ä¼šåˆ é™¤è¿™ç±»å£°æ˜Žã€‚
 
-## 仓库结构
+## ä»“åº“ç»“æž„
 
-| 文件夹 | 内容 |
+| æ–‡ä»¶å¤¹ | å†…å®¹ |
 |---|---|
-| [skills/not-just-x](skills/not-just-x/SKILL.md) | 技能本体：说明、按语言和媒介划分的参考文件、规则、脚本 |
-| [data](data/README.md) | 目前以英文和印尼文为主的人类与机器文本，注明每个来源的许可证 |
-| [docs](docs/ROADMAP.md) | 路线图、架构、基准、证据、FAQ 与素材 |
-| [evals](evals/README.md) | 行为与触发用例、与其他技能的对比、检测工具基准 |
-| [tests](tests) | 不调用模型的测试，每条规则自带示例 |
-| [tools](tools) | 数据获取、生成、测量、仓库元数据、路由、更新、可视化与 MCP 服务 |
-| [agents](agents/social-data-curator.md) | 收集和整理许可证清晰社交媒体数据的 subagent 流程 |
-| [experiments](experiments/README.md) | 分类器和参考文件检索实验，含运行脚本和结果 |
+| [skills/not-just-x](skills/not-just-x/SKILL.md) | æŠ€èƒ½æœ¬ä½“ï¼šè¯´æ˜Žã€æŒ‰è¯­è¨€å’Œåª’ä»‹åˆ’åˆ†çš„å‚è€ƒæ–‡ä»¶ã€è§„åˆ™ã€è„šæœ¬ |
+| [data](data/README.md) | ç›®å‰ä»¥è‹±æ–‡å’Œå°å°¼æ–‡ä¸ºä¸»çš„äººç±»ä¸Žæœºå™¨æ–‡æœ¬ï¼Œæ³¨æ˜Žæ¯ä¸ªæ¥æºçš„è®¸å¯è¯ |
+| [docs](docs/ROADMAP.md) | è·¯çº¿å›¾ã€æž¶æž„ã€åŸºå‡†ã€è¯æ®ã€FAQ ä¸Žç´ æ |
+| [evals](evals/README.md) | è¡Œä¸ºä¸Žè§¦å‘ç”¨ä¾‹ã€ä¸Žå…¶ä»–æŠ€èƒ½çš„å¯¹æ¯”ã€æ£€æµ‹å·¥å…·åŸºå‡† |
+| [tests](tests) | ä¸è°ƒç”¨æ¨¡åž‹çš„æµ‹è¯•ï¼Œæ¯æ¡è§„åˆ™è‡ªå¸¦ç¤ºä¾‹ |
+| [tools](tools) | æ•°æ®èŽ·å–ã€ç”Ÿæˆã€æµ‹é‡ã€ä»“åº“å…ƒæ•°æ®ã€è·¯ç”±ã€æ›´æ–°ã€å¯è§†åŒ–ä¸Ž MCP æœåŠ¡ |
+| [agents](agents/social-data-curator.md) | æ”¶é›†å’Œæ•´ç†è®¸å¯è¯æ¸…æ™°ç¤¾äº¤åª’ä½“æ•°æ®çš„ subagent æµç¨‹ |
+| [experiments](experiments/README.md) | åˆ†ç±»å™¨å’Œå‚è€ƒæ–‡ä»¶æ£€ç´¢å®žéªŒï¼Œå«è¿è¡Œè„šæœ¬å’Œç»“æžœ |
 
-## 参与贡献
+## å‚ä¸Žè´¡çŒ®
 
-最有帮助的是误报反馈：把句子和它为什么没问题发给我们。欢迎规则建议、新示例、许可证清晰的数据和新的媒介参考文件。请先读 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题通过 [SECURITY.md](SECURITY.md) 报告。
+æœ€æœ‰å¸®åŠ©çš„æ˜¯è¯¯æŠ¥åé¦ˆï¼šæŠŠå¥å­å’Œå®ƒä¸ºä»€ä¹ˆæ²¡é—®é¢˜å‘ç»™æˆ‘ä»¬ã€‚æ¬¢è¿Žè§„åˆ™å»ºè®®ã€æ–°ç¤ºä¾‹ã€è®¸å¯è¯æ¸…æ™°çš„æ•°æ®å’Œæ–°çš„åª’ä»‹å‚è€ƒæ–‡ä»¶ã€‚è¯·å…ˆè¯» [CONTRIBUTING.md](CONTRIBUTING.md)ã€‚å®‰å…¨é—®é¢˜é€šè¿‡ [SECURITY.md](SECURITY.md) æŠ¥å‘Šã€‚
 
-## 许可证与致谢
+## è®¸å¯è¯ä¸Žè‡´è°¢
 
-代码和说明采用 [MIT 许可证](LICENSE)。`data/` 中的文本保留各自来源的许可证。[CREDITS.md](CREDITS.md) 列出本项目借鉴的技能、论文和数据集。引用信息在 [CITATION.cff](CITATION.cff)。
+ä»£ç å’Œè¯´æ˜Žé‡‡ç”¨ [MIT è®¸å¯è¯](LICENSE)ã€‚`data/` ä¸­çš„æ–‡æœ¬ä¿ç•™å„è‡ªæ¥æºçš„è®¸å¯è¯ã€‚[CREDITS.md](CREDITS.md) åˆ—å‡ºæœ¬é¡¹ç›®å€Ÿé‰´çš„æŠ€èƒ½ã€è®ºæ–‡å’Œæ•°æ®é›†ã€‚å¼•ç”¨ä¿¡æ¯åœ¨ [CITATION.cff](CITATION.cff)ã€‚

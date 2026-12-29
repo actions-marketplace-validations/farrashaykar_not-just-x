@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="docs/assets/banner.svg" alt="not-just-x: anti-slop dan humanizer untuk semua medium" width="100%">
 </p>
 
@@ -10,13 +10,13 @@
   <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggeris, Indonesia dan Mandarin"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-v1.0.0-ff6a3d.svg" alt="ClawHub"></a>
+  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.3-0f172a.svg" alt="versi 0.5.3"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">EspaÃ±ol</a> &middot; <a href="README.ja.md">æ—¥æœ¬èªž</a> &middot; <a href="README.zh.md">ç®€ä½“ä¸­æ–‡</a>
 </p>
 
 # not-just-x
