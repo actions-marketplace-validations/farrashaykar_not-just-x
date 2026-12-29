@@ -32,7 +32,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 242 tests, zero dependencies, CI on Linux, Windows and macOS; 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 242 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 94% to 99% of behaviour checks passed across both models |
@@ -245,7 +245,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 242 tests and runs on Linux, Windows and macOS in CI.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 242 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 

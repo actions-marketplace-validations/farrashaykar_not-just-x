@@ -32,7 +32,7 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 242 tes, nol dependensi, CI di Linux, Windows, dan macOS; 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 242 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 99% di Indonesia pada perbandingan resmi; 0 pernyataan tambahan per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 94% sampai 99% cek perilaku lulus di kedua model |
@@ -245,7 +245,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 242 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 242 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 ## Rencana pengembangan
 

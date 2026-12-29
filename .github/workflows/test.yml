@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -13,13 +14,27 @@ jobs:
         node: [20, 22, 26]
         include:
           - { os: windows-latest, node: 24 }
-          - { os: macos-15, node: 24 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
+      - run: node --test tests/*.test.mjs
+      - run: node tools/visuals.mjs --check
+      - run: node tools/links.mjs
+      - run: node tools/lint.mjs
+  # GitHub-hosted macOS arms have been cancelled while queued for 15 minutes because of capacity limits
+  # (actions/runner#4833). Keep macOS coverage on manual dispatch instead of blocking every push; return it
+  # to the matrix once GitHub reports normal macOS capacity.
+  macos:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
       - run: node --test tests/*.test.mjs
       - run: node tools/visuals.mjs --check
       - run: node tools/links.mjs

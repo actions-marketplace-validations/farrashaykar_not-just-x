@@ -32,7 +32,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 242 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 242 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 94% a 99% de comprobaciones de comportamiento superadas en ambos modelos |
@@ -245,7 +245,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 242 pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 242 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 ## Hoja de ruta
 

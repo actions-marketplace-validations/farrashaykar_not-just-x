@@ -13,7 +13,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Regression coverage in eval cases for winner-style wording: `[Vv]olunteers`, "larger than 25 MB", translated subscribe piles and the Indonesian slang-keep judge.
 
 ### Changed
-- CI workflow pins the macOS job to `macos-15` after GitHub-hosted macOS runner capacity cancellations queued jobs for 15 minutes (actions/runner#4833).
+- CI workflow runs Linux (Node 20, 22, 26) and Windows (Node 24) on every push, and moves macOS (Node 24, `macos-15`) to a manual `workflow_dispatch` job after GitHub-hosted macOS runner capacity cancellations queued jobs for 15 minutes (actions/runner#4833).
 - Roadmap, audit, FAQ, MCP docs, architecture and benchmarks updated; all six READMEs keep the detector matrix and current test counts.
 
 ## [0.19.0] — 2026-12-29

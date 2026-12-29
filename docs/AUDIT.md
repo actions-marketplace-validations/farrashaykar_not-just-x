@@ -7,7 +7,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | Area | Current state |
 |---|---|
 | Skill | 11 domains, 39 sub-mediums, 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin), universal core and language files |
-| Tests | 242 tests pass on Linux, Windows and macOS in CI (`npm test`, links, visuals and repository metadata checks) |
+| Tests | 242 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
 | Languages | English and Indonesian ready; Mandarin beta with rules, references and README but no corpus |
 | Data | 1,057 human and 1,592 machine English texts; 1,751 human and 232 machine Indonesian texts in `data/texts/`; held-out AUC 0.795 English, 0.920 Indonesian |
 | Official peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings; frozen for the skill files of the 0.5.2 snapshot (`evals/compare/RESULTS.md`) |
