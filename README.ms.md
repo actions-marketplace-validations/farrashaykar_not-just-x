@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="docs/assets/banner.svg" alt="not-just-x: anti-slop dan humanizer untuk semua medium" width="100%">
 </p>
 
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">EspaÃ±ol</a> &middot; <a href="README.ja.md">æ—¥æœ¬èªž</a> &middot; <a href="README.zh.md">ç®€ä½“ä¸­æ–‡</a>
+  <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
 # not-just-x
