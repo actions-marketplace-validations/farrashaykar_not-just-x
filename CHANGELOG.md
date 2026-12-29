@@ -2,6 +2,16 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.17.0] — 2026-12-29
+
+### Added
+- Zero-dependency lint `tools/lint.mjs` (also `npm run lint` and a CI step): checks Node syntax for every script, JSON and JSONL parsing and replacement characters, version consistency across package, plugin, citation, VERSION, MCP server, issue template, action docs and README badges, provider and gateway names in public docs, and README em dashes and dash-bullet lists.
+- The link checker now walks all Markdown under `docs/` recursively.
+- `tests/lint.test.mjs` validates the lint command; the suite now has 206 tests.
+
+### Changed
+- Roadmap and audit updated to mark the lint and CI data-validation items done.
+
 ## [0.16.0] — 2026-12-29
 
 ### Added

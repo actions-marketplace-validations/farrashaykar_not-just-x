@@ -23,3 +23,4 @@ jobs:
       - run: node --test tests/*.test.mjs
       - run: node tools/visuals.mjs --check
       - run: node tools/links.mjs
+      - run: node tools/lint.mjs
