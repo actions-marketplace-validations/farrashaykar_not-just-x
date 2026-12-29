@@ -35,7 +35,8 @@ The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next relea
 
 - [x] Shared reference `references/language/slang-abbreviations.md` for English, Indonesian and Mandarin slang, chat spelling, contractions, acronyms, ambiguous forms and examples.
 - [x] Manifest shared entry, `SKILL.md` routing, `register.md` cross-link, six README links and reference tests.
-- [ ] Add EN/ID/ZH behaviour cases and practice tasks for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations.
+- [x] Added eight practice tasks covering slang and abbreviations, short video scripts, speeches and help center guides in English and Indonesian (`evals/compare/practice/`).
+- [ ] Add EN/ID/ZH behaviour cases for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations.
 - [ ] Rerun the behaviour matrix after those cases exist.
 
 ---

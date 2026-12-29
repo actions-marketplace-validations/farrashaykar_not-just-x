@@ -2,6 +2,15 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.15.0] — 2026-12-29
+
+### Added
+- Eight new practice tasks in `evals/compare/practice/` for English and Indonesian: short video scripts, casual chat shorthand, formal welcome or farewell remarks, and help center guides. They extend tuning coverage for the `content/script`, `formal/speech` and `docs/guide` sub-mediums and for the new slang and abbreviation reference.
+- The evaluation test now verifies that every practice task loads and that the new task ids are present; the suite remains at 203 tests.
+
+### Changed
+- Roadmap and audit updated: practice-task coverage is done; behaviour cases, reruns and the fresh official comparison remain next.
+
 ## [0.14.0] — 2026-12-29
 
 ### Changed

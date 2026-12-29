@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { join } from "node:path";
 import { test } from "node:test";
 import { rates, steady, summary, worse } from "../evals/summary.mjs";
 import { evalCases, folders, globMatch, judgeGraders, judgeList, judgePrompt, patternGraders, skillState } from "../evals/run.mjs";
@@ -66,6 +68,9 @@ test("the held-out comparison task set loads and every listed fact is in its dra
   assert.equal(new Set(tasks.map((t) => t.id)).size, 24);
   for (const t of tasks) { assert.ok(t.domain && t.register && t.request, t.id); assert.ok(t.facts.length >= 5, t.id); assert.ok(t.avoid.length >= 2, t.id); }
   assert.deepEqual(tasks.filter((t) => t.domain === "clean").map((t) => t.lang).sort(), ["en", "id"]);
+  const practice = spawnSync(process.execPath, [join(import.meta.dirname, "../evals/compare/run.mjs"), "--set", "practice", "--list"], { encoding: "utf8" });
+  assert.equal(practice.status, 0, practice.stderr);
+  for (const id of ["en/content-short-video-script", "en/content-chat-shorthand", "en/formal-welcome-remarks", "en/docs-help-center-guide", "id/content-skrip-video-pendek", "id/content-singkatan-chat", "id/formal-sambutan-perpisahan", "id/docs-panduan-help-center"]) assert.ok(practice.stdout.includes(id), id);
 });
 test("a check that got worse is found, one unlucky run is not", () => {
   const cases = (...passed) => [{ name, arms: { with: passed.map((p) => run([{ name: "judge-1", passed: p }])) } }], good = rates(cases(true, true, true));
