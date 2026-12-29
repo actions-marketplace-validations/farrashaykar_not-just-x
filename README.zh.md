@@ -10,7 +10,7 @@
   <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="版本 0.13.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-0f172a.svg" alt="版本 0.14.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -28,6 +28,20 @@
 
 **避开 AI 味、写得像个人，不一定非要前沿模型。** 规则、检查和改写指引都在普通文件和小脚本里，所以能配合你正在用的模型一起工作。
 
+## 证据速览
+
+| 信号 | 结果 |
+|---|---|
+| 测试与规模 | 203 项测试，零依赖，在 Linux、Windows 和 macOS 上运行 CI；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、109 条规则 |
+| 事实与含义 | 官方对比中英文保留 100% 列出事实，印尼文保留 99%；两种语言每篇文本平均新增陈述 0 条 |
+| 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
+| 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；两个模型的行为检查通过率均为 94% 到 99% |
+| 同行与检测工具 | 英文平均排名 4.3/7，印尼文 4.6/9；desklib 超过阈值的文本从 41.7% 降到 8.3%（12 对） |
+
+同行对比是 2026 年 12 月 28 日的留出运行（0.5.2 快照）；检测工具重跑仍不完整，较大模型需要 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
+
+**立即开始：** 安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），或把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，也可以使用 [GitHub Action](docs/ACTION.md)。
+
 ## 看一次真实修改
 
 <img src="docs/assets/demo.png" alt="check.mjs 的真实终端输出：slop 分数从 92 降到 0，字词从 41 变成 25，没有已知模式残留，有一项事实需要核对，有一个空白需要用户填写。" width="100%">
@@ -44,13 +58,12 @@
 
 ## 它能做什么
 
-**检测。** 标出薄弱句子并给出理由，给出 0 到 100 的 slop 分数。每个得分都能追溯到一条规则和一个句子。
-
-**改写。** 可以检查、编辑、根据笔记写作，或重述机器味句子，同时保留作者原本的好句子、玩笑、结尾、段落节奏和语体。
-
-**守护。** 在修改前后比较数字、单位、日期、名称、引文、链接、引用和限定词。缺失的事实会变成 `[fill in: ...]` 空白，而不是被编造。
-
-**声音与核查。** 从两三个样本中提取作者的声音特征，检查论文引用和 p 值，并把英文、印尼文和中文分别处理，而不是互相翻译。
+| 职能 | 做什么 | 得到什么 |
+|---|---|---|
+| 检测 | 给薄弱的句子标注原因并给出 0 到 100 分；每一分都能追溯到规则和句子 | 可核查的发现，而不是黑箱百分比 |
+| 改写 | 检查、修改、根据笔记写作，或改写机器腔句子，同时保留好句子、笑话、署名、段落和语域 | 保持作者自己的语域，而不是通用网络俚语 |
+| 守卫 | 修改前后比较数字、单位、日期、姓名、引语、链接、引用和保留语气 | 精确事实保留；缺失事实变成 `[fill in: ...]` 空位，而不是编造 |
+| 匹配与论文检查 | 从两三个样本建立声音画像，检查论文引用和 p 值，并把英文、印尼文和中文分开处理 | 可复用的声音画像、论文检查和避免跨语言直译 |
 
 ## 适用媒介
 
@@ -94,6 +107,19 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
+
+### 工具箱
+
+| 工具 | 用途 |
+|---|---|
+| [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | 单篇文本的分数和发现；支持 `--json` 和 `--fail-on` |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 前后对比，包含事实、空位和新模式 |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版本之间变化的数字、姓名、引语和保留语气 |
+| [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 用两三个样本生成声音画像 |
+| [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 检查引用、p 值和百分比；可选 DOI 查询 |
+| [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 根据请求建议领域 core 和子媒介 |
+| [MCP 服务器](tools/mcp-server.mjs) | 通过 stdio 为 MCP 客户端提供六个工具；见 [MCP.md](docs/MCP.md) |
+| [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
 
 `check.mjs` 和 `slop.mjs` 也接受 `--fail-on <分数>`：分数达到该阈值时进程以代码 2 退出，CI 步骤可据此停止。
 

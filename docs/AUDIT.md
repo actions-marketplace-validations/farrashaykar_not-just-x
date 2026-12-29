@@ -51,6 +51,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | Priority | Work | Done when |
 |---|---|---|
 | P0 | Slang and abbreviation capability | Shared reference in the manifest, routing in `SKILL.md`, README links, tests pass; release 0.13.0 |
+| P0 | README positioning and proof layering | Proof table, start CTA, capability and toolbox tables in all six READMEs; links and README tests pass |
 | P0 | Evaluation coverage for new language and medium guidance | EN/ID/ZH slang and abbreviation behaviour cases, practice tasks for script, speech and guide, rerun trigger and behaviour suites |
 | P0 | Fresh official held-out comparison | New held-out tasks and three-reading comparison for the current skill; `RESULTS.md` updated with its frozen snapshot |
 | P1 | Data for the real gaps | 300 to 500 everyday Indonesian casual texts, 100 to 200 human Indonesian academic/career/code texts, English docs/UI sample, Mandarin corpus plan |

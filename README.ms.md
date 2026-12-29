@@ -10,7 +10,7 @@
   <a href="#apa-yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggeris, Indonesia dan Mandarin"></a>
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="versi 0.13.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-0f172a.svg" alt="versi 0.14.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
@@ -28,6 +28,20 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 **Anda tidak perlu model frontier untuk mengelakkan AI slop atau menulis seperti manusia.** Peraturan, semakan dan panduan menulis semula berada dalam fail biasa dan skrip kecil, jadi ia berfungsi bersama model yang anda sudah gunakan.
 
+## Bukti sekilas
+
+| Isyarat | Hasil |
+|---|---|
+| Ujian dan saiz | 203 ujian, sifar kebergantungan, CI di Linux, Windows dan macOS; 11 domain, 39 sub-medium dan 109 peraturan untuk Inggeris, Indonesia dan Mandarin |
+| Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 99% dalam bahasa Indonesia pada perbandingan rasmi; 0 pernyataan ditambah setiap teks dalam kedua-dua bahasa |
+| Skor peraturan | AUC held-out 0.920 dalam bahasa Indonesia dan 0.795 dalam bahasa Inggeris |
+| Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; 94% hingga 99% semakan tingkah laku lulus pada kedua-dua model |
+| Rakan dan pengesan | Purata kedudukan 4.3/7 dalam bahasa Inggeris dan 4.6/9 dalam bahasa Indonesia; teks desklib melebihi ambang turun daripada 41.7% ke 8.3% (12 pasangan) |
+
+Perbandingan rakan ialah larian held-out 28 Disember 2026 (snapshot 0.5.2); jalankan semula pengesan masih separa dan model lebih besar perlukan GPU. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
+
+**Mula sekarang:** pasang plugin Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, kemudian `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agen lain, atau guna [GitHub Action](docs/ACTION.md).
+
 ## Lihat pada suntingan sebenar
 
 <img src="docs/assets/demo.png" alt="Keluaran terminal sebenar check.mjs yang menunjukkan skor slop 92 menjadi 0, perkataan 41 menjadi 25, tiada corak tinggal, satu fakta untuk diperiksa dan satu jurang untuk diisi pengguna." width="100%">
@@ -44,13 +58,12 @@ Jurang di hujung memang disengajakan. Draf tidak menyatakan apa yang diberitahu 
 
 ## Apa yang dilakukannya
 
-**Mengesan.** Ia menanda ayat lemah dengan sebab dan memberi skor slop 0 hingga 100. Setiap mata boleh dijejak kepada peraturan dan ayatnya.
-
-**Mengubah.** Ia menyemak, menyunting, menulis daripada nota atau menceritakan semula ayat berbentuk mesin sambil mengekalkan baris bagus penulis, jenaka, penutup, pemisah perenggan dan register.
-
-**Menjaga.** Ia membandingkan nombor, unit, tarikh, nama, petikan, pautan, sitasi dan hedge sebelum dan selepas. Fakta yang hilang menjadi jurang `[fill in: ...]`, bukan rekaan.
-
-**Memadankan dan menyemak.** Ia membina profil suara daripada dua atau tiga sampel, menyemak sitasi dan nilai p untuk kertas akademik, serta mengendalikan bahasa Inggeris, Indonesia dan Mandarin secara berasingan, bukan diterjemah daripada satu sama lain.
+| Tugas | Apa yang dilakukannya | Hasilnya |
+|---|---|---|
+| Kesan | Menandai ayat lemah dengan sebab dan skor 0 hingga 100; setiap mata boleh dijejak kepada peraturan dan ayat | Dapatan yang boleh diperiksa, bukan peratus kotak hitam |
+| Ubah | Menyemak, menyunting, menulis daripada nota atau menceritakan semula ayat bergaya mesin sambil mengekalkan ayat bagus, jenaka, tandatangan, perenggan dan register | Teks pada tahap penulisnya sendiri, bukan slanga generik |
+| Jaga | Membandingkan nombor, unit, tarikh, nama, petikan, pautan, sitasi dan hedge sebelum dan selepas | Fakta tepat kekal; fakta hilang menjadi jurang `[isi: ...]`, bukan rekaan |
+| Padan dan semak | Memprofilkan suara daripada dua atau tiga sampel, menyemak sitasi dan p-value untuk kertas, serta memisahkan Inggeris, Indonesia dan Mandarin | Profil suara boleh guna semula, semakan kertas dan tiada terjemahan rentas bahasa |
 
 ## Apa yang ditangani
 
@@ -94,6 +107,19 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
+
+### Kotak alat
+
+| Alat | Kegunaan |
+|---|---|
+| [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Skor dan dapatan untuk satu teks; `--json` dan `--fail-on` |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Perbandingan sebelum/selepas dengan fakta, jurang dan corak baharu |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Nombor, nama, petikan dan hedge yang berubah antara versi |
+| [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Profil suara daripada dua atau tiga sampel |
+| [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Semakan sitasi, p-value dan peratusan; carian DOI pilihan |
+| [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Mencadangkan core domain dan sub-medium daripada permintaan |
+| [Pelayan MCP](tools/mcp-server.mjs) | Enam alat melalui stdio untuk klien MCP; lihat [MCP.md](docs/MCP.md) |
+| [GitHub Action](action.yml) | Menyemak dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
 
 `check.mjs` dan `slop.mjs` juga menerima `--fail-on <skor>`: proses keluar dengan kod 2 apabila skor mencapai ambang itu, jadi langkah CI boleh berhenti padanya.
 

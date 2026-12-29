@@ -10,7 +10,7 @@
   <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="バージョン 0.13.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-0f172a.svg" alt="バージョン 0.14.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -28,6 +28,20 @@
 
 **AI スロップを避けたり、人間らしく書いたりするのに、フロンティアモデルは必ずしも必要ありません。** ルール、チェック、書き直しの指針は普通のファイルと小さなスクリプトに入っているので、すでに使っているモデルと一緒に動きます。
 
+## 根拠をひと目で
+
+| 指標 | 結果 |
+|---|---|
+| テストと規模 | 203 テスト、依存ゼロ、Linux・Windows・macOS の CI。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、109 ルール |
+| 事実と意味 | 公式比較で、英語は記載事実の 100%、インドネシア語は 99% を保持。両言語とも 1 テキストあたり追加文は 0 |
+| ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
+| トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。振る舞いチェックは両モデルで 94%〜99% 合格 |
+| ピアと検出ツール | 平均順位は英語 4.3/7、インドネシア語 4.6/9。desklib でしきい値を超えたテキストは 41.7% から 8.3% に減少（12 ペア） |
+
+ピア比較は 2026 年 12 月 28 日の保持テスト実行（0.5.2 スナップショット）です。検出ツールの再実行は一部のみで、大きいモデルは GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
+
+**すぐに始める:** Claude Code プラグインをインストールし（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピーするか、[GitHub Action](docs/ACTION.md) を使ってください。
+
 ## 実際の編集例
 
 <img src="docs/assets/demo.png" alt="check.mjs の実際のターミナル出力。slop スコアが 92 から 0、語数が 41 から 25 になり、既知のパターンは残らず、確認する事実が 1 つ、ユーザーが埋めるべき空欄が 1 つ表示されている。" width="100%">
@@ -44,13 +58,12 @@
 
 ## できること
 
-**検出。** 弱い文に理由を付けて印を付け、0 から 100 の slop スコアを出します。点はすべてルールと文にたどれます。
-
-**変換。** チェック、編集、メモからの執筆、または機械的な文の語り直しを行います。書き手の良い一文、冗談、締めくくり、段落の区切り、レジスターは残します。
-
-**保護。** 数字、単位、日付、名前、引用、リンク、出典、 hedge を編集の前後で比較します。抜けた事実は作り話にせず `[fill in: ...]` の空欄にします。
-
-**声の調整と確認。** 2 つか 3 つのサンプルから声のプロフィールを作り、論文の引用や p 値を確認し、英語、インドネシア語、中国語は相互翻訳ではなく別々に扱います。
+| 役割 | 内容 | 得られるもの |
+|---|---|---|
+| 検出 | 弱い文に理由と 0〜100 のスコアを付けます。すべての点はルールと文までたどれます | ブラックボックスの割合ではなく、確認できる指摘 |
+| 変換 | 確認、編集、メモからの執筆、または機械的な文の言い換えを行い、良い文、冗談、署名、段落、レジスターを保ちます | 汎用のスラングではなく、書き手自身のレベル |
+| 保護 | 数値、単位、日付、名前、引用、リンク、出典、ヘッジを前後で比較します | 正確な事実は残し、足りない事実は捏造せず `[fill in: ...]` の空欄にします |
+| 声と論文チェック | 2〜3 個のサンプルから声をプロファイルし、論文の引用と p 値を確認し、英語・インドネシア語・中国語を分けて扱います | 再利用できる声のプロファイル、論文チェック、言語間の直訳なし |
 
 ## 対応メディア
 
@@ -94,6 +107,19 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
+
+### ツールボックス
+
+| ツール | 用途 |
+|---|---|
+| [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | 1 本のテキストのスコアと指摘。`--json` と `--fail-on` に対応 |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 変更前後の比較、事実、空欄、新しいパターン |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版間で変わった数値、名前、引用、ヘッジ |
+| [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 2〜3 個のサンプルから声のプロファイル |
+| [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 引用、p 値、割合の確認。DOI 検索は任意 |
+| [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 依頼からドメイン core とサブメディアを提案 |
+| [MCP サーバー](tools/mcp-server.mjs) | MCP クライアント向けに stdio で 6 つのツール。詳しくは [MCP.md](docs/MCP.md) |
+| [GitHub Action](action.yml) | 変更されたドキュメントと UI テキストを検査。詳しくは [ACTION.md](docs/ACTION.md) |
 
 `check.mjs` と `slop.mjs` は `--fail-on <スコア>` も受け付けます。スコアがそのしきい値に達すると終了コード 2 で終了するので、CI のステップで止められます。
 

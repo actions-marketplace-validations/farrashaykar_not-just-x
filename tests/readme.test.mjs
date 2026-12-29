@@ -23,7 +23,7 @@ test("every README keeps the evaluation overview with current test count and lin
   assert.ok(tests > 0);
   for (const f of readmes) {
     const text = readFileSync(join(ROOT, f), "utf8");
-    for (const link of ["docs/MODELS.md", "evals/compare/RESULTS.md", "evals/detectors/README.md", "experiments/README.md"]) assert.ok(text.includes(link), `${f}: missing ${link}`);
+    for (const link of ["docs/MODELS.md", "evals/compare/RESULTS.md", "evals/detectors/README.md", "experiments/README.md", "docs/ACTION.md", "docs/MCP.md"]) assert.ok(text.includes(link), `${f}: missing ${link}`);
     assert.match(text, /203/);
   }
 });

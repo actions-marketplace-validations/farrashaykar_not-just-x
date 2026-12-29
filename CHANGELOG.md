@@ -2,6 +2,12 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.14.0] — 2026-12-29
+
+### Changed
+- README presentation pass across English, Indonesian, Malay, Spanish, Japanese and Chinese: a `Proof at a glance` table with existing evidence and labels, a start CTA above the demo, a three-pillar capability table and a toolbox table for scripts, MCP server and GitHub Action. Section hierarchy is tighter while the facts, caveats and limits stay unchanged.
+- Roadmap and audit updated to mark the README positioning pass complete; no new performance claims were added.
+
 ## [0.13.0] — 2026-12-29
 
 ### Added

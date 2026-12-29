@@ -10,7 +10,7 @@
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="versión 0.13.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-0f172a.svg" alt="versión 0.14.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -28,6 +28,20 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 **No necesitas un modelo de frontera para evitar el AI slop o escribir como una persona.** Las reglas, comprobaciones y guías de reescritura están en archivos de texto y scripts pequeños, así que funcionan con el modelo que ya usas.
 
+## Prueba de un vistazo
+
+| Señal | Resultado |
+|---|---|
+| Pruebas y tamaño | 203 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 109 reglas para inglés, indonesio y mandarín |
+| Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
+| Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
+| Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 94% a 99% de comprobaciones de comportamiento superadas en ambos modelos |
+| Pares y detectores | Rango medio 4.3/7 en inglés y 4.6/9 en indonesio; los textos de desklib sobre el umbral bajaron de 41.7% a 8.3% (12 pares) |
+
+La comparación con pares es la ejecución reservada del 28 de diciembre de 2026 (instantánea 0.5.2); la nueva ejecución de detectores es parcial y los modelos mayores necesitan GPU. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
+
+**Empieza ahora:** instala el plugin de Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, luego `claude plugin install not-just-x@not-just-x`), copia [`skills/not-just-x`](skills/not-just-x) para otro agente o usa la [GitHub Action](docs/ACTION.md).
+
 ## Míralo en una edición real
 
 <img src="docs/assets/demo.png" alt="Salida real de terminal de check.mjs: puntaje de slop de 92 a 0, palabras de 41 a 25, sin patrones conocidos, un hecho por revisar y un hueco para completar." width="100%">
@@ -44,13 +58,12 @@ El hueco del final es intencional. El borrador no dice qué le contó la audienc
 
 ## Qué hace
 
-**Detecta.** Marca las frases débiles con razones y da un puntaje de slop de 0 a 100. Cada punto se puede rastrear hasta una regla y una frase.
-
-**Transforma.** Revisa, edita, escribe desde notas o vuelve a contar frases con forma de máquina, conservando las buenas líneas del autor, sus chistes, despedidas, saltos de párrafo y registro.
-
-**Protege.** Compara números, unidades, fechas, nombres, citas, enlaces, referencias y matices antes y después. Los hechos que faltan se convierten en huecos `[fill in: ...]`, no en invenciones.
-
-**Ajusta y revisa.** Crea un perfil de voz a partir de dos o tres muestras, revisa citas y valores p en papers, y trata el inglés, el indonesio y el chino mandarín por separado en lugar de traducir uno del otro.
+| Tarea | Qué hace | Qué obtienes |
+|---|---|---|
+| Detectar | Marca las frases débiles con motivos y una puntuación de 0 a 100; cada punto se rastrea hasta una regla y una frase | Hallazgos que puedes comprobar, no un porcentaje de caja negra |
+| Transformar | Revisa, edita, escribe desde notas o reescribe frases con forma de máquina conservando las buenas, los chistes, las firmas, los párrafos y el registro | Texto en el nivel del autor, no jerga genérica |
+| Proteger | Compara números, unidades, fechas, nombres, citas, enlaces, referencias y matices antes y después | Los hechos exactos se quedan; los que faltan se vuelven huecos `[fill in: ...]`, no invenciones |
+| Igualar y comprobar | Crea un perfil de voz con dos o tres muestras, revisa citas y valores p de artículos y separa inglés, indonesio y mandarín | Un perfil de voz reutilizable, revisión de artículos y sin traducción entre idiomas |
 
 ## Qué cubre
 
@@ -94,6 +107,19 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
+
+### Caja de herramientas
+
+| Herramienta | Uso |
+|---|---|
+| [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Puntuación y hallazgos para un texto; `--json` y `--fail-on` |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Comparación antes/después con hechos, huecos y patrones nuevos |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Números, nombres, citas y matices que cambian entre versiones |
+| [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Perfil de voz a partir de dos o tres muestras |
+| [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Comprobación de citas, valores p y porcentajes; búsqueda de DOI opcional |
+| [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Sugiere un core de dominio y un submedio a partir de la petición |
+| [Servidor MCP](tools/mcp-server.mjs) | Seis herramientas por stdio para clientes MCP; ver [MCP.md](docs/MCP.md) |
+| [GitHub Action](action.yml) | Revisa documentos y textos de UI modificados; ver [ACTION.md](docs/ACTION.md) |
 
 `check.mjs` y `slop.mjs` también aceptan `--fail-on <puntuación>`: el proceso termina con código 2 cuando la puntuación alcanza ese umbral, para que un paso de CI pueda detenerse en él.
 

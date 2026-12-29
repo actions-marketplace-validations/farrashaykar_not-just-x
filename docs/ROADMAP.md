@@ -189,6 +189,8 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 - `tools/visuals.mjs` generates the banner and social preview; CI runs `node tools/visuals.mjs --check`.
 - Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID/ZH, Claude Code plugin, version, PRs welcome.
 - README prose avoids dash-bullet lists and em dashes; use short paragraphs and tables instead.
+- [x] README presentation pass in 0.14.0: proof table and start CTA above the demo, three-pillar capability table, toolbox table for scripts, MCP and Action, all six languages synced with existing evidence.
+- [ ] Refresh README proof numbers after the fresh official comparison and GPU detector run.
 
 ---
 

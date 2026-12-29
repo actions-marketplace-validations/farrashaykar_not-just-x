@@ -10,7 +10,7 @@
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-0f172a.svg" alt="version 0.13.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-0f172a.svg" alt="version 0.14.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -28,6 +28,20 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 **You don't need a frontier model to avoid AI slop or write like a person.** The rules, checks and rewrite guidance live in plain files and small scripts, so they work alongside the model you already use.
 
+## Proof at a glance
+
+| Signal | Result |
+|---|---|
+| Tests and size | 203 tests, zero dependencies, CI on Linux, Windows and macOS; 11 domains, 39 sub-mediums and 109 rules across English, Indonesian and Mandarin |
+| Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
+| Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
+| Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 94% to 99% of behaviour checks passed across both models |
+| Peer and detector | Mean rank 4.3/7 in English and 4.6/9 in Indonesian; desklib texts above threshold fell from 41.7% to 8.3% (12 pairs) |
+
+The peer comparison is the 28 December 2026 held-out run (0.5.2 snapshot); detector reruns are partial and larger models need a GPU. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
+
+**Start now:** install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, or use the [GitHub Action](docs/ACTION.md).
+
 ## See it on a real edit
 
 <img src="docs/assets/demo.png" alt="Real terminal output of check.mjs showing slop score 92 to 0, words 41 to 25, no known pattern left, one fact to check, and one gap left for the user." width="100%">
@@ -44,13 +58,12 @@ The gap at the end is on purpose. The draft does not say what the audience told 
 
 ## What it does
 
-**Detect.** It marks weak sentences with reasons and gives a 0 to 100 slop score. Every point traces to a rule and a sentence.
-
-**Transform.** It checks, edits, writes from notes, or retells machine-shaped sentences while keeping the writer's good lines, jokes, sign-offs, paragraph breaks and register.
-
-**Guard.** It compares numbers, units, dates, names, quotes, links, citations and hedges before and after. Missing facts become `[fill in: ...]` gaps, not inventions.
-
-**Match and check.** It profiles a voice from two or three samples, checks citations and p-values for papers, and keeps English, Indonesian and Mandarin Chinese separate instead of translating one from the other.
+| Job | What it does | What you get |
+|---|---|---|
+| Detect | Marks weak sentences with reasons and a 0 to 100 score; every point traces to a rule and a sentence | Findings you can check, not a black-box percentage |
+| Transform | Checks, edits, writes from notes or retells machine-shaped sentences while keeping good lines, jokes, sign-offs, paragraph breaks and register | Text at the writer's own level, not generic slang |
+| Guard | Compares numbers, units, dates, names, quotes, links, citations and hedges before and after | Facts stay exact; missing facts become `[fill in: ...]` gaps, not inventions |
+| Match and check | Profiles a voice from two or three samples, checks citations and p-values for papers, and keeps English, Indonesian and Mandarin separate | A reusable voice profile, paper checks and no cross-language translation |
 
 ## What it handles
 
@@ -94,6 +107,19 @@ node skills/not-just-x/scripts/voice.mjs mine1.md mine2.md --draft new.md
 node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
+
+### Toolbox
+
+| Tool | Use |
+|---|---|
+| [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Score and findings for one text; `--json` and `--fail-on` |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Before/after comparison with facts, gaps and new patterns |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Numbers, names, quotes and hedges changed between versions |
+| [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Voice profile from two or three samples |
+| [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Citation, p-value and percentage checks; optional DOI lookup |
+| [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Suggests a domain core and sub-medium from the request |
+| [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
+| [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
 
 `check.mjs` and `slop.mjs` also accept `--fail-on <score>`: the process exits with code 2 when the score reaches that threshold, so a CI step can stop on it.
 
