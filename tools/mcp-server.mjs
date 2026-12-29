@@ -10,7 +10,7 @@ import { profile, differences } from "../skills/not-just-x/scripts/voice.mjs";
 import { check } from "../skills/not-just-x/scripts/paper.mjs";
 import { routeQuery } from "../skills/not-just-x/scripts/route.mjs";
 
-const VERSION = "0.20.0";
+const VERSION = "0.20.1";
 const TOOLS = [
   { name: "score_text", description: "Score text for machine-made habits (0-100) and list findings with reasons. Read-only; changes nothing.", inputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string", enum: MODES, description: "General, medium or code mode." }, lang: { type: "string", enum: LANGUAGES, description: "Force en, id or zh instead of auto-detecting." } }, required: ["text"], additionalProperties: false } },
   { name: "check_edit", description: "Compare a draft and an edited version: slop score and findings before and after, plus changed facts.", inputSchema: { type: "object", properties: { before: { type: "string" }, after: { type: "string" }, mode: { type: "string", enum: MODES }, lang: { type: "string", enum: LANGUAGES, description: "Force en, id or zh instead of auto-detecting." } }, required: ["before", "after"], additionalProperties: false } },

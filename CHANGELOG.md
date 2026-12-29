@@ -2,6 +2,16 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.20.1] — 2026-12-29
+
+### Added
+- Korean (ko) beta plan and deferred language queue (French #1, Brazilian Portuguese #2, Korean) in `docs/ROADMAP.md`; `CONTRIBUTING.md` and the rule-proposal template now name the planned queue.
+
+### Changed
+- Practice-verdict refinements: one connector per sentence (split `but ... so ...` chains), leave plain wording alone, do not add framing phrases the draft lacks, keep Indonesian academic hedges and idiom (`dalam penelitian ini`, `disarankan`, `tidak menunjukkan hubungan`), preserve profile warmth and replace clunky job clauses, and cut sales-hook caption lines when the text reads like an ad.
+- README version lint accepts the dynamic GitHub latest-release badge alongside a static version badge.
+- CI keeps Linux and Windows on push; macOS runs on manual `workflow_dispatch` while GitHub-hosted macOS capacity settles. The suite still has 242 tests.
+
 ## [0.20.0] — 2026-12-29
 
 ### Added
