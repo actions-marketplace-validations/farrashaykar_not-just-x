@@ -11,7 +11,7 @@
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-0f172a.svg" alt="バージョン 0.8.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="バージョン 0.8.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -120,7 +120,7 @@ humanize these three prompts without making them vague
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 46 ケース（英語 23、インドネシア語 23） | チェック合格：Claude Code 英語 98% / インドネシア語 96%、OpenCode デフォルト 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 4.3/7・インドネシア語 4.6/9、事実保持 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。前後表は以前の Claude Code 実行、再実行は保留 | [evals/detectors/README.md](evals/detectors/README.md) |
+| 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。新しいセットで desklib を再実行: 編集前 41.7% → 編集後 8.3%（12 ペア）。大きい検出ツールは GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
 | ルーティングと分類器の実験 | BM25 ルーター、TF-IDF 分類器 | ルーターは任意ヘルパーとして採用、分類器は交絡監査の後で不採用 | [experiments/README.md](experiments/README.md) |
 
@@ -146,17 +146,13 @@ humanize these three prompts without making them vague
 
 ### 検出ツール
 
-検出ツールのスコアは副次的な指標で、誰が書いたかの証明ではありません。以前の Claude Code 比較に使った英語 84 本では、しきい値を超える割合が次のように動きました。
+検出ツールのスコアは副次的な指標で、誰が書いたかの証明ではありません。12 月 28 日の保持された比較の英語 96 本で desklib を CPU で再実行したところ、しきい値 5% を超える割合は次のように動きました。
 
-| 検出ツール | 編集前 | not-just-x の編集後 |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard（held out） | 83.3% | 83.3% |
+| 検出ツール | 編集前 | not-just-x の編集後 | 通常プロンプト |
+|---|---|---|---|
+| desklib | 41.7% | 8.3% | 25.0% |
 
-英語のキャリブレーションは人間 200 本と機械 200 本で行い、誤検出 5% で greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届きませんでした。完全な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
-
+12 ペアのうち 4 ペアが下に越え、上に越えたものはありませんでした（正確 McNemar p=0.125）。スコア変化の中央値は -4.14（95% 区間 -5.57 から -2.83）です。大きい英語検出ツールはこのセットではまだ GPU が必要です。以前の Claude Code 比較では、not-just-x で desklib が 41.7% から 25.0%、tropa-mini が 50.0% から 41.7%、greyscope が 91.7% から 83.3% に動きました。英語のキャリブレーションは人間 200 本と機械 200 本で行い、誤検出 5% で greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届きませんでした。完全な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
 ### テストしたモデルとハーネス
 
 このスキルは Claude Code（`claude-sonnet-5-6`）と OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。46 ケースの behaviour suite では、チェック合格率は Claude Code が英語 98%・インドネシア語 96%、OpenCode のデフォルトモデルが英語 99%・インドネシア語 94% でした。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。

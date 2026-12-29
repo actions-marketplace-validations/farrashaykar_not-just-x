@@ -11,7 +11,7 @@
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-0f172a.svg" alt="versión 0.8.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="versión 0.8.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -120,7 +120,7 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 46 casos (23 inglés, 23 indonesio) | Comprobaciones superadas: Claude Code 98% inglés / 96% indonesio, OpenCode predeterminado 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); tabla antes/después de la corrida anterior con Claude Code, nueva corrida pendiente | [evals/detectors/README.md](evals/detectors/README.md) |
+| Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); desklib se repitió en el conjunto nuevo: 41.7% a 8.3% antes/después (12 pares); los detectores mayores necesitan GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
 | Experimentos de routing y clasificador | router BM25, clasificador TF-IDF | router aplicado como ayuda opcional; clasificador rechazado tras la auditoría de confusión | [experiments/README.md](experiments/README.md) |
 
@@ -146,17 +146,13 @@ La skill ha cambiado desde esa corrida mediante ajustes en un practice set separ
 
 ### Detectores
 
-Los detectores son una medida secundaria, no una prueba de autoría. En los 84 textos en inglés de la comparación anterior con Claude Code, la proporción por encima de cada umbral se movió así:
+Los detectores son una medida secundaria, no una prueba de autoría. En los 96 textos en inglés de la comparación reservada del 28 de diciembre, desklib se volvió a ejecutar en CPU: la proporción por encima de su umbral del 5% se movió así:
 
-| Detector | Antes | Después de not-just-x |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% |
+| Detector | Antes | Después de not-just-x | Prompt simple |
+|---|---|---|---|
+| desklib | 41.7% | 8.3% | 25.0% |
 
-La calibración en inglés con 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsos positivos (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector en indonesio alcanzó el umbral del 50%. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
-
+Cuatro de los 12 pares cruzaron hacia abajo y ninguno hacia arriba (McNemar exacto p=0.125), con un cambio mediano de -4.14 (intervalo del 95% -5.57 a -2.83). Los detectores más grandes aún necesitan GPU para este conjunto; en la comparación anterior con Claude Code, not-just-x movió desklib de 41.7% a 25.0%, tropa-mini de 50.0% a 41.7% y greyscope de 91.7% a 83.3%. La calibración en inglés con 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsos positivos (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector en indonesio alcanzó el umbral del 50%. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
 ### Modelos y harness probados
 
 La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).

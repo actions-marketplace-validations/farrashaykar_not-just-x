@@ -11,7 +11,7 @@
   <a href="#pemasangan"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-0f172a.svg" alt="versi 0.8.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="versi 0.8.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR dialu-alukan"></a>
 </p>
 
@@ -120,7 +120,7 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kes tingkah laku | 46 kes (23 Inggeris, 23 Indonesia) | Semakan lulus: Claude Code 98% Inggeris / 96% Indonesia, OpenCode lalai 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 4.3/7 Inggeris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Penanda aras pengesan | 7 pengesan terbuka, ambang amaran palsu 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); jadual sebelum/selepas daripada larian Claude Code terdahulu, jalankan semula belum selesai | [evals/detectors/README.md](evals/detectors/README.md) |
+| Penanda aras pengesan | 7 pengesan terbuka, ambang amaran palsu 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan semula pada set baharu: 41.7% ke 8.3% sebelum/selepas (12 pasangan); pengesan lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | keputusan pencetus dan tingkah laku setiap model | [docs/MODELS.md](docs/MODELS.md) |
 | Eksperimen routing dan classifier | router BM25, classifier TF-IDF | router digunakan sebagai pembantu pilihan; classifier ditolak selepas audit confound | [experiments/README.md](experiments/README.md) |
 
@@ -146,17 +146,13 @@ Skill ini telah berubah sejak larian itu melalui penalaan pada practice set bera
 
 ### Pengesan
 
-Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks bahasa Inggeris dalam perbandingan Claude Code terdahulu, bahagian melebihi ambang berubah seperti ini:
+Pengesan ialah ukuran sekunder, bukan bukti siapa penulisnya. Pada 96 teks bahasa Inggeris dalam perbandingan held-out 28 Disember, desklib dijalankan semula di CPU: bahagian melebihi ambang 5% berubah seperti ini:
 
-| Pengesan | Sebelum | Selepas not-just-x |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% |
+| Pengesan | Sebelum | Selepas not-just-x | Prompt biasa |
+|---|---|---|---|
+| desklib | 41.7% | 8.3% | 25.0% |
 
-Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati greyscope 96.0% pada 5% amaran palsu (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) dan fast-detectgpt 12.0% (0.533, tidak digunakan dalam sebelum/selepas). Tiada pengesan bahasa Indonesia yang mencapai ambang 50%. Jadual penuh dan hadnya ada di [evals/detectors/README.md](evals/detectors/README.md).
-
+Empat daripada 12 pasangan turun melepasi ambang dan tiada yang naik (McNemar tepat p=0.125), dengan perubahan skor median -4.14 (selang 95% -5.57 hingga -2.83). Pengesan bahasa Inggeris yang lebih besar masih memerlukan GPU untuk set ini; dalam perbandingan Claude Code terdahulu not-just-x menggerakkan desklib daripada 41.7% ke 25.0%, tropa-mini daripada 50.0% ke 41.7%, dan greyscope daripada 91.7% ke 83.3%. Kalibrasi bahasa Inggeris pada 200 teks manusia dan 200 teks mesin mendapati greyscope 96.0% pada 5% amaran palsu (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) dan fast-detectgpt 12.0% (0.533, tidak digunakan dalam sebelum/selepas). Tiada pengesan bahasa Indonesia yang mencapai ambang 50%. Jadual penuh dan hadnya ada di [evals/detectors/README.md](evals/detectors/README.md).
 ### Model dan harness yang telah diuji
 
 Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite cetusan 20 prompt, Claude Code dan model lalai OpenCode kedua-duanya lulus 20/20. Pada suite tingkah laku 46 kes, semakan lulus 98% Inggeris dan 96% Indonesia untuk Claude Code, serta 99% Inggeris dan 94% Indonesia untuk model lalai OpenCode. Nombor dan kegagalan penuh ada di [docs/MODELS.md](docs/MODELS.md).

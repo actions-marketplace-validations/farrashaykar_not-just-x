@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.8.1] — 2026-12-29
+
+### Changed
+- Detector rerun: desklib rescored all 96 English texts of the 28 December held-out comparison on CPU. The share above the 5% threshold fell from 41.7% to 8.3% with not-just-x (plain prompt 25.0%; other skill arms 8.3% to 16.7%; 4 of 12 pairs crossed down, none up; exact McNemar p=0.125; median score change -4.14, 95% interval -5.57 to -2.83). Larger detectors still need a GPU; the earlier Claude Code comparison remains the reference for them. Detector docs, benchmarks and all six README detector sections updated.
+
 ## [0.8.0] — 2026-12-29
 
 ### Added

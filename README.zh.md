@@ -11,7 +11,7 @@
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-0f172a.svg" alt="版本 0.8.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="版本 0.8.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -120,7 +120,7 @@ humanize these three prompts without making them vague
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 46 个用例（英文 23，印尼文 23） | 检查通过率：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；前后表来自此前的 Claude Code 运行，重跑待定 | [evals/detectors/README.md](evals/detectors/README.md) |
+| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；desklib 在新集合重跑：修改前 41.7% 到修改后 8.3%（12 对）；较大检测工具需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
 | 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
 
@@ -146,17 +146,13 @@ humanize these three prompts without making them vague
 
 ### 检测工具
 
-检测工具是次要指标，不能证明作者是谁。在此前的 Claude Code 对比中的 84 篇英文文本里，超过阈值的比例变化如下：
+检测工具是次要指标，不能证明作者是谁。在 12 月 28 日留出对比的 96 篇英文文本上，desklib 在 CPU 上重跑：超过 5% 阈值的比例变化如下：
 
-| 检测工具 | 修改前 | not-just-x 修改后 |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard（留出） | 83.3% | 83.3% |
+| 检测工具 | 修改前 | not-just-x 修改后 | 普通提示 |
+|---|---|---|---|
+| desklib | 41.7% | 8.3% | 25.0% |
 
-英文校准使用 200 篇人类文本和 200 篇机器文本：greyscope 检出 96.0%，5% 误报（AUC 0.991）；tropa-mini 80.0%（0.945）；desklib 56.5%（0.870）；fast-detectgpt 12.0%（0.533，不进入前后对比）。没有印尼文检测工具达到 50% 的标准。完整表格和限制见 [evals/detectors/README.md](evals/detectors/README.md)。
-
+12 对中有 4 对向下越过阈值，没有一对向上（精确 McNemar p=0.125），得分变化中位数为 -4.14（95% 区间 -5.57 至 -2.83）。较大的英文检测工具在该集合上仍需要 GPU；在此前的 Claude Code 对比中，not-just-x 把 desklib 从 41.7% 降到 25.0%，tropa-mini 从 50.0% 降到 41.7%，greyscope 从 91.7% 降到 83.3%。英文校准使用 200 篇人类文本和 200 篇机器文本：greyscope 检出 96.0%，5% 误报（AUC 0.991）；tropa-mini 80.0%（0.945）；desklib 56.5%（0.870）；fast-detectgpt 12.0%（0.533，不进入前后对比）。没有印尼文检测工具达到 50% 的标准。完整表格和限制见 [evals/detectors/README.md](evals/detectors/README.md)。
 ### 已测试的模型和运行环境
 
 本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 46 个行为用例中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。

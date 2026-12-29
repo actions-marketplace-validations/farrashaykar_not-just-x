@@ -11,7 +11,7 @@
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-0f172a.svg" alt="version 0.8.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="version 0.8.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -120,7 +120,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 46 cases (23 English, 23 Indonesian) | Checks passed: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); before/after table from the earlier Claude Code run, rerun pending | [evals/detectors/README.md](evals/detectors/README.md) |
+| Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); desklib rerun on the new set: 41.7% to 8.3% before/after (12 pairs); larger detectors need GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
 | Routing and classifier experiments | BM25 router, TF-IDF classifier | router applied as an optional helper; classifier rejected after the confound audit | [experiments/README.md](experiments/README.md) |
 
@@ -146,17 +146,13 @@ The skill has changed since that run through tuning on a separate practice set, 
 
 ### Detectors
 
-Detectors are a secondary measure, not proof of authorship. On the 84 English texts of the earlier Claude Code comparison, the share above each threshold moved like this:
+Detectors are a secondary measure, not proof of authorship. On the 96 English texts of the 28 December held-out comparison, desklib was rerun on CPU: the share above its 5% threshold moved like this:
 
-| Detector | Before | After not-just-x |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% |
+| Detector | Before | After not-just-x | Plain prompt |
+|---|---|---|---|
+| desklib | 41.7% | 8.3% | 25.0% |
 
-English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
-
+Four of the 12 pairs crossed down and none crossed up (exact McNemar p=0.125), with a median score change of -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set; in the earlier Claude Code comparison, not-just-x moved desklib from 41.7% to 25.0%, tropa-mini from 50.0% to 41.7% and greyscope from 91.7% to 83.3%. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
 ### Tested models and harnesses
 
 The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).

@@ -41,8 +41,16 @@ never published as final results.
   (0.533, excluded from before/after), vanguard held out.
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% — neither reached the 50% bar, so no Indonesian before/after table.
 
-These numbers come from the earlier Claude Code comparison on the previous draft set (84 English texts, 12 pairs per arm). A
-detector rerun on the new draft set is pending.
+On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new held-out comparison (12 pairs per arm):
+
+| Detector | Before above threshold | After not-just-x |
+|---|---|---|
+| desklib | 41.7% | 8.3% |
+| plain prompt, for reference | 41.7% | 25.0% |
+
+Four texts crossed down and none crossed up (exact McNemar p=0.125); the median score change was -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set.
+
+The earlier Claude Code comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the reference for them:
 
 | Detector | Before above threshold | After not-just-x |
 |---|---|---|

@@ -11,7 +11,7 @@
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-0f172a.svg" alt="versi 0.8.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-0f172a.svg" alt="versi 0.8.1"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
@@ -120,7 +120,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 46 kasus (23 Inggris, 23 Indonesia) | Check lulus: Claude Code 98% Inggris / 96% Indonesia, OpenCode default 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); tabel sebelum/sesudah dari run Claude Code sebelumnya, rerun tertunda | [evals/detectors/README.md](evals/detectors/README.md) |
+| Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan ulang di set baru: 41.7% ke 8.3% sebelum/sesudah (12 pasang); detektor lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | hasil trigger dan behaviour per model | [docs/MODELS.md](docs/MODELS.md) |
 | Eksperimen routing dan classifier | router BM25, classifier TF-IDF | router diterapkan sebagai helper opsional; classifier ditolak setelah audit confound | [experiments/README.md](experiments/README.md) |
 
@@ -146,17 +146,13 @@ Skill ini sudah berubah sejak run tersebut lewat tuning di practice set terpisah
 
 ### Detektor
 
-Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Pada 84 teks bahasa Inggris di perbandingan Claude Code sebelumnya, porsi di atas ambang berubah seperti ini:
+Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Pada 96 teks bahasa Inggris di perbandingan held-out 28 Desember, desklib dijalankan ulang di CPU: porsi di atas ambang 5% berubah seperti ini:
 
-| Detektor | Sebelum | Sesudah not-just-x |
-|---|---|---|
-| desklib | 41.7% | 25.0% |
-| tropa-mini | 50.0% | 41.7% |
-| greyscope | 91.7% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% |
+| Detektor | Sebelum | Sesudah not-just-x | Prompt polos |
+|---|---|---|---|
+| desklib | 41.7% | 8.3% | 25.0% |
 
-Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
-
+Empat dari 12 pasang turun melewati ambang dan tidak ada yang naik (McNemar eksak p=0.125), dengan perubahan skor median -4.14 (interval 95% -5.57 sampai -2.83). Detektor bahasa Inggris yang lebih besar masih memerlukan GPU untuk set ini; pada perbandingan Claude Code sebelumnya not-just-x menggerakkan desklib dari 41.7% ke 25.0%, tropa-mini dari 50.0% ke 41.7%, dan greyscope dari 91.7% ke 83.3%. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
 ### Model dan harness yang sudah diuji
 
 Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 46 kasus, check lulus 98% Inggris dan 96% Indonesia untuk Claude Code, serta 99% Inggris dan 94% Indonesia untuk model default OpenCode. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
