@@ -16,7 +16,7 @@
   <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar：Claude Code 排名第 3"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg" alt="Trendoday：Rising 最高第 3 名，2026年12月28日"></a>
+  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday：Rising 最高第 3 名，2026年12月28日"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository：扫描 A"></a>
 </p>
 
