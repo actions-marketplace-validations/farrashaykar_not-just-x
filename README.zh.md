@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
   <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.2-0f172a.svg" alt="版本 0.5.2"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.3-0f172a.svg" alt="版本 0.5.3"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -55,19 +55,19 @@
 
 每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md)）、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 36 个子媒介，`route.mjs` 读取它来建议领域和子文件。
 
-| 媒介 | 状态 | Core | 子媒介 |
-|---|---|---|---|
-| **内容** | 就绪 | [content core](skills/not-just-x/references/mediums/content/core.md) | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
-| **产品** | 就绪 | [product core](skills/not-just-x/references/mediums/product/core.md) | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
-| **求职** | 就绪 | [career core](skills/not-just-x/references/mediums/career/core.md) | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
-| **学术** | 就绪 | [academic core](skills/not-just-x/references/mediums/academic/core.md) | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
-| **代码** | 就绪 | [code core](skills/not-just-x/references/mediums/code/core.md) | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
-| **UI/UX** | Beta | [ux core](skills/not-just-x/references/mediums/ux/core.md) | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
-| **文档** | Beta | [docs core](skills/not-just-x/references/mediums/docs/core.md) | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
-| **提示词** | Beta | [prompt core](skills/not-just-x/references/mediums/prompt/core.md) | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
-| **数据** | Beta | [data core](skills/not-just-x/references/mediums/data/core.md) | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
-| **教育** | Beta | [education core](skills/not-just-x/references/mediums/education/core.md) | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **正式文书** | Beta | [formal core](skills/not-just-x/references/mediums/formal/core.md) | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
+| 媒介 | 状态 | 子媒介 |
+|---|---|---|
+| **[内容](skills/not-just-x/references/mediums/content/core.md)** | 就绪 | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md) |
+| **[产品](skills/not-just-x/references/mediums/product/core.md)** | 就绪 | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md) |
+| **[求职](skills/not-just-x/references/mediums/career/core.md)** | 就绪 | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
+| **[学术](skills/not-just-x/references/mediums/academic/core.md)** | 就绪 | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
+| **[代码](skills/not-just-x/references/mediums/code/core.md)** | 就绪 | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| **[UI/UX](skills/not-just-x/references/mediums/ux/core.md)** | Beta | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md) |
+| **[文档](skills/not-just-x/references/mediums/docs/core.md)** | Beta | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md) |
+| **[提示词](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md) |
+| **[数据](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| **[教育](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md) |
 
 ## 安装
 

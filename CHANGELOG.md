@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.5.3] — 2026-12-29
+
+### Fixed
+- Medium and Core merged into one column in the single README medium table: the medium name links to its core, followed by Status and Sub-mediums. One core can serve several listed sub-mediums; add sub-mediums under an existing core first.
+
 ## [0.5.2] — 2026-12-29
 
 ### Fixed
