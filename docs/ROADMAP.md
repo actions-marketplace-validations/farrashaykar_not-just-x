@@ -152,7 +152,26 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 - **Routing helper**: optional `scripts/route.mjs` (BM25 over the reference manifest, aliases stored with the references) suggests a domain core and sub-medium; `experiments/` keeps its evaluation and the classifier experiment (not applied while genre confounds dominate).
 - **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
 - **Community**: rule-proposal template now lists Mandarin Chinese (beta) and an other/new language option; a data-proposal template covers source, licence, privacy and sample checks; repository labels (`rule`, `false-positive`, `domain`, `data`, `bug`) exist.
-- **Multilingual expansion** beyond EN/ID/ZH after those are proven.
+- **Multilingual expansion** beyond EN/ID/ZH after those are proven. Planned queue: French (issue #1), Brazilian Portuguese (issue #2) and **Korean (ko)** (owner request, 29 December 2026). Proposals stay open as references and none ships before the EN/ID/ZH measurement work is done.
+
+---
+
+## Multilingual expansion plan (deferred)
+
+These language packs are deliberately deferred until English, Indonesian and Mandarin have a fresh held-out comparison, a documented data position and no open P0 quality gap. They are tracked here so contributors know the order and the bar.
+
+### Korean (ko) beta, planned
+
+Goal: a Korean beta pack written from Korean usage, not translated from English or Mandarin, with the same honesty bar as Mandarin beta.
+
+- [ ] `references/language/korean.md`: Hangul detection, formal/semi-formal/casual register (`합니다체`, `해요체`, `해체/반말`), honorifics and titles, particles, spacing, punctuation, loanwords and Korean-specific AI habits; native examples reviewed before release.
+- [ ] Language plumbing: Hangul detection and sentence splitting in `voice.mjs`, `--lang ko` in the scripts and config, `manifest.json` `languages.ko`, `SKILL.md` routing, rule-proposal template option and `route.mjs` aliases.
+- [ ] `rules/ko.mjs`: only after the reference file is reviewed; high-signal rules grounded in Korean usage, each with firing and quiet examples, plus a focused suite of 10 to 15 before/after drafts. No corpus, so default weights and the beta label stay.
+- [ ] Behaviour and eval cases for register shifts, honorifics, numbers, dates and template AI phrasing, with the same fact and qualifier guard.
+- [ ] Data plan: only licence-clear Korean human and machine texts; until then `README.ko.md` and all docs say Korean is beta with no corpus, and no AUC is claimed.
+- [ ] Release gate: `README.ko.md` synced with the other READMEs, changelog, version bump and green CI. Do not advertise Korean before the files and tests exist.
+
+French and Brazilian Portuguese use the same gate and are tracked in issues #1 and #2. The next language after Korean is decided by native contributors and available licence-clear data, not by adding files alone.
 
 ---
 

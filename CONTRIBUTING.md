@@ -49,6 +49,8 @@ For releases, follow [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) so v
 README.md is English, README.id.md is Bahasa Indonesia, README.ms.md is Bahasa Melayu, README.es.md is Español,
 README.ja.md is Japanese and README.zh.md is Simplified Chinese. Keep the language switcher at the top of each file, and
 update every translation when links, commands or status change. New translations use `README.<lang>.md` next to README.md.
+Language packs beyond EN/ID/ZH (French, Brazilian Portuguese and Korean) are planned in `docs/ROADMAP.md`; they wait for the
+EN/ID/ZH measurement work, so please do not open a language pack or a partial README before that gate.
 Run `npm run links` before pushing.
 
 ## Style
