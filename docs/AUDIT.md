@@ -56,7 +56,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | P0 | Fresh official held-out comparison | New held-out tasks and three-reading comparison for the current skill; `RESULTS.md` updated with its frozen snapshot |
 | P1 | Data for the real gaps | 300 to 500 everyday Indonesian casual texts, 100 to 200 human Indonesian academic/career/code texts, English docs/UI sample, Mandarin corpus plan |
 | P1 | Full detector run | English detector matrix on GPU; Indonesian calibration rerun; published limitations updated |
-| P1 | CLI and docs distribution | `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`; static playground; one-command install examples |
+| P1 | CLI and docs distribution | `--stdin`, `--lang` and `.notjustx.json` added in 0.16.0; multi-file `check.mjs`, static playground and one-command install examples still open |
 | P2 | Engineering hardening | JSDoc/jsconfig, lightweight lint, golden tests, coverage target, ReDoS/performance audit, prompt-injection cases, PII redaction |
 | P2 | Medium expansion | Slide decks, alt text/image prompts, marketing/SEO and localization reference work after the current mediums have coverage |
 | P3 | Community and packaging | Rule/data templates, issue labels, optional npm package, more languages after EN/ID/ZH are measured |

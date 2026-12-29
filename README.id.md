@@ -10,7 +10,7 @@
   <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.15.0-0f172a.svg" alt="versi 0.15.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.16.0-0f172a.svg" alt="versi 0.16.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
@@ -32,7 +32,7 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 203 tes, nol dependensi, CI di Linux, Windows, dan macOS; 11 domain, 39 sub-medium, dan 109 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 205 tes, nol dependensi, CI di Linux, Windows, dan macOS; 11 domain, 39 sub-medium, dan 109 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 99% di Indonesia pada perbandingan resmi; 0 pernyataan tambahan per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 94% sampai 99% cek perilaku lulus di kedua model |
@@ -121,7 +121,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [Server MCP](tools/mcp-server.mjs) | Enam alat lewat stdio untuk klien MCP; lihat [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Memeriksa dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` dan `slop.mjs` juga menerima `--fail-on <skor>`: proses keluar dengan kode 2 saat skor mencapai ambang itu, sehingga langkah CI bisa berhenti karenanya.
+`check.mjs` dan `slop.mjs` juga menerima `--fail-on <skor>`, `--lang <en|id|zh>`, dan `--stdin`; file `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode`, `lang`, dan `failOn`. Dengan `--fail-on`, proses keluar dengan kode 2 saat skor mencapai ambang itu, sehingga langkah CI bisa berhenti karenanya.
 
 Untuk GitHub Actions, composite action di [docs/ACTION.md](docs/ACTION.md) memeriksa dokumen dan teks UI yang berubah serta gagal pada skor yang dipilih; helper yang sama bisa dipakai sebagai cek pre-commit lokal.
 
@@ -145,7 +145,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 203 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 205 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 46 kasus (23 Inggris, 23 Indonesia) | Check lulus: Claude Code 98% Inggris / 96% Indonesia, OpenCode default 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -190,7 +190,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 203 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
+Jumlah aturannya 109, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 11 Mandarin. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 205 tes dan berjalan di Linux, Windows, serta macOS lewat CI.
 
 ## Rencana pengembangan
 

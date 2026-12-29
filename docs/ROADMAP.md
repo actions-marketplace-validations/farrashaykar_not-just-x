@@ -143,9 +143,9 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 
 ## Phase 4 — Productisation and ecosystem
 
-- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; `--stdin`, `--lang`, remaining flag cleanup and the config file are still planned.
+- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; both accept `--lang` and stdin via `--stdin` or `-`; `.notjustx.json` sets `mode`, `lang` and `failOn` from the working directory or a parent. Multi-file `check.mjs` and remaining flag cleanup are still planned.
 - **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile`, `paper_check` and `route_text`; see [MCP.md](MCP.md).
-- **Packaging**: `package.json` scripts; config file still planned.
+- **Packaging**: `package.json` scripts; npm package and remaining CLI cleanup still planned.
 - **CI integrations**: [x] composite GitHub Action for changed docs/UI strings (`action.yml`, `tools/action.mjs`) and a pre-commit example in [ACTION.md](ACTION.md).
 - **Docs site / playground**: static page or GitHub Pages generated from same assets.
 - **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; `skills/not-just-x/VERSION` and `scripts/update.mjs` (`npm run update`) let copied folders check or apply updates; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).

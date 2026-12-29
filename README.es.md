@@ -10,7 +10,7 @@
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.15.0-0f172a.svg" alt="versión 0.15.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.16.0-0f172a.svg" alt="versión 0.16.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -32,7 +32,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 203 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 109 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 205 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 109 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 94% a 99% de comprobaciones de comportamiento superadas en ambos modelos |
@@ -121,7 +121,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [Servidor MCP](tools/mcp-server.mjs) | Seis herramientas por stdio para clientes MCP; ver [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Revisa documentos y textos de UI modificados; ver [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` y `slop.mjs` también aceptan `--fail-on <puntuación>`: el proceso termina con código 2 cuando la puntuación alcanza ese umbral, para que un paso de CI pueda detenerse en él.
+`check.mjs` y `slop.mjs` también aceptan `--fail-on <puntuación>`, `--lang <en|id|zh>` y `--stdin`; un archivo `.notjustx.json` en el directorio de trabajo o uno superior puede fijar `mode`, `lang` y `failOn`. Con `--fail-on`, el proceso termina con código 2 cuando la puntuación alcanza ese umbral, para que un paso de CI pueda detenerse en él.
 
 Para GitHub Actions, la acción compuesta en [docs/ACTION.md](docs/ACTION.md) revisa documentos y textos de UI modificados y falla en la puntuación elegida; el mismo ayudante sirve como comprobación local de pre-commit.
 
@@ -145,7 +145,7 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 203 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 205 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 46 casos (23 inglés, 23 indonesio) | Comprobaciones superadas: Claude Code 98% inglés / 96% indonesio, OpenCode predeterminado 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -190,7 +190,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 203 pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 205 pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 

@@ -2,6 +2,16 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.16.0] — 2026-12-29
+
+### Added
+- `.notjustx.json` config for `check.mjs` and `slop.mjs`: the nearest file in the working directory or a parent sets `mode`, `lang` and `failOn`; CLI flags override it, and unknown keys, invalid values or invalid JSON exit with code 1.
+- `--stdin` for `check.mjs` and `slop.mjs`, and `--lang en|id|zh` to force a language instead of auto-detecting it. `slop.mjs` keeps `-` as stdin.
+- Tests for stdin, forced language, config precedence and config errors; the suite now has 205 tests.
+
+### Changed
+- All six READMEs document the new flags and config; architecture, roadmap and audit updated.
+
 ## [0.15.0] — 2026-12-29
 
 ### Added
