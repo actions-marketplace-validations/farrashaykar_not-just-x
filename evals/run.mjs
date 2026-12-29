@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Runs the skill evaluation and prints a summary per language and purpose.
 //   node evals/run.mjs                        everything, 3 runs each, with a run without the skill next to it
-//   node evals/run.mjs --set trigger          one set: trigger or behaviour. --lang en or id takes one language
+//   node evals/run.mjs --set trigger          one set: trigger or behaviour. --lang en, id or zh takes one language
 //   node evals/run.mjs --case "hedges-*" --runs 1 --jobs 2 --no-baseline
 // With a default model in ~/.config/opencode/opencode.json, the cases run through `opencode run` and the judge uses that same model, so no
 // Claude Code quota is used. --runner claude keeps the `claude plugin eval` path. Finished runs are kept in evals/results/<name>.json, so a

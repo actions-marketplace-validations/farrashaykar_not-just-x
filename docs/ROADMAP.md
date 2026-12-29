@@ -26,7 +26,7 @@ tasks exist.
 
 The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next releases:
 
-- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill.
+- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill. (Behaviour cases and practice tasks are in place as of 0.19.0; the matrix rerun and fresh official comparison remain open.)
 - **P1**: close the data gaps that change decisions: everyday Indonesian casual writing, human Indonesian academic/career/code texts, English docs/UI samples and a Mandarin corpus; finish the English detector matrix on a GPU and recalibrate Indonesian.
 - **P1**: CLI and distribution: `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`, static playground.
 - **P2**: engineering hardening (JSDoc/jsconfig, lint, golden tests, performance/ReDoS audit, prompt-injection cases, PII redaction), then medium expansion and community templates.
@@ -36,8 +36,8 @@ The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next relea
 - [x] Shared reference `references/language/slang-abbreviations.md` for English, Indonesian and Mandarin slang, chat spelling, contractions, acronyms, ambiguous forms and examples.
 - [x] Manifest shared entry, `SKILL.md` routing, `register.md` cross-link, six README links and reference tests.
 - [x] Added eight practice tasks covering slang and abbreviations, short video scripts, speeches and help center guides in English and Indonesian (`evals/compare/practice/`).
-- [ ] Add EN/ID/ZH behaviour cases for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations.
-- [ ] Rerun the behaviour matrix after those cases exist.
+- [x] Add EN/ID/ZH behaviour cases for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations, plus EN/ID cases for content/script, formal/speech and docs/guide.
+- [ ] Rerun the behaviour matrix after those cases exist and after the 0.19.0 fact-guard and Mandarin rule changes (provider credits were exhausted in the last attempt; no new matrix numbers are claimed).
 
 ---
 
@@ -88,7 +88,7 @@ Markdown tables, and knows what is ready vs planned.
 - `--mode code` lint rules for comment narration and vague error text.
 
 ### Cross-cutting
-- **Facts guard v2**: normalize numbers, units, ranges, dates and entities; flag lost qualifiers; `--json` output.
+- **Facts guard v2**: `--json` output and locks for qualifiers, bounds, percentages, dates and modality (must/should/recommended, wajib/disarankan, 必须/建议) added in 0.19.0; range and entity normalization still open.
 - **Prompt injection suite**: hidden instructions in drafts, code comments, UI strings, notes and tool output.
 - **Voice engine**: short samples, rhythm/length metrics, JSON output.
 - **Register**: [x] explicit matrix for formal / neutral / relaxed / slang / chat in EN and ID in `register.md`, plus the shared `language/slang-abbreviations.md` reference for slang, chat spelling, acronyms and ambiguity.
@@ -143,7 +143,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 
 ## Phase 4 — Productisation and ecosystem
 
-- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; both accept `--lang` and stdin via `--stdin` or `-`; `.notjustx.json` sets `mode`, `lang` and `failOn` from the working directory or a parent. Multi-file `check.mjs` and remaining flag cleanup are still planned.
+- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; both accept `--lang` and stdin via `--stdin` or `-`; `.notjustx.json` sets `mode`, `lang` and `failOn` from the working directory or a parent. `check.mjs` takes three or more files as a batch, chooses code mode per file, returns an array with `--json`, and with `--fail-on` exits 2 if any scored file reaches the threshold; remaining flag cleanup is still planned.
 - **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile`, `paper_check` and `route_text`; see [MCP.md](MCP.md).
 - **Packaging**: `package.json` scripts; npm package and remaining CLI cleanup still planned.
 - **CI integrations**: [x] composite GitHub Action for changed docs/UI strings (`action.yml`, `tools/action.mjs`) and a pre-commit example in [ACTION.md](ACTION.md).
@@ -151,7 +151,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 - **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; `skills/not-just-x/VERSION` and `scripts/update.mjs` (`npm run update`) let copied folders check or apply updates; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
 - **Routing helper**: optional `scripts/route.mjs` (BM25 over the reference manifest, aliases stored with the references) suggests a domain core and sub-medium; `experiments/` keeps its evaluation and the classifier experiment (not applied while genre confounds dominate).
 - **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
-- **Community**: rule-proposal and data templates, labels (`rule`, `false-positive`, `domain`, `data`, `bug`).
+- **Community**: rule-proposal template now lists Mandarin Chinese (beta) and an other/new language option; repository labels (`rule`, `false-positive`, `domain`, `data`, `bug`) exist. A data template is still planned.
 - **Multilingual expansion** beyond EN/ID/ZH after those are proven.
 
 ---
@@ -162,7 +162,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 |---|---|---|
 | P0 | Human Indonesian product/service reviews | Done: `data/texts/indonlu-id.jsonl` (800, MIT) |
 | P1 | Human Indonesian casual, 2016–2026 | Partial: `talk-id-recent` adds 343 discussion comments from 2022 to 2026; everyday casual writing still open |
-| P2 | Mandarin Chinese human and machine texts | No corpus yet; rules use default weights |
+| P2 | Mandarin Chinese human and machine texts | No corpus yet; 33 beta rules are tested on examples and 12 focused drafts but use default weights |
 | P1 | Human Indonesian academic, career, code | Open theses/articles with clear licences, code docs; target 100–200 each |
 | P1 | Human English UI/UX, docs, prompts | Public docs repositories (MIT/CC), attributed StackExchange data |
 | P2 | Validated Indonesian AI-text detector | Find open detector with 5% FPR threshold |
@@ -191,6 +191,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 - Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID/ZH, Claude Code plugin, version, PRs welcome.
 - README prose avoids dash-bullet lists and em dashes; use short paragraphs and tables instead.
 - [x] README presentation pass in 0.14.0: proof table and start CTA above the demo, three-pillar capability table, toolbox table for scripts, MCP and Action, all six languages synced with existing evidence.
+- [x] 0.19.0 README additions: no-Node copy-paste onboarding, three structural before/after examples with facts and qualifiers noted, `examples/brand-voice-template.md`, and a content-agent-kit workflow kit link in all six READMEs.
 - [ ] Refresh README proof numbers after the fresh official comparison and GPU detector run.
 
 ---

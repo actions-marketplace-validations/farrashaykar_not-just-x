@@ -10,7 +10,7 @@
   <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.18.0-0f172a.svg" alt="バージョン 0.18.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="バージョン 0.19.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
 </p>
 
@@ -32,7 +32,7 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 212 テスト、依存ゼロ、Linux・Windows・macOS の CI。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、109 ルール |
+| テストと規模 | 241 テスト、依存ゼロ、Linux・Windows・macOS の CI。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
 | 事実と意味 | 公式比較で、英語は記載事実の 100%、インドネシア語は 99% を保持。両言語とも 1 テキストあたり追加文は 0 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。振る舞いチェックは両モデルで 94%〜99% 合格 |
@@ -41,6 +41,16 @@
 ピア比較は 2026 年 12 月 28 日の保持テスト実行（0.5.2 スナップショット）です。検出ツールの再実行は一部のみで、大きいモデルは GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
 
 **すぐに始める:** Claude Code プラグインをインストールし（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピーするか、[GitHub Action](docs/ACTION.md) を使ってください。
+
+**not-just-x のためのワークフローキット:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) は、1 つのアイデアを brief とリサーチから構成、下書き、人間らしい編集、ファクトチェック、QA、12 フォーマット・11 チャネルへの再利用まで運びます。このスキルを品質レイヤーとして同梱しているので、アンチスロップ、声、事実ガードがコンテンツの流れ全体に付いてきます。
+
+### Node なしでコピー＆ペースト
+
+Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](skills/not-just-x/SKILL.md) を開き、TypingMind、ChatGPT、Claude Web など Markdown の指示を受け付けるチャットに貼り付け、下書きと一緒に次のように頼みます:
+
+> このテキストの AI っぽさを確認し、私の声で書き直してください。数値、名前、日付、限定表現、義務はすべて残してください。足りない事実があれば質問してください。
+
+再利用できる形にするなら、[`examples/brand-voice-template.md`](examples/brand-voice-template.md) に 2〜3 個の文章サンプルを入れて、下書きと一緒に貼ります。Markdown の経路もスクリプトと同じルールと事実ガードを使い、インストールは要りません。
 
 ## 実際の編集例
 
@@ -56,13 +66,53 @@
 
 最後の空欄は意図したものです。元の下書きには読者から何を聞いたか書かれていないので、スキルは作り話をせず質問として残します。
 
+## 言葉の差し替えではなく、構成を変える
+
+禁止語を置き換えるだけでなく、順序と流れを変えた 3 つの編集です。どれも元の事実と限定表現を保ちます。
+
+**1. ステータス更新：変化を先に**
+
+**Before**
+
+> In today's fast-paced world, our returns process has been undergoing a comprehensive transformation. A number of changes have been implemented across various teams with the aim of improving the overall customer experience. As a result of these efforts, refund time has been reduced from 9 days to 4 days, and the new portal is scheduled to launch on 12 May.
+
+**After**
+
+> The new returns portal launches on 12 May. Refunds now take 4 days instead of 9.
+
+メモ：出来事と日付を最初の文に移し、空の書き出しとプロセスの説明を削ります。保持した事実：9 日、4 日、5 月 12 日。保持した限定表現："up to"、"around"、"only" の追加も削除もありません。
+
+**2. 製品ページ：仕様を読みやすく、上限は守る**
+
+**Before**
+
+> The Trail Bottle is the perfect companion for every adventure. Crafted from stainless steel, it keeps drinks cold for up to 12 hours. Available in Black, Sage and Sand, this premium bottle is leak-proof and priced at just $24.
+
+**After**
+
+> Trail Bottle: stainless steel, keeps drinks cold up to 12 hours, leak-proof lid, Black, Sage or Sand. Only $24.
+
+メモ：文を仕様行に変え、価格と色を先に出します。"up to 12 hours" は "12 hours" ではなく上限のままです。"just $24" は "Only $24" と同じ限定表現を保ちます。素材、テスト、保証は追加しません。
+
+**3. 地域のお知らせ：誰がやったかと日付を順に**
+
+**Before**
+
+> A new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.
+
+**After**
+
+> A new bench went into the pocket park on 3 May. Volunteers painted it over one weekend, paid for by a 1,200 pound town council grant. Thank-you event: 14 June, 4 pm.
+
+メモ：広報風の受動態と "will be held" を人と日付に変えます。保持した事実：5 月 3 日、1,200 ポンド、町議会、ボランティア、6 月 14 日、午後 4 時。名前、引用、追加の事実は出てきません。
+
 ## できること
 
 | 役割 | 内容 | 得られるもの |
 |---|---|---|
 | 検出 | 弱い文に理由と 0〜100 のスコアを付けます。すべての点はルールと文までたどれます | ブラックボックスの割合ではなく、確認できる指摘 |
 | 変換 | 確認、編集、メモからの執筆、または機械的な文の言い換えを行い、良い文、冗談、署名、段落、レジスターを保ちます | 汎用のスラングではなく、書き手自身のレベル |
-| 保護 | 数値、単位、日付、名前、引用、リンク、出典、ヘッジを前後で比較します | 正確な事実は残し、足りない事実は捏造せず `[fill in: ...]` の空欄にします |
+| 保護 | 数値、単位、日付、名前、引用、リンク、出典、限定表現、上限・下限、義務、ヘッジを前後で比較します | 正確な事実は残し、足りない事実は捏造せず `[fill in: ...]` の空欄にします |
 | 声と論文チェック | 2〜3 個のサンプルから声をプロファイルし、論文の引用と p 値を確認し、英語・インドネシア語・中国語を分けて扱います | 再利用できる声のプロファイル、論文チェック、言語間の直訳なし |
 
 ## 対応メディア
@@ -113,15 +163,15 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | ツール | 用途 |
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | 1 本のテキストのスコアと指摘。`--json` と `--fail-on` に対応 |
-| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 変更前後の比較、事実、空欄、新しいパターン |
-| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版間で変わった数値、名前、引用、ヘッジ |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 変更前後の比較、事実、空欄、新しいパターン。複数ファイルでは 1 ファイルごとに 1 レポート |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版間で変わった数値、日付、名前、引用、限定表現、義務、ヘッジ |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 2〜3 個のサンプルから声のプロファイル |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 引用、p 値、割合の確認。DOI 検索は任意 |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 依頼からドメイン core とサブメディアを提案 |
 | [MCP サーバー](tools/mcp-server.mjs) | MCP クライアント向けに stdio で 6 つのツール。詳しくは [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 変更されたドキュメントと UI テキストを検査。詳しくは [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` と `slop.mjs` は `--fail-on <スコア>`、`--lang <en|id|zh>`、`--stdin` も受け付けます。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode`、`lang`、`failOn` を設定できます。`--fail-on` ではスコアがそのしきい値に達すると終了コード 2 で終了するので、CI のステップで止められます。
+`check.mjs` と `slop.mjs` は `--fail-on <スコア>`、`--lang <en|id|zh>`、`--stdin` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして受け取り、1 ファイルごとに 1 レポートを出し（`--json` は配列を返す）、ファイルごとに code モードを選びます。`--fail-on` ではスコア対象のファイルがどれかしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode`、`lang`、`failOn` を設定できます。
 
 GitHub Actions では [docs/ACTION.md](docs/ACTION.md) の複合アクションが変更されたドキュメントと UI テキストを検査し、指定したスコアで失敗します。同じヘルパーはローカルの pre-commit チェックにも使えます。
 
@@ -145,9 +195,9 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 212 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 241 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 振る舞いケース | 46 ケース（英語 23、インドネシア語 23） | チェック合格：Claude Code 英語 98% / インドネシア語 96%、OpenCode デフォルト 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| 振る舞いケース | 61 ケース（英語 29、インドネシア語 29、中国語ベータ 3） | 完了済みの 46 ケース matrix：Claude Code 英語 98% / インドネシア語 96%、OpenCode デフォルト 99% / 94%。61 ケースの再実行は保留中 | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 4.3/7・インドネシア語 4.6/9、事実保持 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。新しいセットで desklib を再実行: 編集前 41.7% → 編集後 8.3%（12 ペア）。大きい検出ツールは GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
@@ -184,13 +234,13 @@ humanize these three prompts without making them vague
 12 ペアのうち 4 ペアが下に越え、上に越えたものはありませんでした（正確 McNemar p=0.125）。スコア変化の中央値は -4.14（95% 区間 -5.57 から -2.83）です。大きい英語検出ツールはこのセットではまだ GPU が必要です。以前の Claude Code 比較では、not-just-x で desklib が 41.7% から 25.0%、tropa-mini が 50.0% から 41.7%、greyscope が 91.7% から 83.3% に動きました。英語のキャリブレーションは人間 200 本と機械 200 本で行い、誤検出 5% で greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届きませんでした。完全な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
 ### テストしたモデルとハーネス
 
-このスキルは Claude Code（`claude-sonnet-5-6`）と OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。46 ケースの behaviour suite では、チェック合格率は Claude Code が英語 98%・インドネシア語 96%、OpenCode のデフォルトモデルが英語 99%・インドネシア語 94% でした。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
+このスキルは Claude Code（`claude-sonnet-5-6`）と OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。完了済みの 46 ケース behaviour matrix では、チェック合格率は Claude Code が英語 98%・インドネシア語 96%、OpenCode のデフォルトモデルが英語 99%・インドネシア語 94% でした。suite は現在 61 ケース（中国語ベータ 3 件を含む）になり、再実行は保留中で新しい数値はまだ主張していません。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
 
 ## データと根拠
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,751 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 212 件あり、CI で Linux、Windows、macOS 上で動きます。
+ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 241 件あり、CI で Linux、Windows、macOS 上で動きます。
 
 ## ロードマップ
 
@@ -222,6 +272,7 @@ humanize these three prompts without making them vague
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | スキル本体。指示、言語とメディア別のリファレンス、ルール、スクリプト |
 | [data](data/README.md) | 英語とインドネシア語の人間と機械のテキスト（中国語コーパスは未収録）、出典ごとのライセンス |
+| [examples](examples/brand-voice-template.md) | Node なしでコピー＆ペーストするための記入済みブランドボイステンプレート |
 | [docs](docs/ROADMAP.md) | ロードマップ、アーキテクチャ、ベンチマーク、根拠、FAQ、素材 |
 | [evals](evals/README.md) | 振る舞いと起動のケース、ほかのスキルとの比較、検出ツールのベンチマーク |
 | [tests](tests) | モデルなしのテスト。各ルールが自分の例を持っています |

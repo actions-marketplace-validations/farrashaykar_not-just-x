@@ -2,6 +2,24 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.19.0] — 2026-12-29
+
+### Added
+- Qualifier, bound, percentage, date and modality locks in `facts.mjs` and `check.mjs` for English, Indonesian and Mandarin: `at least`, `at most`, `up to`, `fastest`, `slowest`, `average`, `around`, `roughly`, `exact`, `only`, `must`, `should`, `recommended`; `minimal`, `maksimal`, `hingga`, `paling cepat`, `paling lambat`, `rata-rata`, `sekitar`, `hanya`, `wajib`, `disarankan`; `至少`, `最多`, `最快`, `最慢`, `平均`, `约`, `大约`, `只需`, `必须`, `建议`. Dropped or altered bounds, softened duties and shifted dates are reported, and exact percentages turned into approximations are flagged.
+- Regression tests for best-case timings rewritten as guarantees (`3 times, fastest 8s` to `only needs 8s`), exact percentages softened, shifted dates and flattened obligations in all three languages.
+- 22 new Mandarin rules (33 total, still beta), covering stock transitions, connector piles, hollow corporate nouns, AI disclaimers, hedge stacks, vague fillers, hollow importance claims, action slogans, video bait, "have you ever" openers, vague sources, overpromises, assistant preambles, bold-label bullets, parallel piles, imagined scenarios, era openings, preachy tone, list announcements, officialese verbs, trend openings and stock metaphors. `tests/zh.test.mjs` adds 12 focused before/after drafts that check the new rules and keep numbers, dates, links and qualifiers intact.
+- Multi-file batch mode for `check.mjs`: three or more files get one report per file, per-file code mode, a JSON array with `--json`, and `--fail-on` exits 2 if any scored file reaches the threshold.
+- 61 behaviour cases (29 English, 29 Indonesian, 3 Chinese beta) covering slang and abbreviations (keep slang, raise register, ambiguous forms) and `content/script`, `formal/speech` and `docs/guide`.
+- `examples/brand-voice-template.md` and a no-Node copy-paste onboarding block near the top of all six READMEs; three structural before/after examples showing reordered flow with facts and qualifiers noted; a workflow-kit link to `content-agent-kit` ("the workflow kit for not-just-x") in all six READMEs.
+
+### Fixed
+- Dates are extracted and compared explicitly, so `4 May` to `4 June` is reported as a date change and the month May is no longer misread as a hedge.
+
+### Changed
+- Rules number 131 (19 shared, 44 English, 35 Indonesian, 33 Mandarin); Mandarin remains beta with no corpus. The suite has 241 tests; architecture, benchmarks, FAQ, MCP docs, roadmap, audit, banners and social preview are updated.
+- `docs/MODELS.md` and all six READMEs label the completed 46-case behaviour matrix and note that the 61-case rerun is pending; no new benchmark numbers are claimed.
+- Issue templates list Mandarin Chinese (beta) and an other/new language option; repository labels now include `rule`, `false-positive`, `domain` and `data`.
+
 ## [0.18.0] — 2026-12-29
 
 ### Added

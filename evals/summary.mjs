@@ -8,7 +8,7 @@ import behaviour from "./cases/behaviour.mjs";
 import trigger from "./cases/trigger.mjs";
 
 const INFO = new Map([...trigger.map((c) => [`trigger-${c.fires ? "yes" : "no"}-${c.name}`, { lang: c.lang, about: c.fires ? "trigger: should start" : "trigger: should stay quiet" }]), ...behaviour.map((c) => [c.name, { lang: c.lang, about: c.about, judge: c.judge, keep: c.keep, drop: c.drop }])]);
-const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}% (${a}/${b})` : "-"), NAMES = { en: "English", id: "Indonesian" };
+const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}% (${a}/${b})` : "-"), NAMES = { en: "English", id: "Indonesian", zh: "Chinese (beta)" };
 const say = (c, name) => { const [kind, n] = name.split("-"), i = INFO.get(c); return kind === "drop" ? `none of ${i?.drop?.join(", ")}` : { keep: i?.keep, judge: i?.judge }[kind]?.[n - 1] ?? name; };
 
 // A run that broke off proves nothing. Without this rule it would pass, because none of its checks failed.

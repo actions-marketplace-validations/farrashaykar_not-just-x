@@ -10,7 +10,7 @@
   <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.18.0-0f172a.svg" alt="版本 0.18.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="版本 0.19.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
 </p>
 
@@ -32,7 +32,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 212 项测试，零依赖，在 Linux、Windows 和 macOS 上运行 CI；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、109 条规则 |
+| 测试与规模 | 241 项测试，零依赖，在 Linux、Windows 和 macOS 上运行 CI；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
 | 事实与含义 | 官方对比中英文保留 100% 列出事实，印尼文保留 99%；两种语言每篇文本平均新增陈述 0 条 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；两个模型的行为检查通过率均为 94% 到 99% |
@@ -41,6 +41,16 @@
 同行对比是 2026 年 12 月 28 日的留出运行（0.5.2 快照）；检测工具重跑仍不完整，较大模型需要 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
 
 **立即开始：** 安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），或把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，也可以使用 [GitHub Action](docs/ACTION.md)。
+
+**not-just-x 的工作流套件：** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) 把一个想法从 brief 和调研带到大纲、草稿、人性化、事实核查、QA，并改写到 12 种格式、11 个渠道。它把本技能作为质量层，因此反 AI 味、声音匹配和事实守卫贯穿整个内容流程。
+
+### 没有 Node？复制粘贴即可
+
+不需要 Node、CLI 或插件。打开 [`skills/not-just-x/SKILL.md`](skills/not-just-x/SKILL.md)，粘贴到 TypingMind、ChatGPT、Claude Web 或任何接受 Markdown 指令的聊天里，然后粘贴草稿并附上请求，例如：
+
+> 检查这段文字的 AI 味，并按我的声音重写。保留所有数字、姓名、日期、限定词和义务。缺少事实就提问。
+
+想长期复用，把两三个写作样本填进 [`examples/brand-voice-template.md`](examples/brand-voice-template.md)，再和草稿一起粘贴。Markdown 路径使用和脚本相同的规则与事实守卫，不用安装任何东西。
 
 ## 看一次真实修改
 
@@ -56,13 +66,53 @@
 
 最后的空白是故意的。原稿没有说读者后来告诉了他什么，所以技能选择提问，而不是编造。
 
+## 改结构，不只是换词
+
+三处修改改变了顺序和行文流，而不只是替换禁用词。每一处都保留原有事实和限定词。
+
+**1. 进度更新：先写变化**
+
+**修改前**
+
+> In today's fast-paced world, our returns process has been undergoing a comprehensive transformation. A number of changes have been implemented across various teams with the aim of improving the overall customer experience. As a result of these efforts, refund time has been reduced from 9 days to 4 days, and the new portal is scheduled to launch on 12 May.
+
+**修改后**
+
+> The new returns portal launches on 12 May. Refunds now take 4 days instead of 9.
+
+说明：事件和日期移到第一句，空泛开头和过程叙述删除。保留事实：9 天、4 天、5 月 12 日。保留限定词：没有增加或删除 "up to"、"around" 或 "only"。
+
+**2. 产品页：规格可扫读，边界不能丢**
+
+**修改前**
+
+> The Trail Bottle is the perfect companion for every adventure. Crafted from stainless steel, it keeps drinks cold for up to 12 hours. Available in Black, Sage and Sand, this premium bottle is leak-proof and priced at just $24.
+
+**修改后**
+
+> Trail Bottle: stainless steel, keeps drinks cold up to 12 hours, leak-proof lid, Black, Sage or Sand. Only $24.
+
+说明：长句改成规格行，价格和颜色提前。"up to 12 hours" 仍是上限，没有变成 "12 hours"；"just $24" 和 "Only $24" 是同一种限定。没有增加材质、测试或保证。
+
+**3. 社区通知：先写行动者和日期**
+
+**修改前**
+
+> A new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.
+
+**修改后**
+
+> A new bench went into the pocket park on 3 May. Volunteers painted it over one weekend, paid for by a 1,200 pound town council grant. Thank-you event: 14 June, 4 pm.
+
+说明：新闻稿式被动句和 "will be held" 改成人、动作和日期。保留事实：5 月 3 日、1,200 英镑、镇议会、志愿者、6 月 14 日下午 4 点。没有新增人名、引语或额外事实。
+
 ## 它能做什么
 
 | 职能 | 做什么 | 得到什么 |
 |---|---|---|
 | 检测 | 给薄弱的句子标注原因并给出 0 到 100 分；每一分都能追溯到规则和句子 | 可核查的发现，而不是黑箱百分比 |
 | 改写 | 检查、修改、根据笔记写作，或改写机器腔句子，同时保留好句子、笑话、署名、段落和语域 | 保持作者自己的语域，而不是通用网络俚语 |
-| 守卫 | 修改前后比较数字、单位、日期、姓名、引语、链接、引用和保留语气 | 精确事实保留；缺失事实变成 `[fill in: ...]` 空位，而不是编造 |
+| 守卫 | 修改前后比较数字、单位、日期、姓名、引语、链接、引用、限定词、范围、义务和保留语气 | 精确事实保留；缺失事实变成 `[fill in: ...]` 空位，而不是编造 |
 | 匹配与论文检查 | 从两三个样本建立声音画像，检查论文引用和 p 值，并把英文、印尼文和中文分开处理 | 可复用的声音画像、论文检查和避免跨语言直译 |
 
 ## 适用媒介
@@ -113,15 +163,15 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | 工具 | 用途 |
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | 单篇文本的分数和发现；支持 `--json` 和 `--fail-on` |
-| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 前后对比，包含事实、空位和新模式 |
-| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版本之间变化的数字、姓名、引语和保留语气 |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 前后对比，包含事实、空位和新模式；多文件时每个文件一份报告 |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版本之间变化的数字、日期、姓名、引语、限定词、义务和保留语气 |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 用两三个样本生成声音画像 |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 检查引用、p 值和百分比；可选 DOI 查询 |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 根据请求建议领域 core 和子媒介 |
 | [MCP 服务器](tools/mcp-server.mjs) | 通过 stdio 为 MCP 客户端提供六个工具；见 [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` 和 `slop.mjs` 也接受 `--fail-on <分数>`、`--lang <en|id|zh>` 和 `--stdin`；工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode`、`lang` 和 `failOn`。使用 `--fail-on` 时，分数达到该阈值进程以代码 2 退出，CI 步骤可据此停止。
+`check.mjs` 和 `slop.mjs` 也接受 `--fail-on <分数>`、`--lang <en|id|zh>` 和 `--stdin`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告（`--json` 返回数组），按文件选择 code 模式，带 `--fail-on` 时只要任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode`、`lang` 和 `failOn`。
 
 在 GitHub Actions 中，[docs/ACTION.md](docs/ACTION.md) 里的复合动作会检查变更的文档和 UI 文案，并在达到指定分数时失败；同一个辅助脚本也可用于本地 pre-commit 检查。
 
@@ -145,9 +195,9 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 212 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 241 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 46 个用例（英文 23，印尼文 23） | 检查通过率：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | 已完成的 46 用例矩阵：Claude Code 英文 98% / 印尼文 96%，OpenCode 默认模型 99% / 94%；61 用例重跑待定 | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；desklib 在新集合重跑：修改前 41.7% 到修改后 8.3%（12 对）；较大检测工具需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
@@ -184,13 +234,13 @@ humanize these three prompts without making them vague
 12 对中有 4 对向下越过阈值，没有一对向上（精确 McNemar p=0.125），得分变化中位数为 -4.14（95% 区间 -5.57 至 -2.83）。较大的英文检测工具在该集合上仍需要 GPU；在此前的 Claude Code 对比中，not-just-x 把 desklib 从 41.7% 降到 25.0%，tropa-mini 从 50.0% 降到 41.7%，greyscope 从 91.7% 降到 83.3%。英文校准使用 200 篇人类文本和 200 篇机器文本：greyscope 检出 96.0%，5% 误报（AUC 0.991）；tropa-mini 80.0%（0.945）；desklib 56.5%（0.870）；fast-detectgpt 12.0%（0.533，不进入前后对比）。没有印尼文检测工具达到 50% 的标准。完整表格和限制见 [evals/detectors/README.md](evals/detectors/README.md)。
 ### 已测试的模型和运行环境
 
-本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 46 个行为用例中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
+本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在已完成的 46 用例行为矩阵中，检查通过率为：Claude Code 英文 98%、印尼文 96%；OpenCode 默认模型英文 99%、印尼文 94%。套件现在有 61 个用例（含 3 个中文 beta 用例）；重跑仍待进行，因此不声称新的数字。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
 ## 数据与证据
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 109 条：19 条共享，44 条英文，35 条印尼文，11 条中文。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 212 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
+规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 241 项，在 Linux、Windows 和 macOS 上通过 CI 运行。
 
 ## 路线图
 
@@ -222,6 +272,7 @@ humanize these three prompts without making them vague
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | 技能本体：说明、按语言和媒介划分的参考文件、规则、脚本 |
 | [data](data/README.md) | 目前以英文和印尼文为主的人类与机器文本，注明每个来源的许可证 |
+| [examples](examples/brand-voice-template.md) | 无需 Node 的复制粘贴流程用品牌声音模板 |
 | [docs](docs/ROADMAP.md) | 路线图、架构、基准、证据、FAQ 与素材 |
 | [evals](evals/README.md) | 行为与触发用例、与其他技能的对比、检测工具基准 |
 | [tests](tests) | 不调用模型的测试，每条规则自带示例 |

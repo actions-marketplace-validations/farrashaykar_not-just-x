@@ -73,3 +73,37 @@ test("'dapat' inside a wish or a hope is not a hedge", () => {
   assert.ok(!kinds("Buku dipinjam 40 kali. Semoga layanan ini dapat berkembang.", "Buku dipinjam 40 kali.").includes("certainty"));
   assert.ok(kinds("Kurang tidur dapat menurunkan nilai siswa.", "Kurang tidur menurunkan nilai siswa.").includes("certainty"));
 });
+
+test("best-case timings stay best-case and exact percentages stay exact", () => {
+  const best = compare("The script ran 3 times, fastest 8s.", "The script ran 3 times and only needs 8s.");
+  assert.ok(best.items.some((x) => x.level === "check" && x.kind === "qualifier" && /fastest/.test(x.from) && /only/.test(x.to)), JSON.stringify(best.items));
+  flags("The script ran 3 times, fastest 8s.", "The script only needs 8s.", "check:qualifier");
+  flags("The script ran 3 times, fastest 8s.", "The script only needs 8s.", "check:number");
+
+  flags("Refunds fell 12%.", "Refunds fell about 12%.", "check:number");
+  flags("Refunds fell 12%.", "Refunds fell about a dozen percent.", "check:qualifier");
+  flags("Omzet naik 12%.", "Omzet naik sekitar 12%.", "check:number");
+  flags("退款率为 12%。", "退款率大约 12%。", "check:number");
+  clean("Refunds fell about 12%.", "Refunds fell around 12%.");
+  clean("The script ran 3 times, fastest 8s.", "The script ran 3 times, quickest 8s.");
+});
+
+test("shifted dates are reported without inventing a hedge", () => {
+  flags("The report is due Friday.", "The report is due Thursday.", "changed:date");
+  flags("The report is due 4 May.", "The report is due 4 June.", "changed:date");
+  flags("Rapat dijadwalkan Senin, 7 April.", "Rapat dijadwalkan Selasa, 7 April.", "changed:date");
+  flags("会议定在周一。", "会议定在周二。", "changed:date");
+  const may = compare("We met in May and in June.", "We met in June.");
+  assert.ok(may.items.some((x) => x.kind === "date"), JSON.stringify(may.items));
+  assert.ok(!may.items.some((x) => x.kind === "certainty"), JSON.stringify(may.items));
+});
+
+test("obligations are not flattened into recommendations in any language", () => {
+  const en = compare("Applicants must submit by Friday.", "Applicants should submit by Friday.");
+  assert.ok(en.items.some((x) => x.level === "check" && x.kind === "modality" && /obligation/.test(x.message) && x.from === "must" && x.to === "should"), JSON.stringify(en.items));
+  flags("Peserta wajib membawa KTP.", "Peserta disarankan membawa KTP.", "check:modality");
+  flags("申请人必须在周五前提交表格。", "建议申请人在周五前提交表格。", "check:modality");
+  flags("Applicants should keep the receipt.", "Applicants must keep the receipt.", "check:modality");
+  clean("Applicants must submit by Friday.", "Applicants have to submit by Friday.");
+  clean("Peserta wajib membawa KTP.", "Peserta harus membawa KTP.");
+});

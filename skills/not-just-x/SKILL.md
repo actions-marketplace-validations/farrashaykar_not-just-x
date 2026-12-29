@@ -6,7 +6,7 @@ description: >-
   data narratives, drafts from notes, and corrections of someone's English. Use it when the user asks to write or edit text (even one sentence,
   and even if you could do it without help), when text sounds like AI, corporate, stiff, generic or translated, when it should sound like the
   user, or when it must be checked: is this AI-written, will it pass an AI detector. It detects machine habits with reasons, scores a text,
-  retells or rewrites it while keeping voice and register, matches a voice, and guards numbers, names, quotes, citations and hedges. Also use for
+  retells or rewrites it while keeping voice and register, matches a voice, and guards numbers, dates, names, quotes, citations, qualifiers, duties and hedges. Also use for
   Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然").
   Pakai juga untuk "bikinin caption", "rapiin tulisan ini", "bikin lebih natural", "jangan kayak AI", "kaku banget", "samain sama gaya gue",
   "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Skip when the request is not about how
@@ -61,9 +61,13 @@ If the medium is unclear and Node is available, `node "${CLAUDE_SKILL_DIR}/scrip
   date, leave it in the text and say so in your note. The user may know something you do not. A quotation stays word for word, including spoken or
   non-standard spelling, even in a clean-up; flag a likely transcription slip, do not correct it.
 - **Every word that narrows a fact stays.** "Liquefied natural gas" is not "natural gas", "diverse learners" are not "learners", "limited data"
-  is not "data". Keep modifiers, compound names and ranges. A shorter sentence is not worth a lost qualifier.
-- **Certainty stays.** "May help" does not become "helps", "about 300" does not become "300", a plan does not become a result, and
-  "linked to" does not become "causes". Time stays too: a decision to withdraw is not a completed withdrawal, and "will" does not become "has".
+  is not "data". Keep modifiers, compound names and ranges. Bounds and expectation markers stay too: "at least", "at most", "up to", "fastest",
+  "slowest", "average", "around", "roughly", "exact", "only" (EN); "minimal", "maksimal", "hingga", "paling cepat", "paling lambat", "rata-rata",
+  "sekitar", "hanya" (ID); "至少", "最多", "最快", "最慢", "平均", "约", "大约", "只需" (ZH). "Ran 3 times, fastest 8s" is not "only needs 8s";
+  "12%" does not become "around a dozen percent". A shorter sentence is not worth a lost qualifier.
+- **Certainty and modality stay.** "May help" does not become "helps", "about 300" does not become "300", a plan does not become a result, and
+  "linked to" does not become "causes". Time stays too: a decision to withdraw is not a completed withdrawal, "will" does not become "has", and
+  dates do not move. Keep the strength of duties: "must" does not soften to "should" or "recommended" (wajib stays wajib, not disarankan; 必须 stays 必须, not 建议), and a recommendation is not upgraded to a duty.
 - **Roles stay.** "Helped answer emails" does not become "answered emails", and a team's work does not become one person's. Do not make a role smaller either.
 - **Duties stay.** Requests, deadlines, conditions, warnings and exceptions are the reason the text exists. Do not cut them for rhythm.
 - **Never invent.** No experience, feeling, customer, figure, quote or source that the user did not give you. Vague text is often vague
@@ -154,7 +158,8 @@ Nobody hears a bad sentence before it is written down. So an edit takes two roun
    stiff sentence that carries a point you want ("a policy that works in an ordinary week can look very different when the queue is at its
    fullest") needs a shorter, plainer rewrite, not a copy.
 2. **Look for what editing breaks:**
-   - a small fact that fell out: the time after the date, the place, "durable", "clean and folded", a modifier such as "liquefied" or "diverse"
+   - a small fact that fell out: the time after the date, the place, "durable", "clean and folded", a modifier such as "liquefied" or "diverse",
+     a bound or precision marker ("fastest", "at least", "around", "only"), a date, or the force of a duty ("must" to "should", wajib to disarankan, 必须 to 建议)
    - a whole sentence or paragraph that fell out: compare with the draft line by line. A sentence that said what the writer likes, wants, felt,
      admitted or joked about must survive, even when it needs rewording. Never cut it to save words
    - a warm beat that fell out: a sign-off, a wish, a friendly closer, a playful tag ("Progress, right?"), an emoji that closed a personal line, a
@@ -183,10 +188,11 @@ Run it for every edit if you have a shell and Node, short texts too. It takes a 
 ```
 node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" --start draft.md --mode content     before you edit
 node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" draft.md --mode content             after you edit
+node "${CLAUDE_SKILL_DIR}/scripts/check.mjs" a.md b.md c.md                      one report per file
 ```
 
 The first call lists what sounds machine-made and keeps a copy of the original. The second compares: score before and after, patterns that are
-left or new, and every number, name, quote, link, hedge or citation that changed. For pasted text, save the original and your version in a
+left or new, and every number, name, date, quote, link, citation, qualifier, bound, duty marker or hedge that changed. For pasted text, save the original and your version in a
 temporary folder and pass both files. Modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`. If your agent does not fill in
 `${CLAUDE_SKILL_DIR}`, use the folder this file is in.
 

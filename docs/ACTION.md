@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: farrashaykar/not-just-x@v0.18.0
+      - uses: farrashaykar/not-just-x@v0.19.0
         with:
           fail-on: 60
 ```
@@ -23,7 +23,7 @@ jobs:
 `fetch-depth: 0` lets the action diff the pull request or push against its base. If the history is shallow or you want a fixed scope, pass files instead:
 
 ```yaml
-      - uses: farrashaykar/not-just-x@v0.18.0
+      - uses: farrashaykar/not-just-x@v0.19.0
         with:
           files: |
             docs/**/*.md
@@ -42,6 +42,10 @@ jobs:
 | `fail-on` | `60` | Exit with code 2 when a scored file reaches this score (0 to 100). Set empty to report without failing |
 
 Code files get findings and no score, as in `check.mjs`; only scored text triggers `fail-on`. Files over 2 MB and binary files are skipped. The action prints at most 20 findings per file in annotations; the full list stays in the step log.
+
+## GitHub Marketplace listing
+
+The action metadata has a unique name (`not-just-x check`), a description under 125 characters, and `edit-3` / `purple` branding. GitHub Marketplace publication is a manual checkbox on a release and has no REST or GraphQL API. On the release page, use **Publish this Action to the GitHub Marketplace** with primary category **Code quality** and secondary category **Continuous integration**; the repository must stay public with one `action.yml` at the root.
 
 ## Run the same check locally
 

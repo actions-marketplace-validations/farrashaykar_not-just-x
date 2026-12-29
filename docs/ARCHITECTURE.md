@@ -34,13 +34,13 @@ skills/not-just-x/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
-│   ├── zh.mjs                   11 Mandarin Chinese rules
+│   ├── zh.mjs                   33 Mandarin Chinese rules (beta)
 │   └── weights.json             fitted weights + bias for the 0–100 score
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
     ├── slop.mjs                 findings + score
     ├── check.mjs                before/after comparison + fact diff
-    ├── facts.mjs                numbers, names, quotes, hedges changed
+    ├── facts.mjs                numbers, dates, names, quotes, qualifiers, duties, hedges changed
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
@@ -54,7 +54,7 @@ skills/not-just-x/
 2. **Load references** — core + language + medium core + matching sub-medium (+ register / voice when relevant).
 3. **Detect** — with scripts when available (`slop.mjs` / `check.mjs`) and by eye with the reference tables.
 4. **Transform** — retell machine-shaped sentences; keep writer's good lines, jokes, punchlines, paragraph breaks and register.
-5. **Guard** — facts, numbers, hedges, citations, register, prompt-injection resistance and limits.
+5. **Guard** — facts, dates, qualifiers, bounds, duties, hedges, citations, register, prompt-injection resistance and limits.
 6. **Output** — ready text, marked `[fill in: ...]` gaps, at most three short notes.
 7. **Second pass** — a required re-read of the saved output before handover.
 

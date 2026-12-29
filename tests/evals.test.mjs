@@ -20,8 +20,10 @@ test("a trigger case may stop at its turn limit", () => {
 });
 test("a failed check fails the run", () => assert.match(summary([{ name, arms: { with: [run([ok, { name: "judge-1", passed: false }])] } }]).table, /0% \(0\/1\)/));
 test("ten prompts start the skill and ten do not", () => assert.deepEqual([trigger.filter((c) => c.fires).length, trigger.filter((c) => !c.fires).length], [10, 10]));
-test("both languages have cases for every purpose", () => {
+test("both main languages have cases for every purpose and beta Chinese covers slang", () => {
   for (const about of new Set(behaviour.map((c) => c.about))) for (const lang of ["en", "id"]) assert.ok(behaviour.some((c) => c.about === about && c.lang === lang), `${about} ${lang}`);
+  assert.equal(behaviour.filter((c) => c.lang === "zh").length, 3);
+  assert.ok(behaviour.filter((c) => c.lang === "zh").every((c) => c.about === "slang"));
   assert.equal(new Set(behaviour.map((c) => c.name)).size, behaviour.length);
 });
 test("every pattern in the cases is valid and every case has a check", () => {

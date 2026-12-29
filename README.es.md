@@ -10,7 +10,7 @@
   <a href="#qué-cubre"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inglés, indonesio y chino mandarín"></a>
   <a href="#instalación"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin de Claude Code"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.18.0-0f172a.svg" alt="versión 0.18.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="versión 0.19.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="Se aceptan PR"></a>
 </p>
 
@@ -32,7 +32,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 212 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 109 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 241 pruebas, cero dependencias, CI en Linux, Windows y macOS; 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 94% a 99% de comprobaciones de comportamiento superadas en ambos modelos |
@@ -41,6 +41,16 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 La comparación con pares es la ejecución reservada del 28 de diciembre de 2026 (instantánea 0.5.2); la nueva ejecución de detectores es parcial y los modelos mayores necesitan GPU. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
 
 **Empieza ahora:** instala el plugin de Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, luego `claude plugin install not-just-x@not-just-x`), copia [`skills/not-just-x`](skills/not-just-x) para otro agente o usa la [GitHub Action](docs/ACTION.md).
+
+**El kit de flujo de trabajo para not-just-x:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) lleva una idea desde el brief y la investigación hasta el esquema, borrador, humanización, verificación de hechos, QA y reutilización en 12 formatos y 11 canales. Usa esta skill como su capa de calidad, así que el anti-slop, la voz y la protección de hechos acompañan todo el flujo de contenido.
+
+### ¿Sin Node? Copia y pega
+
+No necesitas Node, CLI ni plugin. Abre [`skills/not-just-x/SKILL.md`](skills/not-just-x/SKILL.md), pégalo en TypingMind, ChatGPT, Claude Web o cualquier chat que acepte instrucciones Markdown, y pega tu borrador con una petición como:
+
+> Revisa este texto contra AI slop y reescríbelo con mi voz. Conserva cada número, nombre, fecha, matiz y obligación. Pregunta si falta un hecho.
+
+Para una configuración reutilizable, rellena [`examples/brand-voice-template.md`](examples/brand-voice-template.md) con dos o tres muestras de escritura y pega la plantilla con el borrador. La ruta Markdown usa las mismas reglas y protección de hechos que los scripts, sin instalar nada.
 
 ## Míralo en una edición real
 
@@ -56,13 +66,53 @@ La comparación con pares es la ejecución reservada del 28 de diciembre de 2026
 
 El hueco del final es intencional. El borrador no dice qué le contó la audiencia, así que la skill pregunta en lugar de inventarlo.
 
+## Estructura, no solo cambiar palabras
+
+Tres ediciones que cambian el orden y el flujo, no solo las palabras prohibidas. Cada una conserva los hechos y matices originales.
+
+**1. Actualización de estado: empieza por el cambio**
+
+**Antes**
+
+> In today's fast-paced world, our returns process has been undergoing a comprehensive transformation. A number of changes have been implemented across various teams with the aim of improving the overall customer experience. As a result of these efforts, refund time has been reduced from 9 days to 4 days, and the new portal is scheduled to launch on 12 May.
+
+**Después**
+
+> The new returns portal launches on 12 May. Refunds now take 4 days instead of 9.
+
+Nota: el evento y la fecha pasan a la primera frase; se van el arranque vacío y la narración del proceso. Hechos conservados: 9 días, 4 días, 12 de mayo. Matices conservados: no se añade ni se quita "up to", "around" ni "only".
+
+**2. Página de producto: especificaciones escaneables, límite protegido**
+
+**Antes**
+
+> The Trail Bottle is the perfect companion for every adventure. Crafted from stainless steel, it keeps drinks cold for up to 12 hours. Available in Black, Sage and Sand, this premium bottle is leak-proof and priced at just $24.
+
+**Después**
+
+> Trail Bottle: stainless steel, keeps drinks cold up to 12 hours, leak-proof lid, Black, Sage or Sand. Only $24.
+
+Nota: la frase se convierte en una línea de especificaciones con el precio y los colores delante. "up to 12 hours" sigue siendo un límite, no "12 hours"; "just $24" conserva el mismo limitador que "Only $24". No se añade material, prueba ni garantía.
+
+**3. Aviso comunitario: personas y fechas en orden**
+
+**Antes**
+
+> A new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.
+
+**Después**
+
+> A new bench went into the pocket park on 3 May. Volunteers painted it over one weekend, paid for by a 1,200 pound town council grant. Thank-you event: 14 June, 4 pm.
+
+Nota: las pasivas de nota de prensa y "will be held" se vuelven personas y fechas. Hechos conservados: 3 de mayo, 1.200 libras, ayuntamiento, voluntarios, 14 de junio, 4 pm. No aparece ningún nombre, cita ni hecho extra.
+
 ## Qué hace
 
 | Tarea | Qué hace | Qué obtienes |
 |---|---|---|
 | Detectar | Marca las frases débiles con motivos y una puntuación de 0 a 100; cada punto se rastrea hasta una regla y una frase | Hallazgos que puedes comprobar, no un porcentaje de caja negra |
 | Transformar | Revisa, edita, escribe desde notas o reescribe frases con forma de máquina conservando las buenas, los chistes, las firmas, los párrafos y el registro | Texto en el nivel del autor, no jerga genérica |
-| Proteger | Compara números, unidades, fechas, nombres, citas, enlaces, referencias y matices antes y después | Los hechos exactos se quedan; los que faltan se vuelven huecos `[fill in: ...]`, no invenciones |
+| Proteger | Compara números, unidades, fechas, nombres, citas, enlaces, referencias, matices, límites, obligaciones y hedges antes y después | Los hechos exactos se quedan; los que faltan se vuelven huecos `[fill in: ...]`, no invenciones |
 | Igualar y comprobar | Crea un perfil de voz con dos o tres muestras, revisa citas y valores p de artículos y separa inglés, indonesio y mandarín | Un perfil de voz reutilizable, revisión de artículos y sin traducción entre idiomas |
 
 ## Qué cubre
@@ -113,15 +163,15 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | Herramienta | Uso |
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Puntuación y hallazgos para un texto; `--json` y `--fail-on` |
-| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Comparación antes/después con hechos, huecos y patrones nuevos |
-| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Números, nombres, citas y matices que cambian entre versiones |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Comparación antes/después con hechos, huecos y patrones nuevos; un informe por archivo en una ejecución de varios archivos |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Números, fechas, nombres, citas, matices, obligaciones y hedges que cambian entre versiones |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Perfil de voz a partir de dos o tres muestras |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Comprobación de citas, valores p y porcentajes; búsqueda de DOI opcional |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Sugiere un core de dominio y un submedio a partir de la petición |
 | [Servidor MCP](tools/mcp-server.mjs) | Seis herramientas por stdio para clientes MCP; ver [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Revisa documentos y textos de UI modificados; ver [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` y `slop.mjs` también aceptan `--fail-on <puntuación>`, `--lang <en|id|zh>` y `--stdin`; un archivo `.notjustx.json` en el directorio de trabajo o uno superior puede fijar `mode`, `lang` y `failOn`. Con `--fail-on`, el proceso termina con código 2 cuando la puntuación alcanza ese umbral, para que un paso de CI pueda detenerse en él.
+`check.mjs` y `slop.mjs` también aceptan `--fail-on <puntuación>`, `--lang <en|id|zh>` y `--stdin`; `check.mjs` acepta tres o más archivos como lote con un informe por archivo (`--json` devuelve un array), elige el modo code por archivo y con `--fail-on` termina con código 2 si algún archivo puntuado alcanza el umbral. Un archivo `.notjustx.json` en el directorio de trabajo o uno superior puede fijar `mode`, `lang` y `failOn`.
 
 Para GitHub Actions, la acción compuesta en [docs/ACTION.md](docs/ACTION.md) revisa documentos y textos de UI modificados y falla en la puntuación elegida; el mismo ayudante sirve como comprobación local de pre-commit.
 
@@ -145,9 +195,9 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 212 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 241 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Casos de comportamiento | 46 casos (23 inglés, 23 indonesio) | Comprobaciones superadas: Claude Code 98% inglés / 96% indonesio, OpenCode predeterminado 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | Matriz completada de 46 casos: Claude Code 98% inglés / 96% indonesio, OpenCode predeterminado 99% / 94%; la nueva ejecución de 61 casos está pendiente | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); desklib se repitió en el conjunto nuevo: 41.7% a 8.3% antes/después (12 pares); los detectores mayores necesitan GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
@@ -184,13 +234,13 @@ Los detectores son una medida secundaria, no una prueba de autoría. En los 96 t
 Cuatro de los 12 pares cruzaron hacia abajo y ninguno hacia arriba (McNemar exacto p=0.125), con un cambio mediano de -4.14 (intervalo del 95% -5.57 a -2.83). Los detectores más grandes aún necesitan GPU para este conjunto; en la comparación anterior con Claude Code, not-just-x movió desklib de 41.7% a 25.0%, tropa-mini de 50.0% a 41.7% y greyscope de 91.7% a 83.3%. La calibración en inglés con 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsos positivos (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector en indonesio alcanzó el umbral del 50%. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
 ### Modelos y harness probados
 
-La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
+La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la matriz de comportamiento completada de 46 casos, las comprobaciones pasaron el 98% en inglés y el 96% en indonesio con Claude Code, y el 99% en inglés y el 94% en indonesio con el modelo predeterminado de OpenCode. La suite tiene ahora 61 casos (incluidos 3 de chino beta); la nueva ejecución está pendiente y no se afirma ninguna cifra nueva. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
 
 ## Datos y evidencia
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 109: 19 compartidas, 44 de inglés, 35 de indonesio y 11 de chino mandarín. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 212 pruebas y corre en Linux, Windows y macOS con CI.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 241 pruebas y corre en Linux, Windows y macOS con CI.
 
 ## Hoja de ruta
 
@@ -222,6 +272,7 @@ Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | La skill: instrucciones, referencias por idioma y medio, reglas, scripts |
 | [data](data/README.md) | Textos humanos y de máquina en inglés e indonesio (aún sin corpus de mandarín), con la licencia de cada fuente |
+| [examples](examples/brand-voice-template.md) | Plantilla de voz de marca lista para rellenar para el flujo de copiar y pegar sin Node |
 | [docs](docs/ROADMAP.md) | Hoja de ruta, arquitectura, benchmarks, evidencia, FAQ y recursos |
 | [evals](evals/README.md) | Casos de comportamiento y activación, comparación con otras skills, benchmark de detectores |
 | [tests](tests) | Pruebas sin modelo; cada regla trae sus propios ejemplos |

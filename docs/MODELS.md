@@ -1,7 +1,7 @@
 # Model runs
 
 The brand line says **you don't need a frontier model to avoid AI slop or write like a person**. This page records the model evidence so far. It is a
-working matrix from one run per case on 28 December 2026, not a leaderboard. Read the numbers as places to look, not final rankings.
+working matrix from one run per case on 28 December 2026, not a leaderboard. Read the numbers as places to look, not final rankings. The behaviour suite grew to 61 cases (29 English, 29 Indonesian, 3 Chinese beta) in 0.19.0; the behaviour rows below are from the completed 46-case suite and the 61-case rerun is pending, so no new numbers are claimed.
 
 ## How the runs work
 
@@ -11,7 +11,7 @@ Both suites live in [evals/cases](../evals/cases) and run through [evals/run.mjs
 | Suite | Size | What a pass means |
 |---|---|---|
 | Trigger | 20 prompts (10 should start the skill, 10 near misses that should stay quiet) | The skill tool was called for every positive and not called for any negative |
-| Behaviour | 46 cases (23 English, 23 Indonesian) | Every regex and judge check in the case passed |
+| Behaviour | 61 cases in the repo (29 English, 29 Indonesian, 3 Chinese beta); rows below cover the completed 46-case suite | Every regex and judge check in the case passed |
 
 The Claude Code rows use `--runner claude --model claude-sonnet-5-6`; each judge question there gets three votes. The OpenCode rows use the default
 model from `opencode.json` for both the edit and the judge, or `--model` and `--judge` to choose another model that OpenCode can use. The judge can
@@ -35,7 +35,7 @@ The trigger description change was verified on the default OpenCode model (16/20
 four quiet cases that had failed on Kimi (4/4 after; a full Kimi retest stopped on model errors). The free runs already used the current
 description.
 
-## Behaviour suite (1 run per case, without a baseline arm)
+## Behaviour suite (completed 46-case suite, 1 run per case, without a baseline arm)
 
 | Model | Harness | English clean runs | English checks | Indonesian clean runs | Indonesian checks | Notes |
 |---|---|---|---|---|---|---|

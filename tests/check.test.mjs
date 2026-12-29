@@ -39,3 +39,23 @@ test("--fail-on exits with code 2 when the score reaches the threshold", () => {
   assert.equal(runSlop("--fail-on", "abc", bad).status, 1);
   assert.equal(run("--fail-on", "100", file("k.md", "We sold 40 loaves on Monday.")).status, 0);
 });
+test("three or more files get one report each, per-file code mode and batch fail-on", () => {
+  const bad = file("batch-bad.md", "It's not just a shop, it's a movement. In today's fast-paced world, we must unlock seamless solutions for every customer. It isn't just service, it's a passion. Let's dive in. [fill in: launch date]");
+  const good = file("batch-good.md", "We sold 40 loaves on Monday.");
+  const code = file("batch-code.js", "// Import the fs module\nimport fs from 'node:fs';\n");
+  const run1 = run(bad, good, code), out = run1.stdout;
+  assert.equal(run1.status, 0, run1.stderr);
+  assert.match(out, /batch-bad\.md: slop score \d+ of 100/);
+  assert.match(out, /batch-good\.md: slop score/);
+  assert.match(out, /batch-code\.js: 1 finding[\s\S]*en-comment-narration/);
+  assert.match(out, /Gaps the user has to fill: \[fill in: launch date\]/);
+  const j = JSON.parse(run(bad, good, code, "--json").stdout);
+  assert.equal(j.length, 3);
+  assert.equal(j[2].file, code); assert.equal(j[2].mode, "code"); assert.equal(j[2].score, null);
+  assert.equal(j[0].gaps[0], "[fill in: launch date]"); assert.equal(j[1].gaps.length, 0);
+  const forced = JSON.parse(run("--mode", "general", bad, good, code, "--json").stdout);
+  assert.deepEqual(forced.map((x) => x.mode), ["general", "general", "general"]);
+  assert.equal(run("--fail-on", "70", bad, good, code).status, 2);
+  const missing = run(bad, good, join(dir, "nope.md"));
+  assert.equal(missing.status, 1); assert.match(missing.stderr, /cannot read .*nope\.md/);
+});

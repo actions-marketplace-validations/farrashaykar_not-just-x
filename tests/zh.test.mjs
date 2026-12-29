@@ -1,0 +1,114 @@
+// Focused Mandarin suite: 12 realistic before/after drafts. The new rules must flag the habits in the draft,
+// stay quiet on the edit, and the fact guard must keep numbers, dates, links and qualifiers intact.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { compare } from "../skills/not-just-x/scripts/facts.mjs";
+import { RULES, inspect } from "../skills/not-just-x/scripts/slop.mjs";
+
+export const drafts = [
+  {
+    id: "work-email",
+    rules: ["zh-assistant-preamble", "zh-connector-pile", "zh-buzzword-stack", "zh-hollow-importance", "zh-preachy-tone", "zh-ai-disclaimer"],
+    before: "好的，以下是三个要点：首先，从 6 月 1 日起，我们要从底层逻辑出发，用组合拳打通全链路；其次，这项调整意义重大、影响深远；最后，请各位务必明白，只有从自身做起，才能共同守护团队文化，财务在周五统一退款。以上内容仅供参考。",
+    after: "6 月 1 日起退货流程改到线上：客服必须先登记，仓库当天确认，财务在周五统一退款。",
+    keep: ["6 月 1 日", "周五"],
+  },
+  {
+    id: "product-listing",
+    rules: ["zh-you-ever", "zh-not-only-stack", "zh-buzzword-stack", "zh-overpromise"],
+    before: "你是否曾经在超市货架前感到无从下手？在快节奏的现代生活中，这款保温杯不仅能保温 12 小时，而且采用全链路工艺，更是健康生活的价值锚点。现在下单只需 79 元，零风险，立竿见影！",
+    after: "这款保温杯只需 79 元，装热水 12 小时后还烫口。杯盖可以拆开洗，明天下午发货。",
+    keep: ["只需 79 元", "12 小时"],
+  },
+  {
+    id: "policy-notice",
+    rules: ["zh-vague-filler", "zh-vague-source"],
+    before: "根据实际情况，会议时间看情况，周三前在群里确认，地点同上，流程按惯例。各部门必须至少提前 3 天提交材料，建议提前一天检查投影设备。研究表明，这样能提高效率。",
+    after: "会议时间待定，周三前在群里投票。地点仍是 3 楼会议室，流程照去年那张表。各部门必须至少提前 3 天提交材料，建议提前一天检查投影。",
+    keep: ["必须至少提前 3 天", "建议"],
+  },
+  {
+    id: "study-summary",
+    rules: ["zh-trend-opening", "zh-vague-source", "zh-preachy-tone", "zh-action-slogan"],
+    before: "近年来，越来越多的人开始关注睡眠质量，相关话题日益受到重视。研究表明，每天睡够 7 小时的人，工作效率平均提高约 12%。我们必须明白，健康不是一蹴而就的，要从小事做起。",
+    after: "问卷里，每天睡够 7 小时的人，工作效率平均提高约 12%。参与者必须自己填写睡眠时长，样本还没有做同行评审。",
+    keep: ["7 小时", "平均提高约 12%"],
+  },
+  {
+    id: "app-release",
+    rules: ["zh-era-opening", "zh-stock-metaphor", "zh-officialese-verbs", "zh-buzzword-stack"],
+    before: "在数字化浪潮的今天，新版本按下加速键，为用户注入新动能。本次更新进一步优化性能，导出 PDF 少等 3 秒，构建体系化体验。安装包大小 18 MB，支持 Android 8 以上。",
+    after: "新版本安装包 18 MB，支持 Android 8 以上。导出 PDF 少等 3 秒，列表滚动也不卡了。",
+    keep: ["18 MB", "Android 8 以上", "3 秒"],
+  },
+  {
+    id: "social-post",
+    rules: ["zh-video-bait", "zh-imagine-frame", "zh-stock-metaphor"],
+    before: "先码住！这本书用 9 个案例讲推荐系统，比如第 4 章的推荐工具，每天能省下 2 小时，打开未来世界的大门。想象一下，如果有一款工具能帮你做到这些。看到最后别忘了点个关注、一键三连！",
+    after: "这本书用 9 个案例讲推荐系统，比如第 4 章的推荐工具，每天能省下 2 小时。我照着自己搭了一个，整理表格快多了。",
+    keep: ["9 个案例", "第 4 章", "2 小时"],
+  },
+  {
+    id: "internal-training",
+    rules: ["zh-preachy-tone", "zh-action-slogan", "zh-overpromise"],
+    before: "各部门请注意：请务必记住，安全培训不是走过场，而是关系到每位同事的健康。我们必须明白，只有人人有责、从自身做起，才能真正做到万无一失。培训定在 5 月 12 日 14:00，地点在二楼报告厅。请各部门在 5 月 9 日前把参加名单发给行政。",
+    after: "安全培训定在 5 月 12 日 14:00，地点在二楼报告厅。请各部门必须在 5 月 9 日前把参加名单发给行政，参训人员务必签到。",
+    keep: ["5 月 12 日 14:00", "5 月 9 日", "二楼报告厅"],
+  },
+  {
+    id: "help-center",
+    rules: ["zh-you-ever", "zh-list-announcement", "zh-vague-filler", "zh-ai-disclaimer"],
+    before: "在快节奏的现代生活中，忘记密码是常有的事。以下是两个步骤：第一，打开设置；第二，点击重置。一般情况下，链接会在 10 分钟内发到邮箱，有效期 24 小时。收不到时打客服电话 400-123-4567，如有问题请咨询专业人士。",
+    after: "重置密码：打开设置，点“重置密码”。链接会在 10 分钟内发到邮箱，24 小时内有效。收不到时打客服电话 400-123-4567。",
+    keep: ["10 分钟", "24 小时", "400-123-4567"],
+  },
+  {
+    id: "project-update",
+    rules: ["zh-trend-opening", "zh-parallel-pile", "zh-officialese-verbs"],
+    before: "近年来，公司业务不断发展，团队也在持续提升效率。我们一方面要压缩成本，另一方面要增加功能，同时还要提前上线。项目将于 6 月 30 日交付，预算为 50 万元，其中 12 万元用于测试。",
+    after: "这一版先砍掉两个低频功能，把上线日期定在 6 月 30 日。预算 50 万元，其中 12 万元用于测试。",
+    keep: ["6 月 30 日", "50 万元", "12 万元"],
+  },
+  {
+    id: "meeting-summary",
+    rules: ["zh-connector-pile", "zh-hollow-importance", "zh-vague-filler"],
+    before: "首先，我们要明确目标；其次，要制定计划；最后，要持续复盘。会上大家一致认为，这次调整意义重大。具体分工看情况，地点同上。下次会议定在 8 月 7 日，地点在二楼小会议室，分工表周五前各自填完。",
+    after: "下次会议定在 8 月 7 日，二楼小会议室。分工表今天下午发群里，周五前各自填完。",
+    keep: ["8 月 7 日", "周五"],
+  },
+  {
+    id: "sales-followup",
+    rules: ["zh-buzzword-stack", "zh-overpromise", "zh-vague-source"],
+    before: "您好，这款净水器售价 1299 元，滤芯 6 个月换一次，周三前下单周四送到。我们的产品采用全链路设计，品质零风险，数据显示大多数客户都满意，您可以放心选择。",
+    after: "您好，这款净水器售价 1299 元，滤芯 6 个月换一次。周三前下单，周四送到。",
+    keep: ["1299 元", "6 个月", "周三", "周四"],
+  },
+  {
+    id: "blog-intro",
+    rules: ["zh-era-opening", "zh-vague-source", "zh-imagine-frame", "zh-stock-metaphor"],
+    before: "在信息技术飞速发展的今天，个人成长成为热门话题。我每天背 20 个单词，坚持了 90 天，词汇量测试从 3200 涨到 4700。业内人士表示，掌握一项新技能能带来巨大改变。想象一下，如果你也每天进步，一年后会怎样？不妨从今天开始，一起探索成长的奥秘。",
+    after: "我每天背 20 个单词，坚持了 90 天，词汇量测试从 3200 涨到 4700。方法很普通：早上复习旧词，晚上记新词。",
+    keep: ["20 个单词", "90 天", "3200", "4700"],
+  },
+];
+
+test("Mandarin has at least 30 rules and the beta list keeps growing in its own file", () => {
+  const zh = RULES.filter((r) => r.lang === "zh");
+  assert.ok(zh.length >= 30, `expected at least 30 zh rules, got ${zh.length}`);
+  assert.equal(zh.length, 33);
+});
+
+test("12 realistic Mandarin drafts flag the new habits, stay quiet on the edit and keep facts", () => {
+  for (const d of drafts) {
+    const before = inspect(d.before, { lang: "zh", mode: "general" });
+    const after = inspect(d.after, { lang: "zh", mode: "general" });
+    const found = new Set(before.findings.map((f) => f.rule));
+    for (const id of d.rules) assert.ok(found.has(id), `${d.id}: expected ${id}, got ${[...found].join(", ")}`);
+    for (const id of d.rules) assert.ok(!after.findings.some((f) => f.rule === id), `${d.id}: ${id} still fires on the edit`);
+    assert.ok(after.score < before.score, `${d.id}: score did not drop (${before.score} -> ${after.score})`);
+    const facts = compare(d.before, d.after);
+    assert.equal(facts.changed, 0, `${d.id}: ${JSON.stringify(facts.items)}`);
+    for (const kind of ["qualifier", "date", "modality"]) assert.ok(!facts.items.some((x) => x.kind === kind), `${d.id}: ${kind} changed: ${JSON.stringify(facts.items)}`);
+    for (const p of d.keep) assert.match(d.after, new RegExp(p), `${d.id}: kept fact missing: ${p}`);
+  }
+});

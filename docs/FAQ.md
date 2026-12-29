@@ -20,7 +20,9 @@ for disclosure, the skill keeps that note and offers wording.
 ### Does it work outside Claude Code?
 
 Yes. `skills/not-just-x` is a folder with `SKILL.md`, Markdown references and Node scripts. Copy it to the skills folder of any
-agent that reads skills; the scripts can also be run directly with Node 20+.
+agent that reads skills; the scripts can also be run directly with Node 20+. Without Node, paste `SKILL.md` into TypingMind,
+ChatGPT, Claude Web or any chat that accepts Markdown, and use `examples/brand-voice-template.md` to capture a personal or
+team voice from two or three samples.
 
 ### How does it choose a medium?
 
@@ -50,7 +52,7 @@ Code and accept `--model` and `--judge`, so different models can be measured wit
 
 English, Indonesian and Mandarin Chinese (beta). English and Indonesian include casual Indonesian, `gue/nggak`, mixed
 Indonesian–English and formal Indonesian; all three are written separately, not translated from one another. Mandarin has a
-reference file, 11 rules, a README and tests, but no corpus yet. More languages may come later; do not claim one before it exists.
+reference file, 33 rules (still evolving), a README and tests, but no corpus yet. More languages may come later; do not claim one before it exists.
 
 ### Why does not-just-x keep some phrases that look like AI habits?
 

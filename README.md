@@ -10,7 +10,7 @@
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.18.0-0f172a.svg" alt="version 0.18.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.19.0-0f172a.svg" alt="version 0.19.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
 </p>
 
@@ -32,7 +32,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 212 tests, zero dependencies, CI on Linux, Windows and macOS; 11 domains, 39 sub-mediums and 109 rules across English, Indonesian and Mandarin |
+| Tests and size | 241 tests, zero dependencies, CI on Linux, Windows and macOS; 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 94% to 99% of behaviour checks passed across both models |
@@ -41,6 +41,16 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 The peer comparison is the 28 December 2026 held-out run (0.5.2 snapshot); detector reruns are partial and larger models need a GPU. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
 
 **Start now:** install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, or use the [GitHub Action](docs/ACTION.md).
+
+**The workflow kit for not-just-x:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) carries one idea from brief and research to outline, draft, humanizing, fact-check, QA and repurposing across 12 formats and 11 channels. It vendors this skill as its quality layer, so the anti-slop, voice and fact guard travel with the whole content workflow.
+
+### No Node? Copy and paste
+
+You do not need Node, a CLI or a plugin. Open [`skills/not-just-x/SKILL.md`](skills/not-just-x/SKILL.md), paste it into TypingMind, ChatGPT, Claude Web or any chat that accepts Markdown instructions, then paste your draft with a request such as:
+
+> Check this text for AI slop and rewrite it in my voice. Keep every number, name, date, qualifier and duty. Ask if a fact is missing.
+
+For a reusable setup, fill [`examples/brand-voice-template.md`](examples/brand-voice-template.md) with two or three writing samples and paste the filled template with the draft. The Markdown path uses the same rules and fact guard as the scripts, without installing anything.
 
 ## See it on a real edit
 
@@ -56,13 +66,53 @@ The peer comparison is the 28 December 2026 held-out run (0.5.2 snapshot); detec
 
 The gap at the end is on purpose. The draft does not say what the audience told them, so the skill asks instead of making it up.
 
+## Structure, not just word swaps
+
+Three edits where the order and flow change, not only the banned words. Each one keeps the original facts and qualifiers.
+
+**1. Status update: lead with the change**
+
+Before:
+
+> In today's fast-paced world, our returns process has been undergoing a comprehensive transformation. A number of changes have been implemented across various teams with the aim of improving the overall customer experience. As a result of these efforts, refund time has been reduced from 9 days to 4 days, and the new portal is scheduled to launch on 12 May.
+
+After:
+
+> The new returns portal launches on 12 May. Refunds now take 4 days instead of 9.
+
+Note: the event and date move to the first sentence; the empty opener and process narration go. Facts kept: 9 days, 4 days, 12 May. Qualifiers kept: no "up to", "around" or "only" added or dropped.
+
+**2. Product page: scannable specs, protected bound**
+
+Before:
+
+> The Trail Bottle is the perfect companion for every adventure. Crafted from stainless steel, it keeps drinks cold for up to 12 hours. Available in Black, Sage and Sand, this premium bottle is leak-proof and priced at just $24.
+
+After:
+
+> Trail Bottle: stainless steel, keeps drinks cold up to 12 hours, leak-proof lid, Black, Sage or Sand. Only $24.
+
+Note: the sentence becomes a spec line with the price and colors in front. "up to 12 hours" stays a bound, not "12 hours"; "just $24" keeps the same limiter as "Only $24". No material, test or guarantee is added.
+
+**3. Community notice: put doers and dates in order**
+
+Before:
+
+> A new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.
+
+After:
+
+> A new bench went into the pocket park on 3 May. Volunteers painted it over one weekend, paid for by a 1,200 pound town council grant. Thank-you event: 14 June, 4 pm.
+
+Note: press-release passives and "will be held" become people and dates. Facts kept: 3 May, 1,200 pounds, town council, volunteers, 14 June, 4 pm. No name, quote or extra fact appears.
+
 ## What it does
 
 | Job | What it does | What you get |
 |---|---|---|
 | Detect | Marks weak sentences with reasons and a 0 to 100 score; every point traces to a rule and a sentence | Findings you can check, not a black-box percentage |
 | Transform | Checks, edits, writes from notes or retells machine-shaped sentences while keeping good lines, jokes, sign-offs, paragraph breaks and register | Text at the writer's own level, not generic slang |
-| Guard | Compares numbers, units, dates, names, quotes, links, citations and hedges before and after | Facts stay exact; missing facts become `[fill in: ...]` gaps, not inventions |
+| Guard | Compares numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges before and after | Facts stay exact; missing facts become `[fill in: ...]` gaps, not inventions |
 | Match and check | Profiles a voice from two or three samples, checks citations and p-values for papers, and keeps English, Indonesian and Mandarin separate | A reusable voice profile, paper checks and no cross-language translation |
 
 ## What it handles
@@ -113,15 +163,15 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | Tool | Use |
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Score and findings for one text; `--json` and `--fail-on` |
-| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Before/after comparison with facts, gaps and new patterns |
-| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Numbers, names, quotes and hedges changed between versions |
+| [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Before/after comparison with facts, gaps and new patterns; one report for each file in a multi-file run |
+| [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Numbers, dates, names, quotes, qualifiers, duties and hedges changed between versions |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Voice profile from two or three samples |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Citation, p-value and percentage checks; optional DOI lookup |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Suggests a domain core and sub-medium from the request |
 | [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` and `slop.mjs` also accept `--fail-on <score>`, `--lang <en|id|zh>` and `--stdin`; a `.notjustx.json` file in the working directory or a parent can set `mode`, `lang` and `failOn`. With `--fail-on`, the process exits with code 2 when the score reaches that threshold, so a CI step can stop on it.
+`check.mjs` and `slop.mjs` also accept `--fail-on <score>`, `--lang <en|id|zh>` and `--stdin`; `check.mjs` takes three or more files as a batch with one report per file (`--json` returns an array), chooses code mode per file, and with `--fail-on` exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode`, `lang` and `failOn`.
 
 For GitHub Actions, the composite action in [docs/ACTION.md](docs/ACTION.md) checks changed docs and UI strings and fails at a chosen score; the same helper works as a local pre-commit check.
 
@@ -145,9 +195,9 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 212 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 241 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Behaviour cases | 46 cases (23 English, 23 Indonesian) | Checks passed: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
+| Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Completed 46-case matrix: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94%; the 61-case rerun is pending | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); desklib rerun on the new set: 41.7% to 8.3% before/after (12 pairs); larger detectors need GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
@@ -184,13 +234,13 @@ Detectors are a secondary measure, not proof of authorship. On the 96 English te
 Four of the 12 pairs crossed down and none crossed up (exact McNemar p=0.125), with a median score change of -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set; in the earlier Claude Code comparison, not-just-x moved desklib from 41.7% to 25.0%, tropa-mini from 50.0% to 41.7% and greyscope from 91.7% to 83.3%. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
 ### Tested models and harnesses
 
-The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
+The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the completed 46-case behaviour suite, checks passed at 98% English and 96% Indonesian for Claude Code, and 99% English and 94% Indonesian for the default OpenCode model. The suite now has 61 cases (including 3 Mandarin beta cases); the rerun is pending and no new numbers are claimed. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
 
 ## Data and evidence
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 212 tests and runs on Linux, Windows and macOS in CI.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 241 tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 
@@ -222,6 +272,7 @@ If your school or journal asks you to say that you used AI, say so. The skill ne
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | The skill: instructions, references per language and medium, rules, scripts |
 | [data](data/README.md) | Human and machine texts in English and Indonesian (no Mandarin corpus yet), with the licence of each source |
+| [examples](examples/brand-voice-template.md) | Ready-to-fill brand voice template for the no-Node copy-paste workflow |
 | [docs](docs/ROADMAP.md) | Roadmap, architecture, benchmarks, evidence, FAQ and assets |
 | [evals](evals/README.md) | Behaviour and trigger cases, comparison with other skills, detector benchmark |
 | [tests](tests) | Checks without a model; every rule carries its own examples |

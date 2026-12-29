@@ -24,6 +24,16 @@ test("every README keeps the evaluation overview with current test count and lin
   for (const f of readmes) {
     const text = readFileSync(join(ROOT, f), "utf8");
     for (const link of ["docs/MODELS.md", "evals/compare/RESULTS.md", "evals/detectors/README.md", "experiments/README.md", "docs/ACTION.md", "docs/MCP.md"]) assert.ok(text.includes(link), `${f}: missing ${link}`);
-    assert.match(text, /212/);
+    assert.match(text, /241/);
+  }
+});
+test("the no-Node onboarding, brand-voice template and workflow kit link stay wired", () => {
+  const template = readFileSync(join(ROOT, "examples/brand-voice-template.md"), "utf8");
+  for (const part of ["Brand voice template", "Sample 1", "Sample 2", "What the edit must guard", "Copy-paste prompt"]) assert.ok(template.includes(part), `template missing ${part}`);
+  for (const f of readmes) {
+    const text = readFileSync(join(ROOT, f), "utf8");
+    assert.ok(text.includes("examples/brand-voice-template.md"), `${f}: brand voice template link missing`);
+    assert.ok(text.includes("https://github.com/farrashaykar/content-agent-kit"), `${f}: workflow kit link missing`);
+    assert.ok(text.includes("skills/not-just-x/SKILL.md"), `${f}: no-Node SKILL.md link missing`);
   }
 });
