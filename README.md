@@ -116,7 +116,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 197 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 199 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 46 cases (23 English, 23 Indonesian) | Checks passed: Claude Code 98% English / 96% Indonesian, default OpenCode 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -165,7 +165,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,408 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, discussions, curated IndoNLU reviews and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 36 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.919 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 197 tests and runs on Linux, Windows and macOS in CI.
+The rules number 109, split into 19 shared, 44 English, 35 Indonesian and 11 Mandarin Chinese. The references are a universal core, language files and 11 domains with 36 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.919 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 199 tests and runs on Linux, Windows and macOS in CI.
 
 ## Roadmap
 

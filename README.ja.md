@@ -116,7 +116,7 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 197 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 199 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 46 ケース（英語 23、インドネシア語 23） | チェック合格：Claude Code 英語 98% / インドネシア語 96%、OpenCode デフォルト 99% / 94% | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 4.3/7・インドネシア語 4.6/9、事実保持 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -165,7 +165,7 @@ humanize these three prompts without making them vague
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,408 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、掲示板の議論、厳選した IndoNLU のレビュー、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。リファレンスは共通 core、言語ファイル、11 ドメインと 36 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 197 件あり、CI で Linux、Windows、macOS 上で動きます。
+ルールは 109 個で、共有 19、英語 44、インドネシア語 35、中国語 11 です。リファレンスは共通 core、言語ファイル、11 ドメインと 36 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.919 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 199 件あり、CI で Linux、Windows、macOS 上で動きます。
 
 ## ロードマップ
 
