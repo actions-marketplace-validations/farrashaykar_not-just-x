@@ -80,7 +80,7 @@ claude plugin install not-just-x@not-just-x
 
 其他智能体：把 [`skills/not-just-x`](skills/not-just-x) 文件夹复制到智能体读取技能的位置，例如 `.claude/skills/`、`.opencode/skills/` 或 `.agents/skills/`。技能只包含 `SKILL.md`、Markdown 参考文件和 Node 脚本，所以任何能读取技能的智能体都能用。脚本需要 Node 20 或更高版本，不需要额外安装包。没有 Node 时仍可阅读参考文件使用。
 
-**保持最新。** 在 Claude Code 中，打开 `/plugin`（Marketplaces）里 `not-just-x` marketplace 的自动更新；也可以运行 `claude plugin marketplace update not-just-x`，再运行 `claude plugin update not-just-x`。如果技能是复制到其他智能体的文件夹，用 `node skills/not-just-x/scripts/update.mjs` 检查 GitHub 上的新版本，`--apply` 会原地更新；在 git clone 里也可以直接 `git pull`。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
+**保持最新。** 在 Claude Code 中，打开 `/plugin`（Marketplaces）里 `not-just-x` marketplace 的自动更新；也可以运行 `claude plugin marketplace update not-just-x`，再运行 `claude plugin update not-just-x`。如果技能是复制到其他智能体的文件夹，用 `node scripts/update.mjs` 检查 GitHub 上的新版本，`--apply` 会原地更新；在 git clone 里也可以直接 `git pull`。版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 也可以直接运行脚本：
 

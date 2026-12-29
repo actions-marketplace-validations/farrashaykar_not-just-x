@@ -5,7 +5,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ## [Unreleased]
 
 ### Added
-- `docs/RELEASE_CHECKLIST.md` for version, root-file, README and GitHub metadata updates; candidate data sources documented in `docs/DATASETS.md`; `npm run route`.
+- `docs/RELEASE_CHECKLIST.md` for version, root-file, README and GitHub metadata updates; `docs/BRAND.md` for logo, palette and public-file voice rules; candidate data sources documented in `docs/DATASETS.md`; `npm run route`.
 
 ## [0.5.0] — 2026-12-28
 

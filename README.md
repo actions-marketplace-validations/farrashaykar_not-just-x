@@ -80,7 +80,7 @@ claude plugin install not-just-x@not-just-x
 
 For other agents, copy the folder [`skills/not-just-x`](skills/not-just-x) to your agent's skills directory, for example `.claude/skills/`, `.opencode/skills/` or `.agents/skills/`. The skill is plain `SKILL.md`, Markdown references and Node scripts, so any agent that reads skills can use it. Scripts need Node 20 or newer and no packages. Without Node the skill still works from the reference files.
 
-**Stay updated.** In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run `claude plugin marketplace update not-just-x` and then `claude plugin update not-just-x`. In a copied skill folder, `node skills/not-just-x/scripts/update.mjs` checks GitHub for a newer release and `--apply` updates it in place; in a git clone, `git pull` works too. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
+**Stay updated.** In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run `claude plugin marketplace update not-just-x` and then `claude plugin update not-just-x`. In a copied skill folder, `node scripts/update.mjs` checks GitHub for a newer release and `--apply` updates it in place; in a git clone, `git pull` works too. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
 
 You can also run the scripts directly:
 

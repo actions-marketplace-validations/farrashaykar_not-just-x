@@ -195,6 +195,14 @@ A `request+draft` call performs two rankings plus the blend, so its cost is incl
 7. **Small, narrow evaluation.** 40 in-scope practice items, 25 behaviour prompts, one language pair, 11 domains, 36 subs. Behaviour labels were limited to cases with obvious medium cues and excluded several ambiguous or function-only cases; this is extra coverage, not a second benchmark. No Chinese queries were tested.
 8. **Timing is single-machine and noisy.** Read/write caching, antivirus and Node JIT affect the build numbers; the relative ordering (BM25 ~0.6 ms, sub-millisecond either way) is the useful part.
 
+## Held-out check after the official comparison (29 December 2026)
+
+After the official comparison was published, the router was run once on the 18 in-scope official task requests (casual and clean excluded) to check
+the calibration from the development sets. Domain Recall@1 was 88.9% (16/18) and Recall@3 was 100% (18/18). The two misses were cross-domain:
+`id/career-surat-pengunduran-diri` (a resignation letter labelled career; routed to `formal/letters`) and
+`id/content-linkedin-rabu-tanpa-rapat` (a LinkedIn feed post labelled content; routed to `career/profile`). Nothing was tuned on these tasks after
+the check.
+
 ## Recommendation: integrate?
 
 **Conditional yes: ship it as an optional routing helper, not as a hard gate, and clean up the taxonomy/aliases first.**

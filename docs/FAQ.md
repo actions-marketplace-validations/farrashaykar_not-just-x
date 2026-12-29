@@ -33,7 +33,7 @@ requests; the result is a suggestion, not a gate, and the model still reads the 
 
 In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run
 `claude plugin marketplace update not-just-x` and then `claude plugin update not-just-x`. In a copied skill folder,
-`node skills/not-just-x/scripts/update.mjs` checks GitHub for a newer release and `--apply` updates it in place; in a git clone,
+`node scripts/update.mjs` checks GitHub for a newer release and `--apply` updates it in place; in a git clone,
 `git pull` works too. Releases are listed in [CHANGELOG.md](../CHANGELOG.md).
 
 ### Why are there no dependencies?

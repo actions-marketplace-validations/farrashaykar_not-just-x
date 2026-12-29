@@ -80,7 +80,7 @@ claude plugin install not-just-x@not-just-x
 
 ほかのエージェントでは、[`skills/not-just-x`](skills/not-just-x) フォルダをエージェントのスキル置き場にコピーします。たとえば `.claude/skills/`、`.opencode/skills/`、`.agents/skills/` です。スキルは `SKILL.md`、Markdown のリファレンス、Node スクリプトだけなので、スキルを読めるエージェントなら使えます。スクリプトには Node 20 以上が必要で、追加パッケージは不要です。Node がなくてもリファレンスファイルで使えます。
 
-**常に最新に。** Claude Code では `/plugin`（Marketplaces）で `not-just-x` marketplace の自動更新をオンにします。手動なら `claude plugin marketplace update not-just-x` のあと `claude plugin update not-just-x` を実行します。コピーしたスキルフォルダでは `node skills/not-just-x/scripts/update.mjs` が GitHub の新しいリリースを確認し、`--apply` でその場で更新します。git clone なら `git pull` でも構いません。リリースは [CHANGELOG.md](CHANGELOG.md) にあります。
+**常に最新に。** Claude Code では `/plugin`（Marketplaces）で `not-just-x` marketplace の自動更新をオンにします。手動なら `claude plugin marketplace update not-just-x` のあと `claude plugin update not-just-x` を実行します。コピーしたスキルフォルダでは `node scripts/update.mjs` が GitHub の新しいリリースを確認し、`--apply` でその場で更新します。git clone なら `git pull` でも構いません。リリースは [CHANGELOG.md](CHANGELOG.md) にあります。
 
 スクリプトは直接実行もできます:
 

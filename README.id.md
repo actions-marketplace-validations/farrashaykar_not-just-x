@@ -80,7 +80,7 @@ claude plugin install not-just-x@not-just-x
 
 Untuk agent lain, salin folder [`skills/not-just-x`](skills/not-just-x) ke folder skill agent kamu, misalnya `.claude/skills/`, `.opencode/skills/`, atau `.agents/skills/`. Skill ini hanya berisi `SKILL.md`, referensi Markdown, dan script Node, jadi agent yang membaca skill bisa memakainya. Script butuh Node 20 atau lebih baru tanpa package tambahan. Tanpa Node, skill tetap bisa dipakai lewat file referensinya.
 
-**Selalu terbaru.** Di Claude Code, nyalakan auto-update untuk marketplace `not-just-x` di `/plugin` (Marketplaces), atau jalankan `claude plugin marketplace update not-just-x` lalu `claude plugin update not-just-x`. Di folder skill yang disalin, `node skills/not-just-x/scripts/update.mjs` mengecek rilis baru di GitHub dan `--apply` memperbaruinya di tempat; di clone git, `git pull` juga bisa. Rilis dicatat di [CHANGELOG.md](CHANGELOG.md).
+**Selalu terbaru.** Di Claude Code, nyalakan auto-update untuk marketplace `not-just-x` di `/plugin` (Marketplaces), atau jalankan `claude plugin marketplace update not-just-x` lalu `claude plugin update not-just-x`. Di folder skill yang disalin, `node scripts/update.mjs` mengecek rilis baru di GitHub dan `--apply` memperbaruinya di tempat; di clone git, `git pull` juga bisa. Rilis dicatat di [CHANGELOG.md](CHANGELOG.md).
 
 Script juga bisa dijalankan langsung:
 
