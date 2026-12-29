@@ -5,7 +5,8 @@
 // This is a suggestion helper, not a gate: read the chosen reference files before editing. No dependencies, no network.
 import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
+import { isMain } from "./cli.mjs";
 
 const SKILL_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const DEFAULT_REFS = join(SKILL_ROOT, "references");
@@ -174,4 +175,4 @@ function main() {
   if (r.registerOnly) console.log("note: register or tone request; a style reference may fit better than a medium");
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (isMain(import.meta.url)) main();

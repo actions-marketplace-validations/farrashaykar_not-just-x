@@ -2,6 +2,22 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.18.0] — 2026-12-29
+
+### Added
+- `lang` option on MCP `score_text` and `check_edit` and on the GitHub Action (`lang` input, `INPUT_LANG`, `--lang`) to force `en`, `id` or `zh`; action and MCP docs updated.
+- Zero-dependency benchmark `tools/bench.mjs` (`npm run bench`) on 100k-word English, Indonesian, Mandarin and code inputs plus adversarial whitespace and Markdown cases.
+- `skills/not-just-x/scripts/cli.mjs` with `isMain`, and `tests/cli.test.mjs` covering CLI entry points reached through a symlinked folder.
+- Regression test for consecutive boundary matches and long whitespace in rule tests; the suite now has 212 tests.
+
+### Fixed
+- `slop.mjs`, `facts.mjs`, `paper.mjs`, `route.mjs`, `voice.mjs`, `update.mjs` and the MCP server now run when started through a symlinked folder instead of silently printing nothing.
+- Removed unbounded lookbehinds from six boundary rules (`en-self-answer`, `en-held-back`, `en-quick-question`, `id-jujur-opener`, `id-casual-lesson`, `id-quick-question`); long Markdown whitespace in the benchmark dropped from about 12 seconds to 0.2 seconds.
+- Slop findings line lookup now uses a precomputed newline index instead of slicing and splitting the source for every finding.
+
+### Changed
+- All six READMEs, roadmap and audit updated for 0.18.0.
+
 ## [0.17.0] — 2026-12-29
 
 ### Added

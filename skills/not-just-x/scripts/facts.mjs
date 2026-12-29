@@ -7,7 +7,7 @@
 // "check" means the fact is still there but what is said about it may have moved:
 // a hedge was dropped, "over 300" became "300", or a number now counts something else.
 import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
+import { isMain } from "./cli.mjs";
 
 const words = (s) => s.split("|");
 const anyOf = (list) => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${list})(?![\\p{L}\\p{N}-])`, "giu");
@@ -150,7 +150,7 @@ export function compare(before, after) {
   return { changed: items.filter((x) => x.level === "changed").length, check: items.filter((x) => x.level === "check").length, items };
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   const args = process.argv.slice(2), json = args.includes("--json"), files = args.filter((x) => !x.startsWith("--"));
   if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json]"); process.exit(1); }
   const r = compare(...files.map((f) => readFileSync(f, "utf8")));

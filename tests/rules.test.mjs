@@ -24,3 +24,14 @@ test("quoted words are not findings, unless the whole text is a quote", () => {
   assert.deepEqual(inspect('Every model loves the sentence "It is not just a tool, it is a mindset." We cut it, because it says nothing about the tool itself.').findings, []);
   assert.ok(inspect('"It is not just a tool, it is a mindset."').findings.length);
 });
+
+test("boundary rules find consecutive matches and stay fast on long whitespace", () => {
+  const id = inspect("Akhirnya gue stop langganan. Malu? Dikit. Capek? Banget. Tapi lega.", { lang: "id", mode: "general" });
+  assert.equal(id.findings.filter((f) => f.rule === "id-quick-question").length, 2);
+  const en = inspect("We shipped it. Would I go back? Absolutely. Would I recommend it? Never.", { lang: "en", mode: "general" });
+  assert.equal(en.findings.filter((f) => f.rule === "en-quick-question").length, 2);
+  const source = ("> **bold** [link](https://example.com/a?b=1&c=2) — " + "`code` ".repeat(20) + "\n").repeat(209);
+  const t = performance.now();
+  inspect(source, { mode: "general" });
+  assert.ok(performance.now() - t < 3000, "long markdown whitespace should not stall matching");
+});

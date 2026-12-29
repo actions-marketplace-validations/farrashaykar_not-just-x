@@ -9,6 +9,10 @@ inputs:
     description: "Reference mode: general, content, product, career, academic, code, ux, docs, prompt, data, education, formal. Empty infers code from extension and uses general otherwise."
     required: false
     default: ""
+  lang:
+    description: "Force language: en, id or zh. Empty detects the language automatically."
+    required: false
+    default: ""
   fail-on:
     description: "Exit with code 2 when a scored file reaches this score (0-100). Set empty to report without failing."
     required: false
@@ -21,6 +25,7 @@ runs:
       env:
         INPUT_FILES: ${{ inputs.files }}
         INPUT_MODE: ${{ inputs.mode }}
+        INPUT_LANG: ${{ inputs.lang }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         HEAD_SHA: ${{ github.sha }}

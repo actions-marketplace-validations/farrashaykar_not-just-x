@@ -12,6 +12,7 @@ test("action.yml is a zero-dependency composite action", () => {
   const yml = readFileSync(join(ROOT, "action.yml"), "utf8");
   assert.match(yml, /using: "composite"/);
   assert.match(yml, /INPUT_FILES: \$\{\{ inputs\.files \}\}/);
+  assert.match(yml, /INPUT_LANG: \$\{\{ inputs\.lang \}\}/);
   assert.match(yml, /INPUT_FAIL_ON: \$\{\{ inputs\.fail-on \}\}/);
   assert.match(yml, /tools\/action\.mjs/);
   assert.match(yml, /default: "60"/);
@@ -26,7 +27,7 @@ test("the action helper checks files, writes a summary and fails on the threshol
     writeFileSync(join(dir, "bad.md"), BAD);
     writeFileSync(join(dir, "clean.md"), "We sold 40 loaves on Monday.");
     writeFileSync(join(dir, "docs/guide.md"), "Buka app.acme.id lalu pilih Lupa kata sandi. Tautan dikirim dalam 10 menit.");
-    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_FAIL_ON: "", GITHUB_STEP_SUMMARY: summary };
+    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_LANG: "", INPUT_FAIL_ON: "", GITHUB_STEP_SUMMARY: summary };
     const run = (...args) => spawnSync(process.execPath, [ACTION, ...args], { cwd: dir, env, encoding: "utf8" });
     const bad = run("--fail-on", "70", "bad.md");
     assert.equal(bad.status, 2);
@@ -42,6 +43,10 @@ test("the action helper checks files, writes a summary and fails on the threshol
     const multi = spawnSync(process.execPath, [ACTION, "--fail-on", "70"], { cwd: dir, env: { ...env, INPUT_FILES: "clean.md\nbad.md" }, encoding: "utf8" });
     assert.equal(multi.status, 2);
     assert.match(multi.stdout, /bad\.md/);
+    const forced = run("--lang", "id", "docs/guide.md");
+    assert.equal(forced.status, 0);
+    assert.match(forced.stdout, /docs\/guide\.md:.*, id, general mode/);
+    assert.equal(run("--lang", "fr", "clean.md").status, 1);
     assert.equal(run("--mode", "poem", "clean.md").status, 1);
     assert.equal(run("missing.md").status, 1);
   } finally {

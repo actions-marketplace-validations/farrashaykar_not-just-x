@@ -11,7 +11,7 @@
 // and a high score is no proof that a machine wrote it. People write like this too.
 import { existsSync, readFileSync } from "node:fs";
 import { extname, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { isMain } from "./cli.mjs";
 import { LANGUAGES, loadConfig } from "./config.mjs";
 import { languages, sentences } from "./voice.mjs";
 import shared from "../rules/shared.mjs";
@@ -55,7 +55,13 @@ function document(source, file, mode) {
 export function inspect(source, { file = "", mode = "general", lang } = {}) {
   const doc = document(source, file, mode), findings = [], features = {};
   if (lang) { if (!LANGUAGES.includes(lang)) throw new Error(`Unknown language: ${lang}`); doc.languages = [lang]; }
-  const lineOf = (i) => source.slice(0, i).split("\n").length;
+  const lineStarts = [0];
+  for (let i = source.indexOf("\n"); i >= 0; i = source.indexOf("\n", i + 1)) lineStarts.push(i + 1);
+  const lineOf = (i) => {
+    let lo = 0, hi = lineStarts.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (lineStarts[mid] <= i) lo = mid; else hi = mid - 1; }
+    return lo + 1;
+  };
   // Quoted words are somebody else's, or an example. They are not to be edited, so they are not findings
   const quoted = mode === "code" ? [] : [...source.matchAll(/“[^”\n]{2,300}”|(?<![\p{L}\d])"[^"\n]{2,300}"(?![\p{L}\d])/gu)].map((m) => [m.index, m.index + m[0].length]).filter(([a, b]) => b - a < source.trim().length * 0.8);
   const own = (h) => h.index == null || !quoted.some(([a, b]) => h.index >= a && h.index + String(h.quote).length <= b);
@@ -99,7 +105,7 @@ export function report(r, head = true) {
   return out.join("\n");
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   let config = { file: null };
   try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin");

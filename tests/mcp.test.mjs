@@ -21,7 +21,12 @@ test("MCP initialize and tools/list expose the six tools", () => {
 
 test("MCP score_text and check_edit return useful structured results", () => {
   const before = "It's not just a shop, it's a movement. We sold 40 loaves on Monday.";
-  const [score, check] = run([{ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "score_text", arguments: { text: before } } }, { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "check_edit", arguments: { before, after: "We sold 40 loaves on Monday." } } }]);
+  const [score, check, forced, forcedCheck] = run([
+    { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "score_text", arguments: { text: before } } },
+    { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "check_edit", arguments: { before, after: "We sold 40 loaves on Monday." } } },
+    { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "score_text", arguments: { text: before, lang: "id" } } },
+    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "check_edit", arguments: { before, after: "We sold 40 loaves on Monday.", lang: "id" } } },
+  ]);
   const scored = JSON.parse(score.result.content[0].text), edited = JSON.parse(check.result.content[0].text);
   assert.equal(score.result.isError, false);
   assert.ok(scored.brief.score > 0);
@@ -29,6 +34,8 @@ test("MCP score_text and check_edit return useful structured results", () => {
   assert.equal(edited.after.findings.length, 0);
   assert.equal(edited.facts.changed, 0);
   assert.equal(edited.before.score > edited.after.score, true);
+  assert.equal(JSON.parse(forced.result.content[0].text).brief.language, "id");
+  assert.equal(JSON.parse(forcedCheck.result.content[0].text).before.language, "id");
 });
 
 test("MCP route_text suggests a reference domain and sub without editing", () => {
@@ -43,10 +50,12 @@ test("MCP reports unknown methods, unknown tools and invalid parameters as JSON-
     { jsonrpc: "2.0", id: 1, method: "nope" },
     { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "missing", arguments: {} } },
     { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "score_text", arguments: {} } },
-    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", mode: "wrong" } } }
+    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", mode: "wrong" } } },
+    { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", lang: "fr" } } }
   ]);
   assert.equal(out[0].error.code, -32601);
   assert.equal(out[1].error.code, -32601);
   assert.equal(out[2].error.code, -32602);
   assert.equal(out[3].error.code, -32602);
+  assert.equal(out[4].error.code, -32602);
 });

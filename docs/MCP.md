@@ -6,14 +6,16 @@
 
 | Tool | Input | Returns |
 |---|---|---|
-| `score_text` | `text`, optional `mode` | Slop score 0-100, findings with reasons, word and language info |
-| `check_edit` | `before`, `after`, optional `mode` | Before/after scores and findings, new patterns, fact diff |
+| `score_text` | `text`, optional `mode`, optional `lang` | Slop score 0-100, findings with reasons, word and language info |
+| `check_edit` | `before`, `after`, optional `mode`, optional `lang` | Before/after scores and findings, new patterns, fact diff |
 | `facts_diff` | `before`, `after` | Numbers, names, quotes, links, citations and hedges that changed |
 | `voice_profile` | `samples` array, optional `draft` | Voice measurements and differences against the draft |
 | `paper_check` | `text` | Offline citation, p-value, percentage and abstract checks |
 | `route_text` | `text`, optional `draft`, optional `top` | Suggested domain core and sub-medium, scores, margin, `needsReview`, `checkOnly` and `registerOnly` flags |
 
 Allowed modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`.
+
+Allowed languages for `score_text` and `check_edit`: `en`, `id`, `zh`; when `lang` is omitted the language is detected.
 
 ## Configure a client
 

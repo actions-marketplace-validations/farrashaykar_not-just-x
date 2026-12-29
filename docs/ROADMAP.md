@@ -176,7 +176,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 
 - [x] Lightweight zero-dependency lint `tools/lint.mjs` (Node syntax, JSON/JSONL parse, version sync, public-doc provider names, README em dash and dash-bullet guard) runs in CI; JSDoc/`jsconfig.json` types are still open.
 - Test coverage target ≥80% for core scripts; add golden outputs for `check.mjs`, `facts.mjs`, `paper.mjs`, `voice.mjs`.
-- Performance: benchmark on 100k-word inputs, audit regex for ReDoS, keep zero dependencies.
+- [x] Performance: `tools/bench.mjs` runs 100k-word English, Indonesian, Mandarin and code inputs plus adversarial text; lookbehind hot spots in boundary rules and O(n²) line lookup were fixed in 0.18.0, and a whitespace regression test runs with the suite. Zero dependencies kept.
 - Security: timeout/rate-limit DOI lookup, no network elsewhere, prompt-injection cases, PII/secret redaction in reports.
 - [x] Data validation in CI: lint checks JSON/JSONL encoding and version sync; tests check schema, duplicate ids and encoding; deterministic measure stays checked in `docs/evidence.md`.
 - Docs: architecture, benchmarks, FAQ, roadmap stay current.
