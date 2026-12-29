@@ -19,6 +19,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
+  <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="Ideas welcome"></a>
+  <a href="#テストしたモデルとハーネス"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode or any agent"></a>
+  <a href="#ツールボックス"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <strong>日本語</strong> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
@@ -36,7 +43,7 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 242 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
+| テストと規模 | 243 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
 | 事実と意味 | 公式比較で、英語は記載事実の 100%、インドネシア語は 99% を保持。両言語とも 1 テキストあたり追加文は 0 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。振る舞いチェックは両モデルで 94%〜99% 合格 |
@@ -121,7 +128,7 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 
 ## 対応メディア
 
-すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 39 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
+すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、7 項目の [hardening.md](skills/not-just-x/references/hardening.md) チェックリスト、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 39 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
 
 | メディア | 状態 | サブメディア |
 |---|---|---|
@@ -199,7 +206,7 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 242 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 243 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 61 ケース（英語 29、インドネシア語 29、中国語ベータ 3） | Claude Code：英語 22/29・インドネシア語 22/29 のクリーン実行、両言語ともチェック合格 96%、中国語ベータ 3/3。OpenCode デフォルトは以前の 46 ケース matrix 99% / 94%、61 ケースの再実行は保留中 | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 4.3/7・インドネシア語 4.6/9、事実保持 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +256,7 @@ Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU �
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,751 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 242 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
+ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 243 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
 
 ## ロードマップ
 

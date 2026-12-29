@@ -2,6 +2,12 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.21.0] — 2026-12-29
+
+### Added
+- Share/IDE row in all six READMEs with support, ideas, harness (Claude Code, OpenCode or any agent) and interface (CLI, MCP, GitHub Action) badges, each linked to its matching section in the reader's language.
+- Seven-area hardening checklist in `skills/not-just-x/references/hardening.md`: banned vocabulary and cliché list, punctuation and symbol hygiene, sentence rhythm and burstiness, structural formula ban, voice/tone/register, citation and evidence grounding, negative constraints and a final self-correction checklist. Wired into the manifest shared references, `SKILL.md` routing and handover, six READMEs, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` and `tests/hardening.test.mjs`; the suite now has 243 tests.
+
 ## [0.20.1] — 2026-12-29
 
 ### Added

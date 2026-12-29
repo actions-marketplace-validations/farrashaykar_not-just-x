@@ -19,6 +19,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
+  <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="Ideas welcome"></a>
+  <a href="#model-dan-harness-yang-telah-diuji"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode or any agent"></a>
+  <a href="#kotak-alat"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <strong>Bahasa Melayu</strong> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
@@ -36,7 +43,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 | Isyarat | Hasil |
 |---|---|
-| Ujian dan saiz | 242 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 39 sub-medium dan 131 peraturan untuk Inggeris, Indonesia dan Mandarin |
+| Ujian dan saiz | 243 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 39 sub-medium dan 131 peraturan untuk Inggeris, Indonesia dan Mandarin |
 | Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 99% dalam bahasa Indonesia pada perbandingan rasmi; 0 pernyataan ditambah setiap teks dalam kedua-dua bahasa |
 | Skor peraturan | AUC held-out 0.920 dalam bahasa Indonesia dan 0.795 dalam bahasa Inggeris |
 | Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; 94% hingga 99% semakan tingkah laku lulus pada kedua-dua model |
@@ -121,7 +128,7 @@ Nota: pasif gaya rilis akhbar dan "will be held" menjadi pelaku dan tarikh. Fakt
 
 ## Apa yang ditangani
 
-Setiap permintaan bermula daripada kontrak universal [core.md](skills/not-just-x/references/core.md), fail bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), satu core domain dan fail sub-medium yang paling hampir. [Manifest](skills/not-just-x/references/manifest.json) menyenaraikan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk mencadangkan domain dan sub fail.
+Setiap permintaan bermula daripada kontrak universal [core.md](skills/not-just-x/references/core.md), fail bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), senarai semak tujuh langkah [hardening.md](skills/not-just-x/references/hardening.md), satu core domain dan fail sub-medium yang paling hampir. [Manifest](skills/not-just-x/references/manifest.json) menyenaraikan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk mencadangkan domain dan sub fail.
 
 | Medium | Status | Sub-medium |
 |---|---|---|
@@ -199,7 +206,7 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 | Penilaian | Skop | Keputusan terkini | Butiran |
 |---|---|---|---|
-| Ujian unit dan peraturan | `tests/`, tanpa model | 242 ujian lulus | `npm test` |
+| Ujian unit dan peraturan | `tests/`, tanpa model | 243 ujian lulus | `npm test` |
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kes tingkah laku | 61 kes (29 Inggeris, 29 Indonesia, 3 Mandarin beta) | Claude Code: 22/29 bersih Inggeris dan 22/29 Indonesia, 96% semakan lulus dalam kedua-duanya, 3/3 Mandarin beta; matriks 46 kes OpenCode lalai terdahulu 99% / 94%; jalankan semula 61 kes OpenCode masih menunggu | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 4.3/7 Inggeris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +256,7 @@ Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: kewartawanan manusia, Wikipedia, blog, perbincangan Wikipedia 2022 hingga 2026, ulasan IndoNLU yang dikurasi, 29 transkrip spoken Karya dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 33 bahasa Mandarin. Mandarin masih beta: peraturannya diuji pada 12 draf fokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 242 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
+Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia dan 33 bahasa Mandarin. Mandarin masih beta: peraturannya diuji pada 12 draf fokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.795 dalam bahasa Inggeris dan 0.920 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 243 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
 
 ## Peta jalan
 

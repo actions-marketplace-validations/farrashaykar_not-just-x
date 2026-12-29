@@ -19,6 +19,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
+  <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="Ideas welcome"></a>
+  <a href="#modelos-y-harness-probados"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode or any agent"></a>
+  <a href="#caja-de-herramientas"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <strong>Español</strong> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
@@ -36,7 +43,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 242 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 243 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 94% a 99% de comprobaciones de comportamiento superadas en ambos modelos |
@@ -121,7 +128,7 @@ Nota: las pasivas de nota de prensa y "will be held" se vuelven personas y fecha
 
 ## Qué cubre
 
-Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 39 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
+Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), la lista de siete comprobaciones [hardening.md](skills/not-just-x/references/hardening.md), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 39 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio.
 
 | Medio | Estado | Submedios |
 |---|---|---|
@@ -199,7 +206,7 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 242 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 243 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | Claude Code: 22/29 ejecuciones limpias en inglés y 22/29 en indonesio, 96% de comprobaciones superadas en ambos, 3/3 en chino beta; matriz anterior de 46 casos con OpenCode predeterminado 99% / 94%; la nueva ejecución de 61 casos con OpenCode está pendiente | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +256,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 242 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 243 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 ## Hoja de ruta
 

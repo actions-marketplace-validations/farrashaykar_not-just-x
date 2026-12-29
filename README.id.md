@@ -19,6 +19,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
+  <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="Ideas welcome"></a>
+  <a href="#model-dan-harness-yang-sudah-diuji"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode or any agent"></a>
+  <a href="#kotak-alat"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> &middot; <strong>Bahasa Indonesia</strong> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
@@ -36,7 +43,7 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 242 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 243 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 99% di Indonesia pada perbandingan resmi; 0 pernyataan tambahan per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 94% sampai 99% cek perilaku lulus di kedua model |
@@ -121,7 +128,7 @@ Catatan: pasif gaya rilis pers dan "will be held" menjadi pelaku dan tanggal. Fa
 
 ## Yang ditangani
 
-Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/references/core.md), file bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), satu core domain, dan file sub-medium yang paling cocok. [Manifest](skills/not-just-x/references/manifest.json) mencantumkan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk menyarankan domain dan sub file.
+Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/references/core.md), file bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), daftar periksa tujuh langkah [hardening.md](skills/not-just-x/references/hardening.md), satu core domain, dan file sub-medium yang paling cocok. [Manifest](skills/not-just-x/references/manifest.json) mencantumkan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk menyarankan domain dan sub file.
 
 | Medium | Status | Sub-medium |
 |---|---|---|
@@ -199,7 +206,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 242 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 243 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | Claude Code: 22/29 bersih Inggris dan 22/29 Indonesia, 96% check lulus di keduanya, 3/3 Mandarin beta; matriks 46 kasus OpenCode default sebelumnya 99% / 94%; rerun 61 kasus OpenCode menunggu | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +256,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 242 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 243 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 ## Rencana pengembangan
 

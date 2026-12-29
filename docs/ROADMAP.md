@@ -194,6 +194,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 ## Engineering hardening
 
 - [x] Lightweight zero-dependency lint `tools/lint.mjs` (Node syntax, JSON/JSONL parse, version sync, public-doc provider names, README em dash and dash-bullet guard) runs in CI; JSDoc/`jsconfig.json` types are still open.
+- [x] Hardening checklist `references/hardening.md` (0.21.0): banned vocabulary, punctuation and symbol hygiene, sentence rhythm and burstiness, structural formula ban, voice/tone/register, citation and evidence grounding, and negative constraints with a final self-correction checklist; linked from `SKILL.md`, manifest, six READMEs and `tests/hardening.test.mjs`.
 - [x] Golden outputs for `facts.mjs`, `check.mjs`, `paper.mjs` and `voice.mjs` are checked by `tests/golden.test.mjs` (0.20.0). `npm run coverage` uses Node's built-in reporter (zero dependencies): 87.8% lines overall, with rules 100%, slop/check/facts 100%, paper 99.5%, voice 97.9%, route 94.9%; `update.mjs` at 53.4% is the next coverage gap.
 - [x] Performance: `tools/bench.mjs` runs 100k-word English, Indonesian, Mandarin and code inputs plus adversarial text; lookbehind hot spots in boundary rules and O(n²) line lookup were fixed in 0.18.0, and a whitespace regression test runs with the suite. Zero dependencies kept.
 - Security: timeout/rate-limit DOI lookup, no network elsewhere, prompt-injection cases, PII/secret redaction in reports.

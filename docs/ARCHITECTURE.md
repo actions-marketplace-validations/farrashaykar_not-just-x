@@ -10,6 +10,7 @@ skills/not-just-x/
 ├── SKILL.md                     decide what is asked + rules for editing + second pass
 ├── references/
 │   ├── core.md                  universal contract for every medium
+│   ├── hardening.md             seven pre-handover checks: vocabulary, punctuation, rhythm, structure, voice, citations, final pass
 │   ├── manifest.json            domains, cores, sub-mediums and when to use each
 │   ├── language/
 │   │   ├── english.md           English machine habits and spoken fixes

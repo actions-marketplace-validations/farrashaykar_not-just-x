@@ -19,6 +19,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
+  <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="Ideas welcome"></a>
+  <a href="#tested-models-and-harnesses"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode or any agent"></a>
+  <a href="#toolbox"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
+</p>
+
+<p align="center">
   <strong>English</strong> &middot; <a href="README.id.md">Bahasa Indonesia</a> &middot; <a href="README.ms.md">Bahasa Melayu</a> &middot; <a href="README.es.md">Español</a> &middot; <a href="README.ja.md">日本語</a> &middot; <a href="README.zh.md">简体中文</a>
 </p>
 
@@ -36,7 +43,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 242 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 243 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 94% to 99% of behaviour checks passed across both models |
@@ -121,7 +128,7 @@ Note: press-release passives and "will be held" become people and dates. Facts k
 
 ## What it handles
 
-Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 39 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
+Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), the seven-check [hardening.md](skills/not-just-x/references/hardening.md), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 39 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
 
 | Medium | Status | Sub-mediums |
 |---|---|---|
@@ -199,7 +206,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 242 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 243 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Claude Code: 22/29 clean English and 22/29 Indonesian, 96% of checks passed in both, 3/3 Chinese beta; default OpenCode earlier 46-case matrix 99% / 94%; 61-case OpenCode rerun pending | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -249,7 +256,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 242 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 243 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 

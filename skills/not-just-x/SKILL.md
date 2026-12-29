@@ -50,6 +50,7 @@ Then read the files that fit, and only those:
   - `education` (feedback, rubrics, lesson plans, explanations, quiz items): `feedback` (feedback on student work, messages to students or parents), `rubric-lesson` (rubrics, lesson plans, explanations), `quiz` (quiz items, answer keys, assessment questions)
   - `formal` (surat resmi, announcements, SOPs, policies, speeches): `letters` (surat resmi, formal letters, memos, invitations), `notices` (notices, announcements, public statements), `policy-sop` (SOPs, office policies, procedures, guidelines), `speech` (speeches, toasts, formal remarks, MC scripts)
 - `references/language/register.md` when the text is casual, slangy or mixes languages, or when the user asks for that; pair it with `references/language/slang-abbreviations.md` for slang, chat spellings, acronyms and abbreviations.
+- `references/hardening.md` for the seven checks before handover: banned vocabulary and clichés, punctuation and symbol hygiene, sentence rhythm and burstiness, structural formula ban, voice and register, citation and evidence grounding, and the negative constraints with the final self-correction checklist.
 
 Ask a question only if the answer changes the result and nobody but the user can give it. Otherwise choose, and say what you chose.
 
@@ -207,6 +208,8 @@ For a check without an edit, `check.mjs draft.md` is enough. `paper.mjs` checks 
 Node, go through the tables in the language file by eye and compare the facts line by line.
 
 ## 5. Hand over
+
+Run the final checklist in `references/hardening.md` before you write the answer. If a check fails, fix that one thing and reread the whole text once.
 
 **After an edit or a new text:** the text first, complete and ready to use, in one version unless the user asked for options. After it, at most
 three notes of one line each, unless the domain file asks for more: a gap to fill, a fact that looked wrong, a change of meaning the user should
