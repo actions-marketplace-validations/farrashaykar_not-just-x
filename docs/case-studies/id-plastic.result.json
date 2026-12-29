@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "tool": "not-just-x",
+  "version": "0.22.0",
+  "node": "v26.15.1",
+  "generatedAt": "2026-12-29T17:14:59.470Z",
+  "inputs": {
+    "before": "docs/case-studies/id-plastic.before.md",
+    "after": "docs/case-studies/id-plastic.after.md"
+  },
+  "config": {
+    "mode": "academic",
+    "preset": "paper",
+    "language": "id",
+    "only": [],
+    "skip": []
+  },
+  "before": {
+    "language": "id",
+    "mode": "academic",
+    "words": 207,
+    "score": 93,
+    "findings": [
+      {
+        "rule": "triads",
+        "line": 3,
+        "quote": "ringan, murah, dan tahan",
+        "why": "Lists of three keep coming back.",
+        "fix": "Name the one or two that matter, or as many as there really are.",
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "rule": "id-word-pairs",
+        "line": 3,
+        "quote": "alami dan dapat, domestik dan institusional, kantin dan layanan, perilaku dan kesadaran, kebersihan dan kelestarian, pengangkutan dan pembuangan, pengurangan da",
+        "why": "Words come in pairs joined by \"dan\" again and again: \"aman dan nyaman\", \"hangat dan ramah\".",
+        "fix": "Keep the word that is true and most exact.",
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "rule": "id-report-words",
+        "line": 5,
+        "quote": "signifikan, peran, strategis, kesadaran, penting, menjaga, tantangan, strategi, efektif, terintegrasi, berkelanjutan",
+        "why": "Report vocabulary stands where people and things should be.",
+        "fix": "Name who does what. \"Upaya peningkatan kualitas layanan\" becomes \"dua orang memeriksa tiap pesanan\".",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "triads",
+        "line": 7,
+        "quote": "efektif, terintegrasi, dan berkelanjutan",
+        "why": "Lists of three keep coming back.",
+        "fix": "Name the one or two that matter, or as many as there really are.",
+        "strength": 1,
+        "scored": true
+      }
+    ],
+    "features": {
+      "triads": 2,
+      "id-report-words": 1,
+      "id-word-pairs": 1
+    },
+    "ruleHits": [
+      {
+        "id": "triads",
+        "count": 2,
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "id": "id-report-words",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "id-word-pairs",
+        "count": 1,
+        "strength": 1,
+        "scored": true
+      }
+    ]
+  },
+  "after": {
+    "language": "id",
+    "mode": "academic",
+    "words": 149,
+    "score": 0,
+    "findings": [],
+    "features": {},
+    "ruleHits": []
+  },
+  "delta": {
+    "score": -93,
+    "words": -58,
+    "rulesRemoved": [
+      "id-report-words",
+      "id-word-pairs",
+      "triads"
+    ],
+    "rulesAdded": [],
+    "rulesChanged": []
+  },
+  "unchangedSentences": {
+    "same": 0,
+    "of": 10
+  },
+  "facts": {
+    "changed": 0,
+    "check": 1,
+    "items": [
+      {
+        "level": "check",
+        "kind": "qualifier",
+        "message": "a qualifier or precision marker is gone",
+        "from": "hanya, hingga"
+      }
+    ]
+  },
+  "timingMs": {
+    "before": 146.1,
+    "after": 1.8,
+    "facts": 65.6,
+    "total": 216
+  }
+}

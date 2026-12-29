@@ -7,8 +7,8 @@
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
-import { CODE_FILES, MODES, inspect } from "../skills/not-just-x/scripts/slop.mjs";
-import { LANGUAGES } from "../skills/not-just-x/scripts/config.mjs";
+import { CODE_FILES, MODES, inspect, resolveSelection } from "../skills/not-just-x/scripts/slop.mjs";
+import { LANGUAGES, PRESETS } from "../skills/not-just-x/scripts/config.mjs";
 
 const ROOT = process.cwd();
 const TEXT_EXT = new Set([".md", ".mdx", ".markdown", ".txt", ".rst", ".adoc", ".html", ".htm", ".css", ".scss", ".json", ".yml", ".yaml", ".toml", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".py", ".rb", ".go", ".rs", ".java", ".kt", ".php", ".sh", ".bash", ".ps1", ".sql"]);
@@ -18,29 +18,40 @@ const esc = (s) => String(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(
 
 function usage(message) {
   if (message) console.error(message);
-  console.error(`Usage: node tools/action.mjs [--mode ${MODES.join("|")}] [--lang ${LANGUAGES.join("|")}] [--fail-on 0..100] [files or globs...]`);
+  console.error(`Usage: node tools/action.mjs [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--fail-on 0..100] [--only ids] [--skip ids] [files or globs...]`);
   process.exit(1);
 }
 
-let mode = "", lang = "", failRaw = "", cliFiles = [], sawFail = false;
+let mode = "", preset = "", lang = "", failRaw = "", onlyRaw = "", skipRaw = "", cliFiles = [], sawFail = false;
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   if (a === "--mode") mode = argv[++i] ?? "";
+  else if (a === "--preset") preset = argv[++i] ?? "";
   else if (a === "--lang") lang = argv[++i] ?? "";
+  else if (a === "--only" || a === "--rules") onlyRaw = argv[++i] ?? "";
+  else if (a === "--skip") skipRaw = argv[++i] ?? "";
   else if (a === "--fail-on") { failRaw = argv[++i] ?? ""; sawFail = true; }
   else if (a === "--help" || a === "-h") usage();
   else if (a.startsWith("--")) usage(`Unknown flag: ${a}`);
   else cliFiles.push(a);
 }
 if (!mode && process.env.INPUT_MODE) mode = process.env.INPUT_MODE.trim();
+if (!preset && process.env.INPUT_PRESET) preset = process.env.INPUT_PRESET.trim();
 if (!lang && process.env.INPUT_LANG) lang = process.env.INPUT_LANG.trim();
+if (!onlyRaw && process.env.INPUT_ONLY) onlyRaw = process.env.INPUT_ONLY.trim();
+if (!skipRaw && process.env.INPUT_SKIP) skipRaw = process.env.INPUT_SKIP.trim();
 if (!sawFail && process.env.INPUT_FAIL_ON !== undefined) failRaw = process.env.INPUT_FAIL_ON.trim();
+if (mode && preset) usage("Use either --mode or --preset, not both");
 if (mode && !MODES.includes(mode)) usage(`Unknown mode: ${mode}`);
+if (preset && !(preset in PRESETS)) usage(`Unknown preset: ${preset}`);
+if (preset) mode = PRESETS[preset].mode;
 if (lang && !LANGUAGES.includes(lang)) usage(`Unknown language: ${lang}`);
 if (!seenFailValue(failRaw) && failRaw !== "") usage(`--fail-on must be 0..100, got: ${failRaw}`);
 function seenFailValue(v) { if (v === "") return true; const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= 100; }
 const failOn = failRaw === "" ? null : Number(failRaw);
+let only, skip;
+try { ({ only, skip } = resolveSelection({ only: onlyRaw || undefined, skip: skipRaw || undefined })); } catch (e) { usage(e.message); }
 
 function walk(dir, out) {
   let entries;
@@ -124,7 +135,7 @@ for (const file of files) {
   } catch (e) { console.error(`not-just-x: cannot read ${rel}: ${e.message}`); process.exitCode = 1; continue; }
   if (text.includes("\u0000")) { console.log(`${rel}: skipped (binary)`); skipped++; continue; }
   const ext = extname(file).toLowerCase(), fileMode = mode || (CODE_FILES.has(ext) ? "code" : "general");
-  const r = inspect(text, { file: rel, mode: fileMode, lang: lang || undefined });
+  const r = inspect(text, { file: rel, mode: fileMode, lang: lang || undefined, only, skip });
   checked++;
   const scoreText = r.score == null ? "-" : String(r.score);
   summary.push(`| \`${rel}\` | ${fileMode} | ${scoreText} | ${r.findings.length} |`);

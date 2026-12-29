@@ -7,7 +7,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | Area | Current state |
 |---|---|
 | Skill | 11 domains, 39 sub-mediums, 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin), universal core and language files |
-| Tests | 243 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
+| Tests | 250 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
 | Languages | English and Indonesian ready; Mandarin beta with rules, references and README but no corpus |
 | Data | 1,057 human and 1,592 machine English texts; 1,751 human and 232 machine Indonesian texts in `data/texts/`; held-out AUC 0.795 English, 0.920 Indonesian |
 | Official peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings; frozen for the skill files of the 0.5.2 snapshot (`evals/compare/RESULTS.md`) |
@@ -52,11 +52,11 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 |---|---|---|
 | P0 | Slang and abbreviation capability | Shared reference in the manifest, routing in `SKILL.md`, README links, tests pass; release 0.13.0 |
 | P0 | README positioning and proof layering | Proof table, start CTA, capability and toolbox tables in all six READMEs; links and README tests pass |
-| P0 | Evaluation coverage for new language and medium guidance | Practice tasks added in 0.15.0; EN/ID/ZH slang and new-medium behaviour cases added in 0.19.0; 61-case Claude Code matrix rerun in 0.20.0 (EN/ID 96% checks, 22/29 clean each, ZH beta 28/28); OpenCode 61-case rerun pending |
+| P0 | Evaluation coverage for new language and medium guidance | Practice tasks added in 0.15.0; EN/ID/ZH slang and new-medium behaviour cases added in 0.19.0; 61-case Claude Code matrix rerun in 0.20.0 (EN/ID 96% checks, 22/29 clean each, ZH beta 28/28); 61-case OpenCode default-model rerun recorded in 0.22.0 (EN 25/29 clean, 97% checks; ID 22/29, 96%; ZH beta 2/3, 96%) |
 | P0 | Fresh official held-out comparison | New held-out tasks and three-reading comparison for the current skill; `RESULTS.md` updated with its frozen snapshot |
 | P1 | Data for the real gaps | 300 to 500 everyday Indonesian casual texts, 100 to 200 human Indonesian academic/career/code texts, English docs/UI sample, Mandarin corpus plan |
 | P1 | Full detector run | English detector matrix on GPU; Indonesian calibration rerun; published limitations updated |
-| P1 | CLI and docs distribution | `--stdin`, `--lang` and `.notjustx.json` added in 0.16.0; multi-file batch `check.mjs` added in 0.19.0; static playground and one-command install examples still open |
+| P1 | CLI and docs distribution | `--stdin`, `--lang` and `.notjustx.json` added in 0.16.0; multi-file batch `check.mjs` added in 0.19.0; 0.22.0 adds presets, `--only`/`--rules`/`--skip`, `--list-rules`, `ruleHits`, `repro.mjs`, `docs/RULES.md`, `docs/CASE-STUDIES.md`, README FAQ and real-world tests; static playground and one-command install examples still open |
 | P2 | Engineering hardening | Lint added in 0.17.0; benchmark and ReDoS fixes added in 0.18.0; qualifier/modality/date locks and 22 new Mandarin rules with a focused draft suite added in 0.19.0; golden CLI tests, a data-proposal template and Node built-in coverage baseline (87.8% lines) added in 0.20.x; seven-area hardening checklist added in 0.21.0; `update.mjs` coverage, JSDoc/jsconfig, prompt-injection cases and PII redaction still open |
 | P2 | Medium expansion | Slide decks, alt text/image prompts, marketing/SEO and localization reference work after the current mediums have coverage |
 | P3 | Community and packaging | Rule/data templates and issue labels exist; optional npm package remains open. Language queue documented in ROADMAP: French (#1), Brazilian Portuguese (#2) and Korean (owner request), all deferred until EN/ID/ZH are measured |

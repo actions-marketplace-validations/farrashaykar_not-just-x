@@ -46,10 +46,10 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 243 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 250 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 99% di Indonesia pada perbandingan resmi; 0 pernyataan tambahan per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
-| Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 94% sampai 99% cek perilaku lulus di kedua model |
+| Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku 61 kasus lulus di kedua model |
 | Peer dan detektor | Rata-rata peringkat 4.3/7 di Inggris dan 4.6/9 di Indonesia; teks desklib di atas ambang turun dari 41.7% ke 8.3% (12 pasang) |
 
 Perbandingan peer adalah run held-out 28 Desember 2026 (snapshot 0.5.2); rerun detektor masih parsial dan model lebih besar butuh GPU. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
@@ -178,6 +178,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Skor dan temuan untuk satu teks; `--json` dan `--fail-on` |
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Perbandingan sebelum/sesudah dengan fakta, celah, dan pola baru; satu laporan per file untuk beberapa file |
+| [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | Satu perintah untuk teksmu sendiri: skor, frekuensi aturan, fakta, dan waktu sebagai JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Angka, tanggal, nama, kutipan, qualifier, kewajiban, dan hedge yang berubah antar versi |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Profil suara dari dua atau tiga sampel |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Cek sitasi, p-value, dan persentase; lookup DOI opsional |
@@ -185,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [Server MCP](tools/mcp-server.mjs) | Enam alat lewat stdio untuk klien MCP; lihat [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Memeriksa dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` dan `slop.mjs` juga menerima `--fail-on <skor>`, `--lang <en|id|zh>`, dan `--stdin`; `check.mjs` menerima tiga file atau lebih sebagai batch dengan satu laporan per file (`--json` mengembalikan array), memilih mode code per file, dan dengan `--fail-on` keluar dengan kode 2 kalau ada file berskor yang mencapai ambang. File `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode`, `lang`, dan `failOn`.
+`slop.mjs`, `check.mjs`, dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mempersempit paket aturan, plus `--lang <en|id|zh>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan aturan yang berlaku untuk mode dan bahasamu, dan `--json` menyertakan `ruleHits` berisi id dan jumlah aturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga file atau lebih sebagai batch dengan satu laporan per file dan keluar dengan kode 2 kalau ada file berskor yang mencapai ambang. File `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode` atau `preset`, `lang`, `failOn`, `only`, dan `skip`. [Panduan aturan](docs/RULES.md) memuat tabel preset, jumlah aturan per mode, dan rekomendasi default.
 
 Untuk GitHub Actions, composite action di [docs/ACTION.md](docs/ACTION.md) memeriksa dokumen dan teks UI yang berubah serta gagal pada skor yang dipilih; helper yang sama bisa dipakai sebagai cek pre-commit lokal.
 
@@ -209,13 +210,17 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 243 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 250 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | Claude Code: 22/29 bersih Inggris dan 22/29 Indonesia, 96% check lulus di keduanya, 3/3 Mandarin beta; matriks 46 kasus OpenCode default sebelumnya 99% / 94%; rerun 61 kasus OpenCode menunggu | [docs/MODELS.md](docs/MODELS.md) |
+| Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan ulang di set baru: 41.7% ke 8.3% sebelum/sesudah (12 pasang); detektor lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | hasil trigger dan behaviour per model | [docs/MODELS.md](docs/MODELS.md) |
 | Eksperimen routing dan classifier | router BM25, classifier TF-IDF | router diterapkan sebagai helper opsional; classifier ditolak setelah audit confound | [experiments/README.md](experiments/README.md) |
+
+### Uji teks nyata
+
+Tiga kasus sebelum/sesudah berlisensi ada di [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md): halaman produk Inggris dari korpus teks mesin CC-BY-4.0 (skor slop 99 ke 0, tidak ada fakta terdaftar yang berubah), paragraf akademik Indonesia dari korpus CC0 (93 ke 0, nol fakta berubah, satu tanda qualifier dari frame yang dihapus), dan contoh catatan rilis Mandarin yang realistis dari suite draf beta (98 ke 0, tidak ada fakta berubah; Mandarin belum punya korpus, jadi ini contoh, bukan bukti korpus). Setiap kasus menyertakan teks sumber, suntingan, JSON yang tersimpan, dan perintah untuk mereproduksinya. Jalankan perintah yang sama pada teksmu sendiri dengan `repro.mjs before.md after.md --json`; skrip melaporkan skor, frekuensi aturan, fakta yang berubah, dan waktu secara lokal tanpa memanggil jaringan.
 
 ### Perbandingan peer
 
@@ -253,13 +258,13 @@ Desklib dijalankan ulang di CPU pada 96 teks bahasa Inggris dari perbandingan he
 
 ### Model dan harness yang sudah diuji
 
-Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta), run Claude Code pada file 0.19.0 mendapat 22/29 run bersih Inggris dan 22/29 run bersih Indonesia, 96% check lulus di kedua bahasa, dan 3/3 run bersih Mandarin beta (28/28 check); empat jawaban tidak memanggil skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). Baris OpenCode default masih dari suite 46 kasus sebelumnya (99% Inggris / 94% Indonesia); rerun 61 kasus OpenCode masih menunggu. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
+Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta), run Claude Code pada file 0.19.0 mendapat 22/29 run bersih Inggris dan 22/29 run bersih Indonesia, 96% check lulus di kedua bahasa, dan 3/3 run bersih Mandarin beta (28/28 check); empat jawaban tidak memanggil skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). Run OpenCode default pada file 0.21.0 mendapat 25/29 run bersih Inggris (97% check), 22/29 run bersih Indonesia (96%), dan 2/3 run bersih Mandarin beta (27/28 check); dua jawaban tidak memanggil skill (detector-en, slang-ambiguous-zh). Kedua run memakai file dan kasus yang berbeda, jadi bandingkan check di dalam tiap run, bukan antraharness. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
 
 ## Data dan bukti
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 243 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 250 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 ## Rencana pengembangan
 
@@ -282,8 +287,38 @@ Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 | Tidak tahu cerita kamu | Kalau detailnya tidak ada, ia bertanya atau meninggalkan celah. Catatan tipis menghasilkan teks pendek. |
 | Tidak menggantikan bacaanmu | Bandingkan faktanya sendiri sebelum sesuatu yang penting terbit. |
 | Belum terbukti di teks kasual | Teks kasual manusia yang lisensinya bisa dibagikan masih sedikit. Lihat [data/README.md](data/README.md). |
+| Posisinya di tengah untuk kualitas bahasa Inggris | Dalam perbandingan resmi 28 Desember 2026, mean rank-nya 4.3/7 di Inggris dan 4.6/9 di Indonesia, dari 12 draf per bahasa dan tiga reading judge. Di Inggris itu masih di belakang skill peer terbaik. Sampelnya kecil dan run memakai snapshot skill yang lebih lama. |
+| Aturannya heuristik yang dikurasi | 131 aturan (19 bersama, 44 Inggris, 35 Indonesia, 33 Mandarin beta) menangkap kebiasaan yang dikenal; setiap bahasa bisa melewatkan satu kebiasaan atau menandai kalimat yang wajar. Mandarin belum punya korpus dan diuji lewat contoh aturan serta 12 draf terfokus. |
+
+Yang paling kuat: ketepatan. Fact guard melacak angka, unit, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, dan hedge, lalu melaporkan perubahannya di ketiga bahasa. Inggris dan Indonesia punya bukti korpus dan run behaviour 61 kasus di dua harness; Indonesia juga punya aturan untuk kebiasaan lokal yang tidak dicakup skill berbahasa Inggris. Mandarin masih beta.
 
 Kalau kampus atau jurnalmu meminta kamu menyatakan penggunaan AI, katakan saja. Skill ini tidak pernah menghapus catatan seperti itu.
+
+## FAQ
+
+**Apakah ini diuji pada teks nyata, bukan hanya demo?**
+Ya. [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) menampilkan tiga suntingan sebelum/sesudah berlisensi dengan skor slop, fakta yang berubah, dan waktu, termasuk halaman produk Inggris CC-BY-4.0 dan paragraf akademik Indonesia CC0. Perbandingan resmi memakai 24 draf held-out, dan teks yang bisa dibagikan di `data/texts/` bersifat publik. Kamu bisa menjalankan ulang kasus mana pun atau menguji teksmu sendiri dengan `node skills/not-just-x/scripts/repro.mjs before.md after.md --json`.
+
+**Apakah saya butuh Claude Code atau Node?**
+Tidak. Skill ini Markdown biasa dan bekerja tanpa Node. Skripnya butuh Node 20 atau lebih baru dan nol paket. Skill sudah diuji di Claude Code dan OpenCode serta bekerja di agen apa pun yang membaca `SKILL.md`.
+
+**Apakah ini membuktikan siapa yang menulis teks, atau membantu lolos detektor AI?**
+Tidak. Ini menghitung kebiasaan, dan orang juga menulis seperti ini. Skill tidak pernah menjanjikan lolos detektor dan menolak permintaan untuk menyembunyikan penggunaan AI; sebagai gantinya ia menawarkan suntingan jujur dan kalimat pengungkapan.
+
+**Bahasa mana yang paling kuat?**
+Inggris dan Indonesia punya bukti korpus, run behaviour 61 kasus, dan referensi lengkap. Inggris punya 44 aturan khusus bahasa dan Indonesia 35, dengan 19 aturan bersama yang berjalan di keduanya. Mandarin masih beta: 33 aturan diuji pada contoh dan 12 draf terfokus, tetapi belum ada korpus. Fact guard adalah bagian yang paling kami andalkan di ketiga bahasa.
+
+**Seberapa bagus dibanding skill lain?**
+Di tengah pada perbandingan resmi 28 Desember 2026: mean rank 4.3/7 di Inggris dan 4.6/9 di Indonesia, dengan 12 tugas per bahasa dan tiga reading judge. Penjagaan fakta lebih kuat daripada peringkat gaya (100% fakta terdaftar di Inggris, 99% di Indonesia). Anggap angka ini sampel kecil dari snapshot lama, bukan papan peringkat.
+
+**Bisakah saya menjalankan sebagian aturan saja?**
+Bisa. Pilih preset seperti `caption`, `paper`, atau `code-comment`, lalu pakai `--only` atau `--skip`, atau atur `preset`, `only`, dan `skip` di `.notjustx.json`. `--list-rules` menunjukkan aturan yang berlaku dan `--json` mengembalikan `ruleHits` dengan jumlahnya. [docs/RULES.md](docs/RULES.md) menjelaskan paketnya.
+
+**Apakah teks saya dikirim ke mana-mana?**
+Tidak. Semua skrip berjalan lokal dan offline. Hanya `paper.mjs --lookup` (mengirim DOI) dan `scripts/update.mjs` (memeriksa rilis di GitHub) yang memakai jaringan.
+
+**Apakah ini gratis?**
+Ya, lisensi MIT. Kamu bisa memakainya, melakukan fork, atau mengirim proposal aturan atau data; pertanyaan lain dijawab di [docs/FAQ.md](docs/FAQ.md).
 
 ## Di repositori ini
 

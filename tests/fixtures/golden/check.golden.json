@@ -22,7 +22,15 @@
     ],
     "features": {
       "en-contrast-frame": 1
-    }
+    },
+    "ruleHits": [
+      {
+        "id": "en-contrast-frame",
+        "count": 1,
+        "strength": 3,
+        "scored": true
+      }
+    ]
   },
   "after": {
     "language": "en",
@@ -30,7 +38,8 @@
     "words": 19,
     "score": 0,
     "findings": [],
-    "features": {}
+    "features": {},
+    "ruleHits": []
   },
   "unchangedSentences": {
     "same": 1,

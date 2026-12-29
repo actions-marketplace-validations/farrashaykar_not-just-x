@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "tool": "not-just-x",
+  "version": "0.22.0",
+  "node": "v26.15.1",
+  "generatedAt": "2026-12-29T17:14:59.025Z",
+  "inputs": {
+    "before": "docs/case-studies/en-ruler.before.md",
+    "after": "docs/case-studies/en-ruler.after.md"
+  },
+  "config": {
+    "mode": "product",
+    "preset": "listing",
+    "language": "en",
+    "only": [],
+    "skip": []
+  },
+  "before": {
+    "language": "en",
+    "mode": "product",
+    "words": 183,
+    "score": 99,
+    "findings": [
+      {
+        "rule": "even-rhythm",
+        "line": null,
+        "quote": "11 sentences of about 17 words",
+        "why": "Nearly all sentences are the same length.",
+        "fix": "Let the content decide: a short sentence for the point, a longer one where reasons belong together.",
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "rule": "en-inflated-words",
+        "line": 1,
+        "quote": "Elevate your",
+        "why": "Words that machines overuse and that add no information.",
+        "fix": "Use the plain word, or give the detail that makes the praise unnecessary.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "en-post-insight",
+        "line": 1,
+        "quote": "the gap between",
+        "why": "Stock images of insight: the room, the gap, the hard part, the real work.",
+        "fix": "Name the actual room, gap or problem.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "triads",
+        "line": 3,
+        "quote": "corrosion, warping, and the",
+        "why": "Lists of three keep coming back.",
+        "fix": "Name the one or two that matter, or as many as there really are.",
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "rule": "triads",
+        "line": 3,
+        "quote": "drafting, scribing, and precision",
+        "why": "Lists of three keep coming back.",
+        "fix": "Name the one or two that matter, or as many as there really are.",
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "rule": "en-inflated-words",
+        "line": 3,
+        "quote": "effortless",
+        "why": "Words that machines overuse and that add no information.",
+        "fix": "Use the plain word, or give the detail that makes the praise unnecessary.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "en-participle-tail",
+        "line": 3,
+        "quote": ", providing a razor-sharp, dead-straight guide perfect for drafting, scribing, and precision cutting",
+        "why": "The sentence ends in a loose -ing clause that explains what to think of it.",
+        "fix": "Cut the tail, or make it a sentence with its own evidence.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "en-inflated-words",
+        "line": 7,
+        "quote": "intricate",
+        "why": "Words that machines overuse and that add no information.",
+        "fix": "Use the plain word, or give the detail that makes the praise unnecessary.",
+        "strength": 2,
+        "scored": true
+      }
+    ],
+    "features": {
+      "even-rhythm": 1,
+      "triads": 2,
+      "en-inflated-words": 3,
+      "en-participle-tail": 1,
+      "en-post-insight": 1
+    },
+    "ruleHits": [
+      {
+        "id": "en-inflated-words",
+        "count": 3,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "triads",
+        "count": 2,
+        "strength": 1,
+        "scored": true
+      },
+      {
+        "id": "en-participle-tail",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "en-post-insight",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "even-rhythm",
+        "count": 1,
+        "strength": 1,
+        "scored": true
+      }
+    ]
+  },
+  "after": {
+    "language": "en",
+    "mode": "product",
+    "words": 88,
+    "score": 0,
+    "findings": [],
+    "features": {},
+    "ruleHits": []
+  },
+  "delta": {
+    "score": -99,
+    "words": -95,
+    "rulesRemoved": [
+      "en-inflated-words",
+      "en-participle-tail",
+      "en-post-insight",
+      "even-rhythm",
+      "triads"
+    ],
+    "rulesAdded": [],
+    "rulesChanged": []
+  },
+  "unchangedSentences": {
+    "same": 0,
+    "of": 11
+  },
+  "facts": {
+    "changed": 0,
+    "check": 0,
+    "items": []
+  },
+  "timingMs": {
+    "before": 110.4,
+    "after": 1.2,
+    "facts": 80.6,
+    "total": 196.8
+  }
+}

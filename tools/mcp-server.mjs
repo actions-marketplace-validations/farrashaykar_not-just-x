@@ -3,24 +3,24 @@
 // Tools: score_text, check_edit, facts_diff, voice_profile, paper_check, route_text. Run: node tools/mcp-server.mjs
 import { createInterface } from "node:readline";
 import { isMain } from "../skills/not-just-x/scripts/cli.mjs";
-import { inspect, report, MODES } from "../skills/not-just-x/scripts/slop.mjs";
-import { LANGUAGES } from "../skills/not-just-x/scripts/config.mjs";
+import { inspect, report, resolveSelection, MODES } from "../skills/not-just-x/scripts/slop.mjs";
+import { LANGUAGES, PRESETS } from "../skills/not-just-x/scripts/config.mjs";
 import { compare } from "../skills/not-just-x/scripts/facts.mjs";
 import { profile, differences } from "../skills/not-just-x/scripts/voice.mjs";
 import { check } from "../skills/not-just-x/scripts/paper.mjs";
 import { routeQuery } from "../skills/not-just-x/scripts/route.mjs";
 
-const VERSION = "0.21.0";
+const VERSION = "0.22.0";
 const TOOLS = [
-  { name: "score_text", description: "Score text for machine-made habits (0-100) and list findings with reasons. Read-only; changes nothing.", inputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string", enum: MODES, description: "General, medium or code mode." }, lang: { type: "string", enum: LANGUAGES, description: "Force en, id or zh instead of auto-detecting." } }, required: ["text"], additionalProperties: false } },
-  { name: "check_edit", description: "Compare a draft and an edited version: slop score and findings before and after, plus changed facts.", inputSchema: { type: "object", properties: { before: { type: "string" }, after: { type: "string" }, mode: { type: "string", enum: MODES }, lang: { type: "string", enum: LANGUAGES, description: "Force en, id or zh instead of auto-detecting." } }, required: ["before", "after"], additionalProperties: false } },
+  { name: "score_text", description: "Score text for machine-made habits (0-100) and list findings with reasons, rule frequencies and optional rule subset. Read-only; changes nothing.", inputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string", enum: MODES, description: "General, medium or code mode." }, preset: { type: "string", enum: Object.keys(PRESETS), description: "Job preset; use instead of mode." }, lang: { type: "string", enum: LANGUAGES, description: "Force en, id or zh instead of auto-detecting." }, only: { type: "array", items: { type: "string" }, description: "Run only these rule ids or trailing-* prefixes." }, skip: { type: "array", items: { type: "string" }, description: "Leave out these rule ids or trailing-* prefixes." } }, required: ["text"], additionalProperties: false } },
+  { name: "check_edit", description: "Compare a draft and an edited version: slop score and findings before and after, rule frequencies, new patterns and changed facts.", inputSchema: { type: "object", properties: { before: { type: "string" }, after: { type: "string" }, mode: { type: "string", enum: MODES }, preset: { type: "string", enum: Object.keys(PRESETS), description: "Job preset; use instead of mode." }, lang: { type: "string", enum: LANGUAGES, description: "Force en, id or zh instead of auto-detecting." }, only: { type: "array", items: { type: "string" }, description: "Run only these rule ids or trailing-* prefixes." }, skip: { type: "array", items: { type: "string" }, description: "Leave out these rule ids or trailing-* prefixes." } }, required: ["before", "after"], additionalProperties: false } },
   { name: "facts_diff", description: "Compare two texts for changed numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges.", inputSchema: { type: "object", properties: { before: { type: "string" }, after: { type: "string" } }, required: ["before", "after"], additionalProperties: false } },
   { name: "voice_profile", description: "Measure a writer's voice from samples and compare a draft to it when given.", inputSchema: { type: "object", properties: { samples: { type: "array", items: { type: "string" }, minItems: 1 }, draft: { type: "string" } }, required: ["samples"], additionalProperties: false } },
   { name: "paper_check", description: "Offline checks on a paper or thesis: citations against references, p-values, percentages and the abstract against the body. No network.", inputSchema: { type: "object", properties: { text: { type: "string" } }, required: ["text"], additionalProperties: false } },
   { name: "route_text", description: "Suggest which reference domain core and sub-medium fit a request or draft using a small BM25 index over the reference manifest. A suggestion, not a gate; read-only and offline.", inputSchema: { type: "object", properties: { text: { type: "string" }, draft: { type: "string" }, top: { type: "integer", minimum: 1, maximum: 5 } }, required: ["text"], additionalProperties: false } },
 ];
 
-const brief = (r) => ({ language: r.language, mode: r.mode, words: r.words, score: r.score, findings: r.findings });
+const brief = (r) => ({ language: r.language, mode: r.mode, ...(r.selection ? { selection: r.selection } : {}), words: r.words, score: r.score, findings: r.findings, ruleHits: r.ruleHits });
 const asText = (value) => typeof value === "string" ? value : JSON.stringify(value, null, 2);
 function requireString(args, key) {
   if (typeof args?.[key] !== "string" || !args[key].trim()) throw { code: -32602, message: `Invalid params: ${key} must be a non-empty string` };
@@ -36,15 +36,30 @@ function optionalLang(args) {
   if (!LANGUAGES.includes(args.lang)) throw { code: -32602, message: `Invalid params: lang must be one of ${LANGUAGES.join(", ")}` };
   return args.lang;
 }
+function optionalRuleOptions(args) {
+  if (args?.mode !== undefined && args?.preset !== undefined) throw { code: -32602, message: "Invalid params: use either mode or preset, not both" };
+  if (args?.preset !== undefined && !(args.preset in PRESETS)) throw { code: -32602, message: `Invalid params: preset must be one of ${Object.keys(PRESETS).join(", ")}` };
+  const mode = args?.mode !== undefined ? optionalMode(args) : args?.preset !== undefined ? PRESETS[args.preset].mode : "general";
+  const pick = (key) => {
+    const v = args?.[key];
+    if (v === undefined) return undefined;
+    if (!(typeof v === "string" || (Array.isArray(v) && v.every((x) => typeof x === "string")))) throw { code: -32602, message: `Invalid params: ${key} must be a string or an array of strings` };
+    return v;
+  };
+  const only = pick("only"), skip = pick("skip");
+  try { resolveSelection({ only, skip }); } catch (e) { throw { code: -32602, message: `Invalid params: ${e.message}` }; }
+  return { mode, only, skip };
+}
 
 function callTool(name, args = {}) {
   if (name === "score_text") {
-    const r = inspect(requireString(args, "text"), { mode: optionalMode(args), lang: optionalLang(args) });
+    const { mode, only, skip } = optionalRuleOptions(args), lang = optionalLang(args);
+    const r = inspect(requireString(args, "text"), { mode, lang, only, skip });
     return { brief: brief(r), report: report(r) };
   }
   if (name === "check_edit") {
-    const mode = optionalMode(args), lang = optionalLang(args), before = requireString(args, "before"), after = requireString(args, "after");
-    const a = inspect(before, { mode, lang }), b = inspect(after, { mode, lang }), facts = compare(before, after);
+    const { mode, only, skip } = optionalRuleOptions(args), lang = optionalLang(args), before = requireString(args, "before"), after = requireString(args, "after");
+    const a = inspect(before, { mode, lang, only, skip }), b = inspect(after, { mode, lang, only, skip }), facts = compare(before, after);
     const had = a.features, fresh = [...new Set(b.findings.map((f) => f.rule))].filter((rule) => (b.features[rule] ?? 0) > (had[rule] ?? 0));
     return { mode, before: brief(a), after: brief(b), newPatterns: fresh, facts };
   }

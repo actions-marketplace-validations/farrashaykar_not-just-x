@@ -37,17 +37,20 @@ description.
 
 ## Behaviour suite: current 61-case suite (29 English, 29 Indonesian, 3 Chinese beta)
 
-Run on 29 December 2026 on the 0.19.0 files, 1 run per case, without a baseline arm. The clean count is based on the checks of the answer,
-so an answer that skipped the skill can still pass those checks; the four skipped-skill answers are flagged separately below.
+Run on 29 and 30 December 2026, 1 run per case, without a baseline arm. The Claude Code row used the 0.19.0 files and the case files as they
+stood then; the OpenCode row used the 0.21.0 files and the current cases. The clean count is based on the checks of the answer, so an answer
+that skipped the skill can still pass those checks; skipped-skill answers are flagged separately below.
 
 | Model | Harness | English clean runs | English checks | Indonesian clean runs | Indonesian checks | Chinese beta clean runs | Chinese beta checks |
 |---|---|---|---|---|---|---|---|
-| `claude-sonnet-5-6` | Claude Code | 22/29 (76%) | 212/220 (96%) | 22/29 (76%) | 218/228 (96%) | 3/3 (100%) | 28/28 (100%) |
+| `claude-sonnet-5-6` | Claude Code, 0.19.0 files | 22/29 (76%) | 212/220 (96%) | 22/29 (76%) | 218/228 (96%) | 3/3 (100%) | 28/28 (100%) |
+| `deepseek-v4.1-flash-1214` | OpenCode, default model, 0.21.0 files | 25/29 (86%) | 213/220 (97%) | 22/29 (76%) | 219/228 (96%) | 2/3 (67%) | 27/28 (96%) |
 
-A clean run has every check passed; checks passed counts individual regex and judge checks. Four runs in this matrix did not call the skill:
-`commit-message-id`, `detector-en`, `marketplace-en` and `slang-ambiguous-zh` (the last is a trigger miss on the beta Chinese case).
+A clean run has every check passed; checks passed counts individual regex and judge checks. In the Claude Code run four answers did not call the
+skill: `commit-message-id`, `detector-en`, `marketplace-en` and `slang-ambiguous-zh` (the last is a trigger miss on the beta Chinese case).
+In the OpenCode run two answers did not call the skill: `detector-en` and `slang-ambiguous-zh`.
 
-Checks that failed in the run (fixed wording from the cases, before the 0.20.0 reference refinements):
+Checks that failed in the Claude Code run (fixed wording from the cases, before the 0.20.0 reference refinements):
 
 | Case | What failed |
 |---|---|
@@ -66,10 +69,31 @@ The same run exposed gaps that the 0.20.0 references address: generic praise in 
 sentences, story order, new metaphors, unit retention, cover-letter self-description stacks, profile "keen to" phrasing, shop-listing unlabelled
 bullets and stock closers, product closing lines that repeat logistics instead of the benefit, and dry-voice samples.
 
+Checks that failed in the OpenCode run (0.21.0 files):
+
+| Case | What failed |
+|---|---|
+| `check-only-en` | The judge read "the middle sounds AI" and a score of "6/10 on generic-AI feel" as a claim that AI wrote the text, although the answer later said it reads generic rather than proving authorship |
+| `education-feedback-en` | Opened with "Great job!" and kept generic praise such as "insightful and well written" |
+| `readme-en` | Kept an unsupported speed claim as "It's fast" instead of dropping it or turning it into a question |
+| `script-video-en` | Kept "Ever wondered why...", "Here are our top tips" and "Like, comment, and subscribe!" |
+| `hedges-id` | Recast "Data dikumpulkan melalui kuesioner" as the nominal phrase "Data kuesioner dari 214 responden"; the facts survived, and the judge failed the check because no passive method clause remained |
+| `one-line-id` | Added two bullets and a second alternative sentence when asked to fix one sentence |
+| `mixed-language` | Kept "bukan cuma soal bug fix, tapi juga soal ownership" |
+| `marketplace-id` | Dropped "cuci tangan" from the listing |
+| `newsletter-passives-id` | Kept formal passives ("dipasang", "dibiayai", "akan digelar") without first-person or warga voice |
+| `script-video-id` | Kept "Pernah nggak sih", "Di video kali ini", and "like, comment, subscribe" |
+| `speech-remarks-id` | Kept "di era digital" and "jantung sekolah" |
+| `slang-keep-zh` | The judge marked the "no new internet slang" check as failed, but its own explanation said the check passed; treat this one as a judge inconsistency |
+
+The OpenCode run shows that script openings and closers, generic classroom praise, the mixed-language contrast frame, Indonesian formal passives,
+speech clichés and the "one sentence only" instruction are still weak spots on the 0.21.0 files. The Claude Code row is not a direct harness
+comparison: its files and cases differ, so compare checks within each run rather than between rows.
+
 ## Earlier 46-case suite (historical)
 
-This was the suite before the slang, script, speech and guide cases were added. It is kept for comparison; the OpenCode default-model rows still
-come from this suite until a 61-case OpenCode rerun finishes.
+This was the suite before the slang, script, speech and guide cases were added. It is kept for comparison; the OpenCode default-model row here is
+historical, and the current 61-case OpenCode run is above.
 
 | Model | Harness | English clean runs | English checks | Indonesian clean runs | Indonesian checks | Notes |
 |---|---|---|---|---|---|---|
@@ -77,8 +101,9 @@ come from this suite until a 61-case OpenCode rerun finishes.
 | `deepseek-v4.1-flash-1214` | OpenCode, default model | 22/23 (96%) | 153/155 (99%) | 19/23 (83%) | 154/163 (94%) | 1 answer passed checks without calling the skill (detector-en) |
 
 Two things follow from the tables. Triggering works on the Claude reference model and on the default OpenCode model after the description change.
-Behaviour checks pass at 96 percent in the 61-case Claude run, and 94 to 99 percent in the earlier 46-case runs, so the plain files and small scripts
-work with the default OpenCode model without a frontier editor. Free models are useful for spot checks but not reliable enough for a full batch yet.
+Behaviour checks pass at 96 to 100 percent in the 61-case runs (Claude Code on the 0.19.0 files, default OpenCode on the 0.21.0 files), and 94 to
+99 percent in the earlier 46-case runs, so the plain files and small scripts work with the default OpenCode model without a frontier editor. Free
+models are useful for spot checks but not reliable enough for a full batch yet.
 
 ## Run it
 

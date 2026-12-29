@@ -31,6 +31,14 @@ available, `node skills/not-just-x/scripts/route.mjs "<request or draft>"` sugge
 over titles, `Use when` lines and aliases. It flags `needsReview` when the medium cue is weak and notes check-only or register-only
 requests; the result is a suggestion, not a gate, and the model still reads the chosen files.
 
+### Has it been tested on real text, not only a demo?
+
+Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin beta has no corpus yet). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.
+
+### Can I run only some rules or pick a pack for my medium?
+
+Yes. `--preset` (or `--mode`) picks a job profile such as `caption`, `email`, `paper` or `code-comment`; `--only` (alias `--rules`) and `--skip` narrow it with exact rule ids or trailing `*` prefixes; `slop.mjs --list-rules` shows what applies. Put `preset`, `only` and `skip` in `.notjustx.json` to keep the choice. `--json` returns `ruleHits` with each rule id and count, and [RULES.md](RULES.md) has the counts per mode and recommended defaults.
+
 ### How do I keep it updated?
 
 In Claude Code, turn on auto-update for the `not-just-x` marketplace in `/plugin` (Marketplaces), or run

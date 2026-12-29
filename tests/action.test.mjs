@@ -13,6 +13,9 @@ test("action.yml is a zero-dependency composite action", () => {
   assert.match(yml, /using: "composite"/);
   assert.match(yml, /INPUT_FILES: \$\{\{ inputs\.files \}\}/);
   assert.match(yml, /INPUT_LANG: \$\{\{ inputs\.lang \}\}/);
+  assert.match(yml, /INPUT_PRESET: \$\{\{ inputs\.preset \}\}/);
+  assert.match(yml, /INPUT_ONLY: \$\{\{ inputs\.only \}\}/);
+  assert.match(yml, /INPUT_SKIP: \$\{\{ inputs\.skip \}\}/);
   assert.match(yml, /INPUT_FAIL_ON: \$\{\{ inputs\.fail-on \}\}/);
   assert.match(yml, /tools\/action\.mjs/);
   assert.match(yml, /default: "60"/);
@@ -27,7 +30,7 @@ test("the action helper checks files, writes a summary and fails on the threshol
     writeFileSync(join(dir, "bad.md"), BAD);
     writeFileSync(join(dir, "clean.md"), "We sold 40 loaves on Monday.");
     writeFileSync(join(dir, "docs/guide.md"), "Buka app.acme.id lalu pilih Lupa kata sandi. Tautan dikirim dalam 10 menit.");
-    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_LANG: "", INPUT_FAIL_ON: "", GITHUB_STEP_SUMMARY: summary };
+    const env = { ...process.env, INPUT_FILES: "", INPUT_MODE: "", INPUT_PRESET: "", INPUT_LANG: "", INPUT_ONLY: "", INPUT_SKIP: "", INPUT_FAIL_ON: "", GITHUB_STEP_SUMMARY: summary };
     const run = (...args) => spawnSync(process.execPath, [ACTION, ...args], { cwd: dir, env, encoding: "utf8" });
     const bad = run("--fail-on", "70", "bad.md");
     assert.equal(bad.status, 2);
@@ -49,6 +52,24 @@ test("the action helper checks files, writes a summary and fails on the threshol
     assert.equal(run("--lang", "fr", "clean.md").status, 1);
     assert.equal(run("--mode", "poem", "clean.md").status, 1);
     assert.equal(run("missing.md").status, 1);
+
+    const preset = run("--preset", "caption", "bad.md");
+    assert.equal(preset.status, 0, preset.stderr);
+    assert.match(preset.stdout, /content mode/);
+    const picked = run("--only", "en-contrast-frame", "bad.md");
+    assert.equal(picked.status, 0, picked.stderr);
+    assert.match(picked.stdout, /en-contrast-frame/);
+    assert.doesNotMatch(picked.stdout, /en-inflated-words/);
+    const skipped = run("--skip", "en-contrast-frame,en-stock-opening", "bad.md");
+    assert.equal(skipped.status, 0, skipped.stderr);
+    assert.doesNotMatch(skipped.stdout, /en-contrast-frame/);
+    const envPicked = spawnSync(process.execPath, [ACTION], { cwd: dir, env: { ...env, INPUT_FILES: "bad.md", INPUT_PRESET: "caption", INPUT_ONLY: "en-contrast-frame" }, encoding: "utf8" });
+    assert.equal(envPicked.status, 0, envPicked.stderr);
+    assert.match(envPicked.stdout, /en-contrast-frame/);
+    assert.doesNotMatch(envPicked.stdout, /en-inflated-words/);
+    assert.equal(run("--preset", "poem", "clean.md").status, 1);
+    assert.equal(run("--mode", "product", "--preset", "caption", "clean.md").status, 1);
+    assert.equal(run("--only", "en-nope", "clean.md").status, 1);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

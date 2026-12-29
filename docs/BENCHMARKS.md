@@ -73,7 +73,7 @@ date; they do not prove who wrote it, and the skill does not promise a pass rate
 
 Trigger and behaviour results for the models tested so far in Claude Code (`claude-sonnet-5-6`) and OpenCode (`deepseek-v4.1-flash-1214`,
 `kimi-k3`, `deepseek-v4-pro`, `flint-v1.1`, `particle-1`, `intellect-4`) are in [docs/MODELS.md](MODELS.md). They are single-run checks on
-28 December 2026 and do not replace the official comparison above.
+28 to 30 December 2026 and do not replace the official comparison above.
 
 ## How to refresh the visuals
 

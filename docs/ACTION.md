@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: farrashaykar/not-just-x@v0.21.0
+      - uses: farrashaykar/not-just-x@v0.22.0
         with:
           fail-on: 60
 ```
@@ -23,12 +23,13 @@ jobs:
 `fetch-depth: 0` lets the action diff the pull request or push against its base. If the history is shallow or you want a fixed scope, pass files instead:
 
 ```yaml
-      - uses: farrashaykar/not-just-x@v0.21.0
+      - uses: farrashaykar/not-just-x@v0.22.0
         with:
           files: |
             docs/**/*.md
             src/components/*.tsx
-          mode: docs
+          preset: docs
+          only: en-connectors,en-inflated-words
           fail-on: 60
 ```
 
@@ -38,7 +39,10 @@ jobs:
 |---|---|---|
 | `files` | changed files | Files or globs to check, one per line. Supports `*`, `**` and `?`. Empty checks files changed in the pull request or push |
 | `mode` | inferred | One of `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`. Empty infers `code` from code extensions and `general` otherwise |
+| `preset` | empty | Job preset such as `caption`, `email`, `listing`, `cv`, `paper` or `code-comment`; picks a mode. Use instead of `mode` |
 | `lang` | detected | Force `en`, `id` or `zh`; empty detects the language automatically |
+| `only` | empty | Comma-separated rule ids or trailing `*` prefixes to run exclusively. See [RULES.md](RULES.md) |
+| `skip` | empty | Comma-separated rule ids or trailing `*` prefixes to leave out |
 | `fail-on` | `60` | Exit with code 2 when a scored file reaches this score (0 to 100). Set empty to report without failing |
 
 Code files get findings and no score, as in `check.mjs`; only scored text triggers `fail-on`. Files over 2 MB and binary files are skipped. The action prints at most 20 findings per file in annotations; the full list stays in the step log.
@@ -51,10 +55,10 @@ The action metadata has a unique name (`not-just-x check`), a description under 
 
 ```bash
 node tools/action.mjs --fail-on 60 docs/README.md src/ui/copy.tsx
-node tools/action.mjs --mode docs --fail-on 60 "docs/**/*.md"
+node tools/action.mjs --preset docs --only en-connectors,en-inflated-words --fail-on 60 "docs/**/*.md"
 ```
 
-The helper uses these environment variables when flags are not given: `INPUT_FILES` (one path or glob per line), `INPUT_MODE`, `INPUT_LANG`, `INPUT_FAIL_ON`, `BASE_SHA`, `HEAD_SHA`, `GITHUB_STEP_SUMMARY`.
+The helper uses these environment variables when flags are not given: `INPUT_FILES` (one path or glob per line), `INPUT_MODE`, `INPUT_PRESET`, `INPUT_LANG`, `INPUT_ONLY`, `INPUT_SKIP`, `INPUT_FAIL_ON`, `BASE_SHA`, `HEAD_SHA`, `GITHUB_STEP_SUMMARY`.
 
 Exit codes: `0` clean or below the threshold, `1` usage or missing file, `2` a scored file reached the threshold.
 

@@ -6,8 +6,8 @@
 
 | Tool | Input | Returns |
 |---|---|---|
-| `score_text` | `text`, optional `mode`, optional `lang` | Slop score 0-100, findings with reasons, word and language info |
-| `check_edit` | `before`, `after`, optional `mode`, optional `lang` | Before/after scores and findings, new patterns, fact diff |
+| `score_text` | `text`, optional `mode` or `preset`, optional `lang`, optional `only` and `skip` rule selectors | Slop score 0-100, findings with reasons, `ruleHits` frequencies, word and language info |
+| `check_edit` | `before`, `after`, optional `mode` or `preset`, optional `lang`, optional `only` and `skip` rule selectors | Before/after scores and findings, `ruleHits`, new patterns, fact diff |
 | `facts_diff` | `before`, `after` | Numbers, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges that changed |
 | `voice_profile` | `samples` array, optional `draft` | Voice measurements and differences against the draft |
 | `paper_check` | `text` | Offline citation, p-value, percentage and abstract checks |
@@ -15,7 +15,7 @@
 
 Allowed modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`.
 
-Allowed languages for `score_text` and `check_edit`: `en`, `id`, `zh`; when `lang` is omitted the language is detected.
+Allowed languages for `score_text` and `check_edit`: `en`, `id`, `zh`; when `lang` is omitted the language is detected. Allowed presets: `caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`; a preset picks a mode, so send either `mode` or `preset`. Rule selectors follow [RULES.md](RULES.md): exact ids or trailing `*` prefixes in `only` and `skip`.
 
 ## Configure a client
 

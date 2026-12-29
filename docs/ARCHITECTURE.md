@@ -39,13 +39,14 @@ skills/not-just-x/
 │   └── weights.json             fitted weights + bias for the 0–100 score
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
-    ├── slop.mjs                 findings + score
-    ├── check.mjs                before/after comparison + fact diff
+    ├── slop.mjs                 findings + score + rule selection (--preset, --only, --skip, --list-rules)
+    ├── check.mjs                before/after comparison + fact diff + rule selection
+    ├── repro.mjs                one-command JSON reproducer: score, rule frequencies, facts and timing
     ├── facts.mjs                numbers, dates, names, quotes, qualifiers, duties, hedges changed
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
-    ├── config.mjs               loads .notjustx.json (mode, lang, failOn)
+    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, only, skip) and defines presets
     └── update.mjs               checks GitHub for a newer release and updates a copied skill folder
 ```
 

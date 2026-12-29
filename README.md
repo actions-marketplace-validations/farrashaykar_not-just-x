@@ -46,10 +46,10 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 243 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 250 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
-| Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 94% to 99% of behaviour checks passed across both models |
+| Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of 61-case behaviour checks passed across both models |
 | Peer and detector | Mean rank 4.3/7 in English and 4.6/9 in Indonesian; desklib texts above threshold fell from 41.7% to 8.3% (12 pairs) |
 
 The peer comparison is the 28 December 2026 held-out run (0.5.2 snapshot); detector reruns are partial and larger models need a GPU. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
@@ -178,6 +178,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | Score and findings for one text; `--json` and `--fail-on` |
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Before/after comparison with facts, gaps and new patterns; one report for each file in a multi-file run |
+| [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | One command for your own text: score, rule frequencies, facts and timing as JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Numbers, dates, names, quotes, qualifiers, duties and hedges changed between versions |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Voice profile from two or three samples |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Citation, p-value and percentage checks; optional DOI lookup |
@@ -185,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` and `slop.mjs` also accept `--fail-on <score>`, `--lang <en|id|zh>` and `--stdin`; `check.mjs` takes three or more files as a batch with one report per file (`--json` returns an array), chooses code mode per file, and with `--fail-on` exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode`, `lang` and `failOn`.
+`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults.
 
 For GitHub Actions, the composite action in [docs/ACTION.md](docs/ACTION.md) checks changed docs and UI strings and fails at a chosen score; the same helper works as a local pre-commit check.
 
@@ -209,13 +210,17 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 243 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 250 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Claude Code: 22/29 clean English and 22/29 Indonesian, 96% of checks passed in both, 3/3 Chinese beta; default OpenCode earlier 46-case matrix 99% / 94%; 61-case OpenCode rerun pending | [docs/MODELS.md](docs/MODELS.md) |
+| Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); desklib rerun on the new set: 41.7% to 8.3% before/after (12 pairs); larger detectors need GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
 | Routing and classifier experiments | BM25 router, TF-IDF classifier | router applied as an optional helper; classifier rejected after the confound audit | [experiments/README.md](experiments/README.md) |
+
+### Real-world tests
+
+Three licensed before/after cases are in [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md): an English product page from a CC-BY-4.0 machine-text corpus (slop score 99 to 0, no listed fact changed), an Indonesian academic paragraph from a CC0 corpus (93 to 0, zero changed facts, one qualifier flag from a removed frame) and a realistic Mandarin release note from the beta draft suite (98 to 0, no fact changed; Mandarin has no corpus yet, so this one is an example, not corpus evidence). Each case includes the source text, the edit, the saved JSON and the command to reproduce it. Run the same command on your own text with `repro.mjs before.md after.md --json`; it reports score, rule frequencies, changed facts and timing locally without calling the network.
 
 ### Peer comparison
 
@@ -253,13 +258,13 @@ Desklib was rerun on CPU on the 96 English texts of the 28 December held-out com
 
 ### Tested models and harnesses
 
-The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 61-case behaviour suite (29 English, 29 Indonesian, 3 Chinese beta), the Claude Code run on the 0.19.0 files had 22/29 clean English runs and 22/29 clean Indonesian runs, 96% of checks passed in both languages, and 3/3 clean Chinese beta runs (28/28 checks); four answers did not call the skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). The default OpenCode rows still come from the earlier 46-case suite (99% English / 94% Indonesian checks); the 61-case OpenCode rerun is pending. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
+The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 61-case behaviour suite (29 English, 29 Indonesian, 3 Chinese beta), the Claude Code run on the 0.19.0 files had 22/29 clean English runs and 22/29 clean Indonesian runs, 96% of checks passed in both languages, and 3/3 clean Chinese beta runs (28/28 checks); four answers did not call the skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). The default OpenCode run on the 0.21.0 files had 25/29 clean English runs (97% of checks), 22/29 clean Indonesian runs (96%), and 2/3 clean Chinese beta runs (27/28 checks); two answers did not call the skill (detector-en, slang-ambiguous-zh). The runs used different files and cases, so compare checks within each run rather than across harnesses. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
 
 ## Data and evidence
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 243 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 250 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 
@@ -282,8 +287,38 @@ Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 | It does not know your story | Where a detail is missing, it asks or leaves a gap. Thin notes give a short text. |
 | It does not replace your reading | Compare the facts yourself before something important goes out. |
 | It is less proven in casual text | We have few human-written casual texts with a licence that lets us share them. See [data/README.md](data/README.md). |
+| It is mid-pack on English quality | In the 28 December 2026 official comparison it ranked mean 4.3/7 in English and 4.6/9 in Indonesian, on 12 drafts per language and three judge readings. That is behind the best peer skills in English. The sample is small and the run used an older skill snapshot. |
+| Its rules are curated heuristics | The 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin beta) catch known habits; every language can miss one or flag a plain sentence. Mandarin has no corpus yet and is tested on rule examples and 12 focused drafts. |
+
+Where it is strongest: exactness. The fact guard tracks numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges, and reports changes in all three languages. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin is beta.
 
 If your school or journal asks you to say that you used AI, say so. The skill never removes such a note.
+
+## FAQ
+
+**Is this tested on real text, not just a demo?**
+Yes. [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) shows three licensed before/after edits with slop scores, changed facts and timings, including a CC-BY-4.0 English product page and a CC0 Indonesian academic paragraph. The official comparison used 24 held-out drafts, and the shareable texts in `data/texts/` are public. You can rerun any case or test your own text with `node skills/not-just-x/scripts/repro.mjs before.md after.md --json`.
+
+**Do I need Claude Code or Node?**
+No. The skill is plain Markdown and works without Node. The scripts need Node 20 or newer and zero packages. It has been tested in Claude Code and OpenCode and works in any agent that reads `SKILL.md`.
+
+**Does it prove who wrote a text, or help pass an AI detector?**
+No. It counts habits, and people write like this too. It never promises a detector pass and refuses requests to hide AI use; it offers an honest edit and disclosure wording instead.
+
+**Which languages are strongest?**
+English and Indonesian have corpus evidence, 61-case behaviour runs and complete references. English has 44 language-specific rules and Indonesian 35, with 19 shared rules running on both. Mandarin is beta: 33 rules tested on examples and 12 focused drafts, but no corpus yet. The fact guard is the part we would rely on most in all three languages.
+
+**How good is it compared with other skills?**
+Mid-pack in the 28 December 2026 official comparison: mean rank 4.3/7 in English and 4.6/9 in Indonesian, with 12 tasks per language and three judge readings. Fact keeping held up better than style rank (100% of listed facts in English, 99% in Indonesian). Treat the numbers as a small sample from an older snapshot, not a leaderboard.
+
+**Can I run only a few rules?**
+Yes. Pick a preset such as `caption`, `paper` or `code-comment`, then use `--only` or `--skip`, or set `preset`, `only` and `skip` in `.notjustx.json`. `--list-rules` shows what applies and `--json` returns `ruleHits` with counts. [docs/RULES.md](docs/RULES.md) explains the packs.
+
+**Does it send my text anywhere?**
+No. All scripts run locally and offline. Only `paper.mjs --lookup` (sends a DOI) and `scripts/update.mjs` (checks GitHub for a release) use the network.
+
+**Is it free?**
+Yes, MIT licence. You can use it, fork it, or send a rule or data proposal; more questions are answered in [docs/FAQ.md](docs/FAQ.md).
 
 ## In this repository
 

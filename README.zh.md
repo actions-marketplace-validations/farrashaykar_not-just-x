@@ -46,10 +46,10 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 243 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
+| 测试与规模 | 250 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
 | 事实与含义 | 官方对比中英文保留 100% 列出事实，印尼文保留 99%；两种语言每篇文本平均新增陈述 0 条 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
-| 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；两个模型的行为检查通过率均为 94% 到 99% |
+| 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；61 个用例的行为检查在两个模型上的通过率为 96% 到 100% |
 | 同行与检测工具 | 英文平均排名 4.3/7，印尼文 4.6/9；desklib 超过阈值的文本从 41.7% 降到 8.3%（12 对） |
 
 同行对比是 2026 年 12 月 28 日的留出运行（0.5.2 快照）；检测工具重跑仍不完整，较大模型需要 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
@@ -178,6 +178,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 |---|---|
 | [`slop.mjs`](skills/not-just-x/scripts/slop.mjs) | 单篇文本的分数和发现；支持 `--json` 和 `--fail-on` |
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 前后对比，包含事实、空位和新模式；多文件时每个文件一份报告 |
+| [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | 一条命令复现你的文本：分数、规则频率、事实和耗时，输出 JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版本之间变化的数字、日期、姓名、引语、限定词、义务和保留语气 |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 用两三个样本生成声音画像 |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 检查引用、p 值和百分比；可选 DOI 查询 |
@@ -185,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [MCP 服务器](tools/mcp-server.mjs) | 通过 stdio 为 MCP 客户端提供六个工具；见 [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
 
-`check.mjs` 和 `slop.mjs` 也接受 `--fail-on <分数>`、`--lang <en|id|zh>` 和 `--stdin`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告（`--json` 返回数组），按文件选择 code 模式，带 `--fail-on` 时只要任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode`、`lang` 和 `failOn`。
+`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。
 
 在 GitHub Actions 中，[docs/ACTION.md](docs/ACTION.md) 里的复合动作会检查变更的文档和 UI 文案，并在达到指定分数时失败；同一个辅助脚本也可用于本地 pre-commit 检查。
 
@@ -209,13 +210,17 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 243 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 250 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | Claude Code：英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3；OpenCode 默认模型仍是早期 46 用例矩阵的 99% / 94%，61 用例重跑待定 | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；desklib 在新集合重跑：修改前 41.7% 到修改后 8.3%（12 对）；较大检测工具需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
 | 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
+
+### 真实文本测试
+
+三个带许可证的前后对照案例在 [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md)：来自 CC-BY-4.0 机器文本语料的英文产品页（slop 分数 99 降到 0，列出的适用事实未变）、来自 CC0 语料的印尼文学术段落（93 降到 0，事实零变化，因删除句式而出现一项限定词提示），以及来自 beta 草稿集的写实中文发布说明（98 降到 0，事实未变；中文还没有语料库，因此这是示例，不是语料证据）。每个案例包含源文本、修改版、保存的 JSON 和复现命令。用 `repro.mjs before.md after.md --json` 在你自己的文本上运行同一命令；它会在本地报告分数、规则频率、变化的事实和耗时，不调用网络。
 
 ### 同行对比
 
@@ -253,13 +258,13 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 
 ### 已测试的模型和运行环境
 
-本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 61 个用例的行为套件（英文 29，印尼文 29，中文 beta 3）中，使用 0.19.0 文件的 Claude Code 运行得到英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3（28/28 项检查）；有 4 个回答没有调用技能（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。OpenCode 默认模型的行仍来自早期 46 用例套件（英文 99% / 印尼文 94%），61 用例的 OpenCode 重跑待定。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
+本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 61 个用例的行为套件（英文 29，印尼文 29，中文 beta 3）中，使用 0.19.0 文件的 Claude Code 运行得到英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3（28/28 项检查）；有 4 个回答没有调用技能（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。使用 0.21.0 文件的 OpenCode 默认模型运行得到英文 25/29 干净运行（检查通过率 97%）、印尼文 22/29（96%）、中文 beta 2/3（27/28 项检查）；有 2 个回答没有调用技能（detector-en、slang-ambiguous-zh）。两次运行使用的文件和用例不同，因此请在各次运行内比较检查结果，而不是跨运行环境比较。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
 ## 数据与证据
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 243 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 250 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
 
 ## 路线图
 
@@ -282,8 +287,38 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 | 不知道你的故事 | 缺少细节时，它会提问或留下空白。笔记太少只会得到短文本。 |
 | 不能代替你自己核对 | 重要内容发布前，请自己核对事实。 |
 | 在随意文体上证据较少 | 可共享许可证的人类随意文本还很少，见 [data/README.md](data/README.md)。 |
+| 英文质量处于中游 | 在 2026 年 12 月 28 日的官方对比中，英文平均排名 4.3/7，印尼文 4.6/9，基于每种语言 12 篇草稿和三轮评审。英文仍落后于最好的同行技能。样本较小，而且那次运行使用的是较旧的技能快照。 |
+| 规则是人工筛选的启发式规则 | 131 条规则（共享 19，英文 44，印尼文 35，中文 beta 33）能抓住已知习惯；每种语言都可能漏掉某种习惯，也可能误标普通句子。中文还没有语料库，目前用规则示例和 12 篇聚焦草稿测试。 |
+
+最强的部分是准确性。事实守卫跟踪数字、单位、日期、姓名、引语、链接、引用、限定词、边界、义务和保留语气，并在三种语言中报告变化。英文和印尼文有语料证据以及在两个运行环境中的 61 用例行为测试；印尼文还有针对本地习惯的规则，这是以英文为中心的技能覆盖不到的。中文仍是 beta。
 
 如果学校或期刊要求声明使用 AI，请如实声明。这个技能不会删除这类声明。
+
+## FAQ
+
+**它是在真实文本上测试过，还是只有演示？**
+是的。[docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) 展示了三个带许可证的前后修改案例，包含 slop 分数、变化的事实和耗时，其中包括 CC-BY-4.0 的英文产品页和 CC0 的印尼文学术段落。官方对比使用了 24 篇保留草稿，`data/texts/` 中可共享的文本是公开的。你可以重跑任何案例，或用 `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` 测试自己的文本。
+
+**需要 Claude Code 或 Node 吗？**
+不需要。技能是纯 Markdown，没有 Node 也能用。脚本需要 Node 20 或更新版本，零依赖包。它已在 Claude Code 和 OpenCode 中测试，也能在任何读取 `SKILL.md` 的 agent 中使用。
+
+**它能证明文本是谁写的，或帮助通过 AI 检测器吗？**
+不能。它统计的是习惯，人也会这样写。它从不承诺通过检测器，也会拒绝隐藏 AI 使用的请求，而是提供诚实的修改和披露措辞。
+
+**哪种语言最强？**
+英文和印尼文有语料证据、61 用例行为测试和完整参考文件。英文有 44 条语言专属规则，印尼文有 35 条，另有 19 条共享规则同时运行。中文仍是 beta：33 条规则用示例和 12 篇聚焦草稿测试，但还没有语料库。三种语言里我们最依赖的是事实守卫。
+
+**和其他技能相比怎么样？**
+在 2026 年 12 月 28 日的官方对比中处于中游：英文平均排名 4.3/7，印尼文 4.6/9，每种语言 12 个任务、三轮评审。事实保留比风格排名更稳（英文保留 100% 列出事实，印尼文 99%）。请把这些数字看作旧快照的小样本，而不是排行榜。
+
+**可以只运行部分规则吗？**
+可以。选择 `caption`、`paper` 或 `code-comment` 等预设，再用 `--only` 或 `--skip`，或在 `.notjustx.json` 中设置 `preset`、`only` 和 `skip`。`--list-rules` 显示适用规则，`--json` 返回带次数的 `ruleHits`。[docs/RULES.md](docs/RULES.md) 说明了这些规则包。
+
+**会把我的文本发到别处吗？**
+不会。所有脚本都在本地离线运行。只有 `paper.mjs --lookup`（发送 DOI）和 `scripts/update.mjs`（检查 GitHub 发布）使用网络。
+
+**免费吗？**
+是的，MIT 许可证。你可以使用、fork，或提交规则与数据提案；更多问题见 [docs/FAQ.md](docs/FAQ.md)。
 
 ## 仓库结构
 

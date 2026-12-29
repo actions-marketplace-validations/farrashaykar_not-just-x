@@ -1,0 +1,5 @@
+Sampah plastik adalah salah satu masalah lingkungan paling mendesak di Indonesia. Plastik dipakai karena ringan, murah, tahan lama, tetapi sulit terurai sehingga dapat bertahan di lingkungan selama ratusan tahun. Indonesia termasuk penghasil sampah plastik laut terbesar di dunia. Sebagian besar sampah itu berasal dari rumah tangga maupun kantor yang belum terkelola dengan baik.
+
+Kampus juga menghasilkan banyak sampah plastik. Sampah kemasan makanan, botol minuman, gelas plastik sekali pakai dibuang setiap hari dari perkuliahan, kantin, kegiatan organisasi, layanan konsumsi. Kampus pun menjadi tempat belajar perilaku serta kesadaran lingkungan bagi generasi muda. Pengelolaan sampah plastik di kampus menjaga kebersihan lingkungan serta dapat menjadi contoh bagi masyarakat luas.
+
+Namun, pengelolaan sampah di banyak kampus masih berfokus pada pengangkutan serta pembuangan akhir, belum pada pengurangan serta pemilahan di sumber. Tempat pemilahan belum cukup. Fasilitas daur ulang juga sedikit. Partisipasi mahasiswa serta staf juga rendah. Kajian tentang pengelolaan sampah plastik di kampus masih diperlukan.

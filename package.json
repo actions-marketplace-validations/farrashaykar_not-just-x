@@ -1,6 +1,6 @@
 {
   "name": "not-just-x",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "description": "Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). No frontier model required.",
   "license": "MIT",
@@ -29,6 +29,7 @@
     "meta": "node tools/repo-meta.mjs",
     "meta:check": "node tools/repo-meta.mjs --check",
     "slop": "node skills/not-just-x/scripts/slop.mjs",
+    "repro": "node skills/not-just-x/scripts/repro.mjs",
     "check": "node skills/not-just-x/scripts/check.mjs",
     "facts": "node skills/not-just-x/scripts/facts.mjs",
     "voice": "node skills/not-just-x/scripts/voice.mjs",

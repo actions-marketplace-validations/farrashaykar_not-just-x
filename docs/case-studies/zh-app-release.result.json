@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "tool": "not-just-x",
+  "version": "0.22.0",
+  "node": "v26.15.1",
+  "generatedAt": "2026-12-29T17:14:59.941Z",
+  "inputs": {
+    "before": "docs/case-studies/zh-app-release.before.md",
+    "after": "docs/case-studies/zh-app-release.after.md"
+  },
+  "config": {
+    "mode": "general",
+    "preset": null,
+    "language": "zh",
+    "only": [],
+    "skip": []
+  },
+  "before": {
+    "language": "zh",
+    "mode": "general",
+    "words": 63,
+    "score": 98,
+    "findings": [
+      {
+        "rule": "zh-buzzword-stack",
+        "line": 1,
+        "quote": "体系化",
+        "why": "Hollow corporate nouns replace who did what.",
+        "fix": "Name the action, the number or the person.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "zh-hollow-importance",
+        "line": 1,
+        "quote": "注入新动能",
+        "why": "It calls the change important or historic instead of saying what changed.",
+        "fix": "Give the date, the number or the consequence.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "zh-era-opening",
+        "line": 1,
+        "quote": "在数字化浪潮的今天",
+        "why": "An era or technology opening would fit any article.",
+        "fix": "Start with the first sentence that could only be in this text.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "zh-officialese-verbs",
+        "line": 1,
+        "quote": "进一步优化",
+        "why": "Officialese verbs promise action without naming it.",
+        "fix": "Say what changes, who does it and when.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "zh-stock-metaphor",
+        "line": 1,
+        "quote": "按下加速键",
+        "why": "A stock metaphor promises insight or transformation instead of saying what the thing does.",
+        "fix": "Say what the reader gets, with a number or a concrete task.",
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "rule": "zh-stock-metaphor",
+        "line": 1,
+        "quote": "注入新动能",
+        "why": "A stock metaphor promises insight or transformation instead of saying what the thing does.",
+        "fix": "Say what the reader gets, with a number or a concrete task.",
+        "strength": 2,
+        "scored": true
+      }
+    ],
+    "features": {
+      "zh-buzzword-stack": 1,
+      "zh-hollow-importance": 1,
+      "zh-era-opening": 1,
+      "zh-officialese-verbs": 1,
+      "zh-stock-metaphor": 2
+    },
+    "ruleHits": [
+      {
+        "id": "zh-stock-metaphor",
+        "count": 2,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "zh-buzzword-stack",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "zh-era-opening",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "zh-hollow-importance",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      },
+      {
+        "id": "zh-officialese-verbs",
+        "count": 1,
+        "strength": 2,
+        "scored": true
+      }
+    ]
+  },
+  "after": {
+    "language": "zh",
+    "mode": "general",
+    "words": 30,
+    "score": 0,
+    "findings": [],
+    "features": {},
+    "ruleHits": []
+  },
+  "delta": {
+    "score": -98,
+    "words": -33,
+    "rulesRemoved": [
+      "zh-buzzword-stack",
+      "zh-era-opening",
+      "zh-hollow-importance",
+      "zh-officialese-verbs",
+      "zh-stock-metaphor"
+    ],
+    "rulesAdded": [],
+    "rulesChanged": []
+  },
+  "unchangedSentences": {
+    "same": 0,
+    "of": 1
+  },
+  "facts": {
+    "changed": 0,
+    "check": 0,
+    "items": []
+  },
+  "timingMs": {
+    "before": 91.6,
+    "after": 7.8,
+    "facts": 195.2,
+    "total": 301.4
+  }
+}

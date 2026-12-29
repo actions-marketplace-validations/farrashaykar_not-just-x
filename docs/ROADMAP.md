@@ -26,7 +26,7 @@ tasks exist.
 
 The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next releases:
 
-- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill. (Behaviour cases and practice tasks are in place as of 0.19.0; the matrix rerun and fresh official comparison remain open.)
+- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill. (Behaviour cases and practice tasks are in place as of 0.19.0; both 61-case matrix reruns are recorded by 0.22.0; the fresh official comparison remains open.)
 - **P1**: close the data gaps that change decisions: everyday Indonesian casual writing, human Indonesian academic/career/code texts, English docs/UI samples and a Mandarin corpus; finish the English detector matrix on a GPU and recalibrate Indonesian.
 - **P1**: CLI and distribution: `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`, static playground.
 - **P2**: engineering hardening (JSDoc/jsconfig, lint, golden tests, performance/ReDoS audit, prompt-injection cases, PII redaction), then medium expansion and community templates.
@@ -37,7 +37,8 @@ The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next relea
 - [x] Manifest shared entry, `SKILL.md` routing, `register.md` cross-link, six README links and reference tests.
 - [x] Added eight practice tasks covering slang and abbreviations, short video scripts, speeches and help center guides in English and Indonesian (`evals/compare/practice/`).
 - [x] Add EN/ID/ZH behaviour cases for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations, plus EN/ID cases for content/script, formal/speech and docs/guide.
-- [x] Rerun the 61-case behaviour matrix with Claude Code on 29 December 2026: EN 22/29 clean (212/220 checks, 96%), ID 22/29 clean (218/228 checks, 96%), ZH beta 3/3 clean (28/28 checks); four answers skipped the skill. Results and failures are in [MODELS.md](MODELS.md); a 61-case OpenCode default-model rerun is still pending.
+- [x] Rerun the 61-case behaviour matrix with Claude Code on 29 December 2026: EN 22/29 clean (212/220 checks, 96%), ID 22/29 clean (218/228 checks, 96%), ZH beta 3/3 clean (28/28 checks); four answers skipped the skill.
+- [x] Rerun the 61-case behaviour matrix with the OpenCode default model on the 0.21.0 files, 29 to 30 December 2026: EN 25/29 clean (213/220 checks, 97%), ID 22/29 clean (219/228 checks, 96%), ZH beta 2/3 clean (27/28 checks); two answers skipped the skill (`detector-en`, `slang-ambiguous-zh`), and one Chinese beta check is a judge inconsistency. Results and failures are in [MODELS.md](MODELS.md).
 
 ---
 
@@ -143,7 +144,7 @@ Each medium requires: reference file, rules if mechanical, examples EN+ID, behav
 
 ## Phase 4 — Productisation and ecosystem
 
-- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; both accept `--lang` and stdin via `--stdin` or `-`; `.notjustx.json` sets `mode`, `lang` and `failOn` from the working directory or a parent. `check.mjs` takes three or more files as a batch, chooses code mode per file, returns an array with `--json`, and with `--fail-on` exits 2 if any scored file reaches the threshold; remaining flag cleanup is still planned.
+- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`/`--preset`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; both accept `--lang` and stdin via `--stdin` or `-`; `.notjustx.json` sets `mode` or `preset`, `lang`, `failOn`, `only` and `skip` from the working directory or a parent. `check.mjs` takes three or more files as a batch, chooses code mode per file, returns an array with `--json`, and with `--fail-on` exits 2 if any scored file reaches the threshold. 0.22.0 adds 13 job presets, `--only`/`--rules`, `--skip`, `slop.mjs --list-rules`, `ruleHits` in JSON and `scripts/repro.mjs`; static playground is still open.
 - **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile`, `paper_check` and `route_text`; see [MCP.md](MCP.md).
 - **Packaging**: `package.json` scripts; npm package and remaining CLI cleanup still planned.
 - **CI integrations**: [x] composite GitHub Action for changed docs/UI strings (`action.yml`, `tools/action.mjs`) and a pre-commit example in [ACTION.md](ACTION.md).
@@ -195,6 +196,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 
 - [x] Lightweight zero-dependency lint `tools/lint.mjs` (Node syntax, JSON/JSONL parse, version sync, public-doc provider names, README em dash and dash-bullet guard) runs in CI; JSDoc/`jsconfig.json` types are still open.
 - [x] Hardening checklist `references/hardening.md` (0.21.0): banned vocabulary, punctuation and symbol hygiene, sentence rhythm and burstiness, structural formula ban, voice/tone/register, citation and evidence grounding, and negative constraints with a final self-correction checklist; linked from `SKILL.md`, manifest, six READMEs and `tests/hardening.test.mjs`.
+- [x] Rule UX and trust evidence (0.22.0): 13 presets, `--only`/`--rules`/`--skip`, `--list-rules`, `preset`/`only`/`skip` in `.notjustx.json`, MCP and Action parity, `ruleHits` in JSON, `scripts/repro.mjs`, `docs/RULES.md`, `docs/CASE-STUDIES.md` with three licensed cases, and README real-world tests, FAQ and explicit mid-pack limitations.
 - [x] Golden outputs for `facts.mjs`, `check.mjs`, `paper.mjs` and `voice.mjs` are checked by `tests/golden.test.mjs` (0.20.0). `npm run coverage` uses Node's built-in reporter (zero dependencies): 87.8% lines overall, with rules 100%, slop/check/facts 100%, paper 99.5%, voice 97.9%, route 94.9%; `update.mjs` at 53.4% is the next coverage gap.
 - [x] Performance: `tools/bench.mjs` runs 100k-word English, Indonesian, Mandarin and code inputs plus adversarial text; lookbehind hot spots in boundary rules and O(n²) line lookup were fixed in 0.18.0, and a whitespace regression test runs with the suite. Zero dependencies kept.
 - Security: timeout/rate-limit DOI lookup, no network elsewhere, prompt-injection cases, PII/secret redaction in reports.

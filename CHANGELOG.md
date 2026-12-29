@@ -2,6 +2,21 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.22.0] — 2026-12-30
+
+### Added
+- 61-case OpenCode default-model behaviour matrix recorded for the 0.21.0 files (29 English, 29 Indonesian, 3 Chinese beta, 1 run per case, no baseline): EN 25/29 clean (213/220 checks, 97%), ID 22/29 clean (219/228 checks, 96%), ZH beta 2/3 clean (27/28 checks, 96%); 2 answers skipped the skill (`detector-en`, `slang-ambiguous-zh`). `docs/MODELS.md`, six READMEs, `docs/AUDIT.md`, `docs/ROADMAP.md` and `docs/BENCHMARKS.md` compare it with the Claude Code run and list the failed checks.
+- Rule selection across the CLI, config, MCP and GitHub Action: 13 job presets (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`), `--only` (alias `--rules`) and `--skip` with exact ids or trailing `*` prefixes, `slop.mjs --list-rules`, and `.notjustx.json` keys `preset`, `only` and `skip`. JSON output for `slop.mjs`, `check.mjs` (single, comparison and batch) and MCP includes `ruleHits` sorted by frequency plus `selection`.
+- `scripts/repro.mjs`: one-command local reproducer that prints score, rule frequencies, score delta, fact diff, unchanged sentence count and stage timings as JSON; available as `npm run repro`.
+- `docs/CASE-STUDIES.md` and `docs/case-studies/`: three licensed before/after cases with source texts, edited versions, saved JSON results and commands. English product page (HumanizerBench, CC-BY-4.0, score 99 to 0, 0 facts changed), Indonesian academic paragraph (`generated-id`, CC0-1.0, 93 to 0, 0 changed, 1 qualifier to check) and a Mandarin release-note example (beta draft suite, MIT, 98 to 0, 0 changed). Mandarin is labelled an example, not corpus evidence.
+- `docs/RULES.md`: preset table, rule counts per mode and language, rule selection examples, `.notjustx.json` keys, JSON fields and recommended defaults.
+- Real-world tests, FAQ (8 questions) and explicit limitations added to all six READMEs: English mean rank 4.3/7 and Indonesian 4.6/9 in the official comparison, small sample, older snapshot, curated heuristics, and where the skill is strongest (fact guard, English and Indonesian evidence, Mandarin beta).
+- `tests/ruleset.test.mjs` and `tests/repro.test.mjs`; action and MCP tests cover presets and rule subsets. The suite now has 250 tests.
+
+### Changed
+- `config.mjs` defines presets and parses `--preset`, `--only`/`--rules`, `--skip`, value flags and selectors; `tools/action.mjs` and `action.yml` accept `preset`, `only` and `skip` inputs; MCP `score_text` and `check_edit` accept `preset`, `only` and `skip`.
+- Goldens updated for the new `ruleHits` field; docs MCP, ACTION, ARCHITECTURE, BENCHMARKS, roadmap and audit refreshed.
+
 ## [0.21.0] — 2026-12-29
 
 ### Added

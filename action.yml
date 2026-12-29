@@ -9,8 +9,20 @@ inputs:
     description: "Reference mode: general, content, product, career, academic, code, ux, docs, prompt, data, education, formal. Empty infers code from extension and uses general otherwise."
     required: false
     default: ""
+  preset:
+    description: "Job preset: caption, email, listing, landing, cv, paper, code-comment, ux, docs, prompt, data, education, formal. Use instead of mode."
+    required: false
+    default: ""
   lang:
     description: "Force language: en, id or zh. Empty detects the language automatically."
+    required: false
+    default: ""
+  only:
+    description: "Comma-separated rule ids or trailing-* prefixes to run exclusively. Empty runs the whole mode pack."
+    required: false
+    default: ""
+  skip:
+    description: "Comma-separated rule ids or trailing-* prefixes to leave out."
     required: false
     default: ""
   fail-on:
@@ -25,7 +37,10 @@ runs:
       env:
         INPUT_FILES: ${{ inputs.files }}
         INPUT_MODE: ${{ inputs.mode }}
+        INPUT_PRESET: ${{ inputs.preset }}
         INPUT_LANG: ${{ inputs.lang }}
+        INPUT_ONLY: ${{ inputs.only }}
+        INPUT_SKIP: ${{ inputs.skip }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         HEAD_SHA: ${{ github.sha }}
