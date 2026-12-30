@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
-export const LANGUAGES = ["en", "id", "zh"];
+export const LANGUAGES = ["en", "id", "zh", "ja", "ko", "fr"];
 export const CONFIG_KEYS = ["mode", "preset", "lang", "failOn", "failOnFacts", "allowFacts", "only", "skip"];
 
 // Friendly names for common jobs. A preset picks a mode; the mode controls which rules apply.

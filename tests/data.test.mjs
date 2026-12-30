@@ -36,7 +36,7 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
     assert.ok(rows.length > 0, f);
     for (const r of rows) {
       assert.ok(r.id && r.lang && r.label && r.genre && r.licence && r.text, `${f}: missing field in ${r.id}`);
-      assert.ok(["en", "id"].includes(r.lang), `${f}: bad lang in ${r.id}`);
+      assert.ok(["en", "id", "zh"].includes(r.lang), `${f}: bad lang in ${r.id}`);
       assert.ok(["human", "ai"].includes(r.label), `${f}: bad label in ${r.id}`);
       assert.ok(!r.text.includes("\uFFFD"), `${f}: replacement character in ${r.id}`);
       assert.ok(!ids.has(r.id), `${f}: duplicate id ${r.id}`);

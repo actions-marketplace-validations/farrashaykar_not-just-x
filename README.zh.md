@@ -7,23 +7,12 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="最新版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证：MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 或更高"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/npm-not--just--x-CB3837.svg" alt="npm package"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
-  <a href="#适用媒介"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英文、印尼文和中文"></a>
+  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
   <a href="#安装"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code 插件"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="欢迎 PR"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar：Claude Code 排名第 3"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday：Rising 最高第 3 名，2026年12月28日"></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="支持：GitHub Issue"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository：扫描 A"></a>
   <a href="#已测试的模型和运行环境"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="运行环境和 IDE：Claude Code、OpenCode 或任意智能体"></a>
   <a href="#工具箱"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="接口：CLI、MCP 服务器和 GitHub Action"></a>
 </p>
@@ -34,7 +23,7 @@
 
 # not-just-x
 
-适用于所有媒介的反 AI 味（anti-slop）与人性化（humanizer）技能，支持英文、印尼文和中文。
+适用于所有媒介的反 AI 味（anti-slop）与人性化（humanizer）技能，支持英文、印尼文和中文，另带日文、韩文和法文的 beta 包。
 
 它会找出让文字听起来像机器写的习惯，解释原因，并改写成认真写作的人会写出的样子。事实保持不变。它适用于文章、社交媒体文案、产品页、求职文档、论文、代码注释和开发者文本、界面文案、文档、提示词以及数据叙事。一个技能文件夹，纯 Markdown 参考文件，小型 Node 脚本，零依赖。
 
@@ -46,16 +35,16 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 276 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
-| 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条 |
-| 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
+| 测试与规模 | 329 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、39 个子媒介、173 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
+| 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条；现在还检查单位、时间范围和残留的 `[fill in: ...]` 空位 |
+| 规则分数 | 留出文本 AUC 为印尼文 0.917、英文 0.798、中文 0.562（HC3 语料较窄，beta） |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；已记录的 61 用例运行中，行为检查在两个模型上的通过率为 96% 到 100% |
 | 同行与检测工具 | 英文平均排名 3.5/7（7 个中第 1），印尼文 4.3/9（9 个中第 3）；在 12 月 30 日的 96 篇文本集上，超过阈值的文本在 desklib 从 50.0% 降到 8.3%，在 tropa-mini 从 91.7% 降到 58.3%，在 vanguard 从 100.0% 降到 41.7%，在 greyscope 保持在 91.7%（各 12 对） |
 | 测试算力 | 仅 CPU 的重跑使用 2 核（Intel Core i3-7020U，8 GB 内存）；GPU 运行使用 NVIDIA T4 16 GB 和 NVIDIA RTX 3090 24 GB（96 vCPU、110 GB 内存主机） |
 
 同行对比是 2026 年 12 月 30 日的留出运行（0.23.0 快照）；四个主要英文检测工具都已在该集合上重跑。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
 
-**立即开始：** 安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），或把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，也可以使用 [GitHub Action](docs/ACTION.md)。
+**立即开始：** 安装 npm CLI（`npm install -g not-just-x`，然后 `not-just-x slop draft.md`；也可用 `npx not-just-x`），安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，使用离线 [playground](playground/index.html)，或使用 [GitHub Action](docs/ACTION.md)。
 
 **not-just-x 的工作流套件：** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) 把一个想法从 brief 和调研带到大纲、草稿、人性化、事实核查、QA，并改写到 12 种格式、11 个渠道。它把本技能作为质量层，因此反 AI 味、声音匹配和事实守卫贯穿整个内容流程。
 
@@ -80,6 +69,9 @@
 > Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
 
 最后的空白是故意的。原稿没有说读者后来告诉了他什么，所以技能选择提问，而不是编造。
+
+<details>
+<summary>改结构，不只是换词：三个较长修改示例</summary>
 
 ## 改结构，不只是换词
 
@@ -121,18 +113,23 @@
 
 说明：新闻稿式被动句和 "will be held" 改成人、动作和日期。保留事实：5 月 3 日、1,200 英镑、镇议会、志愿者、6 月 14 日下午 4 点。没有新增人名、引语或额外事实。
 
+</details>
+
 ## 它能做什么
 
 | 职能 | 做什么 | 得到什么 |
 |---|---|---|
 | 检测 | 给薄弱的句子标注原因并给出 0 到 100 分；每一分都能追溯到规则和句子 | 可核查的发现，而不是黑箱百分比 |
 | 改写 | 检查、修改、根据笔记写作，或改写机器腔句子，同时保留好句子、笑话、署名、段落和语域 | 保持作者自己的语域，而不是通用网络俚语 |
-| 守卫 | 修改前后比较数字、单位、日期、姓名、引语、链接、引用、限定词、范围、义务和保留语气 | 精确事实保留；缺失事实变成 `[fill in: ...]` 空位，而不是编造 |
-| 匹配与论文检查 | 从两三个样本建立声音画像，检查论文引用和 p 值，并把英文、印尼文和中文分开处理 | 可复用的声音画像、论文检查和避免跨语言直译 |
+| 守卫 | 修改前后比较数字、单位、时间范围、日期、姓名、引语、链接、引用、限定词、范围、义务、保留语气和残留的 `[fill in: ...]` 空位 | 精确事实保留；缺失事实变成 `[fill in: ...]` 空位，而不是编造 |
+| 匹配与检查 | 从两三个样本建立声音画像，检查论文引用和 p 值，把英文、印尼文、中文和日文、韩文、法文 beta 分开处理，并从 CSS/HTML 检查字体、字号、行高和页边距 | 可复用的声音画像、论文与排版检查，避免跨语言直译 |
+
+<details>
+<summary>适用媒介：11 个领域、39 个子媒介及全部参考链接</summary>
 
 ## 适用媒介
 
-每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、七项 [hardening.md](skills/not-just-x/references/hardening.md) 检查清单、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 39 个子媒介，`route.mjs` 读取它来建议领域和子文件。
+每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、七项 [hardening.md](skills/not-just-x/references/hardening.md) 检查清单、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 39 个子媒介，`route.mjs` 读取它来建议领域和子文件。 排版指引见 [formatting.md](skills/not-just-x/references/formatting.md)。
 
 | 媒介 | 状态 | 子媒介 |
 |---|---|---|
@@ -148,7 +145,18 @@
 | **[教育](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
 
+</details>
+
 ## 安装
+
+**npm 包**（一条命令运行同样的脚本；用 `npx` 无需安装）：
+
+```
+npm install -g not-just-x
+not-just-x slop draft.md
+not-just-x check before.md after.md
+not-just-x format page.html --json
+```
 
 Claude Code 插件：
 
@@ -173,6 +181,9 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
+<details>
+<summary>工具箱：脚本、MCP 服务器、Action 与离线 playground</summary>
+
 ### 工具箱
 
 | 工具 | 用途 |
@@ -181,6 +192,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 前后对比，包含事实、空位和新模式；多文件时每个文件一份报告 |
 | [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | 一条命令复现你的文本：分数、规则频率、事实和耗时，输出 JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版本之间变化的数字、日期、姓名、引语、限定词、义务和保留语气 |
+| [`format.mjs`](skills/not-just-x/scripts/format.mjs) | 检查 CSS 或 HTML 中的字体堆叠、字号过小、行距过紧、行宽过长和页边距过窄 |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 用两三个样本生成声音画像 |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 检查引用、p 值和百分比；可选 DOI 查询 |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 根据请求建议领域 core 和子媒介 |
@@ -188,7 +200,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
 | [静态演练场](playground/index.html) | 离线浏览器页面：同样的规则、发现项、规则命中、事实保护和短文本警告，无需安装或联网 |
 
-`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。`facts.mjs`、`check.mjs`、`slop.mjs` 和 `repro.mjs` 的 `--redact` 会在文本和 JSON 报告中遮蔽邮箱、链接、电话号码和常见令牌格式。
+`slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh|ja|ko|fr>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。`facts.mjs`、`check.mjs`、`slop.mjs` 和 `repro.mjs` 的 `--redact` 会在文本和 JSON 报告中遮蔽邮箱、链接、电话号码和常见令牌格式。 npm 命令提供同样的脚本；`format.mjs` 用 `--json`、`--redact` 和 `--fail` 检查排版，[references/formatting.md](skills/not-just-x/references/formatting.md) 给出各媒介的字体、字号、行距和页边距指引。
 
 在 GitHub Actions 中，[docs/ACTION.md](docs/ACTION.md) 里的复合动作会检查变更的文档和 UI 文案，并在达到指定分数时失败；同一个辅助脚本也可用于本地 pre-commit 检查。
 
@@ -202,9 +214,14 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
+</details>
+
 ## 工作原理
 
 技能先判断你要的是检查、编辑、根据笔记写作，还是匹配某个人的声音。它加载对应的语言和媒介参考文件，在有 Node 时使用确定性规则，然后进行第二遍检查，看编辑破坏了什么：丢失的事实或限定词、删掉的玩笑或结尾、合并的段落、被磨平的说法、语体漂移，或者一连串过短的句子。更多细节见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+<details>
+<summary>效果如何：测试、同行对比与检测工具详情</summary>
 
 ## 效果如何
 
@@ -212,7 +229,7 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 276 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 329 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 67 个用例（英文 31，印尼文 31，中文 beta 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -222,7 +239,7 @@ humanize these three prompts without making them vague
 
 ### 真实文本测试
 
-三个带许可证的前后对照案例在 [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md)：来自 CC-BY-4.0 机器文本语料的英文产品页（slop 分数 99 降到 0，列出的适用事实未变）、来自 CC0 语料的印尼文学术段落（93 降到 0，事实零变化，因删除句式而出现一项限定词提示），以及来自 beta 草稿集的写实中文发布说明（98 降到 0，事实未变；中文还没有语料库，因此这是示例，不是语料证据）。每个案例包含源文本、修改版、保存的 JSON 和复现命令。用 `repro.mjs before.md after.md --json` 在你自己的文本上运行同一命令；它会在本地报告分数、规则频率、变化的事实和耗时，不调用网络。
+三个带许可证的前后对照案例在 [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md)：来自 CC-BY-4.0 机器文本语料的英文产品页（slop 分数 99 降到 0，列出的适用事实未变）、来自 CC0 语料的印尼文学术段落（93 降到 0，事实零变化，因删除句式而出现一项限定词提示），以及来自 beta 草稿集的写实中文发布说明（98 降到 0，事实未变；中文 HC3 语料只覆盖开放问答和金融回答，因此这篇发布说明示例不算语料证据）。每个案例包含源文本、修改版、保存的 JSON 和复现命令。用 `repro.mjs before.md after.md --json` 在你自己的文本上运行同一命令；它会在本地报告分数、规则频率、变化的事实和耗时，不调用网络。
 
 ### 同行对比
 
@@ -261,11 +278,21 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 61 个用例的行为套件（英文 29，印尼文 29，中文 beta 3）中，使用 0.19.0 文件的 Claude Code 运行得到英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3（28/28 项检查）；有 4 个回答没有调用技能（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。使用 0.21.0 文件的 OpenCode 默认模型运行得到英文 25/29 干净运行（检查通过率 97%）、印尼文 22/29（96%）、中文 beta 2/3（27/28 项检查）；有 2 个回答没有调用技能（detector-en、slang-ambiguous-zh）。两次运行使用的文件和用例不同，因此请在各次运行内比较检查结果，而不是跨运行环境比较。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
+</details>
+
+<details>
+<summary>数据与证据：可共享文本与来源</summary>
+
 ## 数据与证据
 
-`data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
+`data/texts/` 中可共享的文本包括英文 1,394 篇人类文本和 1,592 篇机器文本，印尼文 2,177 篇人类文本和 232 篇机器文本，以及中文 220 篇人类文本和 220 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写、40 篇 Jakarta Lisan 口语叙述、108 篇印尼文学术摘要、278 篇印尼文技术文档、157 篇英文 Kubernetes 文档、180 条 Dolly 提示、440 条中文 HC3 回答以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 276 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 173 条：19 条共享，44 条英文，35 条印尼文，36 条中文，日文、韩文、法文 beta 各 13 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 `hc3-zh`（开放问答和金融领域的人类 220、机器 220 条回答，2023 年 ChatGPT）上测量，留出 AUC 为较小的 0.562，规则列表仍在演化。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.798，印尼文为 0.917。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 329 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+
+</details>
+
+<details>
+<summary>路线图与发布阶段</summary>
 
 ## 路线图
 
@@ -279,6 +306,8 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 详细计划见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
+</details>
+
 ## 它做不到的事
 
 | 限制 | 含义 |
@@ -289,12 +318,15 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 | 不能代替你自己核对 | 重要内容发布前，请自己核对事实。 |
 | 在随意文体上证据较少 | 可共享许可证的人类随意文本还很少，见 [data/README.md](data/README.md)。 |
 | 排名只是小样本 | 在 2026 年 12 月 30 日的官方对比中，英文平均排名 3.5/7（7 个中第 1），印尼文 4.3/9（9 个中第 3），基于每种语言 12 篇草稿和三轮评审。区间较宽，评审与编辑使用同一模型系列，而且那次运行使用的是 0.23.0 快照。 |
-| 规则是人工筛选的启发式规则 | 131 条规则（共享 19，英文 44，印尼文 35，中文 beta 33）能抓住已知习惯；每种语言都可能漏掉某种习惯，也可能误标普通句子。中文还没有语料库，目前用规则示例和 12 篇聚焦草稿测试。 |
+| 规则是人工筛选的启发式规则 | 173 条规则（共享 19，英文 44，印尼文 35，中文 beta 36，日文、韩文、法文 beta 各 13）能抓住已知习惯；每种语言都可能漏掉某种习惯，也可能误标普通句子。中文只有较窄的 HC3 语料；日文、韩文和法文各有规则示例和两篇草稿，但还没有语料。 |
 | 检查忠实度，不检查真实性 | 事实守卫报告的是草稿与修改版之间，或你传入的两段文本之间改变了什么。它无法判断原始来源是否正确。请自己核实来源，引用与查询用 `paper.mjs`。 |
 
-最强的部分是准确性。事实守卫跟踪数字、单位、日期、姓名、引语、链接、引用、限定词、边界、义务和保留语气，并在三种语言中报告变化。英文和印尼文有语料证据以及在两个运行环境中的 61 用例行为测试；印尼文还有针对本地习惯的规则，这是以英文为中心的技能覆盖不到的。中文仍是 beta。
+英文和印尼文有语料证据、61 用例行为测试和完整参考文件。英文有 44 条语言专属规则，印尼文有 35 条，另有 19 条共享规则同时运行。中文仍是 beta：36 条规则用示例、17 篇聚焦草稿和 440 条 HC3 语料测试（AUC 0.562）。日文、韩文和法文各有 13 条规则和两篇草稿的 beta 包，但还没有语料。每种语言里我们最依赖的都是事实守卫。
 
 如果学校或期刊要求声明使用 AI，请如实声明。这个技能不会删除这类声明。
+
+<details>
+<summary>FAQ：语言、检测工具、事实与费用</summary>
 
 ## FAQ
 
@@ -325,12 +357,14 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 **免费吗？**
 是的，MIT 许可证。你可以使用、fork，或提交规则与数据提案；更多问题见 [docs/FAQ.md](docs/FAQ.md)。
 
+</details>
+
 ## 仓库结构
 
 | 文件夹 | 内容 |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | 技能本体：说明、按语言和媒介划分的参考文件、规则、脚本 |
-| [data](data/README.md) | 目前以英文和印尼文为主的人类与机器文本，注明每个来源的许可证 |
+| [data](data/README.md) | 英文、印尼文和中文（较窄的 HC3 语料）的人类与机器文本，注明每个来源的许可证 |
 | [examples](examples/brand-voice-template.md) | 无需 Node 的复制粘贴流程用品牌声音模板 |
 | [docs](docs/ROADMAP.md) | 路线图、架构、基准、证据、FAQ 与素材 |
 | [evals](evals/README.md) | 行为与触发用例、与其他技能的对比、检测工具基准 |
@@ -338,6 +372,12 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 | [tools](tools) | 数据获取、生成、测量、仓库元数据、路由、更新、可视化与 MCP 服务 |
 | [agents](agents/social-data-curator.md) | 收集和整理许可证清晰社交媒体数据的 subagent 流程 |
 | [experiments](experiments/README.md) | 分类器和参考文件检索实验，含运行脚本和结果 |
+
+## 社区与反馈
+
+维护者会阅读各平台上的批评和建议，尤其是 X 和 Threads，并把有用的反馈变成测试、规则和文档。2026 年 12 月 30 日的反馈摘要和后续计划见 [docs/COMMUNITY.md](docs/COMMUNITY.md)。欢迎在 [issues](https://github.com/farrashaykar/not-just-x/issues) 报告误报、提出规则想法或提供许可证清晰的数据。
+
+**赞助：** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) 用于资助许可证清晰的数据收集、GPU 检测运行和母语审校。仓库顶部也显示赞助按钮。
 
 ## 参与贡献
 

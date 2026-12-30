@@ -181,6 +181,24 @@ test("month-less days and numeric months stay distinct in English, Indonesian an
   flags("The meeting is on the 12th.", "The meeting is on the 12th of May.", "changed:date");
 });
 
+test("units, vague quantities, time windows and leftover placeholders are guarded", () => {
+  flags("The session lasts 15 minutes.", "The session lasts 15 hours.", "changed:number");
+  clean("The session lasts 15 minutes.", "The session lasts 15 min.");
+  flags("The session lasts 15 minutes.", "The session lasts a dozen minutes.", "changed:number");
+  flags("会议持续 15 分钟。", "会议持续 15 小时。", "changed:number");
+  flags("会议持续 15 分钟。", "会议持续十几分钟。", "changed:number");
+  flags("请在 3 天内提交。", "请在 3 天后提交。", "check:window");
+  clean("Reply by Friday.", "Reply before Friday.");
+  flags("Reply within 2 days.", "Reply after 2 days.", "check:window");
+  flags("The trial runs until 30 June.", "The trial runs from 30 June.", "check:window");
+  flags("The rule has applied since 2021.", "The rule applied in 2021.", "check:window");
+  flags("It is 12 kg.", "It is 12.", "check:number");
+  flags("It is 12 kg.", "It is 12 km.", "changed:number");
+  flags("We will notify you by Friday.", "We will notify you [fill in: date] by Friday.", "check:gap");
+  flags("We will notify you [fill in: date] by Friday.", "We will notify you [fill in: date] by Friday.", "check:gap");
+  clean("We will notify you [fill in: date] by Friday.", "We will notify you by Friday.");
+});
+
 test("the fact guard checks fidelity to the draft, not whether the draft is true", () => {
   const r = compare("The study reports a 42% saving in 2025.", "The study reports a 42% saving in 2025.");
   assert.deepEqual(r.items, []);

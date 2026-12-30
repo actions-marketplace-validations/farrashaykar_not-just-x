@@ -69,7 +69,7 @@ test("presets pick a mode by job name and --list-rules shows the applicable pack
 
   const list = run(SLOP, ["--list-rules", "--preset", "paper", "--lang", "en"]);
   assert.equal(list.status, 0, list.stderr);
-  assert.match(list.stdout, /^\d+ of 131 rules apply to academic mode for en \(paper preset\)/);
+  assert.match(list.stdout, /^\d+ of 173 rules apply to academic mode for en \(paper preset\)/);
   assert.match(list.stdout, /en-academic-cliche/);
   assert.doesNotMatch(list.stdout, /en-comment-narration/);
   const j = JSON.parse(run(SLOP, ["--list-rules", "--preset", "paper", "--lang", "en", "--json"]).stdout);
@@ -82,7 +82,7 @@ test("presets pick a mode by job name and --list-rules shows the applicable pack
   assert.ok(!j.rules.some((r) => r.id === "en-comment-narration"));
   const general = JSON.parse(run(SLOP, ["--list-rules", "--json"]).stdout);
   assert.equal(general.mode, "general");
-  assert.equal(general.total, 131);
+  assert.equal(general.total, 173);
 });
 
 test(".notjustx.json accepts preset, only and skip, and CLI flags override", () => {
@@ -124,7 +124,7 @@ test("the script-only demo stays reproducible without a model", () => {
   const before = join(ROOT, "examples/script-only/before.md"), after = join(ROOT, "examples/script-only/after.md");
   const r = run(CHECK, [before, after, "--preset", "listing", "--fail-on-facts"]);
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /slop score 82 -> 0/);
+  assert.match(r.stdout, /slop score 84 -> 0/);
   assert.match(r.stdout, /No known pattern left\./);
   assert.match(r.stdout, /Fact gate: passed/);
   const json = JSON.parse(run(CHECK, [before, after, "--preset", "listing", "--json"]).stdout);

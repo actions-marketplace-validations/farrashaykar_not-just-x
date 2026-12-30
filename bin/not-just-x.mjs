@@ -1,0 +1,72 @@
+#!/usr/bin/env node
+// Command line entry for the npm package: `not-just-x <command> [args...]`.
+// Every command runs the same script that ships in skills/not-just-x/scripts.
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const SCRIPTS = join(ROOT, "skills", "not-just-x", "scripts");
+const COMMANDS = {
+  slop: "slop.mjs",
+  check: "check.mjs",
+  facts: "facts.mjs",
+  voice: "voice.mjs",
+  paper: "paper.mjs",
+  route: "route.mjs",
+  repro: "repro.mjs",
+  update: "update.mjs",
+  format: "format.mjs",
+};
+
+const version = readFileSync(join(ROOT, "skills", "not-just-x", "VERSION"), "utf8").trim();
+const help = `not-just-x ${version} - anti-slop and humanizer skill CLI
+
+Usage:
+  not-just-x <command> [arguments]
+
+Commands:
+  slop      findings and 0-100 score for one or two files
+  check     compare a draft and an edit, including facts and rule selection
+  facts     compare two texts for changed numbers, names, dates and claims
+  format    check CSS/HTML typography: font families, font sizes, spacing and margins
+  voice     voice profile from samples and differences in a draft
+  paper     citation, statistics and percentage checks for research drafts
+  route     suggest a domain core and sub-medium from a request
+  repro     one-command JSON reproducer with score, facts and timing
+  update    check for or apply a newer release
+
+Global help:
+  not-just-x --help
+  not-just-x --version
+
+Examples:
+  not-just-x slop draft.md --mode general
+  not-just-x check before.md after.md --fail-on-facts
+  not-just-x format styles.css
+
+All commands run locally. Only paper --lookup and update use the network.
+`;
+
+const argv = process.argv.slice(2);
+const first = argv[0];
+if (!first || first === "help" || first === "--help" || first === "-h") {
+  console.log(help);
+  process.exit(0);
+}
+if (first === "--version" || first === "-v") {
+  console.log(version);
+  process.exit(0);
+}
+if (!Object.hasOwn(COMMANDS, first)) {
+  console.error(`Unknown command: ${first}\n\n${help}`);
+  process.exit(1);
+}
+
+const result = spawnSync(process.execPath, [join(SCRIPTS, COMMANDS[first]), ...argv.slice(1)], { stdio: "inherit" });
+if (result.error) {
+  console.error(result.error.message);
+  process.exit(1);
+}
+process.exit(result.status ?? 1);

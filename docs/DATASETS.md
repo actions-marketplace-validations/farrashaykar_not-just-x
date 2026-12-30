@@ -51,7 +51,7 @@ Filtered reasons: empty, replacement character, link, handle, email, phone, plac
 
 ## Current gaps
 
-See the last section of [data/README.md](../data/README.md): human casual Indonesian from the last ten years, human Indonesian academic/career/code texts, Mandarin Chinese human and machine texts, newer machine habits, and a validated Indonesian detector.
+See the last section of [data/README.md](../data/README.md). In 0.28.0 the gap set added Mandarin HC3 answers, Indonesian academic abstracts, Indonesian technical docs, English Kubernetes docs, Dolly prompts and Jakarta Lisan spoken narratives, so Mandarin now has fitted weights and English/Indonesian docs and prompts have human texts. Still open: written casual Indonesian from the last ten years, human Indonesian career and short UI texts, short English UI strings, wider Mandarin genres and newer models, corpora and native review for the Japanese, Korean and French beta packs, and a validated Indonesian detector.
 
 ## Candidate sources for the next data round (checked 28 December 2026)
 

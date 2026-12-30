@@ -51,7 +51,8 @@ test("the action helper checks files, writes a summary and fails on the threshol
     const forced = run("--lang", "id", "docs/guide.md");
     assert.equal(forced.status, 0);
     assert.match(forced.stdout, /docs\/guide\.md:.*, id, general mode/);
-    assert.equal(run("--lang", "fr", "clean.md").status, 1);
+    assert.equal(run("--lang", "fr", "clean.md").status, 0);
+    assert.equal(run("--lang", "de", "clean.md").status, 1);
     assert.equal(run("--mode", "poem", "clean.md").status, 1);
     assert.equal(run("missing.md").status, 1);
 

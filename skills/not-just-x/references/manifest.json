@@ -4,9 +4,13 @@
   "languages": {
     "en": "language/english.md",
     "id": "language/indonesian.md",
-    "zh": "language/chinese.md"
+    "zh": "language/chinese.md",
+    "ja": "language/japanese.md",
+    "ko": "language/korean.md",
+    "fr": "language/french.md"
   },
   "shared": [
+    "formatting.md",
     "hardening.md",
     "language/register.md",
     "language/slang-abbreviations.md",

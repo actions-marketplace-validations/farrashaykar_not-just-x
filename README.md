@@ -7,23 +7,12 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 or newer"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/npm-not--just--x-CB3837.svg" alt="npm package"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Zero dependencies">
-  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="English, Indonesian and Chinese"></a>
+  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
   <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code plugin"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PRs welcome"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub stars"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar: #3 in Claude Code"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: best rank #3 on Rising, 28 Dec 2026"></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: scan A"></a>
   <a href="#tested-models-and-harnesses"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness and IDE: Claude Code, OpenCode or any agent"></a>
   <a href="#toolbox"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
 </p>
@@ -34,7 +23,7 @@
 
 # not-just-x
 
-An anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin Chinese.
+An anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin Chinese, with beta packs for Japanese, Korean and French.
 
 It finds the habits that make text sound machine-made, explains why, and rewrites them so they read like a careful person wrote them. Facts stay where they are. It works on prose, captions, product pages, career documents, papers, code comments and developer text, UI strings, documentation, prompts and data narratives. One skill folder, plain Markdown references, small Node scripts, zero dependencies.
 
@@ -46,16 +35,16 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 276 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
-| Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages |
-| Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
+| Tests and size | 329 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 173 rules across English, Indonesian, Mandarin and beta Japanese, Korean and French |
+| Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages; units, time windows and leftover `[fill in: ...]` gaps are now checked too |
+| Rule score | Held-out AUC 0.917 in Indonesian, 0.798 in English and 0.562 in Mandarin (narrow HC3 corpus, beta) |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of behaviour checks in the recorded 61-case runs passed across both models |
 | Peer and detector | Mean rank 3.5/7 in English (first of 7) and 4.3/9 in Indonesian (third of 9); on the 30 December 96-text set, texts above threshold fell from 50.0% to 8.3% on desklib, from 91.7% to 58.3% on tropa-mini and from 100.0% to 41.7% on vanguard, and stayed at 91.7% on greyscope (12 pairs each) |
 | Test compute | CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM); GPU runs on NVIDIA T4 16 GB and NVIDIA RTX 3090 24 GB with a 96-vCPU host and 110 GB RAM |
 
 The peer comparison is the 30 December 2026 held-out run (0.23.0 snapshot); all four headline English detectors were rerun on that set. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
 
-**Start now:** install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, or use the [GitHub Action](docs/ACTION.md).
+**Start now:** install the npm CLI (`npm install -g not-just-x`, then `not-just-x slop draft.md`; `npx not-just-x` works too), install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, use the offline [playground](playground/index.html), or use the [GitHub Action](docs/ACTION.md).
 
 **The workflow kit for not-just-x:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) carries one idea from brief and research to outline, draft, humanizing, fact-check, QA and repurposing across 12 formats and 11 channels. It vendors this skill as its quality layer, so the anti-slop, voice and fact guard travel with the whole content workflow.
 
@@ -80,6 +69,9 @@ For a reusable setup, fill [`examples/brand-voice-template.md`](examples/brand-v
 > Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
 
 The gap at the end is on purpose. The draft does not say what the audience told them, so the skill asks instead of making it up.
+
+<details>
+<summary>Structure, not just word swaps: three longer edits</summary>
 
 ## Structure, not just word swaps
 
@@ -121,18 +113,23 @@ After:
 
 Note: press-release passives and "will be held" become people and dates. Facts kept: 3 May, 1,200 pounds, town council, volunteers, 14 June, 4 pm. No name, quote or extra fact appears.
 
+</details>
+
 ## What it does
 
 | Job | What it does | What you get |
 |---|---|---|
 | Detect | Marks weak sentences with reasons and a 0 to 100 score; every point traces to a rule and a sentence | Findings you can check, not a black-box percentage |
 | Transform | Checks, edits, writes from notes or retells machine-shaped sentences while keeping good lines, jokes, sign-offs, paragraph breaks and register | Text at the writer's own level, not generic slang |
-| Guard | Compares numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges before and after | Facts stay exact; missing facts become `[fill in: ...]` gaps, not inventions |
-| Match and check | Profiles a voice from two or three samples, checks citations and p-values for papers, and keeps English, Indonesian and Mandarin separate | A reusable voice profile, paper checks and no cross-language translation |
+| Guard | Compares numbers, units, time windows, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and leftover `[fill in: ...]` gaps before and after | Facts stay exact; missing facts become `[fill in: ...]` gaps, not inventions |
+| Match and check | Profiles a voice from two or three samples, checks citations and p-values for papers, keeps English, Indonesian, Mandarin and beta Japanese, Korean and French separate, and checks fonts, sizes, line height and margins from CSS/HTML | A reusable voice profile, paper and layout checks, and no cross-language translation |
+
+<details>
+<summary>What it handles: 11 media, 39 sub-mediums and all reference links</summary>
 
 ## What it handles
 
-Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), the seven-check [hardening.md](skills/not-just-x/references/hardening.md), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 39 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file.
+Every request starts from the universal contract [core.md](skills/not-just-x/references/core.md), the language files ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), the seven-check [hardening.md](skills/not-just-x/references/hardening.md), one domain core and the closest sub-medium file. The [manifest](skills/not-just-x/references/manifest.json) lists all 11 domains and 39 sub-mediums, and `route.mjs` reads it to suggest a domain and sub file. Formatting guidance lives in [formatting.md](skills/not-just-x/references/formatting.md).
 
 | Medium | Status | Sub-mediums |
 |---|---|---|
@@ -148,7 +145,18 @@ Every request starts from the universal contract [core.md](skills/not-just-x/ref
 | **[Education](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
 
+</details>
+
 ## Install
+
+**npm package** (the same scripts through one command; no install needed with `npx`):
+
+```
+npm install -g not-just-x
+not-just-x slop draft.md
+not-just-x check before.md after.md
+not-just-x format page.html --json
+```
 
 Claude Code plugin:
 
@@ -173,6 +181,9 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
+<details>
+<summary>Toolbox: scripts, MCP server, Action and offline playground</summary>
+
 ### Toolbox
 
 | Tool | Use |
@@ -181,6 +192,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Before/after comparison with facts, gaps and new patterns; one report for each file in a multi-file run |
 | [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | One command for your own text: score, rule frequencies, facts and timing as JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Numbers, dates, names, quotes, qualifiers, duties and hedges changed between versions |
+| [`format.mjs`](skills/not-just-x/scripts/format.mjs) | Font piles, tiny text, tight line height, wide line length and cramped margins in CSS or HTML |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Voice profile from two or three samples |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Citation, p-value and percentage checks; optional DOI lookup |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Suggests a domain core and sub-medium from the request |
@@ -188,7 +200,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
 | [Static playground](playground/index.html) | Offline browser page: same rules, findings, rule hits, fact guard and short-text warning, no install or network |
 
-`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs` masks emails, links, phone numbers and common token shapes in text and JSON reports.
+`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh|ja|ko|fr>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs` masks emails, links, phone numbers and common token shapes in text and JSON reports. The npm binary exposes the same commands, and `format.mjs` checks typography with `--json`, `--redact` and `--fail`; [references/formatting.md](skills/not-just-x/references/formatting.md) gives font, size, leading and margin guidance for each medium.
 
 For GitHub Actions, the composite action in [docs/ACTION.md](docs/ACTION.md) checks changed docs and UI strings and fails at a chosen score; the same helper works as a local pre-commit check.
 
@@ -202,9 +214,14 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
+</details>
+
 ## How it works
 
 The skill first decides whether you want a check, an edit, a new text from notes or a voice match. It loads the matching language and medium reference, uses deterministic rules when Node is available, then does a second pass for what editing breaks: a lost fact or qualifier, a deleted joke or sign-off, merged paragraphs, flattened wording, a register shift or a run of choppy sentences. More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+<details>
+<summary>How well it works: tests, peer comparison and detectors in detail</summary>
 
 ## How well it works
 
@@ -212,7 +229,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 276 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 329 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 67 cases (31 English, 31 Indonesian, 5 Chinese beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -222,7 +239,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 ### Real-world tests
 
-Three licensed before/after cases are in [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md): an English product page from a CC-BY-4.0 machine-text corpus (slop score 99 to 0, no listed fact changed), an Indonesian academic paragraph from a CC0 corpus (93 to 0, zero changed facts, one qualifier flag from a removed frame) and a realistic Mandarin release note from the beta draft suite (98 to 0, no fact changed; Mandarin has no corpus yet, so this one is an example, not corpus evidence). Each case includes the source text, the edit, the saved JSON and the command to reproduce it. Run the same command on your own text with `repro.mjs before.md after.md --json`; it reports score, rule frequencies, changed facts and timing locally without calling the network.
+Three licensed before/after cases are in [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md): an English product page from a CC-BY-4.0 machine-text corpus (slop score 99 to 0, no listed fact changed), an Indonesian academic paragraph from a CC0 corpus (93 to 0, zero changed facts, one qualifier flag from a removed frame) and a realistic Mandarin release note from the beta draft suite (98 to 0, no fact changed; the Mandarin HC3 corpus covers only open QA and finance answers, so this release-note example is not corpus evidence). Each case includes the source text, the edit, the saved JSON and the command to reproduce it. Run the same command on your own text with `repro.mjs before.md after.md --json`; it reports score, rule frequencies, changed facts and timing locally without calling the network.
 
 ### Peer comparison
 
@@ -261,11 +278,21 @@ Desklib and tropa-mini were rerun on CPU and greyscope and held-out vanguard on 
 
 The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 61-case behaviour suite (29 English, 29 Indonesian, 3 Chinese beta), the Claude Code run on the 0.19.0 files had 22/29 clean English runs and 22/29 clean Indonesian runs, 96% of checks passed in both languages, and 3/3 clean Chinese beta runs (28/28 checks); four answers did not call the skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). The default OpenCode run on the 0.21.0 files had 25/29 clean English runs (97% of checks), 22/29 clean Indonesian runs (96%), and 2/3 clean Chinese beta runs (27/28 checks); two answers did not call the skill (detector-en, slang-ambiguous-zh). The runs used different files and cases, so compare checks within each run rather than across harnesses. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
 
+</details>
+
+<details>
+<summary>Data and evidence: shareable texts and sources</summary>
+
 ## Data and evidence
 
-Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
+Shareable texts in `data/texts/` hold 1,394 human and 1,592 machine texts in English, 2,177 human and 232 machine texts in Indonesian, and 220 human and 220 machine texts in Mandarin: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts, 40 Jakarta Lisan spoken narratives, 108 Indonesian academic abstracts, 278 Indonesian technical docs, 157 English Kubernetes docs, 180 Dolly prompts, 440 HC3 Mandarin answers and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 276 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 173: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese and 13 each for beta Japanese, Korean and French. Mandarin is still beta: its rules are tested against 17 focused and 3 casual drafts and measured on `hc3-zh` (220 human and 220 machine answers from open QA and finance, 2023 ChatGPT), which gives a small held-out AUC of 0.562; the list is still evolving. The references are a universal core, language files, formatting guidance and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.798 in English and 0.917 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 329 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+
+</details>
+
+<details>
+<summary>Roadmap and release phases</summary>
 
 ## Roadmap
 
@@ -279,6 +306,8 @@ The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Man
 
 Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 
+</details>
+
 ## What it cannot do
 
 | Limit | What it means |
@@ -289,12 +318,15 @@ Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 | It does not replace your reading | Compare the facts yourself before something important goes out. |
 | It is less proven in casual text | We have few human-written casual texts with a licence that lets us share them. See [data/README.md](data/README.md). |
 | The ranking is a small sample | In the 30 December 2026 official comparison it ranked mean 3.5/7 in English (first of seven) and 4.3/9 in Indonesian (third of nine), on 12 drafts per language and three judge readings. The intervals are wide, the judge shares the editor's model family, and the run used the 0.23.0 snapshot. |
-| Its rules are curated heuristics | The 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin beta) catch known habits; every language can miss one or flag a plain sentence. Mandarin has no corpus yet and is tested on rule examples and 12 focused drafts. |
+| Its rules are curated heuristics | The 173 rules (19 shared, 44 English, 35 Indonesian, 36 Mandarin beta, 13 each Japanese, Korean and French beta) catch known habits; every language can miss one or flag a plain sentence. Mandarin has only a narrow HC3 corpus; Japanese, Korean and French have rule examples and two drafts each but no corpus yet. |
 | It checks fidelity, not truth | The fact guard reports what changed between a draft and its edit, or between two texts you pass to it. It cannot tell whether the original source is right. Verify sources yourself and use `paper.mjs` for citations and lookups. |
 
-Where it is strongest: exactness. The fact guard tracks numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges, and reports changes in all three languages. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin is beta.
+Where it is strongest: exactness. The fact guard tracks numbers, units, time windows, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and leftover placeholder gaps, and reports changes in all three measured languages, with example coverage for beta Japanese, Korean and French. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin is beta with a narrow corpus.
 
 If your school or journal asks you to say that you used AI, say so. The skill never removes such a note.
+
+<details>
+<summary>FAQ: languages, detectors, facts and cost</summary>
 
 ## FAQ
 
@@ -308,7 +340,7 @@ No. The skill is plain Markdown and works without Node. The scripts need Node 20
 No. It counts habits, and people write like this too. It never promises a detector pass and refuses requests to hide AI use; it offers an honest edit and disclosure wording instead. The fact guard checks fidelity to your draft, not whether the facts in it are true.
 
 **Which languages are strongest?**
-English and Indonesian have corpus evidence, 61-case behaviour runs and complete references. English has 44 language-specific rules and Indonesian 35, with 19 shared rules running on both. Mandarin is beta: 33 rules tested on examples and 12 focused drafts, but no corpus yet. The fact guard is the part we would rely on most in all three languages.
+English and Indonesian have corpus evidence, 61-case behaviour runs and complete references. English has 44 language-specific rules and Indonesian 35, with 19 shared rules running on both. Mandarin is beta: 36 rules tested on examples, 17 focused drafts and a 440-text HC3 corpus (AUC 0.562). Japanese, Korean and French have beta packs with 13 rules each and two drafts each, but no corpus yet. The fact guard is the part we would rely on most in every language.
 
 **How good is it compared with other skills?**
 Top of the 7 English arms and third of 9 Indonesian arms in the 30 December 2026 official comparison: mean rank 3.5/7 in English and 4.3/9 in Indonesian, with 12 tasks per language and three judge readings. Listed facts were kept 100% in both languages, with 0.1 changed statements per text. Intervals are wide and the judge was the same model as the editor; treat the numbers as a small sample, not a leaderboard. Scores on short texts (under about 80 words, or 80 characters in Chinese) are flagged as unreliable.
@@ -325,12 +357,14 @@ No. All scripts run locally and offline. Only `paper.mjs --lookup` (sends a DOI)
 **Is it free?**
 Yes, MIT licence. You can use it, fork it, or send a rule or data proposal; more questions are answered in [docs/FAQ.md](docs/FAQ.md).
 
+</details>
+
 ## In this repository
 
 | Folder | What is in it |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | The skill: instructions, references per language and medium, rules, scripts |
-| [data](data/README.md) | Human and machine texts in English and Indonesian (no Mandarin corpus yet), with the licence of each source |
+| [data](data/README.md) | Human and machine texts in English, Indonesian and Mandarin (narrow HC3 corpus), with the licence of each source |
 | [examples](examples/brand-voice-template.md) | Ready-to-fill brand voice template for the no-Node copy-paste workflow |
 | [docs](docs/ROADMAP.md) | Roadmap, architecture, benchmarks, evidence, FAQ and assets |
 | [evals](evals/README.md) | Behaviour and trigger cases, comparison with other skills, detector benchmark |
@@ -338,6 +372,12 @@ Yes, MIT licence. You can use it, fork it, or send a rule or data proposal; more
 | [tools](tools) | Data fetching, generation, measurement, repository metadata, routing, updates and visual generation |
 | [agents](agents/social-data-curator.md) | Subagent workflow for collecting and curating licence-clear social media data |
 | [experiments](experiments/README.md) | Classifier and reference-retrieval experiments, with run scripts and results |
+
+## Community and feedback
+
+The maintainer reads criticism and suggestions across platforms, especially X and Threads, and turns useful ones into tests, rules and docs. The 30 December 2026 feedback summary and follow-up plan are in [docs/COMMUNITY.md](docs/COMMUNITY.md). False alarms, rule ideas and licensed data are welcome in [issues](https://github.com/farrashaykar/not-just-x/issues).
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) funds licence-clear data collection, GPU detector runs and native language review. The sponsor button also appears at the top of the repository.
 
 ## Contributing
 

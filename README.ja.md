@@ -7,23 +7,12 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="最新リリース"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="ライセンス: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/npm-not--just--x-CB3837.svg" alt="npm package"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
-  <a href="#対応メディア"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="英語、インドネシア語、中国語"></a>
+  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR 歓迎"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub スター"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar: Claude Code で #3"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: Rising で最高 #3、2026年12月28日"></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="サポート: GitHub Issues"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: スキャン A"></a>
   <a href="#テストしたモデルとハーネス"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="ハーネスと IDE: Claude Code、OpenCode、任意のエージェント"></a>
   <a href="#ツールボックス"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="インターフェース: CLI、MCP サーバー、GitHub Action"></a>
 </p>
@@ -34,7 +23,7 @@
 
 # not-just-x
 
-あらゆるメディアのための anti-slop / humanizer スキル。英語、インドネシア語、中国語に対応しています。
+あらゆるメディアのための anti-slop / humanizer スキル。英語、インドネシア語、中国語に加え、日本語・韓国語・フランス語のベータパックがあります。
 
 テキストを機械が書いたように感じさせる癖を見つけ、その理由を説明し、注意深い人が書いたように読めるよう書き直します。事実はそのまま残します。文章、キャプション、製品ページ、キャリア文書、論文、コードコメントや開発者向けテキスト、UI 文言、ドキュメント、プロンプト、データの語りに対応します。スキルは 1 つのフォルダ、Markdown のリファレンス、小さな Node スクリプト、依存パッケージなしで動きます。
 
@@ -46,16 +35,16 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 276 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
-| 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1 |
-| ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
+| テストと規模 | 329 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。11 ドメイン、39 サブメディア、173 ルール（英語・インドネシア語・中国語、日本語・韓国語・フランス語はベータ） |
+| 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1。単位、時間窓、残った `[fill in: ...]` の空欄も検査 |
+| ルールスコア | 保持テキストの AUC はインドネシア語 0.917、英語 0.798、中国語 0.562（HC3 の限られたコーパス、ベータ） |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。記録済み 61 ケース実行の振る舞いチェックは両モデルで 96%〜100% 合格 |
 | ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。12 月 30 日セット 96 テキストで、しきい値を超えたテキストは desklib が 50.0% から 8.3%、tropa-mini が 91.7% から 58.3%、vanguard が 100.0% から 41.7% に減少し、greyscope は 91.7% で変わらなかった（各 12 ペア） |
 | テスト計算環境 | CPU のみの再実行は 2 コア（Intel Core i3-7020U、RAM 8 GB）。GPU 実行は NVIDIA T4 16 GB と NVIDIA RTX 3090 24 GB（96 vCPU・110 GB RAM のホスト） |
 
 ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。主要な英語検出ツール 4 つすべてをそのセットで再実行しました。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
 
-**すぐに始める:** Claude Code プラグインをインストールし（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピーするか、[GitHub Action](docs/ACTION.md) を使ってください。
+**すぐに始める:** npm CLI をインストール（`npm install -g not-just-x`、続けて `not-just-x slop draft.md`。`npx not-just-x` も可）、Claude Code プラグインをインストール（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピー、オフラインの [playground](playground/index.html) を使う、または [GitHub Action](docs/ACTION.md) を使ってください。
 
 **not-just-x のためのワークフローキット:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) は、1 つのアイデアを brief とリサーチから構成、下書き、人間らしい編集、ファクトチェック、QA、12 フォーマット・11 チャネルへの再利用まで運びます。このスキルを品質レイヤーとして同梱しているので、アンチスロップ、声、事実ガードがコンテンツの流れ全体に付いてきます。
 
@@ -80,6 +69,9 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 > Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
 
 最後の空欄は意図したものです。元の下書きには読者から何を聞いたか書かれていないので、スキルは作り話をせず質問として残します。
+
+<details>
+<summary>言葉の差し替えではなく、構成を変える：3つの長い編集例</summary>
 
 ## 言葉の差し替えではなく、構成を変える
 
@@ -121,18 +113,23 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 
 メモ：広報風の受動態と "will be held" を人と日付に変えます。保持した事実：5 月 3 日、1,200 ポンド、町議会、ボランティア、6 月 14 日、午後 4 時。名前、引用、追加の事実は出てきません。
 
+</details>
+
 ## できること
 
 | 役割 | 内容 | 得られるもの |
 |---|---|---|
 | 検出 | 弱い文に理由と 0〜100 のスコアを付けます。すべての点はルールと文までたどれます | ブラックボックスの割合ではなく、確認できる指摘 |
 | 変換 | 確認、編集、メモからの執筆、または機械的な文の言い換えを行い、良い文、冗談、署名、段落、レジスターを保ちます | 汎用のスラングではなく、書き手自身のレベル |
-| 保護 | 数値、単位、日付、名前、引用、リンク、出典、限定表現、上限・下限、義務、ヘッジを前後で比較します | 正確な事実は残し、足りない事実は捏造せず `[fill in: ...]` の空欄にします |
-| 声と論文チェック | 2〜3 個のサンプルから声をプロファイルし、論文の引用と p 値を確認し、英語・インドネシア語・中国語を分けて扱います | 再利用できる声のプロファイル、論文チェック、言語間の直訳なし |
+| 保護 | 数値、単位、時間窓、日付、名前、引用、リンク、出典、限定表現、上限・下限、義務、ヘッジ、残った `[fill in: ...]` の空欄を前後で比較します | 正確な事実は残し、足りない事実は捏造せず `[fill in: ...]` の空欄にします |
+| 声とチェック | 2〜3 個のサンプルから声をプロファイルし、論文の引用と p 値を確認し、英語・インドネシア語・中国語と日本語・韓国語・フランス語のベータを分けて扱い、CSS/HTML のフォント、サイズ、行間、余白も確認します | 再利用できる声のプロファイル、論文とレイアウトのチェック、言語間の直訳なし |
+
+<details>
+<summary>対応メディア：11分野・39サブメディアと全リファレンスへのリンク</summary>
 
 ## 対応メディア
 
-すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、7 項目の [hardening.md](skills/not-just-x/references/hardening.md) チェックリスト、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 39 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。
+すべての依頼は共通の契約 [core.md](skills/not-just-x/references/core.md)、言語ファイル（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、7 項目の [hardening.md](skills/not-just-x/references/hardening.md) チェックリスト、1 つのドメイン core、最も近いサブメディアファイルから始まります。[manifest](skills/not-just-x/references/manifest.json) に 11 ドメインと 39 サブメディアが載っており、`route.mjs` はそれを読んでドメインとサブファイルを提案します。 タイポグラフィの指針は [formatting.md](skills/not-just-x/references/formatting.md) にあります。
 
 | メディア | 状態 | サブメディア |
 |---|---|---|
@@ -148,7 +145,18 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 | **[教育](skills/not-just-x/references/mediums/education/core.md)** | ベータ | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[フォーマル](skills/not-just-x/references/mediums/formal/core.md)** | ベータ | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
 
+</details>
+
 ## インストール
+
+**npm パッケージ**（同じスクリプトを 1 コマンドで。`npx` ならインストール不要）:
+
+```
+npm install -g not-just-x
+not-just-x slop draft.md
+not-just-x check before.md after.md
+not-just-x format page.html --json
+```
 
 Claude Code プラグイン:
 
@@ -173,6 +181,9 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
+<details>
+<summary>ツールボックス：スクリプト、MCP サーバー、Action、オフライン playground</summary>
+
 ### ツールボックス
 
 | ツール | 用途 |
@@ -181,6 +192,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | 変更前後の比較、事実、空欄、新しいパターン。複数ファイルでは 1 ファイルごとに 1 レポート |
 | [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | 手元のテキストを 1 コマンドで再現: スコア、ルール頻度、事実、実行時間を JSON で出力 |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | 版間で変わった数値、日付、名前、引用、限定表現、義務、ヘッジ |
+| [`format.mjs`](skills/not-just-x/scripts/format.mjs) | CSS や HTML のフォントの詰め込み、小さすぎる文字、詰まった行間、広すぎる行長、狭すぎる余白 |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | 2〜3 個のサンプルから声のプロファイル |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | 引用、p 値、割合の確認。DOI 検索は任意 |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 依頼からドメイン core とサブメディアを提案 |
@@ -188,7 +200,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [GitHub Action](action.yml) | 変更されたドキュメントと UI テキストを検査。詳しくは [ACTION.md](docs/ACTION.md) |
 | [静的プレイグラウンド](playground/index.html) | オフラインで動くブラウザーページ：同じルール、指摘、rule hit、fact guard、短いテキストの警告を、インストールもネットワークもなしで確認 |
 
-`slop.mjs`、`check.mjs`、`repro.mjs` は `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` ほか 6 種）、`--only <ids>`（別名 `--rules`）、`--skip <ids>` でルールパックを絞り込め、`--lang <en|id|zh>` と `--stdin` も使えます。`slop.mjs --list-rules` はモードと言語に合うルールを表示し、`--json` はルール id と件数を持つ `ruleHits` と有効な `selection` を含みます。`slop.mjs` と `check.mjs` は `--fail-on <スコア>` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして扱い、1 ファイルごとに 1 レポートを出し、スコア対象のファイルがしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode` または `preset`、`lang`、`failOn`、`only`、`skip` を設定できます。プリセット表、モード別のルール数、推奨設定は [ルールガイド](docs/RULES.md) にあります。事実のハードゲートには `check.mjs original.md edited.md --fail-on-facts` を使います。`--allow-facts` の外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を書いて固定できます。モデルを使わないスクリプトのみのデモは [examples/script-only-demo.md](examples/script-only-demo.md) にあります。`facts.mjs`、`check.mjs`、`slop.mjs`、`repro.mjs` の `--redact` は、テキストと JSON レポート内のメール、リンク、電話番号、一般的なトークン形式を伏せます。
+`slop.mjs`、`check.mjs`、`repro.mjs` は `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` ほか 6 種）、`--only <ids>`（別名 `--rules`）、`--skip <ids>` でルールパックを絞り込め、`--lang <en|id|zh|ja|ko|fr>` と `--stdin` も使えます。`slop.mjs --list-rules` はモードと言語に合うルールを表示し、`--json` はルール id と件数を持つ `ruleHits` と有効な `selection` を含みます。`slop.mjs` と `check.mjs` は `--fail-on <スコア>` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして扱い、1 ファイルごとに 1 レポートを出し、スコア対象のファイルがしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode` または `preset`、`lang`、`failOn`、`only`、`skip` を設定できます。プリセット表、モード別のルール数、推奨設定は [ルールガイド](docs/RULES.md) にあります。事実のハードゲートには `check.mjs original.md edited.md --fail-on-facts` を使います。`--allow-facts` の外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を書いて固定できます。モデルを使わないスクリプトのみのデモは [examples/script-only-demo.md](examples/script-only-demo.md) にあります。`facts.mjs`、`check.mjs`、`slop.mjs`、`repro.mjs` の `--redact` は、テキストと JSON レポート内のメール、リンク、電話番号、一般的なトークン形式を伏せます。 npm バイナリでも同じコマンドを使えます。`format.mjs` は `--json`、`--redact`、`--fail` でタイポグラフィを検査し、[references/formatting.md](skills/not-just-x/references/formatting.md) がメディアごとのフォント、サイズ、行間、余白の指針を示します。
 
 GitHub Actions では [docs/ACTION.md](docs/ACTION.md) の複合アクションが変更されたドキュメントと UI テキストを検査し、指定したスコアで失敗します。同じヘルパーはローカルの pre-commit チェックにも使えます。
 
@@ -202,9 +214,14 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
+</details>
+
 ## 仕組み
 
 まず、チェック、編集、メモからの執筆、声の照合のどれを求められているかを決めます。対応する言語とメディアのリファレンスを読み込み、Node があれば決定的なルールを使い、そのあと編集で壊れやすいものを二巡目で確認します。事実や限定語が抜けていないか、冗談や締めくくりが消えていないか、段落が結合されていないか、言葉が平板になっていないか、レジスターがずれていないか、短く硬い文が続いていないかです。詳しくは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
+
+<details>
+<summary>評価結果の詳細：テスト、ピア比較、検出ツール</summary>
 
 ## 評価結果
 
@@ -212,7 +229,7 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 276 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 329 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 67 ケース（英語 31、インドネシア語 31、中国語ベータ 5）。記録済みの実行は以前の 61 ケース版 | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -222,7 +239,7 @@ humanize these three prompts without making them vague
 
 ### 実テキストでのテスト
 
-ライセンス付きの変更前後のケース 3 件を [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) に置いています。CC-BY-4.0 の機械テキストコーパスから取った英語の製品ページ（slop スコア 99 → 0、記載事実の変更なし）、CC0 コーパスから取ったインドネシア語の学術段落（93 → 0、変更された事実 0、削除した枠組みに由来する限定表現のフラグ 1 件）、ベータ用ドラフト集のリアルな中国語リリースノート（98 → 0、事実の変更なし。中国語にはまだコーパスがないため、これはコーパス証拠ではなく例です）。各ケースには元テキスト、編集版、保存した JSON、再現コマンドが含まれます。同じコマンドを手元のテキストで実行するには `repro.mjs before.md after.md --json` を使います。スコア、ルール頻度、変わった事実、実行時間をネットワークなしでローカルに報告します。
+ライセンス付きの変更前後のケース 3 件を [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) に置いています。CC-BY-4.0 の機械テキストコーパスから取った英語の製品ページ（slop スコア 99 → 0、記載事実の変更なし）、CC0 コーパスから取ったインドネシア語の学術段落（93 → 0、変更された事実 0、削除した枠組みに由来する限定表現のフラグ 1 件）、ベータ用ドラフト集のリアルな中国語リリースノート（98 → 0、事実の変更なし。中国語の HC3 コーパスは公開 Q&A と金融の回答だけなので、このリリースノートの例はコーパス証拠ではありません）。各ケースには元テキスト、編集版、保存した JSON、再現コマンドが含まれます。同じコマンドを手元のテキストで実行するには `repro.mjs before.md after.md --json` を使います。スコア、ルール頻度、変わった事実、実行時間をネットワークなしでローカルに報告します。
 
 ### ピアとの比較
 
@@ -261,11 +278,21 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 
 このスキルは Claude Code（`claude-sonnet-5-6`）と OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。61 ケースの behaviour suite（英語 29、インドネシア語 29、中国語ベータ 3）では、0.19.0 ファイルでの Claude Code 実行が英語 22/29・インドネシア語 22/29 のクリーン実行、両言語でチェック合格 96%、中国語ベータ 3/3（28/28 チェック）でした。4 件の回答はスキルを呼び出していません（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。0.21.0 ファイルでの OpenCode 既定モデルの実行は、英語 25/29 のクリーン実行（チェック合格 97%）、インドネシア語 22/29（96%）、中国語ベータ 2/3（27/28 チェック）でした。2 件の回答はスキルを呼び出していません（detector-en、slang-ambiguous-zh）。2 つの実行はファイルとケースが異なるため、ハーネス間ではなく各実行内でチェックを比較してください。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
 
+</details>
+
+<details>
+<summary>データと根拠：共有できるテキストと出典</summary>
+
 ## データと根拠
 
-`data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,751 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
+`data/texts/` で共有できるテキストは、英語が人間 1,394 本と機械 1,592 本、インドネシア語が人間 2,177 本と機械 232 本、中国語が人間 220 本と機械 220 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、Jakarta Lisan の話し言葉 40 本、インドネシア語の学術要旨 108 本、インドネシア語の技術文書 278 本、英語の Kubernetes 文書 157 本、Dolly のプロンプト 180 本、中国語 HC3 の回答 440 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 276 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
+ルールは 173 個で、共有 19、英語 44、インドネシア語 35、中国語 36、日本語・韓国語・フランス語のベータが各 13 です。中国語はまだベータで、17 本の集中的な下書きと 3 本のカジュアル下書きでテストし、`hc3-zh`（公開 Q&A と金融の人間 220・機械 220 の回答、2023 年の ChatGPT）で計測しています。保持テキストの AUC は小さく 0.562 で、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、タイポグラフィ指針、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.798、インドネシア語 0.917 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 329 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
+
+</details>
+
+<details>
+<summary>ロードマップとリリース段階</summary>
 
 ## ロードマップ
 
@@ -279,6 +306,8 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 
 項目ごとの計画は [docs/ROADMAP.md](docs/ROADMAP.md) にあります。
 
+</details>
+
 ## できないこと
 
 | 限界 | 意味 |
@@ -289,12 +318,15 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 | あなたの読解の代わりにはならない | 大事なものを出す前に、事実を自分で比べてください。 |
 | カジュアルな文章では証拠が少ない | 共有できるライセンスの人間のカジュアル文がまだ少ないためです。[data/README.md](data/README.md) を参照してください。 |
 | 順位は小さなサンプル | 2026 年 12 月 30 日の公式比較では、英語で平均順位 3.5/7（7 中 1 位）、インドネシア語で 4.3/9（9 中 3 位）でした。各言語 12 ドラフト、審査 3 回による結果です。区間は広く、審査役は編集者と同じモデル系列で、実行には 0.23.0 スナップショットを使いました。 |
-| ルールは精選したヒューリスティック | 131 ルール（共有 19、英語 44、インドネシア語 35、中国語ベータ 33）は既知の癖を拾いますが、言語ごとに癖を見逃したり普通の文に反応したりします。中国語にはまだコーパスがなく、ルール例と 12 本の集中的な下書きでテストしています。 |
+| ルールは精選したヒューリスティック | 173 ルール（共有 19、英語 44、インドネシア語 35、中国語ベータ 36、日本語・韓国語・フランス語ベータ各 13）は既知の癖を拾いますが、言語ごとに癖を見逃したり普通の文に反応したりします。中国語は HC3 の限られたコーパスだけがあり、日本語・韓国語・フランス語はルール例と下書きが 2 本ずつあるもののコーパスはまだありません。 |
 | 忠実さは見るが、真実は見ない | ファクトガードが報告するのは、下書きと編集版の間、または渡された 2 つのテキストの間で変わった点です。元の資料が正しいかは分かりません。出典は自分で確認し、引用と検索には `paper.mjs` を使ってください。 |
 
-最も強いのは正確さです。ファクトガードは数値、単位、日付、名前、引用、リンク、引用文献、限定表現、上限、義務、ヘッジを追跡し、3 言語すべてで変更を報告します。英語とインドネシア語にはコーパス証拠と 2 つのハーネスでの 61 ケースの振る舞い実行があり、インドネシア語には英語中心のスキルが扱わない現地の癖向けのルールもあります。中国語はベータです。
+英語とインドネシア語にはコーパス証拠、61 ケースの振る舞い実行、完全な参照ファイルがあります。英語は言語固有のルールが 44、インドネシア語が 35 で、19 の共有ルールが両方で動きます。中国語はベータで、36 ルールを例、17 本の集中的な下書き、440 本の HC3 コーパス（AUC 0.562）でテストしています。日本語・韓国語・フランス語は各 13 ルールと下書き 2 本ずつのベータパックですが、コーパスはまだありません。どの言語でも最も信頼しているのはファクトガードです。
 
 大学やジャーナルが AI 利用の申告を求める場合は、申告してください。このスキルはその注記を消しません。
+
+<details>
+<summary>FAQ：言語、検出ツール、事実、料金</summary>
 
 ## FAQ
 
@@ -325,12 +357,14 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 **無料ですか。**
 はい、MIT ライセンスです。利用も fork も、ルールやデータの提案も歓迎します。ほかの質問は [docs/FAQ.md](docs/FAQ.md) にあります。
 
+</details>
+
 ## このリポジトリの構成
 
 | フォルダ | 内容 |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | スキル本体。指示、言語とメディア別のリファレンス、ルール、スクリプト |
-| [data](data/README.md) | 英語とインドネシア語の人間と機械のテキスト（中国語コーパスは未収録）、出典ごとのライセンス |
+| [data](data/README.md) | 英語・インドネシア語・中国語（限られた HC3 コーパス）の人間と機械のテキスト、出典ごとのライセンス |
 | [examples](examples/brand-voice-template.md) | Node なしでコピー＆ペーストするための記入済みブランドボイステンプレート |
 | [docs](docs/ROADMAP.md) | ロードマップ、アーキテクチャ、ベンチマーク、根拠、FAQ、素材 |
 | [evals](evals/README.md) | 振る舞いと起動のケース、ほかのスキルとの比較、検出ツールのベンチマーク |
@@ -338,6 +372,12 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 | [tools](tools) | データ取得、生成、計測、リポジトリ metadata、ルーティング、更新、ビジュアル生成 |
 | [agents](agents/social-data-curator.md) | ライセンスが明確なソーシャルメディアデータを収集・整理する subagent の手順 |
 | [experiments](experiments/README.md) | 分類器と参照検索の実験。実行スクリプトと結果つき |
+
+## コミュニティとフィードバック
+
+メンテナーは各プラットフォーム、特に X と Threads の批判や提案を読み、役立つものをテスト、ルール、ドキュメントに反映します。2026 年 12 月 30 日のフィードバック要約とフォローアップ計画は [docs/COMMUNITY.md](docs/COMMUNITY.md) にあります。誤検出の報告、ルールの提案、ライセンスが明確なデータは [issues](https://github.com/farrashaykar/not-just-x/issues) で歓迎します。
+
+**スポンサー:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) は、ライセンスが明確なデータ収集、GPU での検出ツール実行、ネイティブによる言語レビューを支えます。スポンサーのボタンはリポジトリ上部にも表示されます。
 
 ## コントリビュート
 

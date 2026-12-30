@@ -15,6 +15,47 @@ const words = (s) => s.split("|");
 const anyOf = (list) => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${list})(?![\\p{L}\\p{N}-])`, "giu");
 
 const MULTIPLIER = { hundred: 1e2, ratus: 1e2, thousand: 1e3, ribu: 1e3, rb: 1e3, k: 1e3, million: 1e6, juta: 1e6, jt: 1e6, m: 1e6, billion: 1e9, miliar: 1e9, milyar: 1e9, bn: 1e9, trillion: 1e12, triliun: 1e12 };
+// Units that change the fact when swapped while the number stays the same: "15 minutes" is not "15 hours".
+const MEASURE_GROUPS = {
+  time: {
+    millisecond: ["ms", "millisecond", "milliseconds", "毫秒", "밀리초", "milliseconde", "millisecondes"],
+    second: ["s", "sec", "secs", "second", "seconds", "detik", "秒", "초", "seconde", "secondes"],
+    minute: ["min", "mins", "minute", "minutes", "menit", "分钟", "分", "분"],
+    hour: ["h", "hr", "hrs", "hour", "hours", "jam", "小时", "时", "時間", "시간", "heure", "heures"],
+    day: ["day", "days", "hari", "天", "日", "일", "jour", "jours"],
+    week: ["week", "weeks", "minggu", "周", "週", "週間", "주", "semaine", "semaines"],
+    month: ["month", "months", "bulan", "个月", "月", "개월", "달", "mois"],
+    year: ["year", "years", "tahun", "年", "년", "an", "ans", "année", "années"],
+  },
+  length: {
+    millimeter: ["mm", "millimeter", "millimeters", "毫米", "ミリ", "밀리", "millimètre", "millimètres"],
+    centimeter: ["cm", "centimeter", "centimeters", "厘米", "センチ", "센티", "centimètre", "centimètres"],
+    meter: ["meter", "meters", "米", "メートル", "미터", "mètre", "mètres"],
+    kilometer: ["km", "kilometer", "kilometers", "公里", "千米", "キロ", "킬로", "kilomètre", "kilomètres"],
+  },
+  mass: {
+    gram: ["g", "gram", "grams", "克", "グラム", "그램", "gramme", "grammes"],
+    kilogram: ["kg", "kilogram", "kilograms", "千克", "公斤", "キログラム", "킬로그램", "kilogramme", "kilogrammes"],
+    ton: ["ton", "tons", "吨", "トン", "톤", "tonne", "tonnes"],
+  },
+  volume: {
+    milliliter: ["ml", "milliliter", "milliliters", "毫升", "ミリリットル", "밀리리터", "millilitre", "millilitres"],
+    liter: ["liter", "liters", "litre", "litres", "升", "リットル", "리터"],
+  },
+  data: {
+    kilobyte: ["kb", "kilobyte", "kilobytes", "ko", "キロバイト", "킬로바이트"],
+    megabyte: ["mb", "megabyte", "megabytes", "mo", "メガバイト", "메가바이트"],
+    gigabyte: ["gb", "gigabyte", "gigabytes", "go", "ギガバイト", "기가바이트"],
+    terabyte: ["tb", "terabyte", "terabytes", "テラバイト", "테라바이트"],
+  },
+};
+const MEASURE = new Map();
+for (const [dim, units] of Object.entries(MEASURE_GROUPS)) for (const [unit, aliases] of Object.entries(units)) for (const alias of [unit, ...aliases]) MEASURE.set(alias.toLowerCase(), { dim, unit });
+function measureAfter(after) {
+  if (/^\s*[日号號]/u.test(after)) return null; // day of the month, not a duration
+  const m = after.match(/^\s*([\p{L}]{1,12})(?![\p{L}])/u);
+  return m ? MEASURE.get(m[1].toLowerCase()) ?? null : null;
+}
 const SPELLED = Object.fromEntries([
   ...words("zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve").map((w, i) => [w, i]),
   ...words("nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas").map((w, i) => [w, i]),
@@ -50,8 +91,13 @@ const MARKERS = {
   upper: { kind: "qualifier", re: /(?<![\p{L}\p{N}-])(?:at most|no more than|up to|maximum|maximal|highest|maksimal|hingga|paling banyak)(?![\p{L}\p{N}-])|最多|至多|最高|不超过|不高于/giu },
   obligation: { kind: "modality", re: /(?<![\p{L}\p{N}-])(?:must|shall|required|mandatory|have to|has to|had to|need to|needs to|wajib|harus|mesti|diwajibkan)(?![\p{L}\p{N}-])|必须|务必/giu },
   recommendation: { kind: "modality", re: /(?<![\p{L}\p{N}-])(?:should|recommended|recommend|advisable|advised|disarankan|sebaiknya|seharusnya|dianjurkan)(?![\p{L}\p{N}-])|建议|应该|应当/giu },
+  windowStart: { kind: "window", re: /(?<![\p{L}\p{N}-])(?:since|ever since|starting (?:from|in|on)?|sejak|mulai|depuis)(?![\p{L}\p{N}-])|以来|起(?=[，。,.\s]|$)|から|부터/giu },
+  windowEnd: { kind: "window", re: /(?<![\p{L}\p{N}-])(?:until|till|through|sampai|hingga|jusqu'à)(?![\p{L}\p{N}-])|まで(?!に)|까지/giu },
+  windowDeadline: { kind: "window", re: /(?<![\p{L}\p{N}-])(?:within|before|no later than|ahead of|by the end of|by (?:then|tomorrow|tonight|next|this|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december)|by \d)|paling lambat|sebelum|dalam waktu|以内|之内|之前|以前|avant|までに|이내|전에/giu },
+  windowAfter: { kind: "window", re: /(?<![\p{L}\p{N}-])(?:afterwards?|later than)(?![\p{L}\p{N}-])|(?<![\p{L}\p{N}-])(?:after|setelah|sesudah|apres|après)\s+(?=\d|(?:a|an|the|this|next|last|each|every|one|two|three|four|five|six|seven|eight|nine|ten|few|several)\b|monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|tomorrow|yesterday|launch|release|deadline|meeting|session|trial|review|edit|cutoff|cut-off|end\b)|(?<![然最以而随皇])后(?![来面续果悔台背])|之后|以后|過後|过后|(?<![最])後(?!来)|(?:\d+\s*[일주개월년시간분초])\s*뒤/giu },
 };
 const QUALIFIER_GROUPS = ["about", "average", "fastest", "slowest", "only", "exact", "lower", "upper"];
+const WINDOW_GROUPS = ["windowStart", "windowEnd", "windowDeadline", "windowAfter"];
 // Dates are written in one shape before comparing: "12 月" and "bulan 12" are both "month 12", and month-less
 // days ("the 12th", "tanggal 12", "12 日") are "day 12" so a day cannot silently turn into a month.
 const DATE_WORDS = /(?<![\p{L}\p{N}])(?:January|February|March|April|May(?![ \t]+(?:I|we|you|he|she|it|they|there|this|that|be|have|need|want|seem|sound|look|feel|become)\b)|June|July|August|September|October|November|December|Januari|Februari|Maret|Mei|Juni|Juli|Agustus|Oktober|Desember|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)(?![\p{L}\p{N}])|(?:上|下|这|本)?(?:星期|周|礼拜)[一二三四五六日天]|(?:(?:\d{4})\s*年\s*)?\d{1,2}\s*月(?:\s*\d{1,2}\s*[日号號])?|(?<![\p{L}\p{N}])[Bb]ulan\s*(?:ke-?\s*)?\d{1,2}(?!\d)/gu;
@@ -198,6 +244,7 @@ export function extract(source) {
   ];
   out.quote = [...state.text.matchAll(/“([^”]{12,}?)”|"([^"\n]{12,}?)"/g)].map((m) => (m[1] ?? m[2]).replace(/\s+/g, " ").replace(/[.,]$/, "").trim()).filter((q) => q.split(" ").length >= 3);
   out.aliases = entityAliases(state.text);
+  out.marker = Object.fromEntries(Object.entries(MARKERS).map(([k, { re }]) => [k, [...state.text.matchAll(re)].map((m) => m[0].replace(/\s+/g, " ").trim().toLowerCase())]));
   out.date = take(state, DATE_WORDS, (m) => canonDate(m[0]));
   for (const m of state.text.matchAll(DAY_WORDS)) {
     const d = canonDate(m[0], state.text.slice(m.index + m[0].length, m.index + m[0].length + 16));
@@ -206,7 +253,6 @@ export function extract(source) {
 
   const version = take(state, /(?<![\p{L}\p{N}])v?\d+(?:\.\d+){2,}(?:-[\w.]+)?(?![\p{N}])/gu, (m) => (/^\d{1,3}(\.\d{3})+$/.test(m[0]) ? null : m[0]));
   version.push(...take(state, /(?<![\p{L}\p{N}])\p{Lu}[\p{L}\p{N}]*-\p{N}+(?:\.\p{N}+)*(?![\p{L}\p{N}])/gu)); // COVID-19, SHA-1
-  out.marker = Object.fromEntries(Object.entries(MARKERS).map(([k, { re }]) => [k, [...state.text.matchAll(re)].map((m) => m[0].replace(/\s+/g, " ").trim().toLowerCase())]));
   out.number = [];
   const numberRe = /(?<![\p{L}\p{N}_])(rp\.?|usd|idr|us\$|s\$|\$|€|£)?\s?([-−]?(?:\d+(?:[.,\u00a0\u202f]\d+)*|\.\d+)(?:e[-+]?\d+)?)(\s?%|\s(?:percent|persen)\b|\s?(?:hundred|thousand|million|billion|trillion|ratus|ribu|juta|miliar|milyar|triliun|rb|jt|bn|[km])(?![\p{L}\p{N}]))?/giu;
   for (const m of state.text.matchAll(numberRe)) {
@@ -218,6 +264,7 @@ export function extract(source) {
       raw: m[0].trim(), digits, value: Number(value.toPrecision(12)), unit: percent ? "%" : (m[1] ?? "").replace(/\.$/, "").toLowerCase(),
       qualifier: qualifierBefore(before) || qualifierAfter(after),
       noun: (after.match(/^[\s-]*(?:(?:of|the|a|an|in|dari|para)\s+)*([\p{L}]{3,})/u)?.[1] ?? "").toLowerCase(),
+      measure: percent ? null : measureAfter(after),
     });
   }
   out.range = [];
@@ -273,6 +320,11 @@ export function compare(before, after) {
     seen.add(key);
     if (!same.length) { if (!spelledB.has(x.value)) add("changed", "number", "number is gone or altered", x.raw); continue; }
     if (x.unit && !same.some((y) => y.unit === x.unit) && !textB.includes(flat(x.raw))) add("check", "number", "unit or currency changed", x.raw, same[0].raw);
+    if (x.measure) {
+      const measures = same.map((y) => y.measure).filter(Boolean);
+      if (!measures.length) add("check", "number", "the unit is gone", `${x.raw} ${x.measure.unit}`, same[0].raw);
+      else if (!measures.some((y) => y.dim === x.measure.dim && y.unit === x.measure.unit)) add("changed", "number", "the unit changed", `${x.raw} ${x.measure.unit}`, `${same[0].raw} ${measures[0].unit}`);
+    } else if (same.some((y) => y.measure)) add("check", "number", "a unit was added", x.raw, `${same[0].raw} ${same.find((y) => y.measure).measure.unit}`);
     const marks = (n) => n.digits.replace(/[^.,]/g, "");
     if (marks(x) && same.every((y) => marks(y) && marks(y) !== marks(x))) add("check", "number", "the decimal or thousands mark changed", x.raw, same[0].raw);
     if (!same.some((y) => y.qualifier === x.qualifier)) add("check", "number", `"${x.qualifier || "exact"}" became "${same[0].qualifier || "exact"}"`, x.raw, same[0].raw);
@@ -318,6 +370,14 @@ export function compare(before, after) {
   if (lostQ.length && addedQ.length) add("check", "qualifier", "a precision or expectation marker changed", seenTokens(a, lostQ), seenTokens(b, addedQ));
   else if (lostQ.length) add("check", "qualifier", "a qualifier or precision marker is gone", seenTokens(a, lostQ));
   else if (addedQ.length) add("check", "qualifier", "a qualifier or precision marker was added", undefined, seenTokens(b, addedQ));
+  const gapsA = new Set([...before.matchAll(/\[(?:fill in|isi):[^\]\n]+\]/gi)].map((m) => m[0]));
+  const gapsB = [...new Set([...after.matchAll(/\[(?:fill in|isi):[^\]\n]+\]/gi)].map((m) => m[0]))];
+  for (const gap of gapsB) add("check", "gap", gapsA.has(gap) ? "a placeholder is still in the edit" : "a placeholder was added", gapsA.has(gap) ? gap : undefined, gap);
+  const lostW = WINDOW_GROUPS.filter((k) => b.marker[k].length < a.marker[k].length);
+  const addedW = WINDOW_GROUPS.filter((k) => b.marker[k].length > a.marker[k].length);
+  if (lostW.length && addedW.length) add("check", "window", "a time window or direction changed", seenTokens(a, lostW), seenTokens(b, addedW));
+  else if (lostW.length) add("check", "window", "a time window marker is gone", seenTokens(a, lostW));
+  else if (addedW.length) add("check", "window", "a time window marker was added", undefined, seenTokens(b, addedW));
   const obA = a.marker.obligation.length, obB = b.marker.obligation.length, recA = a.marker.recommendation.length, recB = b.marker.recommendation.length;
   if (obA > obB && recB > recA) add("check", "modality", "an obligation became a recommendation", seenTokens(a, ["obligation"]), seenTokens(b, ["recommendation"]));
   else if (obB > obA && recA > recB) add("check", "modality", "a recommendation became an obligation", seenTokens(a, ["recommendation"]), seenTokens(b, ["obligation"]));

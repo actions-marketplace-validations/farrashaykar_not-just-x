@@ -35,7 +35,10 @@ skills/not-just-x/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
-│   ├── zh.mjs                   33 Mandarin Chinese rules (beta)
+│   ├── zh.mjs                   36 Mandarin Chinese rules (beta, corpus-fitted)
+│   ├── ja.mjs                   13 beta Japanese rules
+│   ├── ko.mjs                   13 beta Korean rules
+│   ├── fr.mjs                   13 beta French rules
 │   └── weights.json             fitted weights + bias for the 0–100 score
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
@@ -43,7 +46,8 @@ skills/not-just-x/
     ├── check.mjs                before/after comparison + fact diff + rule selection
     ├── repro.mjs                one-command JSON reproducer: score, rule frequencies, facts and timing
     ├── redact.mjs               masks emails, links, phone numbers and common token shapes in reports
-    ├── facts.mjs                numbers, dates, names, quotes, qualifiers, duties, hedges changed
+    ├── facts.mjs                numbers, units, time windows, dates, names, quotes, qualifiers, duties, hedges and gaps changed
+    ├── format.mjs               typography guard for CSS/HTML: font piles, tiny text, tight leading, wide measure, cramped margins
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)

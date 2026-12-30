@@ -7,23 +7,12 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="Rilis terbaru"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lisensi: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baru"></a>
+  <a href="#install"><img src="https://img.shields.io/badge/npm-not--just--x-CB3837.svg" alt="npm package"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
-  <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
+  <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
-  <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
-  <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
-  <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar: #3 di Claude Code"></a>
-  <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: peringkat terbaik #3 di Rising, 28 Des 2026"></a>
-</p>
-
-<p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Dukungan: GitHub issues"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: pemindaian A"></a>
   <a href="#model-dan-harness-yang-sudah-diuji"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness dan IDE: Claude Code, OpenCode, atau agen apa pun"></a>
   <a href="#kotak-alat"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Antarmuka: CLI, server MCP, dan GitHub Action"></a>
 </p>
@@ -34,7 +23,7 @@
 
 # not-just-x
 
-Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggris, Indonesia, dan Mandarin.
+Skill anti-slop dan humanizer untuk semua medium, dalam bahasa Inggris, Indonesia, dan Mandarin, plus paket beta Jepang, Korea, dan Prancis.
 
 Skill ini mencari kebiasaan yang membuat teks terdengar buatan mesin, menjelaskan alasannya, lalu menulis ulang supaya terdengar seperti tulisan orang yang teliti. Fakta tetap utuh. Ia bekerja pada prosa, caption, halaman produk, dokumen karier, paper, komentar kode dan teks pengembang, string UI, dokumentasi, prompt, serta narasi data. Satu folder skill, referensi Markdown biasa, script Node kecil, tanpa dependensi.
 
@@ -46,16 +35,16 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 276 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
-| Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa |
-| Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
+| Tes dan ukuran | 329 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 173 aturan untuk Inggris, Indonesia, Mandarin, serta beta Jepang, Korea, dan Prancis |
+| Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa; satuan, jendela waktu, dan celah `[isi: ...]` yang tersisa juga diperiksa |
+| Skor aturan | AUC held-out 0.917 di Indonesia, 0.798 di Inggris, dan 0.562 di Mandarin (korpus HC3 sempit, beta) |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku pada run 61 kasus yang tercatat lulus di kedua model |
 | Peer dan detektor | Rata-rata peringkat 3.5/7 di Inggris (pertama dari 7) dan 4.3/9 di Indonesia (ketiga dari 9); pada set 96 teks 30 Desember, teks di atas ambang turun dari 50.0% ke 8.3% di desklib, dari 91.7% ke 58.3% di tropa-mini, dan dari 100.0% ke 41.7% di vanguard, serta tetap 91.7% di greyscope (masing-masing 12 pasang) |
 | Komputasi uji | Rerun khusus CPU di 2 core (Intel Core i3-7020U, RAM 8 GB); run GPU di NVIDIA T4 16 GB dan NVIDIA RTX 3090 24 GB dengan host 96 vCPU dan RAM 110 GB |
 
 Perbandingan peer adalah run held-out 30 Desember 2026 (snapshot 0.23.0); keempat detektor Inggris utama dijalankan ulang di set itu. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
 
-**Mulai sekarang:** pasang plugin Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, lalu `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agent lain, atau pakai [GitHub Action](docs/ACTION.md).
+**Mulai sekarang:** pasang CLI npm (`npm install -g not-just-x`, lalu `not-just-x slop draft.md`; `npx not-just-x` juga bisa), pasang plugin Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, lalu `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agent lain, pakai [playground](playground/index.html) offline, atau pakai [GitHub Action](docs/ACTION.md).
 
 **Kit alur kerja untuk not-just-x:** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) membawa satu ide dari brief dan riset ke outline, draf, humanisasi, cek fakta, QA, dan repurposing untuk 12 format dan 11 kanal. Kit ini memakai skill ini sebagai lapisan kualitasnya, jadi anti-slop, suara, dan penjaga fakta ikut di seluruh alur konten.
 
@@ -80,6 +69,9 @@ Untuk setelan yang bisa dipakai ulang, isi [`examples/brand-voice-template.md`](
 > Last year I launched a course and sold 7 seats. I should have listened to my audience first. [fill in: what they told you afterwards]
 
 Celah di akhir memang disengaja. Draf tidak menyebut apa yang dikatakan audiens, jadi skill ini bertanya alih-alih mengarangnya.
+
+<details>
+<summary>Struktur, bukan sekadar ganti kata: tiga suntingan panjang</summary>
 
 ## Struktur, bukan sekadar ganti kata
 
@@ -121,18 +113,23 @@ Catatan: kalimat menjadi baris spesifikasi dengan harga dan warna di depan. "up 
 
 Catatan: pasif gaya rilis pers dan "will be held" menjadi pelaku dan tanggal. Fakta tetap: 3 Mei, 1.200 pound, dewan kota, relawan, 14 Juni, pukul 4 sore. Tidak ada nama, kutipan, atau fakta tambahan yang muncul.
 
+</details>
+
 ## Yang dilakukannya
 
 | Pekerjaan | Yang dilakukan | Hasilnya |
 |---|---|---|
 | Deteksi | Menandai kalimat lemah dengan alasan dan skor 0 sampai 100; setiap poin bisa dilacak ke aturan dan kalimat | Temuan yang bisa diperiksa, bukan persentase kotak hitam |
 | Transformasi | Memeriksa, menyunting, menulis dari catatan, atau menceritakan ulang kalimat bernuansa mesin sambil menjaga kalimat bagus, lelucon, tanda tangan, paragraf, dan register | Teks di level penulisnya sendiri, bukan slang generik |
-| Penjagaan | Membandingkan angka, satuan, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, dan hedge sebelum dan sesudah | Fakta persis dipertahankan; fakta yang hilang menjadi celah `[isi: ...]`, bukan karangan |
-| Cocokkan dan periksa | Memprofilkan suara dari dua atau tiga sampel, memeriksa sitasi dan p-value untuk paper, dan memisahkan Inggris, Indonesia, dan Mandarin | Profil suara yang bisa dipakai ulang, cek paper, dan tanpa terjemahan lintas bahasa |
+| Penjagaan | Membandingkan angka, satuan, jendela waktu, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, hedge, dan celah `[isi: ...]` yang tersisa sebelum dan sesudah | Fakta persis dipertahankan; fakta yang hilang menjadi celah `[isi: ...]`, bukan karangan |
+| Cocokkan dan periksa | Memprofilkan suara dari dua atau tiga sampel, memeriksa sitasi dan p-value untuk paper, memisahkan Inggris, Indonesia, Mandarin, serta beta Jepang, Korea, dan Prancis, dan memeriksa font, ukuran, jarak baris, dan margin dari CSS/HTML | Profil suara yang bisa dipakai ulang, cek paper dan tata letak, dan tanpa terjemahan lintas bahasa |
+
+<details>
+<summary>Yang ditangani: 11 media, 39 sub-medium, dan semua tautan referensi</summary>
 
 ## Yang ditangani
 
-Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/references/core.md), file bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), daftar periksa tujuh langkah [hardening.md](skills/not-just-x/references/hardening.md), satu core domain, dan file sub-medium yang paling cocok. [Manifest](skills/not-just-x/references/manifest.json) mencantumkan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk menyarankan domain dan sub file.
+Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/references/core.md), file bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), daftar periksa tujuh langkah [hardening.md](skills/not-just-x/references/hardening.md), satu core domain, dan file sub-medium yang paling cocok. [Manifest](skills/not-just-x/references/manifest.json) mencantumkan 11 domain dan 39 sub-medium, dan `route.mjs` membacanya untuk menyarankan domain dan sub file. Panduan tipografi ada di [formatting.md](skills/not-just-x/references/formatting.md).
 
 | Medium | Status | Sub-medium |
 |---|---|---|
@@ -148,7 +145,18 @@ Setiap permintaan dimulai dari kontrak universal [core.md](skills/not-just-x/ref
 | **[Pendidikan](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
 
+</details>
+
 ## Instalasi
+
+**Paket npm** (script yang sama lewat satu perintah; tanpa instalasi dengan `npx`):
+
+```
+npm install -g not-just-x
+not-just-x slop draft.md
+not-just-x check before.md after.md
+not-just-x format page.html --json
+```
 
 Plugin Claude Code:
 
@@ -173,6 +181,9 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
+<details>
+<summary>Kotak alat: skrip, server MCP, Action, dan playground offline</summary>
+
 ### Kotak alat
 
 | Alat | Kegunaan |
@@ -181,6 +192,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`check.mjs`](skills/not-just-x/scripts/check.mjs) | Perbandingan sebelum/sesudah dengan fakta, celah, dan pola baru; satu laporan per file untuk beberapa file |
 | [`repro.mjs`](skills/not-just-x/scripts/repro.mjs) | Satu perintah untuk teksmu sendiri: skor, frekuensi aturan, fakta, dan waktu sebagai JSON |
 | [`facts.mjs`](skills/not-just-x/scripts/facts.mjs) | Angka, tanggal, nama, kutipan, qualifier, kewajiban, dan hedge yang berubah antar versi |
+| [`format.mjs`](skills/not-just-x/scripts/format.mjs) | Tumpukan font, teks terlalu kecil, jarak baris sempit, panjang baris lebar, dan margin sempit di CSS atau HTML |
 | [`voice.mjs`](skills/not-just-x/scripts/voice.mjs) | Profil suara dari dua atau tiga sampel |
 | [`paper.mjs`](skills/not-just-x/scripts/paper.mjs) | Cek sitasi, p-value, dan persentase; lookup DOI opsional |
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Menyarankan core domain dan sub-medium dari permintaan |
@@ -188,7 +200,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [GitHub Action](action.yml) | Memeriksa dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
 | [Playground statis](playground/index.html) | Halaman browser offline: aturan, temuan, rule hit, fact guard, dan peringatan teks pendek yang sama, tanpa instalasi atau jaringan |
 
-`slop.mjs`, `check.mjs`, dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mempersempit paket aturan, plus `--lang <en|id|zh>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan aturan yang berlaku untuk mode dan bahasamu, dan `--json` menyertakan `ruleHits` berisi id dan jumlah aturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga file atau lebih sebagai batch dengan satu laporan per file dan keluar dengan kode 2 kalau ada file berskor yang mencapai ambang. File `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode` atau `preset`, `lang`, `failOn`, `only`, dan `skip`. [Panduan aturan](docs/RULES.md) memuat tabel preset, jumlah aturan per mode, dan rekomendasi default. Untuk gerbang fakta yang keras, `check.mjs original.md edited.md --fail-on-facts` keluar dengan kode 3 kalau ada fakta `changed` di luar `--allow-facts`; atur `failOnFacts` dan `allowFacts` di `.notjustx.json` untuk menyimpannya. Demo khusus skrip tanpa model ada di [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` pada `facts.mjs`, `check.mjs`, `slop.mjs`, dan `repro.mjs` menyamarkan email, tautan, nomor telepon, dan bentuk token umum di laporan teks dan JSON.
+`slop.mjs`, `check.mjs`, dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mempersempit paket aturan, plus `--lang <en|id|zh|ja|ko|fr>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan aturan yang berlaku untuk mode dan bahasamu, dan `--json` menyertakan `ruleHits` berisi id dan jumlah aturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga file atau lebih sebagai batch dengan satu laporan per file dan keluar dengan kode 2 kalau ada file berskor yang mencapai ambang. File `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode` atau `preset`, `lang`, `failOn`, `only`, dan `skip`. [Panduan aturan](docs/RULES.md) memuat tabel preset, jumlah aturan per mode, dan rekomendasi default. Untuk gerbang fakta yang keras, `check.mjs original.md edited.md --fail-on-facts` keluar dengan kode 3 kalau ada fakta `changed` di luar `--allow-facts`; atur `failOnFacts` dan `allowFacts` di `.notjustx.json` untuk menyimpannya. Demo khusus skrip tanpa model ada di [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` pada `facts.mjs`, `check.mjs`, `slop.mjs`, dan `repro.mjs` menyamarkan email, tautan, nomor telepon, dan bentuk token umum di laporan teks dan JSON. Biner npm menjalankan perintah yang sama, dan `format.mjs` memeriksa tipografi dengan `--json`, `--redact`, dan `--fail`; [references/formatting.md](skills/not-just-x/references/formatting.md) memberi panduan font, ukuran, jarak baris, dan margin untuk tiap medium.
 
 Untuk GitHub Actions, composite action di [docs/ACTION.md](docs/ACTION.md) memeriksa dokumen dan teks UI yang berubah serta gagal pada skor yang dipilih; helper yang sama bisa dipakai sebagai cek pre-commit lokal.
 
@@ -202,9 +214,14 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
+</details>
+
 ## Cara kerjanya
 
 Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari catatan, atau pencocokan suara. Ia memuat referensi bahasa dan medium yang cocok, memakai aturan deterministik kalau Node tersedia, lalu melakukan pass kedua untuk hal-hal yang rusak karena penyuntingan: fakta atau qualifier yang hilang, lelucon atau penutup yang terhapus, paragraf yang tergabung, kata yang kehilangan warna, pergeseran register, atau deretan kalimat pendek yang kaku. Detailnya ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+<details>
+<summary>Seberapa baik hasilnya: detail tes, perbandingan peer, dan detektor</summary>
 
 ## Seberapa baik hasilnya
 
@@ -212,7 +229,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 276 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 329 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 67 kasus (31 Inggris, 31 Indonesia, 5 Mandarin beta); run tercatat memakai versi 61 kasus sebelumnya | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 3.5/7 Inggris (pertama dari 7) dan 4.3/9 Indonesia (ketiga dari 9); fakta terdaftar 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -222,7 +239,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 ### Uji teks nyata
 
-Tiga kasus sebelum/sesudah berlisensi ada di [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md): halaman produk Inggris dari korpus teks mesin CC-BY-4.0 (skor slop 99 ke 0, tidak ada fakta terdaftar yang berubah), paragraf akademik Indonesia dari korpus CC0 (93 ke 0, nol fakta berubah, satu tanda qualifier dari frame yang dihapus), dan contoh catatan rilis Mandarin yang realistis dari suite draf beta (98 ke 0, tidak ada fakta berubah; Mandarin belum punya korpus, jadi ini contoh, bukan bukti korpus). Setiap kasus menyertakan teks sumber, suntingan, JSON yang tersimpan, dan perintah untuk mereproduksinya. Jalankan perintah yang sama pada teksmu sendiri dengan `repro.mjs before.md after.md --json`; skrip melaporkan skor, frekuensi aturan, fakta yang berubah, dan waktu secara lokal tanpa memanggil jaringan.
+Tiga kasus sebelum/sesudah berlisensi ada di [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md): halaman produk Inggris dari korpus teks mesin CC-BY-4.0 (skor slop 99 ke 0, tidak ada fakta terdaftar yang berubah), paragraf akademik Indonesia dari korpus CC0 (93 ke 0, nol fakta berubah, satu tanda qualifier dari frame yang dihapus), dan contoh catatan rilis Mandarin yang realistis dari suite draf beta (98 ke 0, tidak ada fakta berubah; korpus Mandarin HC3 hanya mencakup jawaban tanya-jawab terbuka dan keuangan, jadi contoh catatan rilis ini bukan bukti korpus). Setiap kasus menyertakan teks sumber, suntingan, JSON yang tersimpan, dan perintah untuk mereproduksinya. Jalankan perintah yang sama pada teksmu sendiri dengan `repro.mjs before.md after.md --json`; skrip melaporkan skor, frekuensi aturan, fakta yang berubah, dan waktu secara lokal tanpa memanggil jaringan.
 
 ### Perbandingan peer
 
@@ -261,11 +278,21 @@ Desklib dan tropa-mini dijalankan ulang di CPU dan greyscope serta vanguard (hel
 
 Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). Pada suite trigger 20 prompt, Claude Code dan model default OpenCode sama-sama lulus 20/20. Pada suite behaviour 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta), run Claude Code pada file 0.19.0 mendapat 22/29 run bersih Inggris dan 22/29 run bersih Indonesia, 96% check lulus di kedua bahasa, dan 3/3 run bersih Mandarin beta (28/28 check); empat jawaban tidak memanggil skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). Run OpenCode default pada file 0.21.0 mendapat 25/29 run bersih Inggris (97% check), 22/29 run bersih Indonesia (96%), dan 2/3 run bersih Mandarin beta (27/28 check); dua jawaban tidak memanggil skill (detector-en, slang-ambiguous-zh). Kedua run memakai file dan kasus yang berbeda, jadi bandingkan check di dalam tiap run, bukan antraharness. Angka dan kegagalan lengkap ada di [docs/MODELS.md](docs/MODELS.md).
 
+</details>
+
+<details>
+<summary>Data dan bukti: teks yang bisa dibagikan dan sumbernya</summary>
+
 ## Data dan bukti
 
-Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
+Teks yang bisa dibagikan di `data/texts/` berisi 1,394 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, 2,177 teks manusia dan 232 teks mesin dalam bahasa Indonesia, serta 220 teks manusia dan 220 teks mesin dalam bahasa Mandarin: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, 40 narasi lisan Jakarta Lisan, 108 abstrak akademik Indonesia, 278 dokumen teknis Indonesia, 157 dokumen Kubernetes Inggris, 180 prompt Dolly, 440 jawaban Mandarin HC3, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 276 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 173: 19 shared, 44 Inggris, 35 Indonesia, 36 Mandarin, dan 13 masing-masing untuk beta Jepang, Korea, dan Prancis. Mandarin masih beta: aturannya diuji pada 17 draf terfokus dan 3 draf kasual serta diukur pada `hc3-zh` (220 jawaban manusia dan 220 jawaban mesin dari tanya-jawab terbuka dan keuangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, panduan tipografi, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.798 di Inggris dan 0.917 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 329 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+
+</details>
+
+<details>
+<summary>Rencana pengembangan dan fase rilis</summary>
 
 ## Rencana pengembangan
 
@@ -279,6 +306,8 @@ Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 M
 
 Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 
+</details>
+
 ## Yang tidak bisa dilakukannya
 
 | Batas | Artinya |
@@ -289,12 +318,15 @@ Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 | Tidak menggantikan bacaanmu | Bandingkan faktanya sendiri sebelum sesuatu yang penting terbit. |
 | Belum terbukti di teks kasual | Teks kasual manusia yang lisensinya bisa dibagikan masih sedikit. Lihat [data/README.md](data/README.md). |
 | Peringkatnya sampel kecil | Dalam perbandingan resmi 30 Desember 2026, mean rank-nya 3.5/7 di Inggris (pertama dari tujuh) dan 4.3/9 di Indonesia (ketiga dari sembilan), dari 12 draf per bahasa dan tiga reading judge. Intervalnya lebar, judge memakai keluarga model yang sama dengan editor, dan run memakai snapshot 0.23.0. |
-| Aturannya heuristik yang dikurasi | 131 aturan (19 bersama, 44 Inggris, 35 Indonesia, 33 Mandarin beta) menangkap kebiasaan yang dikenal; setiap bahasa bisa melewatkan satu kebiasaan atau menandai kalimat yang wajar. Mandarin belum punya korpus dan diuji lewat contoh aturan serta 12 draf terfokus. |
+| Aturannya heuristik yang dikurasi | 173 aturan (19 bersama, 44 Inggris, 35 Indonesia, 36 Mandarin beta, masing-masing 13 beta Jepang, Korea, dan Prancis) menangkap kebiasaan yang dikenal; setiap bahasa bisa melewatkan satu kebiasaan atau menandai kalimat yang wajar. Mandarin hanya punya korpus HC3 yang sempit; Jepang, Korea, dan Prancis punya contoh aturan dan dua draf masing-masing tetapi belum ada korpus. |
 | Memeriksa kesetiaan, bukan kebenaran | Fact guard melaporkan apa yang berubah antara draf dan suntingannya, atau antara dua teks yang kamu berikan. Ia tidak bisa tahu apakah sumber aslinya benar. Periksa sumbernya sendiri dan pakai `paper.mjs` untuk sitasi dan lookup. |
 
-Yang paling kuat: ketepatan. Fact guard melacak angka, unit, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, dan hedge, lalu melaporkan perubahannya di ketiga bahasa. Inggris dan Indonesia punya bukti korpus dan run behaviour 61 kasus di dua harness; Indonesia juga punya aturan untuk kebiasaan lokal yang tidak dicakup skill berbahasa Inggris. Mandarin masih beta.
+Yang paling kuat: ketepatan. Fact guard melacak angka, satuan, jendela waktu, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, hedge, dan celah placeholder yang tersisa, lalu melaporkan perubahannya di ketiga bahasa terukur, dengan cakupan contoh untuk beta Jepang, Korea, dan Prancis. Inggris dan Indonesia punya bukti korpus dan run behaviour 61 kasus di dua harness; Indonesia juga punya aturan untuk kebiasaan lokal yang tidak dicakup skill berbahasa Inggris. Mandarin masih beta dengan korpus sempit.
 
 Kalau kampus atau jurnalmu meminta kamu menyatakan penggunaan AI, katakan saja. Skill ini tidak pernah menghapus catatan seperti itu.
+
+<details>
+<summary>FAQ: bahasa, detektor, fakta, dan biaya</summary>
 
 ## FAQ
 
@@ -308,7 +340,7 @@ Tidak. Skill ini Markdown biasa dan bekerja tanpa Node. Skripnya butuh Node 20 a
 Tidak. Ini menghitung kebiasaan, dan orang juga menulis seperti ini. Skill tidak pernah menjanjikan lolos detektor dan menolak permintaan untuk menyembunyikan penggunaan AI; sebagai gantinya ia menawarkan suntingan jujur dan kalimat pengungkapan. Fact guard memeriksa kesetiaan pada drafmu, bukan apakah fakta di dalamnya benar.
 
 **Bahasa mana yang paling kuat?**
-Inggris dan Indonesia punya bukti korpus, run behaviour 61 kasus, dan referensi lengkap. Inggris punya 44 aturan khusus bahasa dan Indonesia 35, dengan 19 aturan bersama yang berjalan di keduanya. Mandarin masih beta: 33 aturan diuji pada contoh dan 12 draf terfokus, tetapi belum ada korpus. Fact guard adalah bagian yang paling kami andalkan di ketiga bahasa.
+Inggris dan Indonesia punya bukti korpus, run behaviour 61 kasus, dan referensi lengkap. Inggris punya 44 aturan khusus bahasa dan Indonesia 35, dengan 19 aturan bersama yang berjalan di keduanya. Mandarin masih beta: 36 aturan diuji pada contoh, 17 draf terfokus, dan korpus HC3 440 teks (AUC 0.562). Jepang, Korea, dan Prancis punya paket beta dengan 13 aturan dan dua draf masing-masing, tetapi belum ada korpus. Fact guard adalah bagian yang paling kami andalkan di setiap bahasa.
 
 **Seberapa bagus dibanding skill lain?**
 Teratas dari 7 arm Inggris dan ketiga dari 9 arm Indonesia pada perbandingan resmi 30 Desember 2026: mean rank 3.5/7 di Inggris dan 4.3/9 di Indonesia, dengan 12 tugas per bahasa dan tiga reading judge. Fakta terdaftar dipertahankan 100% di kedua bahasa, dengan 0.1 pernyataan berubah per teks. Intervalnya lebar dan judge memakai model yang sama dengan editor; anggap angka ini sampel kecil, bukan papan peringkat. Skor pada teks pendek (di bawah sekitar 80 kata, atau 80 karakter Mandarin) ditandai tidak stabil.
@@ -325,12 +357,14 @@ Tidak. Semua skrip berjalan lokal dan offline. Hanya `paper.mjs --lookup` (mengi
 **Apakah ini gratis?**
 Ya, lisensi MIT. Kamu bisa memakainya, melakukan fork, atau mengirim proposal aturan atau data; pertanyaan lain dijawab di [docs/FAQ.md](docs/FAQ.md).
 
+</details>
+
 ## Di repositori ini
 
 | Folder | Isinya |
 |---|---|
 | [skills/not-just-x](skills/not-just-x/SKILL.md) | Skill: instruksi, referensi per bahasa dan medium, aturan, script |
-| [data](data/README.md) | Teks manusia dan mesin dalam bahasa Inggris dan Indonesia (belum ada korpus Mandarin), dengan lisensi tiap sumber |
+| [data](data/README.md) | Teks manusia dan mesin dalam bahasa Inggris, Indonesia, dan Mandarin (korpus HC3 sempit), dengan lisensi tiap sumber |
 | [examples](examples/brand-voice-template.md) | Template suara merek siap isi untuk alur salin-tempel tanpa Node |
 | [docs](docs/ROADMAP.md) | Roadmap, arsitektur, benchmark, bukti, FAQ, dan aset |
 | [evals](evals/README.md) | Kasus perilaku dan trigger, perbandingan dengan skill lain, benchmark detektor |
@@ -338,6 +372,12 @@ Ya, lisensi MIT. Kamu bisa memakainya, melakukan fork, atau mengirim proposal at
 | [tools](tools) | Pengambilan data, generasi, pengukuran, metadata repositori, routing, update, dan pembuatan visual |
 | [agents](agents/social-data-curator.md) | Alur subagent untuk mengumpulkan dan mengurasi data media sosial yang lisensinya jelas |
 | [experiments](experiments/README.md) | Eksperimen classifier dan retrieval referensi, lengkap dengan script dan hasil |
+
+## Komunitas dan masukan
+
+Pengelola membaca kritik dan saran di berbagai platform, terutama X dan Threads, lalu mengubah yang berguna menjadi tes, aturan, dan dokumentasi. Ringkasan masukan dan rencana tindak lanjut 30 Desember 2026 ada di [docs/COMMUNITY.md](docs/COMMUNITY.md). Laporan false alarm, ide aturan, dan data berlisensi jelas diterima di [issues](https://github.com/farrashaykar/not-just-x/issues).
+
+**Sponsor:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) mendukung pengumpulan data berlisensi jelas, run detektor GPU, dan review bahasa oleh penutur asli. Tombol sponsor juga muncul di bagian atas repositori.
 
 ## Berkontribusi
 

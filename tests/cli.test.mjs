@@ -21,6 +21,26 @@ test("isMain accepts the real path and rejects other files", () => {
   assert.equal(isMain(url, ""), false);
 });
 
+test("the npm bin dispatches commands, checks typography and prints its version", () => withTempDir((dir) => {
+  const bin = join(ROOT, "bin/not-just-x.mjs"), draft = join(dir, "draft.md"), page = join(dir, "page.html");
+  writeFileSync(draft, "It's not just a tool, it's a mindset. We shipped the update on Monday.");
+  writeFileSync(page, "<div style=\"font-family: Poppins, Inter, Roboto; font-size: 9px; line-height: 1.05; margin: 2px; width: 1600px\">Tiny</div>");
+  const version = spawnSync(process.execPath, [bin, "--version"], { encoding: "utf8" });
+  assert.equal(version.status, 0, version.stderr);
+  assert.equal(version.stdout.trim(), "0.28.0");
+  const help = spawnSync(process.execPath, [bin, "--help"], { encoding: "utf8" });
+  assert.match(help.stdout, /not-just-x slop draft\.md --mode general/);
+  const slop = spawnSync(process.execPath, [bin, "slop", draft, "--json"], { encoding: "utf8" });
+  assert.equal(slop.status, 0, slop.stderr);
+  assert.equal(JSON.parse(slop.stdout).language, "en");
+  const format = spawnSync(process.execPath, [bin, "format", page, "--json"], { encoding: "utf8" });
+  assert.equal(format.status, 0, format.stderr);
+  assert.ok(JSON.parse(format.stdout).findings.some((f) => f.rule === "format-tiny-text"));
+  const unknown = spawnSync(process.execPath, [bin, "nope"], { encoding: "utf8" });
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stderr, /Unknown command: nope/);
+}));
+
 for (const [script, args, expected] of [
   ["slop.mjs", ["draft.md"], /slop score \d+ of 100/],
   ["facts.mjs", ["draft.md", "draft.md"], /No fact changed|changed/],

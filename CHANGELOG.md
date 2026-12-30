@@ -2,6 +2,25 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.28.0] — 2026-12-30
+
+### Added
+- Licence-clear data added to `data/texts/`: `hc3-zh` (220 human and 220 machine Mandarin answers from open QA and finance), `id-academic` (108 Indonesian academic abstracts), `id-code-docs` (278 Indonesian technical docs), `kubernetes-en` (157 English docs), `dolly-prompts-en` (180 English prompts) and `jakarta-lisan-id` (40 colloquial Jakarta narratives). `data/README.md`, `data/CHECKSUMS.sha256`, `tests/data.test.mjs` and `tools/measure.mjs` updated; measured evidence is now English 2,933 human / 1,602 machine (AUC 0.798), Indonesian 3,694 / 1,386 (AUC 0.917) and Mandarin 220 / 220 (AUC 0.562 on 177 held-out texts).
+- Mandarin depth: three new rules (`zh-dash-pile`, `zh-hype-hook`, `zh-pseudo-insight`; 36 total), 17 focused drafts plus 3 casual drafts, and corpus-fitted weights for 7 rules. It stays beta because the HC3 corpus covers only open QA and finance answers from 2023 ChatGPT.
+- Beta language packs for Japanese, Korean and French: `rules/ja.mjs`, `rules/ko.mjs` and `rules/fr.mjs` (13 rules each), references `references/language/{japanese,korean,french}.md`, two before/after drafts per language, language detection, `--lang ja|ko|fr`, playground support and `tests/languages.test.mjs`.
+- Fact guard: unit changes (`15 minutes` to `15 hours`, Chinese `15 分钟` to `15 小时`), time-window markers (`within` to `after`, `until` to `from`, `since` dropped), vague quantity replacements (`15 minutes` to `a dozen minutes`) and leftover `[fill in: ...]` / `[isi: ...]` placeholders in a finished edit. Covered in `tests/facts.test.mjs`; register-preservation test added to `tests/voice.test.mjs`.
+- Typography and format guard: `scripts/format.mjs` checks CSS, HTML, `<style>`, inline styles and legacy `<font>` for font piles, tiny text, tight line height, wide measure and cramped margins, with `--json`, `--redact` and `--fail`; `references/formatting.md` gives per-medium font, size, leading and margin guidance. Covered by `tests/format.test.mjs`.
+- npm package: `bin/not-just-x.mjs` dispatches `slop`, `check`, `facts`, `format`, `voice`, `paper`, `route`, `repro`, `update`, `--help` and `--version`; `package.json` gained `bin`, `files`, `keywords`, `funding`, homepage and engines metadata. Covered by `tests/cli.test.mjs`.
+- Community and feedback: `docs/COMMUNITY.md` records the 30 December 2026 reader feedback and follow-up plan; all six READMEs add a Community and feedback section noting that the maintainer reads criticism and suggestions across platforms, especially X and Threads, plus a sponsor note; `.github/FUNDING.yml` configures GitHub Sponsors.
+- Offline playground documentation and README links for the npm package, playground and typography guard. Heavy README sections are collapsed into details blocks and the badge rows are trimmed while keeping all six translations aligned.
+
+### Changed
+- Weights refitted on the expanded corpora; golden check fixture, script-only demo score (84 to 0), docs, rule counts (173 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin, 13 each Japanese, Korean and French), test count (329), roadmap, audit, evidence, benchmarks, FAQ, case studies and architecture updated.
+- Version metadata bumped to 0.28.0 in `package.json`, plugin manifest, skill `VERSION`, `CITATION.cff`, MCP server and Action examples.
+
+### Still gated
+- npm publish requires an interactive browser login and possible 2FA; GitHub Sponsors activation requires the maintainer to finish bank and tax setup in the browser. Native review and wider corpora for Mandarin, Japanese, Korean and French, plus written casual Indonesian and short UI data, remain open.
+
 ## [0.27.1] — 2026-12-30
 
 ### Added

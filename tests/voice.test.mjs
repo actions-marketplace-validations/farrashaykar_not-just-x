@@ -21,4 +21,9 @@ test("notices a change of register and pronouns", () => {
   assert.ok(d.includes("casual words per 100 words") && d.includes("pronouns the person does not use"), d.join());
 });
 test("finds no difference between a text and itself", () => assert.deepEqual(differences(profile([casual]), profile([casual])), []));
+test("a light edit that keeps casual particles stays close to the writer's voice", () => {
+  const edited = "Gue tadi ke kantor pagi banget. Ternyata listriknya mati, jadi nggak bisa ngapa-ngapain sampai siang. Ya udah, gue pulang. Lo pernah ngalamin juga, nggak sih?";
+  const d = differences(profile([casual]), profile([edited])).map((x) => x.habit);
+  assert.ok(!d.includes("casual words per 100 words") && !d.includes("pronouns the person does not use"), d.join());
+});
 test("does not compare habits across languages", () => assert.equal(differences(profile([casual]), profile(["The meeting was moved to Friday and nobody told us."]))[0].habit, "language"));

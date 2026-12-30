@@ -33,7 +33,7 @@ requests; the result is a suggestion, not a gate, and the model still reads the 
 
 ### Has it been tested on real text, not only a demo?
 
-Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin beta has no corpus yet). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.
+Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin HC3 corpus is narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.
 
 ### Can I run only some rules or pick a pack for my medium?
 
@@ -92,7 +92,7 @@ Code and accept `--model` and `--judge`, so different models can be measured wit
 
 English, Indonesian and Mandarin Chinese (beta). English and Indonesian include casual Indonesian, `gue/nggak`, mixed
 Indonesian–English and formal Indonesian; all three are written separately, not translated from one another. Mandarin has a
-reference file, 33 rules (still evolving), a README and tests, but no corpus yet. More languages may come later; do not claim one before it exists.
+reference file, 36 rules, a 440-text HC3 corpus (220 human, 220 machine) and tests; the corpus is narrow, so it stays beta. Japanese, Korean and French have beta packs with 13 rules, references, two drafts each and no corpus yet. More languages may come later; do not claim one is stable before a corpus and native review exist.
 
 ### Why does not-just-x keep some phrases that look like AI habits?
 
