@@ -37,7 +37,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 | Isyarat | Hasil |
 |---|---|
-| Ujian dan saiz | 329 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 39 sub-medium dan 173 peraturan untuk Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis |
+| Ujian dan saiz | 342 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 39 sub-medium dan 185 peraturan untuk Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis |
 | Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 100% dalam bahasa Indonesia pada perbandingan rasmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks dalam kedua-dua bahasa; unit, tetingkap masa dan jurang `[isi: ...]` yang tertinggal juga diperiksa |
 | Skor peraturan | AUC held-out 0.917 dalam bahasa Indonesia, 0.798 dalam bahasa Inggeris dan 0.562 dalam bahasa Mandarin (korpus HC3 sempit, beta) |
 | Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; 96% hingga 100% semakan tingkah laku dalam larian 61 kes yang direkod lulus pada kedua-dua model |
@@ -231,9 +231,9 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 | Penilaian | Skop | Keputusan terkini | Butiran |
 |---|---|---|---|
-| Ujian unit dan peraturan | `tests/`, tanpa model | 329 ujian lulus | `npm test` |
+| Ujian unit dan peraturan | `tests/`, tanpa model | 342 ujian lulus | `npm test` |
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kes tingkah laku | 73 kes (31 Inggeris, 31 Indonesia, 5 Mandarin beta, masing-masing 2 beta Jepun, Korea dan Perancis); larian direkod menggunakan versi 61 kes terdahulu | OpenCode lalai (fail 0.21.0): 25/29 bersih Inggeris, 22/29 Indonesia, 2/3 Mandarin beta; semakan 97% / 96% / 96%. Claude Code (fail 0.19.0): 22/29, 22/29, 3/3; semakan 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Kes tingkah laku | 79 kes (31 Inggeris, 31 Indonesia, 5 Mandarin beta, masing-masing 4 beta Jepun, Korea dan Perancis); larian direkod menggunakan versi 61 kes terdahulu | OpenCode lalai (fail 0.21.0): 25/29 bersih Inggeris, 22/29 Indonesia, 2/3 Mandarin beta; semakan 97% / 96% / 96%. Claude Code (fail 0.19.0): 22/29, 22/29, 3/3; semakan 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 3.5/7 Inggeris (pertama daripada 7) dan 4.3/9 Indonesia (ketiga daripada 9); fakta tersenarai 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Penanda aras pengesan | 7 pengesan terbuka, ambang amaran palsu 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); jalankan semula 96 teks 30 Dis: desklib 50.0% ke 8.3%, tropa-mini 91.7% ke 58.3%, greyscope 91.7% ke 91.7% dan vanguard 100.0% ke 41.7% sebelum/selepas (12 pasangan setiap satu) | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | keputusan pencetus dan tingkah laku setiap model | [docs/MODELS.md](docs/MODELS.md) |
@@ -289,7 +289,7 @@ Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,394 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, 2,177 teks manusia dan 232 teks mesin dalam bahasa Indonesia, serta 220 teks manusia dan 220 teks mesin dalam bahasa Mandarin: kewartawanan manusia, Wikipedia, blog, perbincangan Wikipedia 2022 hingga 2026, ulasan IndoNLU yang dikurasi, 29 transkrip spoken Karya, 40 naratif lisan Jakarta Lisan, 108 abstrak akademik Indonesia, 278 dokumen teknikal Indonesia, 157 dokumen Kubernetes Inggeris, 180 prompt Dolly, 440 jawapan Mandarin HC3 dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 173: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia, 36 bahasa Mandarin dan 13 setiap satu untuk beta Jepun, Korea dan Perancis. Mandarin masih beta: peraturannya diuji pada 17 draf fokus dan 3 draf santai serta diukur pada `hc3-zh` (220 jawapan manusia dan 220 jawapan mesin daripada soal jawab terbuka dan kewangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa, panduan tipografi dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.798 dalam bahasa Inggeris dan 0.917 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 329 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
+Bilangan peraturannya 185: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia, 36 bahasa Mandarin dan 17 setiap satu untuk beta Jepun, Korea dan Perancis. Mandarin masih beta: peraturannya diuji pada 17 draf fokus dan 3 draf santai serta diukur pada `hc3-zh` (220 jawapan manusia dan 220 jawapan mesin daripada soal jawab terbuka dan kewangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa, panduan tipografi dan 11 domain dengan 39 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.798 dalam bahasa Inggeris dan 0.917 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 342 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
 
 </details>
 
@@ -304,7 +304,7 @@ Bilangan peraturannya 173: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia,
 | 1 | Bukti dan data: perbandingan held-out, jalankan semula pengesan, jurang data | Sedang berjalan |
 | 2 | Pengerasan kejuruteraan: get, liputan, redaksi, kes suntikan, playground | Dirancang |
 | 3 | Pengedaran: npm dan pemasangan satu perintah, integrasi | Dirancang |
-| 4 | Pengembangan bahasa: Korea, Perancis, Portugis Brazil | Ditangguh di sebalik get |
+| 4 | Pengembangan bahasa: beta Jepun, Korea dan Perancis; Portugis Brazil | Pek beta aktif; Portugis Brazil ditangguh di sebalik get |
 
 Pelan terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -320,7 +320,7 @@ Pelan terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 | Tidak menggantikan bacaan anda | Bandingkan faktanya sendiri sebelum sesuatu yang penting diterbitkan. |
 | Kurang terbukti dalam teks kasual | Teks kasual manusia yang lesennya boleh dikongsi masih sedikit. Lihat [data/README.md](data/README.md). |
 | Kedudukannya ialah sampel kecil | Dalam perbandingan rasmi 30 Disember 2026, mean rank ialah 3.5/7 dalam bahasa Inggeris (pertama daripada tujuh) dan 4.3/9 dalam bahasa Indonesia (ketiga daripada sembilan), daripada 12 draf setiap bahasa dan tiga bacaan hakim. Selangnya lebar, hakim berkongsi keluarga model dengan editor, dan larian menggunakan snapshot 0.23.0. |
-| Peraturannya ialah heuristik yang dikurasi | 173 peraturan (19 bersama, 44 Inggeris, 35 Indonesia, 36 Mandarin beta, 13 setiap satu beta Jepun, Korea dan Perancis) menangkap kebiasaan yang dikenali; setiap bahasa boleh terlepas satu kebiasaan atau menandai ayat yang wajar. Mandarin hanya ada korpus HC3 yang sempit; Jepun, Korea dan Perancis ada contoh peraturan dan dua draf masing-masing tetapi belum ada korpus. |
+| Peraturannya ialah heuristik yang dikurasi | 185 peraturan (19 bersama, 44 Inggeris, 35 Indonesia, 36 Mandarin beta, 17 setiap satu beta Jepun, Korea dan Perancis) menangkap kebiasaan yang dikenali; setiap bahasa boleh terlepas satu kebiasaan atau menandai ayat yang wajar. Mandarin hanya ada korpus HC3 yang sempit; Jepun, Korea dan Perancis ada contoh peraturan dan empat draf masing-masing tetapi belum ada korpus. |
 | Ia menyemak kesetiaan, bukan kebenaran | Fact guard melaporkan apa yang berubah antara draf dan suntingannya, atau antara dua teks yang anda berikan. Ia tidak boleh tahu sama ada sumber asal itu betul. Semak sumber sendiri dan gunakan `paper.mjs` untuk sitasi dan carian. |
 
 Yang paling kuat: ketepatan. Fact guard menjejak nombor, unit, tetingkap masa, tarikh, nama, petikan, pautan, sitasi, qualifier, had, kewajipan, hedge dan jurang placeholder yang tertinggal, lalu melaporkan perubahannya dalam ketiga-tiga bahasa yang diukur, dengan liputan contoh untuk beta Jepun, Korea dan Perancis. Inggeris dan Indonesia ada bukti korpus dan larian tingkah laku 61 kes pada dua harness; Indonesia juga ada peraturan untuk kebiasaan tempatan yang tidak diliputi skill berbahasa Inggeris. Mandarin masih beta dengan korpus sempit.
@@ -342,7 +342,7 @@ Tidak. Skill ini Markdown biasa dan berfungsi tanpa Node. Skripnya memerlukan No
 Tidak. Ia mengira kebiasaan, dan manusia juga menulis seperti ini. Skill tidak pernah menjanjikan lulus pengesan dan menolak permintaan untuk menyembunyikan penggunaan AI; sebaliknya ia menawarkan suntingan jujur dan ayat pendedahan. Fact guard menyemak kesetiaan kepada draf anda, bukan sama ada fakta di dalamnya benar.
 
 **Bahasa mana yang paling kuat?**
-Inggeris dan Indonesia mempunyai bukti korpus, larian tingkah laku 61 kes dan rujukan lengkap. Inggeris mempunyai 44 peraturan khusus bahasa dan Indonesia 35, dengan 19 peraturan dikongsi yang berjalan pada kedua-duanya. Mandarin masih beta: 36 peraturan diuji pada contoh, 17 draf fokus dan korpus HC3 440 teks (AUC 0.562). Jepun, Korea dan Perancis mempunyai pek beta dengan 13 peraturan dan dua draf masing-masing, tetapi belum ada korpus. Fact guard ialah bahagian yang paling kami andalkan dalam setiap bahasa.
+Inggeris dan Indonesia mempunyai bukti korpus, larian tingkah laku 61 kes dan rujukan lengkap. Inggeris mempunyai 44 peraturan khusus bahasa dan Indonesia 35, dengan 19 peraturan dikongsi yang berjalan pada kedua-duanya. Mandarin masih beta: 36 peraturan diuji pada contoh, 17 draf fokus dan korpus HC3 440 teks (AUC 0.562). Jepun, Korea dan Perancis mempunyai pek beta dengan 17 peraturan dan empat draf masing-masing, tetapi belum ada korpus. Fact guard ialah bahagian yang paling kami andalkan dalam setiap bahasa.
 
 **Seberapa baik berbanding skill lain?**
 Teratas daripada 7 arm Inggeris dan ketiga daripada 9 arm Indonesia dalam perbandingan rasmi 30 Disember 2026: mean rank 3.5/7 dalam bahasa Inggeris dan 4.3/9 dalam bahasa Indonesia, dengan 12 tugasan setiap bahasa dan tiga bacaan hakim. Fakta tersenarai dikekalkan 100% dalam kedua-dua bahasa, dengan 0.1 pernyataan diubah setiap teks. Selangnya lebar dan hakim menggunakan model yang sama dengan editor; anggap nombor ini sampel kecil, bukan papan kedudukan. Skor pada teks pendek (di bawah kira-kira 80 patah perkataan, atau 80 aksara Mandarin) ditandakan tidak stabil.

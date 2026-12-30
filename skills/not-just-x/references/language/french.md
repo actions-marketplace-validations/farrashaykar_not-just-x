@@ -7,16 +7,21 @@ Le français est en beta. Les règles et exemples viennent de l'usage français,
 | Tic | Formules fréquentes | À faire |
 |---|---|---|
 | Ouverture solennelle | « À l'ère du numérique », « De nos jours », « Dans un monde en pleine mutation » | Commencer par la date, le chiffre ou le fait local |
+| Annonce de sommaire | « Dans cet article, nous allons voir », « Plongeons ensemble », « Pour commencer, voyons » | Commencer par le premier fait, la première étape ou l'argument |
+| Mots creux | « Solution innovante », « Transformation digitale », « Créer de la valeur ajoutée », « Écosystème » | Nommer l'action, le chiffre ou la personne |
 | Fausse opposition | « Ce n'est pas simplement X, c'est Y », « Il ne s'agit pas seulement de X, mais de Y » | Dire ce que c'est. Garder l'opposition seulement si un lecteur réel pense le contraire |
 | Connecteurs en pile | « Premièrement, deuxièmement, enfin », « Tout d'abord, ensuite, en conclusion » | Laisser l'ordre parler ; garder un seul connecteur utile |
 | Accroche à sauvegarder | « À sauvegarder absolument », « Vous ne devinerez jamais », « La méthode secrète » | Donner les étapes, les chiffres ou les limites |
 | Style de rapport | « Il est important de noter », « Il convient de souligner », « Dans le cadre de » | Verbe simple, personne et date |
 | Promesse sans limite | « 100 % garanti », « Sans aucun risque », « Du jour au lendemain », « Solution miracle » | Donner la condition, le chiffre et la limite |
+| Popularité sans preuve | « Des milliers d'entreprises nous font confiance », « Leader du marché », « N°1 en France » | Donner le nombre de clients ou la source ; sinon retirer l'affirmation |
 | Source vague | « Selon une étude », « Les experts recommandent », « Beaucoup de gens pensent » | Nommer la source ou retirer l'affirmation |
 | Tiret dramatique | « Le prix est bas — les fonctions sont nombreuses — le support suit » | Des points et des virgules ; garder un tiret pour une vraie interruption |
 | Fin pleine d'espoir | « J'espère que cela vous aidera », « N'hésitez pas à partager », « Bonne continuation ! » | Finir sur le dernier fait ou la prochaine étape datée |
+| Remerciement de fin | « Merci de votre lecture », « J'espère que cet article vous a plu », « À bientôt pour un prochain article » | Finir sur le dernier fait ou la prochaine étape datée |
 | Appel générique | « Qu'en pensez-vous ? », « Commentez ci-dessous », « Abonnez-vous » | S'arrêter au dernier point concret ; une seule demande si elle est utile |
 | Hedges empilés | « Cela pourrait peut-être avoir un impact » | Un seul hedge, ou le chiffre et la limite |
+| Certitude excessive | « N'est rien d'autre qu'une révolution », « Il ne fait aucun doute que », « Sans l'ombre d'un doute » | Dire ce qui a changé et de combien |
 | Reste de chatbot | « En tant qu'IA », « Voici quelques conseils », « N'hésitez pas à demander » | Supprimer et commencer par la réponse |
 
 ## Ce qui n'est pas un problème
@@ -52,6 +57,18 @@ La politesse (« vous », « nous vous prions », « cordialement »), les conne
 > Original : Il est important de noter que le dispositif permet d'améliorer les délais. Nous vous prions de bien vouloir le consulter.
 >
 > Réécrit : Le dispositif réduit le délai de remboursement de cinq à deux jours. Le formulaire est ouvert jusqu'au 30 juin.
+
+**Annonce de sommaire**
+
+> Original : Dans cet article, nous allons voir comment réduire vos notes de frais en cinq étapes. Plongeons ensemble dans les étapes clés.
+>
+> Réécrit : En mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
+
+**Remerciement de fin**
+
+> Original : Le dossier est prêt. Merci de votre lecture.
+>
+> Réécrit : Le dossier est prêt.
 
 ## Typographie
 

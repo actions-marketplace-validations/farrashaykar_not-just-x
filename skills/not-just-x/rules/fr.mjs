@@ -23,11 +23,25 @@ const rules = [
     fine: ["Depuis quelques années, la boulangerie du coin ferme le lundi.", "Le numérique a changé nos habitudes de lecture."],
   },
   {
+    id: "fr-meta-opening", strength: 2,
+    why: "It announces what the text will cover instead of starting with the point.", fix: "Start with the first fact, step or argument.",
+    find: /(?:dans (?:cet|cette) (?:article|post|guide|page)|(?:cet|cette) (?:article|post|guide|page))[, ]+(?:nous (?:allons|verrons|présentons|expliquons|voyons)|on (?:va|voit|verra)|je (?:vais|vous présente|vous explique)|présente|explique|vous montre|revient sur)|(?:plongeons|entrons|passons|voyons|découvrons)[^.\n]{0,25}(?:dans le vif du sujet|ensemble|maintenant|tout de suite|ce qu['’]il faut|les étapes)|(?:pour|à) (?:commencer|finir),? (?:voyons|regardons|parlons de)|(?:dans|par) ce qui suit/giu,
+    examples: [["Dans cet article, nous allons voir comment réduire vos notes de frais en cinq étapes.", "Depuis mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours."], ["Plongeons ensemble dans les étapes clés de la méthode.", "Ouvrez le formulaire, choisissez le mois et joignez le justificatif."]],
+    fine: ["L'auteur de cet article tient une boulangerie près de la gare.", "Les trois boutiques citées plus bas sont à cinq minutes à pied de la gare."],
+  },
+  {
     id: "fr-buzzword", strength: 2,
     why: "Big borrowed nouns promise transformation without saying who does what.", fix: "Name the action, the number or the person.",
     find: /(?:solution|plateforme) (?:innovante|clé en main|sur mesure|révolutionnaire)|transformation digitale|digitalisation à 360|excellence opérationnelle|accompagner (?:nos|les) clients dans leur (?:transformation|digitalisation)|créer de la valeur ajoutée|synergies? (?:fortes?|puissantes?)|écosystème (?:innovant|complet)|révolutionner (?:le|la|les) [^.\n]{0,25}/giu,
     examples: [["Notre solution innovante crée de la valeur ajoutée et accompagne nos clients dans leur transformation digitale.", "Le formulaire en ligne a réduit l'attente au guichet de 30 à 10 minutes."], ["Cette plateforme révolutionnaire permet une digitalisation à 360 de votre activité.", "Le logiciel calcule le stock une fois par jour."]],
     fine: ["Le logiciel calcule le stock une fois par jour.", "Nous avons refait la page d'accueil en trois semaines."],
+  },
+  {
+    id: "fr-popularity-claim", strength: 2, onlyIn: ["general", "content", "product"],
+    why: "A crowd or a ranking does the arguing, with no source or count.", fix: "Name the source, the count or the measure; cut the claim if there is none.",
+    find: /(?:des|de nombreuses|de plus en plus d['’]|des milliers d['’]|des centaines d['’])(?: milliers de| centaines de)?\s*(?:entreprises|marques|équipes|personnes|clients|foyers)[^.\n]{0,30}(?:nous font confiance|utilisent|ont adopté|recommandent|choisissent|font appel à|nous rejoignent)|(?:ils|elles) nous font confiance|(?:n° ?1|numéro (?:un|1)) (?:en France|du marché|sur le marché|du secteur|mondial)|leader (?:incontesté|incontestée|du marché|mondial|en France)|(?:premier|meilleur) (?:choix|acteur|fournisseur) (?:en France|du marché|du secteur)|(?:la|une) (?:solution|marque|plateforme|référence) (?:préférée|la plus utilisée|la plus populaire)|(?:des milliers de|des centaines de) clients satisfaits/giu,
+    examples: [["Des milliers d'entreprises nous font confiance et utilisent notre outil chaque jour.", "L'outil est utilisé par 14 services dans trois hôpitaux de Lyon."], ["Notre solution est le leader du marché et la référence préférée de ses clients.", "L'outil est utilisé par plusieurs services de santé de la région."]],
+    fine: ["L'outil est utilisé par 14 services dans trois hôpitaux de Lyon.", "Le premier mai, le marché du quartier ouvre à 7 h."],
   },
   {
     id: "fr-formal-pile", strength: 2,
@@ -49,6 +63,13 @@ const rules = [
     measure: (doc) => { const s = doc.sentences.at(-1); return s && /j['’]espère que (?:cela|ceci|ces)[^.]{0,30}(?:aidera|servira)|n['’]hésitez pas à (?:partager|commenter|diffuser)|ensemble (?:nous|on) (?:pouvons|allons)|(?:bonne|excellente) (?:continuation|route|journée)[^.]*[.!]?$/iu.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
     examples: [["Les fichiers seront partagés vendredi. J'espère que cela vous aidera, et n'hésitez pas à partager !", "Les fichiers seront partagés vendredi."], ["Le dossier est prêt. Bonne continuation à toutes et à tous !", "Le dossier est prêt."]],
     fine: ["Le train part à 8 h 10.", "Le fichier sera partagé vendredi."],
+  },
+  {
+    id: "fr-thanks-closer", strength: 2,
+    why: "The text ends with a stock thank-you for reading.", fix: "End on the last fact, or what happens next and when.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /merci (?:de|d['’]avoir) (?:nous avoir )?(?:lu|lus|suivi|votre lecture|suivre)|merci d['’]avoir (?:lu|lus|suivi) (?:cet article|ce guide|ce post|jusqu['’]au bout)|j['’]espère que (?:cet article|ce guide|ces conseils)[^.]{0,25}(?:vous a (?:plu|aidé|été utile)|vous aidera|vous servira)|(?:on se retrouve|rendez-vous) (?:bientôt|la semaine prochaine|dans un prochain article)|à bientôt pour (?:un prochain article|de nouvelles aventures)/iu.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["Les fichiers seront partagés vendredi. Merci de votre lecture.", "Les fichiers seront partagés vendredi."], ["Le dossier est prêt. J'espère que cet article vous a plu.", "Le dossier est prêt."]],
+    fine: ["Merci de votre réponse avant vendredi.", "Le prochain article sortira mardi."],
   },
   {
     id: "fr-connector-pile", strength: 2,
@@ -91,6 +112,13 @@ const rules = [
     find: /(?:pourrait|peut-être|il est possible que)[^.\n]{0,30}(?:pourrait|peut-être|éventuellement|il se pourrait|possible que)[^.\n]{0,25}|il se pourrait bien que[^.\n]{0,30}(?:pourrait|peut-être)/giu,
     examples: [["Ce changement pourrait peut-être avoir un impact sur les ventes.", "Après ce changement, les ventes de la semaine passée ont baissé de 3 %."], ["Il se pourrait bien que cela pourrait éventuellement aider l'équipe.", "L'équipe a gagné deux heures par semaine depuis le nouveau formulaire."]],
     fine: ["Il va peut-être pleuvoir demain.", "Le responsable confirmera après vérification."],
+  },
+  {
+    id: "fr-pseudo-insight", strength: 2,
+    why: "A claim is dressed up as deeper or more certain than the facts show.", fix: "Say what changed and by how much; drop the claim of depth.",
+    find: /n['’]est rien (?:d['’]autre|moins) qu['’]|il ne fait aucun doute que|(?:cela|ça|ceci) ne fait aucun doute|sans l['’]ombre d['’]un doute|il est indéniable que|(?:c['’]est|une) preuve irréfutable/giu,
+    examples: [["Cette mise à jour n'est rien d'autre qu'une révolution pour l'équipe.", "Cette mise à jour divise par deux le temps de préparation des commandes."], ["Sans l'ombre d'un doute, cette méthode est la meilleure. C'est une preuve irréfutable de son efficacité.", "Cette méthode a fait gagner deux heures par semaine à trois des cinq personnes testées."]],
+    fine: ["Il n'y a aucun doute sur la date de livraison : le colis arrive mardi.", "Cette recette ne contient rien d'autre que de la farine, de l'eau et du sel."],
   },
 ];
 export default rules.map((r) => ({ lang: "fr", ...r }));

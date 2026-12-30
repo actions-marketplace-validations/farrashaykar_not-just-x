@@ -36,9 +36,9 @@ skills/not-just-x/
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
 │   ├── zh.mjs                   36 Mandarin Chinese rules (beta, corpus-fitted)
-│   ├── ja.mjs                   13 beta Japanese rules
-│   ├── ko.mjs                   13 beta Korean rules
-│   ├── fr.mjs                   13 beta French rules
+│   ├── ja.mjs                   17 beta Japanese rules
+│   ├── ko.mjs                   17 beta Korean rules
+│   ├── fr.mjs                   17 beta French rules
 │   └── weights.json             fitted weights + bias for the 0–100 score
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/

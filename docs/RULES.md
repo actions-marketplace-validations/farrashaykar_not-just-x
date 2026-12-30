@@ -1,6 +1,6 @@
 # Rule guide
 
-`not-just-x` ships 173 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin and 13 each for beta Japanese, Korean and French. Rules are grouped by language and by mode; a preset is a friendly name for a mode. This page explains how to pick a smaller pack so you only see rules that matter to the text in front of you.
+`not-just-x` ships 185 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin and 17 each for beta Japanese, Korean and French. Rules are grouped by language and by mode; a preset is a friendly name for a mode. This page explains how to pick a smaller pack so you only see rules that matter to the text in front of you.
 
 ## Start with a mode or preset
 
@@ -34,20 +34,20 @@ Counts below already apply the mode filters (`onlyIn` and `notIn`) and the langu
 
 | Mode | English | Indonesian | Mandarin | Japanese | Korean | French | Any |
 |---|---|---|---|---|---|---|---|
-| `general` | 45 | 42 | 46 | 23 | 23 | 23 | 152 |
-| `content` | 49 | 43 | 47 | 24 | 24 | 24 | 156 |
-| `product` | 45 | 41 | 46 | 23 | 23 | 23 | 151 |
-| `career` | 40 | 34 | 41 | 19 | 19 | 19 | 132 |
-| `academic` | 32 | 31 | 40 | 18 | 18 | 18 | 122 |
-| `code` | 31 | 25 | 39 | 17 | 17 | 17 | 116 |
-| `ux` | 42 | 37 | 43 | 21 | 21 | 21 | 135 |
-| `docs` | 40 | 35 | 41 | 19 | 19 | 19 | 133 |
-| `prompt` | 41 | 36 | 42 | 20 | 20 | 20 | 134 |
-| `data` | 41 | 36 | 42 | 20 | 20 | 20 | 134 |
-| `education` | 41 | 36 | 42 | 20 | 20 | 20 | 134 |
-| `formal` | 41 | 36 | 42 | 20 | 20 | 20 | 134 |
+| `general` | 45 | 42 | 46 | 27 | 27 | 27 | 164 |
+| `content` | 49 | 43 | 47 | 28 | 28 | 28 | 168 |
+| `product` | 45 | 41 | 46 | 27 | 27 | 27 | 163 |
+| `career` | 40 | 34 | 41 | 22 | 22 | 22 | 141 |
+| `academic` | 32 | 31 | 40 | 21 | 21 | 21 | 131 |
+| `code` | 31 | 25 | 39 | 20 | 20 | 20 | 125 |
+| `ux` | 42 | 37 | 43 | 24 | 24 | 24 | 144 |
+| `docs` | 40 | 35 | 41 | 22 | 22 | 22 | 142 |
+| `prompt` | 41 | 36 | 42 | 23 | 23 | 23 | 143 |
+| `data` | 41 | 36 | 42 | 23 | 23 | 23 | 143 |
+| `education` | 41 | 36 | 42 | 23 | 23 | 23 | 143 |
+| `formal` | 41 | 36 | 42 | 23 | 23 | 23 | 143 |
 
-The counts are smaller than 173 because career rules do not run on a caption, code rules do not run in an academic paper, and a Mandarin rule does not run on English text. Japanese, Korean and French are beta packs with 13 language rules each; they are not counted as stable evidence yet. Use `--list-rules` to see the actual ids, strengths and reasons for your mode and language.
+The counts are smaller than 185 because career rules do not run on a caption, code rules do not run in an academic paper, and a Mandarin rule does not run on English text. Japanese, Korean and French are beta packs with 17 language rules each; they are not counted as stable evidence yet. Use `--list-rules` to see the actual ids, strengths and reasons for your mode and language.
 
 ## Narrow a pack with --only and --skip
 
@@ -103,7 +103,7 @@ Allowed keys are `mode`, `preset`, `lang`, `failOn`, `failOnFacts`, `allowFacts`
 1. Run `general` for an unknown draft, then pick a preset once you know the medium. It is the fastest way to drop rules that cannot apply.
 2. Start with the full pack for that mode. Use `--skip` to quiet rules that do not fit your house style (common choices: `en-plain-adjectives`, `triads` and `even-rhythm` for short marketing copy).
 3. Use `--only` for a deliberate small pack in a pipeline, for example `en-contrast-frame,en-inflated-words,en-stock-opening` or an Indonesian checker on a fixed set of business clichés.
-4. For code, the mode has no score; read findings and rule ids. For Mandarin, treat the pack as beta and pair it with a human read: the HC3 corpus covers only open QA and finance answers from 2023. Japanese, Korean and French are beta packs with 13 rules each and no corpus yet, so use them as a checklist rather than a score you trust.
+4. For code, the mode has no score; read findings and rule ids. For Mandarin, treat the pack as beta and pair it with a human read: the HC3 corpus covers only open QA and finance answers from 2023. Japanese, Korean and French are beta packs with 17 rules each and no corpus yet, so use them as a checklist rather than a score you trust.
 5. Scores below about 80 words, or 80 Chinese characters, include a short-text warning. Read the findings instead of trusting the number on captions and headings.
 
 Per-rule hit rates on the corpora are in [docs/evidence.md](evidence.md). The full rule source with examples is in `skills/not-just-x/rules/`.

@@ -37,7 +37,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 329 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 173 reglas para inglés, indonesio, mandarín y packs beta de japonés, coreano y francés |
+| Pruebas y tamaño | 342 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 185 reglas para inglés, indonesio, mandarín y packs beta de japonés, coreano y francés |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 100% en indonesio en la comparación oficial; 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas; también se comprueban unidades, ventanas de tiempo y huecos `[fill in: ...]` sobrantes |
 | Puntuación de reglas | AUC reservada 0.917 en indonesio, 0.798 en inglés y 0.562 en mandarín (corpus HC3 limitado, beta) |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento en las ejecuciones registradas de 61 casos superadas en ambos modelos |
@@ -231,9 +231,9 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 329 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 342 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Casos de comportamiento | 73 casos (31 inglés, 31 indonesio, 5 chino beta y 2 de cada pack beta de japonés, coreano y francés); las ejecuciones registradas cubren la versión anterior de 61 casos | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Casos de comportamiento | 79 casos (31 inglés, 31 indonesio, 5 chino beta y 4 de cada pack beta de japonés, coreano y francés); las ejecuciones registradas cubren la versión anterior de 61 casos | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 3.5/7 inglés (primero de 7) y 4.3/9 indonesio (tercero de 9); hechos listados conservados 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); repetición en 96 textos del 30 dic: desklib 50.0% a 8.3%, tropa-mini 91.7% a 58.3%, greyscope 91.7% a 91.7% y vanguard 100.0% a 41.7% antes/después (12 pares cada uno) | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
@@ -289,7 +289,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,394 textos humanos y 1,592 de máquina en inglés, 2,177 humanos y 232 de máquina en indonesio, y 220 humanos y 220 de máquina en mandarín: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya, 40 narraciones habladas de Jakarta Lisan, 108 resúmenes académicos en indonesio, 278 documentos técnicos en indonesio, 157 documentos de Kubernetes en inglés, 180 prompts de Dolly, 440 respuestas de HC3 en mandarín y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 173: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino mandarín y 13 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con `hc3-zh` (220 respuestas humanas y 220 de máquina de preguntas abiertas y finanzas, ChatGPT 2023), con una AUC reservada pequeña de 0.562; la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.798 en inglés y 0.917 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 329 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 185: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino mandarín y 17 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con `hc3-zh` (220 respuestas humanas y 220 de máquina de preguntas abiertas y finanzas, ChatGPT 2023), con una AUC reservada pequeña de 0.562; la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.798 en inglés y 0.917 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 342 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 </details>
 
@@ -304,7 +304,7 @@ Las reglas son 173: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino 
 | 1 | Evidencia y datos: comparación reservada, repetición de detectores, huecos de datos | En curso |
 | 2 | Endurecimiento de ingeniería: puertas, cobertura, redacción, casos de inyección, playground | Planificado |
 | 3 | Distribución: npm e instalación en un comando, integraciones | Planificado |
-| 4 | Expansión de idiomas: coreano, francés, portugués brasileño | Diferido tras la puerta |
+| 4 | Expansión de idiomas: packs beta de japonés, coreano y francés; portugués brasileño | Packs beta activos; portugués brasileño diferido tras la puerta |
 
 El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
 
@@ -320,7 +320,7 @@ El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
 | No reemplaza tu lectura | Compara los hechos tú mismo antes de publicar algo importante. |
 | Está menos probado en texto casual | Tenemos pocos textos casuales humanos con licencia que permita compartirlos. Mira [data/README.md](data/README.md). |
 | El ranking es una muestra pequeña | En la comparación oficial del 30 de diciembre de 2026 obtuvo un puesto medio de 3.5/7 en inglés (primero de siete) y 4.3/9 en indonesio (tercero de nueve), con 12 borradores por idioma y tres lecturas del juez. Los intervalos son amplios, el juez comparte la familia de modelo del editor y la ejecución usó la instantánea 0.23.0. |
-| Sus reglas son heurísticas curadas | Las 173 reglas (19 compartidas, 44 de inglés, 35 de indonesio, 36 de mandarín beta y 13 para cada pack beta de japonés, coreano y francés) detectan hábitos conocidos; cada idioma puede dejar pasar uno o marcar una oración normal. El mandarín solo tiene un corpus HC3 limitado; el japonés, el coreano y el francés tienen ejemplos de reglas y dos borradores cada uno, pero aún no tienen corpus. |
+| Sus reglas son heurísticas curadas | Las 185 reglas (19 compartidas, 44 de inglés, 35 de indonesio, 36 de mandarín beta y 17 para cada pack beta de japonés, coreano y francés) detectan hábitos conocidos; cada idioma puede dejar pasar uno o marcar una oración normal. El mandarín solo tiene un corpus HC3 limitado; el japonés, el coreano y el francés tienen ejemplos de reglas y cuatro borradores cada uno, pero aún no tienen corpus. |
 | Comprueba fidelidad, no veracidad | El guardián de hechos informa qué cambió entre un borrador y su edición, o entre dos textos que le pasas. No puede saber si la fuente original es correcta. Verifica las fuentes tú mismo y usa `paper.mjs` para citas y búsquedas. |
 
 Donde es más fuerte: en la exactitud. El guardián de hechos sigue números, unidades, ventanas de tiempo, fechas, nombres, citas, enlaces, referencias, matices, límites, obligaciones, hedges y huecos de marcador sobrantes, e informa los cambios en los tres idiomas medidos, con cobertura de ejemplos para los packs beta de japonés, coreano y francés. El inglés y el indonesio tienen evidencia de corpus y ejecuciones de comportamiento de 61 casos en dos harness; el indonesio además tiene reglas para hábitos locales que las skills centradas en inglés no cubren. El mandarín está en beta con un corpus limitado.
@@ -342,7 +342,7 @@ No. La skill es Markdown plano y funciona sin Node. Los scripts necesitan Node 2
 No. Cuenta hábitos, y las personas también escriben así. Nunca promete pasar un detector y rechaza las peticiones para ocultar el uso de IA; en su lugar ofrece una edición honesta y una declaración. El guardián de hechos comprueba la fidelidad a tu borrador, no si los hechos que contiene son verdaderos.
 
 **¿Qué idiomas son los más fuertes?**
-El inglés y el indonesio tienen evidencia de corpus, ejecuciones de comportamiento de 61 casos y referencias completas. El inglés tiene 44 reglas específicas del idioma y el indonesio 35, con 19 reglas compartidas que corren en ambos. El mandarín está en beta: 36 reglas probadas con ejemplos, 17 borradores enfocados y un corpus HC3 de 440 textos (AUC 0.562). El japonés, el coreano y el francés tienen packs beta con 13 reglas y dos borradores cada uno, pero aún sin corpus. El guardián de hechos es la parte en la que más confiaríamos en todos los idiomas.
+El inglés y el indonesio tienen evidencia de corpus, ejecuciones de comportamiento de 61 casos y referencias completas. El inglés tiene 44 reglas específicas del idioma y el indonesio 35, con 19 reglas compartidas que corren en ambos. El mandarín está en beta: 36 reglas probadas con ejemplos, 17 borradores enfocados y un corpus HC3 de 440 textos (AUC 0.562). El japonés, el coreano y el francés tienen packs beta con 17 reglas y cuatro borradores cada uno, pero aún sin corpus. El guardián de hechos es la parte en la que más confiaríamos en todos los idiomas.
 
 **¿Qué tan buena es frente a otras skills?**
 Primero de los 7 brazos en inglés y tercero de los 9 en indonesio en la comparación oficial del 30 de diciembre de 2026: puesto medio 3.5/7 en inglés y 4.3/9 en indonesio, con 12 tareas por idioma y tres lecturas del juez. Los hechos listados se conservaron al 100% en ambos idiomas, con 0.1 afirmaciones cambiadas por texto. Los intervalos son amplios y el juez fue el mismo modelo que el editor; toma los números como una muestra pequeña, no como una tabla de líderes. Las puntuaciones en textos cortos (menos de unas 80 palabras, u 80 caracteres en chino) se marcan como poco fiables.

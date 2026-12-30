@@ -1,10 +1,14 @@
 // Beta packs for Japanese, Korean and French. Every rule is exercised with its own examples in rules.test.mjs;
 // these drafts check that the language detector, scoring, fact guard and text stay together.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { compare } from "../skills/not-just-x/scripts/facts.mjs";
 import { RULES, inspect } from "../skills/not-just-x/scripts/slop.mjs";
 import { languages } from "../skills/not-just-x/scripts/voice.mjs";
+
+const REFS = join(import.meta.dirname, "..", "skills/not-just-x/references/language");
 
 const drafts = {
   ja: [
@@ -20,6 +24,18 @@ const drafts = {
       before: "保存必須！知らないと損する神テクニックをプロが教えます。この教材なら誰でも簡単に、毎日15分で英語が話せます。失敗しません。チャンネル登録もお忘れなく！",
       after: "この教材は毎日15分の会話練習から始められます。",
     },
+    {
+      id: "ja-article",
+      rules: ["ja-meta-opening", "ja-pseudo-insight", "ja-thanks-closer"],
+      before: "本記事では、経費精算のやり方を解説します。この方法こそが時短の鍵にほかならない。最後までお読みいただきありがとうございました。",
+      after: "経費精算は、領収書を撮影してアプリに上げ、上長の承認を待つだけです。",
+    },
+    {
+      id: "ja-popularity",
+      rules: ["ja-popularity-claim"],
+      before: "多くの企業が導入し、絶大な信頼を得ています。取引先は 12社です。",
+      after: "取引先は 12社です。",
+    },
   ],
   ko: [
     {
@@ -33,6 +49,18 @@ const drafts = {
       rules: ["ko-hype-hook", "ko-overpromise", "ko-hedge-stack"],
       before: "저장 필수! 모르면 손해 보는 초간단 꿀팁, 구독과 좋아요도 눌러 주세요! 이 방법이면 누구나 쉽게 한 번에 해결하고 절대 성공합니다. 이 변경은 매출에 영향을 줄 수도 있을 가능성이 있습니다.",
       after: "지난주 매출은 그대로였습니다.",
+    },
+    {
+      id: "ko-article",
+      rules: ["ko-meta-opening", "ko-pseudo-insight", "ko-thanks-closer"],
+      before: "이 글에서는 경비 정산 절차를 정리해 드립니다. 이 방법이야말로 업무 시간을 줄이는 핵심이라고 해도 과언이 아닙니다. 끝까지 읽어 주셔서 감사합니다.",
+      after: "경비 정산은 영수증을 찍어 앱에 올리고 팀장 승인을 받으면 끝납니다.",
+    },
+    {
+      id: "ko-popularity",
+      rules: ["ko-popularity-claim"],
+      before: "많은 기업이 이용하고 있으며, 12곳의 거래처에서 압도적인 신뢰를 받고 있습니다.",
+      after: "거래처는 12곳이고 상담은 평일 오전에 전화로 받습니다.",
     },
   ],
   fr: [
@@ -48,6 +76,18 @@ const drafts = {
       before: "À sauvegarder absolument ! La méthode secrète des experts que personne ne vous dira. Cette méthode garantit un résultat et sans aucun risque. Qu'en pensez-vous ? Dites-moi en commentaire et n'oubliez pas de liker et partager !",
       after: "La méthode tient en quelques minutes de pratique par jour.",
     },
+    {
+      id: "fr-article",
+      rules: ["fr-meta-opening", "fr-pseudo-insight", "fr-thanks-closer"],
+      before: "Dans cet article, nous allons voir comment réduire vos notes de frais. Cette méthode n'est rien d'autre qu'une révolution pour l'équipe. Merci de votre lecture.",
+      after: "En mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours.",
+    },
+    {
+      id: "fr-popularity",
+      rules: ["fr-popularity-claim"],
+      before: "Des milliers d'entreprises nous font confiance. Notre solution est le leader du marché.",
+      after: "L'outil est utilisé par plusieurs services de santé de la région.",
+    },
   ],
 };
 
@@ -62,10 +102,20 @@ test("language detection recognises Japanese, Korean and French without breaking
 });
 
 test("beta packs have their own rules and every rule id uses its language prefix", () => {
-  for (const [lang, prefix, least] of [["ja", "ja-", 12], ["ko", "ko-", 12], ["fr", "fr-", 12]]) {
+  for (const [lang, prefix, least] of [["ja", "ja-", 17], ["ko", "ko-", 17], ["fr", "fr-", 17]]) {
     const rules = RULES.filter((r) => r.lang === lang);
     assert.ok(rules.length >= least, `${lang}: ${rules.length}`);
     assert.ok(rules.every((r) => r.id.startsWith(prefix)), lang);
+  }
+});
+
+test("beta references keep the beta label and one habit row per rule", () => {
+  for (const [lang, file] of [["ja", "japanese.md"], ["ko", "korean.md"], ["fr", "french.md"]]) {
+    const text = readFileSync(join(REFS, file), "utf8");
+    assert.match(text, /beta/, `${file}: beta label missing`);
+    assert.doesNotMatch(text, /sudah direview|reviewed by a native|native review (?:done|passed)/i, `${file}: claims native review`);
+    const rows = text.split("\n").filter((line) => line.startsWith("|")).length - 2;
+    assert.equal(rows, RULES.filter((r) => r.lang === lang).length, `${file}: habit table rows`);
   }
 });
 

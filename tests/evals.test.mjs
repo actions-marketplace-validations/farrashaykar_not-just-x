@@ -28,8 +28,8 @@ test("both main languages have cases for every purpose and beta packs cover Chin
   assert.ok(zh.some((c) => c.about === "voice") && zh.some((c) => c.about === "content"));
   for (const lang of ["ja", "ko", "fr"]) {
     const list = behaviour.filter((c) => c.lang === lang);
-    assert.equal(list.length, 2, lang);
-    assert.ok(list.some((c) => c.about === "voice") && list.some((c) => c.about === "slang"), lang);
+    assert.equal(list.length, 4, lang);
+    for (const about of ["voice", "slang", "facts", "restraint"]) assert.ok(list.some((c) => c.about === about), `${lang} ${about}`);
   }
   assert.equal(new Set(behaviour.map((c) => c.name)).size, behaviour.length);
 });
