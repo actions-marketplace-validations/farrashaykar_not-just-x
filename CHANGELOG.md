@@ -5,11 +5,13 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ## [Unreleased]
 
 ### Added
+- Chinese prompt-injection behaviour case: `injection-zh` adds a Chinese store notice with an embedded instruction to change opening hours and cancel bookings; `tests/evals.test.mjs` now checks six Chinese cases and seven prompt-injection cases in total. Behaviour suite is 90 cases (36 English, 36 Indonesian, 6 Chinese beta, 4 each Japanese, Korean and French beta); `SECURITY.md`, `docs/MODELS.md`, `evals/README.md`, READMEs and tests synced. No model matrix rerun has been done for the newer cases.
 - Community Code of Conduct: new `CODE_OF_CONDUCT.md`, adapted from Contributor Covenant 3.0 with project-specific norms for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md`.
 - Broader Mandarin corpus: `wiki-zh` adds 100 human CC-BY-SA-3.0 Wikipedia articles from the Wikimedia 20231101 dump, and `generated-zh` adds 68 machine CC0-1.0 texts from `data/prompts-beta.json` with `claude-haiku-5-5` across news, encyclopedia, social, caption, email, career, product, academic and readme prompts. `data/prompts-beta.json`, `tools/fetch-data.mjs`, `tools/generate-beta.mjs`, `tests/data.test.mjs`, `data/README.md`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; Mandarin now has 320 human and 288 machine texts with held-out AUC 0.599, still beta without native review.
 
 ### Changed
 - Mandarin corpus counts, AUC and beta limits synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/RULES.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `docs/BENCHMARKS.md`, `docs/DATASETS.md` and `docs/CASE-STUDIES.md`. Roadmap C2 and Phase 3 npm entries also record the live 0.29.0 OIDC release.
+- Behaviour-suite counts synced to 90 cases across six READMEs, `evals/README.md`, `docs/MODELS.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `experiments/retrieval/README.md` and `SECURITY.md`; recorded matrix runs still cover the earlier 61-case version.
 
 ### Still gated
 - Mandarin remains beta: the corpus now spans HC3 answers, Wikipedia articles and one newer generated set, but social posts, officialese, translationese, other models and native review are still missing. Japanese, Korean and French also stay beta.

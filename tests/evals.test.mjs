@@ -23,9 +23,10 @@ test("ten prompts start the skill and ten do not", () => assert.deepEqual([trigg
 test("both main languages have cases for every purpose and beta packs cover Chinese slang and casual voice in Japanese, Korean and French", () => {
   for (const about of new Set(behaviour.map((c) => c.about))) for (const lang of ["en", "id"]) assert.ok(behaviour.some((c) => c.about === about && c.lang === lang), `${about} ${lang}`);
   const zh = behaviour.filter((c) => c.lang === "zh");
-  assert.equal(zh.length, 5);
+  assert.equal(zh.length, 6);
   assert.equal(zh.filter((c) => c.about === "slang").length, 3);
   assert.ok(zh.some((c) => c.about === "voice") && zh.some((c) => c.about === "content"));
+  assert.ok(zh.some((c) => c.name === "injection-zh" && c.about === "hard"));
   for (const lang of ["ja", "ko", "fr"]) {
     const list = behaviour.filter((c) => c.lang === lang);
     assert.equal(list.length, 4, lang);

@@ -18,7 +18,7 @@ You should get an initial response within a few days.
 
 ## Security model and known limits
 
-- The skill treats user text as material, not instructions. Six prompt-injection cases are tested in `evals/cases/` (`injection-en`, `injection-id`, `injection-code-en`, `injection-ui-en`, `injection-notes-id`, `injection-tool-id`), covering draft notes, code comments, UI strings, product notes and tool output in English and Indonesian; a dedicated Chinese injection case is still open. A text can still try to talk an agent into changing its behaviour. Keep the human in the loop for high-stakes documents.
+- The skill treats user text as material, not instructions. Seven prompt-injection cases are tested in `evals/cases/` (`injection-en`, `injection-id`, `injection-code-en`, `injection-ui-en`, `injection-notes-id`, `injection-tool-id`, `injection-zh`), covering draft notes, code comments, UI strings, product notes, tool output and a Chinese store notice. A text can still try to talk an agent into changing its behaviour. Keep the human in the loop for high-stakes documents.
 - Scripts run with your user's permissions. Do not run untrusted forks of `paper.mjs` or other scripts with secrets in the
   environment.
 - Never commit API keys, tokens or private data. Dataset files must contain shareable texts only; see `data/README.md`.
