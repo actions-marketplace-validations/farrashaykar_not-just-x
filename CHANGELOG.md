@@ -2,6 +2,16 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.27.1] — 2026-12-30
+
+### Added
+- Greyscope detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 pairs per arm) on an NVIDIA RTX 3090 (24 GB): for not-just-x the share above threshold stayed at 91.7% (0 down, 0 up; exact McNemar p=1.000; median change -0.32, 95% interval -0.37 to -0.17; median place 100.0th to 99.0th), the plain prompt stayed at 90.9% (11 pairs), and other skill arms stayed at 91.7% except stop-slop at 83.3% (one text down). All four headline English detectors (desklib, tropa-mini, greyscope, vanguard) now use the 30 December 96-text set; the earlier 84-text comparison is superseded and kept only in `compare-scores.jsonl`.
+- Full 384-row score file `evals/results/detectors/dec30-en-scores.jsonl` (4 detectors × 96 texts) is tracked.
+
+### Changed
+- Tests: 276 pass; lint, links, visuals, metadata, data checksum and playground freshness checks pass.
+- Six READMEs, `docs/BENCHMARKS.md`, `evals/detectors/README.md`, `docs/ROADMAP.md`, `docs/AUDIT.md` and `docs/BACKLOG-AUDIT.md` updated for the complete detector matrix; A2 marked done.
+
 ## [0.27.0] — 2026-12-30
 
 ### Added

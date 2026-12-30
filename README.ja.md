@@ -50,10 +50,10 @@
 | 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。記録済み 61 ケース実行の振る舞いチェックは両モデルで 96%〜100% 合格 |
-| ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。12 月 30 日セット 96 テキストで、しきい値を超えたテキストは desklib が 50.0% から 8.3%、tropa-mini が 91.7% から 58.3%、vanguard が 100.0% から 41.7% に減少（各 12 ペア） |
+| ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。12 月 30 日セット 96 テキストで、しきい値を超えたテキストは desklib が 50.0% から 8.3%、tropa-mini が 91.7% から 58.3%、vanguard が 100.0% から 41.7% に減少し、greyscope は 91.7% で変わらなかった（各 12 ペア） |
 | テスト計算環境 | CPU のみの再実行は 2 コア（Intel Core i3-7020U、RAM 8 GB）。GPU 実行は NVIDIA T4 16 GB と NVIDIA RTX 3090 24 GB（96 vCPU・110 GB RAM のホスト） |
 
-ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。desklib、tropa-mini、vanguard はそのセットで再実行し、greyscope はまだ GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
+ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。主要な英語検出ツール 4 つすべてをそのセットで再実行しました。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
 
 **すぐに始める:** Claude Code プラグインをインストールし（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピーするか、[GitHub Action](docs/ACTION.md) を使ってください。
 
@@ -216,7 +216,7 @@ humanize these three prompts without making them vague
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 67 ケース（英語 31、インドネシア語 31、中国語ベータ 5）。記録済みの実行は以前の 61 ケース版 | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。12 月 30 日の 96 テキスト再実行: desklib 編集前 50.0% → 編集後 8.3%、tropa-mini 91.7% → 58.3%、vanguard 100.0% → 41.7%（各 12 ペア）。greyscope は GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
+| 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。12 月 30 日の 96 テキスト再実行: desklib 編集前 50.0% → 編集後 8.3%、tropa-mini 91.7% → 58.3%、greyscope 91.7% → 91.7%、vanguard 100.0% → 41.7%（各 12 ペア） | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
 | ルーティングと分類器の実験 | BM25 ルーター、TF-IDF 分類器 | ルーターは任意ヘルパーとして採用、分類器は交絡監査の後で不採用 | [experiments/README.md](experiments/README.md) |
 
@@ -252,10 +252,10 @@ humanize these three prompts without making them vague
 |---|---|---|---|---|
 | desklib | 12 月 30 日セット 96 テキスト | 50.0% | 8.3% | 18.2% |
 | tropa-mini | 12 月 30 日セット 96 テキスト | 91.7% | 58.3% | 63.6% |
-| greyscope | 以前の 84 テキスト | 91.7% | 83.3% | 83.3% |
+| greyscope | 12 月 30 日セット 96 テキスト | 91.7% | 91.7% | 90.9% |
 | vanguard (held out) | 12 月 30 日セット 96 テキスト | 100.0% | 41.7% | 63.6% |
 
-Desklib と tropa-mini は CPU で、vanguard（held out）は NVIDIA RTX 3090（24 GB）で、12 月 30 日の保持比較にある英語 96 テキストを再実行しました。not-just-x では、しきい値を超えた割合が desklib で 50.0% から 8.3%（12 ペアのうち 5 ペアが下降、上昇なし。厳密 McNemar p=0.063）、tropa-mini で 91.7% から 58.3%（4 ペア下降、上昇なし。p=0.125）、vanguard で 100.0% から 41.7%（7 ペア下降、上昇なし。p=0.016）になりました。素のプロンプトは desklib で 54.5% から 18.2%、tropa-mini で 90.9% から 63.6%、vanguard で 100.0% から 63.6% でした（各 11 ペア）。ほかのスキルの比較では、tropa-mini で no-ai-slop と stop-slop が 33.3%、desklib で no-ai-slop が 0.0% と not-just-x より低く終わりましたが、vanguard では not-just-x が最も低く終わりました（ほかのスキルは 50.0% から 66.7%）。greyscope は以前の 84 テキスト比較で実行しており、この 96 テキストのセットにはまだ GPU が必要です。英語の較正は人間 200・機械 200 テキストで、偽陽性 5% のとき greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、vanguard 69.5%（0.896、held out）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届かず、indobert-platina は 39.5%、saksara は 27.0% でした（偽陽性 5%）。詳細な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
+Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVIDIA RTX 3090（24 GB）で、12 月 30 日の保持比較にある英語 96 テキストを再実行しました。not-just-x では、しきい値を超えた割合が desklib で 50.0% から 8.3%（12 ペアのうち 5 ペアが下降、上昇なし。厳密 McNemar p=0.063）、tropa-mini で 91.7% から 58.3%（4 ペア下降、上昇なし。p=0.125）、vanguard で 100.0% から 41.7%（7 ペア下降、上昇なし。p=0.016）になり、greyscope は 91.7% のままでした（上下なし。p=1.000、中央値の変化 -0.32）。素のプロンプトは desklib で 54.5% から 18.2%、tropa-mini と vanguard で 90.9% から 63.6%、greyscope では 90.9% のままでした（各 11 ペア）。ほかのスキルの比較では、tropa-mini で no-ai-slop と stop-slop が 33.3%、desklib で no-ai-slop が 0.0% と not-just-x より低く終わり、greyscope では stop-slop の 83.3% を除き 91.7% のまま、vanguard では not-just-x が最も低く終わりました（ほかのスキルは 50.0% から 66.7%）。主要な英語検出ツール 4 つすべてが 12 月 30 日の 96 テキストセットを使うようになりました。英語の較正は人間 200・機械 200 テキストで、偽陽性 5% のとき greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、vanguard 69.5%（0.896、held out）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届かず、indobert-platina は 39.5%、saksara は 27.0% でした（偽陽性 5%）。詳細な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
 
 ### テストしたモデルとハーネス
 

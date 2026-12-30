@@ -1,6 +1,6 @@
 {
   "name": "not-just-x",
-  "version": "0.27.0",
+  "version": "0.27.1",
   "private": true,
   "description": "Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). No frontier model required.",
   "license": "MIT",

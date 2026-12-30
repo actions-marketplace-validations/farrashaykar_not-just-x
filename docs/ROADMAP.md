@@ -1,12 +1,12 @@
 # Development plan
 
-Updated 30 December 2026 after release v0.27.0 and the backlog audit in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 30 December 2026 after release v0.27.1 and the backlog audit in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, names, dates, quotes, citations, qualifiers, duties and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
 This page replaces the earlier phase notes with a current plan. It includes the work that was skipped, deferred or blocked, so nothing drops out of view. Completed release history lives in [CHANGELOG.md](../CHANGELOG.md); the evidence snapshot is in [AUDIT.md](AUDIT.md) and [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
-## Baseline at v0.27.0
+## Baseline at v0.27.1
 
 | Area | Current state |
 |---|---|
@@ -16,7 +16,7 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 | Official comparison | 30 December 2026 held-out run, 0.23.0 snapshot `a2f4ec8e7e8c`: `not-just-x` mean rank 3.5/7 English (first of seven) and 4.3/9 Indonesian (third of nine); listed facts kept 100% in both languages; clarity 4.9/5 and meaning 4.4/5 |
 | Behaviour matrices | 67 cases today (31 English, 31 Indonesian, 5 Chinese beta); recorded matrices cover the earlier 61-case version: OpenCode default model on 0.21.0 files 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; Claude Code on 0.19.0 files 22/29, 22/29, 3/3 |
 | Trigger suite | 20/20 on Claude Code and the default OpenCode model |
-| Detectors | Calibration on 200 human and 200 machine texts per language; on the 30 December 96-text set, desklib went from 50.0% to 8.3%, tropa-mini from 91.7% to 58.3% and vanguard from 100.0% to 41.7% above threshold (12 pairs each); greyscope still needs a GPU rerun; no validated open Indonesian detector |
+| Detectors | Calibration on 200 human and 200 machine texts per language; all four headline English detectors on the 30 December 96-text set: desklib went from 50.0% to 8.3%, tropa-mini from 91.7% to 58.3%, vanguard from 100.0% to 41.7% and greyscope stayed at 91.7% above threshold (12 pairs each); no validated open Indonesian detector |
 | Data | 1,057 human and 1,592 machine English texts; 1,751 human and 232 machine Indonesian texts; no Mandarin corpus |
 | Practice tasks | 40 English and 40 Indonesian retired/tuning drafts; official tasks are frozen at 12 per language |
 | Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`), rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, `--redact` report masking, offline static playground, data checksum manifest and PII scan test, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
@@ -38,7 +38,7 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 |---|---|---|---|
 | P0 | Fresh held-out comparison and proof refresh | Done in 0.24.0 | `RESULTS.md`, six READMEs, benchmarks, FAQ, roadmap and audit updated |
 | P0 | Audit fixes: IDE badge, Action fact gate, QA gate bridge, Mandarin casual test, template options, docs drift | Done in 0.24.0 | Tests and docs merged; resolution log in BACKLOG-AUDIT |
-| P1 | GPU rerun of larger English detectors on the 96-text set | Partial in 0.27.0 | desklib, tropa-mini and vanguard are rescored on the 30 December 96-text set; greyscope still needs a GPU run |
+| P1 | GPU rerun of larger English detectors on the 96-text set | Done in 0.27.1 | desklib, tropa-mini, greyscope and vanguard are all rescored on the 30 December 96-text set |
 | P1 | Validated Indonesian detector | Blocked | An open detector clears the 50% bar at 5% false alarms, or a documented hand check is published |
 | P1 | Data for real gaps: Indonesian casual, Indonesian academic/career/code, English docs/UI/prompts, Mandarin corpus | Open | Licence-clear data added, measured and reflected in evidence and false-alarm notes |
 | P2 | Fact guard v2: range and entity normalisation, Han names, month-less dates | Done in 0.26.0 | Range order, defined-acronym aliases, Han names with person cues, month-less days and numeric months are compared and tested; limits documented |
@@ -52,9 +52,7 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 
 ### 1.1 GPU rerun for the larger English detectors
 
-Progress: desklib and tropa-mini were rescored on CPU and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm), superseding their earlier rows; for not-just-x, desklib fell from 50.0% to 8.3% above threshold, tropa-mini from 91.7% to 58.3% and vanguard from 100.0% to 41.7%. Greyscope (a 4B model, 8.4 GB) still reports the earlier 84-text comparison because its model download did not finish on the GPU runner.
-
-Steps left: on a GPU runner score `evals/results/detectors/new-dec30-texts.jsonl` with `python score.py ... --only greyscope`, merge the rows into `evals/results/detectors/dec30-en-scores.jsonl`, run `report.mjs pairs ... --final`, then update `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six README detector tables. Keep one newest row per detector.
+Done in 0.27.1: desklib and tropa-mini were rescored on CPU and greyscope and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm), superseding every earlier row; for not-just-x, desklib fell from 50.0% to 8.3% above threshold, tropa-mini from 91.7% to 58.3%, vanguard from 100.0% to 41.7%, and greyscope stayed at 91.7% (median score change -0.32). All four headline English detectors now use the same 96-text set; the earlier 84-text comparison is superseded and kept only as history.
 
 Exit condition: every English detector row names the same 30 December 96-text set, or explicitly states why it could not be run.
 
@@ -120,7 +118,7 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | ID | Item | Priority | Status | Why it was skipped or blocked | Next action and release slice |
 |---|---|---|---|---|---|
 | A1 | Fresh held-out comparison and proof refresh | P0 | Done in 0.24.0 | Was frozen on the 0.5.2 snapshot | Keep 30 December tasks frozen; future tuning uses `practice/` |
-| A2 | GPU rerun of tropa-mini, greyscope, vanguard on 96 texts | P1 | Partial in 0.27.0 | No GPU locally at first; cloud GPU instances and large downloads were slow. desklib, tropa-mini and vanguard are now rescored on the 30 December 96-text set (desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3%, vanguard 100.0% to 41.7% above threshold); the 8.4 GB greyscope model download did not finish | Finish greyscope on the 30 December texts, update its table row and keep one newest row per detector |
+| A2 | GPU rerun of tropa-mini, greyscope, vanguard on 96 texts | P1 | Done in 0.27.1 | Cloud GPU startup and slow model downloads blocked the first attempts | greyscope and vanguard rescored on an NVIDIA RTX 3090 on the 30 December 96-text set; desklib and tropa-mini on CPU; desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3%, greyscope 91.7% to 91.7%, vanguard 100.0% to 41.7% above threshold; all four tables share one set |
 | A3 | Validated Indonesian detector | P1 | Blocked | No open model clears 50% at 5% false alarms | Phase 1.2; 0.25.0 or documented hand check |
 | A4 | Mandarin corpus | P2 | Open | No licence-clear human and machine set yet | Phase 1.3; evidence release |
 | A5 | Fact guard v2: ranges, entities, Han names, month-less dates | P2 | Done in 0.26.0 | Heuristics need care to avoid false alarms | Range order, acronym aliases, Han names with person cues, month-less days and numeric months covered by tests in `tests/facts.test.mjs`; common surname-led words are skipped and the heuristic limit is documented |
@@ -158,7 +156,8 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 |---|---|---|---|
 | 0.25.0 | Engineering hardening (delivered) | A6, A7, C3, C4, C5, C7 | Six injection cases, retrieval rerun, `--redact`, jsconfig/JSDoc, docs-drift test, update.mjs coverage at 71.0% |
 | 0.26.0 | Evidence, engineering and Mandarin (delivered) | A2 (partial), A5, B6, C3, C4, E1, E2 | Fact guard v2, checksums and PII scan, Mandarin drafts and cases, `update.mjs` 85.6% lines, JSDoc on all script exports; desklib and tropa-mini rescored on the 30 December 96-text set; greyscope and vanguard still need a GPU |
-| 0.27.0 | Playground, compute and detector rerun (delivered) | C1, A2 (partial), C2, C10 | Offline playground built from the CLI sources and tested against them; vanguard updated on the 30 December 96-text set with compute specifications recorded in the READMEs; greyscope still needs a GPU run; npm packaging and the kit bridge stay with their owners |
+| 0.27.0 | Playground, compute and detector rerun (delivered) | C1, A2 (partial), C2, C10 | Offline playground built from the CLI sources and tested against them; vanguard updated on the 30 December 96-text set with compute specifications recorded in the READMEs; npm packaging and the kit bridge stay with their owners |
+| 0.27.1 | Complete English detector matrix (delivered) | A2 | greyscope rescored on the 30 December 96-text set; all four headline English detectors on the same set |
 | 0.28.0+ | Medium and language expansion | C9, D1, D2, D3 | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.
