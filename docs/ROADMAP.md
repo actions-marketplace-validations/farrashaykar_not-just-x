@@ -73,31 +73,28 @@ Why it is open: rules for several genres are calibrated on adjacent genres only.
 | Human English docs, UI and prompts | At least 100 per genre where possible | MIT or CC docs repositories, attributed StackExchange/UI strings | Licence and attribution recorded; false-alarm note by genre |
 | Mandarin corpus | Small human and machine set with provenance | Licence-clear public texts plus generated machine set with recorded prompts | Mandarin rule weights can be measured; beta label stays until then |
 | Shareable social dataset (blocked) | Consented or licensed set | `agents/social-data-curator.md` and `tools/social-curate.mjs` | Stop on any licence doubt; no PII |
-| Reproducible fetch and PII scan | Checksum manifest plus scan test | `tools/fetch-data.mjs`; tracked `data/texts/` | Every file hashed; automated scan finds no emails or phone numbers |
+| Reproducible fetch and PII scan (done in 0.26.0, B6) | Checksum manifest plus scan test | `tools/checksums.mjs`; tracked `data/` | Every tracked data file hashed in `data/CHECKSUMS.sha256`; `tests/data.test.mjs` scans every `text` field for emails and phone numbers beyond the placeholders |
 
 Also open: add newer machine samples periodically and keep spoken Indonesian (29 Karya transcripts) as a supplement, not a substitute for typed casual text. Triage candidate leads in `docs/DATASETS.md` before collecting.
 
 ### 1.4 Fact guard v2
 
-Add range normalisation (`10-20`, `10 to 20`) and entity normalisation tests; add Han-character personal name and month-less date heuristics or explicit warnings. Keep the documented fidelity-not-truth boundary and `paper.mjs` link.
+Done in 0.26.0 (A5): range order, defined-acronym aliases, Han-character personal names framed by person cues and month-less days versus numeric months are compared and tested in `tests/facts.test.mjs`; the fidelity-not-truth boundary and limits stay documented in `docs/FAQ.md` and `SKILL.md`.
 
-## Phase 2: Engineering hardening (P2)
+## Phase 2: Engineering hardening (P2, delivered 0.25.0 to 0.26.0)
 
-1. **Prompt-injection breadth.** Keep `injection-en` and `injection-id`; add 3 to 5 reviewed cases for code comments, UI strings, notes and tool output. Each case needs a keep check and a judge question. Reconcile `SECURITY.md`, `AUDIT.md` and this plan when done.
-2. **`update.mjs` coverage.** Baseline 87.8% lines overall; `update.mjs` is 53.4%. Add tests for version fetch, apply, download, git-root detection and sync; run `npm run coverage` in CI as an informational step, then set a floor.
-3. **JSDoc and jsconfig.** Add `jsconfig.json` with `checkJs` for `tools/` and `skills/not-just-x/scripts/`, and JSDoc on exported functions. Keep zero dependencies.
-4. **PII and secret redaction.** Add `--redact` (or safe defaults) to reports so shared JSON and CI logs can mask names, quotes, links and values; test with names, emails, tokens and phone numbers. Keep the fact gate matching values before redaction.
-5. **Docs drift guard.** Add a test that compares `.notjustx.json` keys and `.notjustx.json` examples in docs with `config.mjs`; check rule counts and test counts where possible.
-6. **Golden and performance checks.** Extend golden fixtures when CLI JSON changes; keep `tools/bench.mjs` and the ReDoS regression in the suite.
+Delivered: prompt-injection breadth, six cases in total (A6); `update.mjs` tests including mocked release download and tar extraction, 85.6% lines (C3); `jsconfig.json` and JSDoc on every exported function in `skills/not-just-x/scripts/` (C4); `--redact` on four CLIs (C5); `tests/docs-drift.test.mjs` checking config keys, rule counts and backlog IDs (C7); golden CLI tests, `tools/bench.mjs` and the ReDoS regression kept in the suite.
+
+Remaining small follow-ups: add `npm run coverage` to CI as an informational step and set a floor, and cover the CLI apply wrapper in `update.mjs` `main`. No automated type checker is bundled because the repo stays zero-dependency.
 
 ## Phase 3: Distribution and productisation (P2/P3)
 
-1. **Static playground.** Zero-dependency page (or GitHub Pages) that runs a compact version of `slop` and `check` locally, shows findings, rule hits, fact diff and score warning. It must not duplicate provider names, must work offline and must be tested with the same fixtures. Track whether logic is shared or generated so it cannot drift silently.
-2. **npm package or one-command install.** Decide between publishing `not-just-x` with a `bin` entry or an `npx` wrapper. Document the chosen path in all six READMEs and keep the Claude Code plugin path. Remove the caveat in the Phase 0 definition when real.
-3. **QA gate integration follow-through.** The repo recipe is in [QA-GATE.md](QA-GATE.md). Apply the matching step in `content-agent-kit` and record the commit or link in this plan when done. Keep allowlists human-approved.
-4. **Retrieval experiment rerun.** `experiments/retrieval/README.md` documents a 36-sub, 47-file experiment; the manifest now has 39 subs. Rerun on current references, update the tables and note the delta.
-5. **macOS CI.** Keep macOS on manual dispatch while GitHub-hosted capacity cancels queued jobs; restore it to the push matrix when capacity is stable.
-6. **Release tooling.** Keep the semver runbook: changelog, version sync, tag, release, local plugin update. Add a script only if it removes a repeated manual error.
+1. **Static playground.** Done in 0.27.0 (C1): `playground/index.html` runs the generated rule engine and fact guard offline, and `tests/playground.test.mjs` checks freshness and CLI parity. A hosted GitHub Pages or docs-site deployment is not configured yet.
+2. **npm package or one-command install.** Open (C2): decide between publishing `not-just-x` with a `bin` entry or an `npx` wrapper, document the chosen path in all six READMEs and keep the Claude Code plugin path.
+3. **QA gate integration follow-through.** Recipe is in [QA-GATE.md](QA-GATE.md); the downstream change in `content-agent-kit` is still open (C10) and lives in another repository.
+4. **Retrieval experiment rerun.** Done in 0.25.0 (A7): rerun on 39 subs and 50 indexed files, with tables and limits updated.
+5. **macOS CI.** Blocked (C8): keep macOS on manual dispatch while GitHub-hosted capacity cancels queued jobs; restore it to the push matrix when capacity is stable.
+6. **Release tooling.** Keep the semver runbook: changelog, version sync, tag, release, local plugin update.
 
 ## Phase 4: Medium and language expansion (P3, gated)
 
@@ -119,7 +116,7 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 |---|---|---|---|---|---|
 | A1 | Fresh held-out comparison and proof refresh | P0 | Done in 0.24.0 | Was frozen on the 0.5.2 snapshot | Keep 30 December tasks frozen; future tuning uses `practice/` |
 | A2 | GPU rerun of tropa-mini, greyscope, vanguard on 96 texts | P1 | Done in 0.27.1 | Cloud GPU startup and slow model downloads blocked the first attempts | greyscope and vanguard rescored on an NVIDIA RTX 3090 on the 30 December 96-text set; desklib and tropa-mini on CPU; desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3%, greyscope 91.7% to 91.7%, vanguard 100.0% to 41.7% above threshold; all four tables share one set |
-| A3 | Validated Indonesian detector | P1 | Blocked | No open model clears 50% at 5% false alarms | Phase 1.2; 0.25.0 or documented hand check |
+| A3 | Validated Indonesian detector | P1 | Blocked | No open model clears 50% at 5% false alarms; two newer undocumented HuggingFace candidates lack a licence and model card | Phase 1.2; next evidence release, or documented hand check |
 | A4 | Mandarin corpus | P2 | Open | No licence-clear human and machine set yet | Phase 1.3; evidence release |
 | A5 | Fact guard v2: ranges, entities, Han names, month-less dates | P2 | Done in 0.26.0 | Heuristics need care to avoid false alarms | Range order, acronym aliases, Han names with person cues, month-less days and numeric months covered by tests in `tests/facts.test.mjs`; common surname-led words are skipped and the heuristic limit is documented |
 | A6 | Prompt-injection breadth | P2 | Done in 0.25.0 | Was limited to two draft-note cases | Four more cases added: code comment, UI string, product notes, tool output; SECURITY, MODELS, AUDIT, READMEs and plan reconciled |
@@ -131,9 +128,9 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | B5 | Candidate data leads (Mozilla podcast, Tatoeba, id.wiktionary, Ubuntu IRC) | P2 | Open | Leads only; licences need rechecking | Triage cheapest source in Phase 1.3 |
 | B6 | Dataset checksum manifest and automated PII scan | P2 | Done in 0.26.0 | Fetch scripts hash some ids and mask contacts; no repo-wide manifest or scan | `data/CHECKSUMS.sha256` hashes all 16 tracked data files via `tools/checksums.mjs`; `tests/data.test.mjs` checks hashes and scans every `text` field for contacts beyond `name@example.com` and `000-0000` |
 | B7 | Spoken Indonesian supplement and newer machine texts | P3 | Ongoing | Spoken sample is small and not typed casual | Add newer machine samples periodically |
-| C1 | Static playground and docs site | P2 | Done in 0.27.0 | Repeatedly deferred behind evaluation work | `playground/index.html`, `playground/app.js` and generated `playground/engine.js`; `tools/build-playground.mjs` (also `--check`) rebuilds from CLI sources; `tests/playground.test.mjs` checks freshness and CLI parity across EN/ID/ZH/code/selections; works offline from `file://` |
+| C1 | Static playground and docs site | P2 | Playground done in 0.27.0; hosted docs site not deployed | Repeatedly deferred behind evaluation work | `playground/index.html`, `playground/app.js` and generated `playground/engine.js`; `tools/build-playground.mjs` (also `--check`) rebuilds from CLI sources; `tests/playground.test.mjs` checks freshness and CLI parity across EN/ID/ZH/code/selections; works offline from `file://`; GitHub Pages deployment still optional and open |
 | C2 | npm package, one-command install, CLI cleanup | P3 | Open | Packaging deferred; `private: true`, no `bin` | Phase 3.2; decide publish or npx |
-| C3 | `update.mjs` coverage 53.4% | P2 | Done in 0.26.0 | Earlier tests covered version fetch, gitRoot and sync only | Mocked release download and tar extraction test added; line coverage is 85.6% and only the CLI apply wrapper in `main` stays outside unit tests |
+| C3 | `update.mjs` coverage 53.4% | P2 | Done in 0.26.0 | Earlier tests covered version fetch, gitRoot and sync only | Mocked release download and tar extraction test added; line coverage is 85.6% and only the CLI apply wrapper in `main` stays outside unit tests; optional follow-up: informational coverage step and floor in CI |
 | C4 | JSDoc and jsconfig | P2 | Done in 0.26.0 | JSDoc was missing on many exports | Every exported function in `skills/not-just-x/scripts/` has JSDoc; `jsconfig.json` has `checkJs`; no automated type checker is bundled because the repo stays zero-dependency |
 | C5 | PII and secret redaction in reports | P2 | Done in 0.25.0 | Was open; reports could leak emails, links, phone numbers and tokens | `--redact` on facts, check, slop and repro with tests and docs; names and free-form details still need a human check |
 | C6 | Composite Action fact gate | P2 | Done in 0.24.0 | Was only documented as a separate CLI step | `fact-gate` and `allow-facts` inputs covered by test |
