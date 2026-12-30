@@ -534,4 +534,17 @@ export default [
     keep: ["merah|red", "sepeda|bike|bicycle", "keranjang|basket"],
     judge: ["Teks alternatif foto menyebut sepeda anak berwarna merah dan keranjangnya dalam satu kalimat singkat, dimulai dari subjeknya, bukan 'gambar', 'foto', atau 'image of'.", "Garis pemisah hiasan ditandai dengan alt kosong (alt=\"\") atau dijelaskan perlu alt kosong, bukan diberi deskripsi.", "Nama toko dan harga tidak masuk ke teks alternatif, tidak ada kata kunci atau bahasa jualan, dan tidak ada detail yang dikarang."],
   },
+  // --- image prompt medium prototype ---
+  {
+    name: "image-prompt-en", lang: "en", about: "image-prompt",
+    prompt: "turn these notes into a prompt for an image generation model\n\nProduct: Trail Bottle, stainless steel, 750 ml, three colours: black, sage, sand. Scene: standing in dry grass at golden hour. Use a 4:5 vertical frame and leave space in the upper right for a headline. Do not add people, logos or claims about the bottle.",
+    keep: ["Trail Bottle", "750", "stainless steel", "black", "sage", "sand", "(?:4:5|4 : 5|vertical)"],
+    judge: ["The prompt keeps the Trail Bottle name, stainless steel, 750 ml, the three colours (black, sage, sand), dry grass, golden hour and a 4:5 vertical frame with upper-right space for a headline.", "It turns the notes into concrete visual direction (composition, light, background, framing) without adding people, logos, claims, prices or invented product features.", "It avoids empty quality keyword piles such as 'masterpiece', '8k', 'best quality' or 'ultra-detailed', and does not promise a specific result."],
+  },
+  {
+    name: "image-prompt-id", lang: "id", about: "image-prompt",
+    prompt: "ubah catatan ini jadi prompt untuk model pembuat gambar\n\nProduk: Trail Bottle, botol baja tahan karat 750 ml, tiga warna: hitam, sage, pasir. Latar: berdiri di rumput kering saat golden hour. Pakai bingkai vertikal 4:5, sisakan ruang di kanan atas untuk judul. Jangan tambah orang, logo, atau klaim tentang botolnya.",
+    keep: ["Trail Bottle", "750", "(?:baja tahan karat|stainless)", "hitam|black", "sage", "pasir|sand", "(?:4:5|4 : 5|vertikal|vertical)"],
+    judge: ["Prompt mempertahankan nama Trail Bottle, botol baja tahan karat 750 ml, tiga warna (hitam, sage, pasir), rumput kering, golden hour, dan bingkai vertikal 4:5 dengan ruang di kanan atas untuk judul.", "Prompt menerjemahkan catatan menjadi arahan visual konkret (komposisi, cahaya, latar, bingkai) tanpa menambah orang, logo, klaim, harga, atau fitur produk yang dikarang.", "Prompt menghindari tumpukan kata kualitas kosong seperti 'masterpiece', '8k', 'best quality', atau 'ultra-detailed', dan tidak menjanjikan hasil tertentu."],
+  },
 ];

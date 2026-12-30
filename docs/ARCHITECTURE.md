@@ -27,7 +27,7 @@ skills/not-just-x/
 │       ├── code/                core.md + comments, commits-pr, readme-docs, errors-logs
 │       ├── ux/                  core.md + errors, microcopy, notifications-a11y, alt-text
 │       ├── docs/                core.md + readme-api, runbook-adr, changelog-release, guide
-│       ├── prompt/              core.md + system, tools, rag-structured
+│       ├── prompt/              core.md + system, tools, rag-structured, image-prompts
 │       ├── data/                core.md + dashboard, charts, metrics-dictionary
 │       ├── education/           core.md + feedback, rubric-lesson, quiz
 │       └── formal/              core.md + letters, notices, policy-sop, speech

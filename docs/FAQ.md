@@ -35,6 +35,10 @@ requests; the result is a suggestion, not a gate, and the model still reads the 
 
 Yes, as a prototype under UI/UX. `references/mediums/ux/alt-text.md` covers image roles, decorative `alt=""`, product photos, portraits, screenshots, functional image labels and chart alt text, and `route.mjs` suggests `ux/alt-text` for image description requests. Two paired behaviour cases exist, and `alt.mjs page.html` (also `.svg` and `.md`, through the CLI as `not-just-x alt page.html`) flags missing, generic, filename, redundant, keyword-list and long alt text with `--json`, `--redact` and `--fail`. It reports suggestions from the file alone and cannot know whether an image is decorative, so `alt=""` is never flagged.
 
+### Does it cover image prompts?
+
+Yes, as a prototype under Prompt. `references/mediums/prompt/image-prompts.md` covers text-to-image prompts, image editing and inpainting, product scenes, covers and thumbnails: it keeps the notes' facts, asks for concrete subject, framing, light and aspect ratio, and replaces empty quality stacks ("masterpiece", "8k", "ultra-detailed") with visual direction. `route.mjs` suggests `prompt/image-prompts` for image prompt requests, and two paired behaviour cases exist. It does not call an image generator or promise a particular output.
+
 ### Has it been tested on real text, not only a demo?
 
 Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin HC3 corpus is narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.

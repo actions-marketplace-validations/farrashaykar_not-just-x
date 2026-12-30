@@ -437,7 +437,11 @@
             "screenshot description",
             "teks alternatif",
             "deskripsi gambar",
+            "deskripsi foto",
             "teks gambar",
+            "teks foto",
+            "foto produk",
+            "alt gambar",
             "gambar dekoratif"
           ]
         }
@@ -555,6 +559,26 @@
             "kontrak output",
             "structured data",
             "schema"
+          ]
+        },
+        "image-prompts": {
+          "file": "mediums/prompt/image-prompts.md",
+          "when": "text-to-image prompts, image editing and inpainting prompts, product scenes, covers and thumbnails",
+          "aliases": [
+            "image prompt",
+            "image prompts",
+            "image generation prompt",
+            "text to image",
+            "text-to-image",
+            "image edit prompt",
+            "inpainting prompt",
+            "inpainting",
+            "product photo prompt",
+            "thumbnail prompt",
+            "cover image prompt",
+            "prompt gambar",
+            "prompt foto",
+            "brief ilustrasi"
           ]
         }
       }
