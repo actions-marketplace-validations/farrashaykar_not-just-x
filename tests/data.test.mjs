@@ -43,7 +43,7 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
       ids.add(r.id);
     }
   }
-  for (const [project, licence, credit, repo] of [["hoppscotch", "MIT", "Hoppscotch contributors", "hoppscotch/hoppscotch"], ["jitsi", "Apache-2.0", "Jitsi Meet contributors", "jitsi/jitsi-meet"], ["zulip", "Apache-2.0", "Zulip contributors", "zulip/zulip"]]) {
+  for (const [project, licence, credit, repo] of [["hoppscotch", "MIT", "Hoppscotch contributors", "hoppscotch/hoppscotch"], ["jitsi", "Apache-2.0", "Jitsi Meet contributors", "jitsi/jitsi-meet"], ["zulip", "Apache-2.0", "Zulip contributors", "zulip/zulip"], ["medusa", "MIT", "Medusa contributors", "medusajs/medusa"]]) {
     for (const lang of ["en", "id"]) {
       const rows = readRows(`${project}-${lang}.jsonl`);
       assert.equal(rows.length, 100, `${project}-${lang} rows`);
