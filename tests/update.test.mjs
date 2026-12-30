@@ -57,7 +57,7 @@ test("gitRoot only accepts a clone whose origin is this repository", () => {
     git("remote", "add", "origin", "https://github.com/other/not-just-x.git");
     assert.equal(gitRoot(dir), null);
     git("remote", "set-url", "origin", "https://github.com/farrashaykar/not-just-x.git");
-    assert.equal(realpathSync(gitRoot(dir)).replaceAll("\\", "/").toLowerCase(), realpathSync(dir).replaceAll("\\", "/").toLowerCase());
+    assert.equal(realpathSync.native(gitRoot(dir)).replaceAll("\\", "/").toLowerCase(), realpathSync.native(dir).replaceAll("\\", "/").toLowerCase());
     assert.equal(gitRoot(join(dir, "missing-folder")), null);
   } finally {
     rmSync(dir, { recursive: true, force: true });
