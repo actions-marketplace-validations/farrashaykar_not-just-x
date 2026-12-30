@@ -10,20 +10,21 @@
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tanpa dependensi">
   <a href="#yang-ditangani"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH-7c3aed.svg" alt="Inggris, Indonesia, dan Mandarin"></a>
   <a href="#instalasi"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Plugin Claude Code"></a>
+  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
+  <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar: #3 di Claude Code"></a>
   <a href="https://trendoday.com/github/repo/farrashaykar/not-just-x"><img src="https://trendoday.com/badge/github/repo/farrashaykar/not-just-x.svg?size=s&style=flat" alt="Trendoday: peringkat terbaik #3 di Rising, 28 Des 2026"></a>
-  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: pemindaian A"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Dukungan: GitHub issues"></a>
   <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="Ide diterima"></a>
-  <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-yellow.svg" alt="PR diterima"></a>
+  <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: pemindaian A"></a>
   <a href="#model-dan-harness-yang-sudah-diuji"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode, atau agen apa pun"></a>
   <a href="#kotak-alat"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Antarmuka: CLI, server MCP, dan GitHub Action"></a>
 </p>
