@@ -43,16 +43,18 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
       ids.add(r.id);
     }
   }
-  for (const lang of ["en", "id"]) {
-    const rows = readRows(`hoppscotch-${lang}.jsonl`);
-    assert.equal(rows.length, 100, `hoppscotch-${lang} rows`);
-    assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 100, `hoppscotch-${lang} unique`);
-    for (const r of rows) {
-      assert.equal(r.lang, lang); assert.equal(r.label, "human"); assert.equal(r.genre, "ui");
-      assert.equal(r.licence, "MIT"); assert.match(r.credit, /^Hoppscotch contributors/);
-      assert.match(r.ref, /^https:\/\/github\.com\/hoppscotch\/hoppscotch\/blob\/[0-9a-f]{40}\/packages\/hoppscotch-common\/locales\//);
-      assert.ok(r.key && r.text.length >= 3 && r.text.length <= 160, `bad UI row ${r.id}`);
-      assert.ok(!/https?:\/\/|@[\w.-]+|\{|\}|<[^>]+>/i.test(r.text), `unsafe UI text ${r.id}`);
+  for (const [project, licence, credit, repo] of [["hoppscotch", "MIT", "Hoppscotch contributors", "hoppscotch/hoppscotch"], ["jitsi", "Apache-2.0", "Jitsi Meet contributors", "jitsi/jitsi-meet"]]) {
+    for (const lang of ["en", "id"]) {
+      const rows = readRows(`${project}-${lang}.jsonl`);
+      assert.equal(rows.length, 100, `${project}-${lang} rows`);
+      assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 100, `${project}-${lang} unique`);
+      for (const r of rows) {
+        assert.equal(r.lang, lang); assert.equal(r.label, "human"); assert.equal(r.genre, "ui");
+        assert.equal(r.licence, licence); assert.match(r.credit, new RegExp(`^${credit}`));
+        assert.match(r.ref, new RegExp(`^https://github\\.com/${repo}/blob/[0-9a-f]{40}/`));
+        assert.ok(r.key && r.text.length >= 3 && r.text.length <= 160, `bad UI row ${r.id}`);
+        assert.ok(!/https?:\/\/|@[\w.-]+|\{|\}|<[^>]+>/i.test(r.text), `unsafe UI text ${r.id}`);
+      }
     }
   }
 });

@@ -1,107 +1,107 @@
 {
  "rules": {
   "leftover-placeholder": {
-   "en": 0.976,
+   "en": 0.972,
    "id": 1.145
   },
   "en-title-case-headings": {
-   "en": 0.771
+   "en": 0.768
   },
   "bold-label-bullets": {
-   "en": 0.578,
-   "id": 1.623
+   "en": 0.576,
+   "id": 1.622
   },
   "en-formula-ending": {
-   "en": 0.507
+   "en": 0.505
   },
   "en-by-doing": {
-   "en": 0.063
+   "en": 0.061
   },
   "en-connectors": {
-   "en": 0.81
+   "en": 0.808
   },
   "bold-title": {
-   "en": 0.367,
+   "en": 0.366,
    "id": 0.987
   },
   "en-post-lesson": {
-   "en": 1.336
+   "en": 1.338
   },
   "en-post-most-people": {
-   "en": 1.336
+   "en": 1.341
   },
   "en-contrast-frame": {
-   "en": 1.363
+   "en": 1.366
   },
   "en-post-insight": {
-   "en": 0.961
+   "en": 0.966
   },
   "en-no-tradeoff": {
-   "en": 0.538
+   "en": 0.539
   },
   "en-importance-claim": {
-   "en": 0.911
+   "en": 0.917
   },
   "en-chat-wrapper": {
    "en": 0.771
   },
   "en-report-words": {
-   "en": 0.974
+   "en": 0.984
   },
   "en-contrast-tail": {
-   "en": 0.792
+   "en": 0.799
   },
   "en-plain-adjectives": {
-   "en": 1.386
+   "en": 1.399
   },
   "en-staged-reveal": {
-   "en": 0.732
+   "en": 0.735
   },
   "triads": {
-   "en": 0.82,
-   "id": 0.535
+   "en": 0.831,
+   "id": 0.527
   },
   "en-post-if-you": {
-   "en": 1.398
+   "en": 1.408
   },
   "en-honestly-beat": {
-   "en": 0.616
+   "en": 0.618
   },
   "en-inflated-business": {
-   "en": 0.621
+   "en": 0.63
   },
   "en-participle-tail": {
-   "en": 0.903
+   "en": 0.913
   },
   "en-noun-pile": {
-   "en": 0.927
+   "en": 0.942
   },
   "even-rhythm": {
-   "en": 0.8,
-   "id": 1.748,
+   "en": 0.814,
+   "id": 1.759,
    "zh": 2.21,
    "ja": 2.122
   },
   "en-held-back": {
-   "en": 0.455
+   "en": 0.456
   },
   "en-inflated-words": {
-   "en": 0.439
+   "en": 0.451
   },
   "en-product-cliche": {
-   "en": 0.643
+   "en": 0.645
   },
   "en-negation-list": {
-   "en": 0.457
+   "en": 0.461
   },
   "en-mind-reading": {
-   "en": 0.166
+   "en": 0.173
   },
   "en-stock-opening": {
-   "en": 0.009
+   "en": 0.018
   },
   "en-vague-authority": {
-   "en": 0.211
+   "en": 0.215
   },
   "en-academic-cliche": {
    "en": 0
@@ -110,11 +110,11 @@
    "en": 0
   },
   "en-colon-turn": {
-   "en": 0.32
+   "en": 0.328
   },
   "emoji-line-ends": {
    "en": 0,
-   "id": 1.009
+   "id": 1.008
   },
   "en-generic-cta": {
    "en": 0
@@ -124,112 +124,112 @@
   },
   "bold-scatter": {
    "en": 0,
-   "id": 0.822
+   "id": 0.827
   },
   "en-filler": {
    "en": 0
   },
   "same-opening": {
    "en": 0,
-   "id": 0.236,
+   "id": 0.244,
    "zh": 0,
    "ko": 0,
    "fr": 0
   },
   "id-leftover-chat": {
-   "id": 1.381
+   "id": 1.379
   },
   "emoji-bullets": {
-   "id": 0.485
+   "id": 0.483
   },
   "id-chat-wrapper": {
    "id": 1.202
   },
   "id-casual-lesson": {
-   "id": 0.29
+   "id": 0.289
   },
   "id-false-balance": {
-   "id": 0.2
+   "id": 0.199
   },
   "id-aphorism": {
-   "id": 0.697
+   "id": 0.696
   },
   "hashtag-pile": {
-   "id": 0.592
+   "id": 0.593
   },
   "id-report-words": {
-   "id": 1.033
+   "id": 1.038
   },
   "id-not-only": {
    "id": 0.44
   },
   "id-casual-cta": {
-   "id": 0.109
+   "id": 0.11
   },
   "id-hopeful-ending": {
-   "id": 1.418
+   "id": 1.427
   },
   "id-connectors": {
-   "id": 1.338
+   "id": 1.347
   },
   "id-word-pairs": {
-   "id": 1.242
+   "id": 1.249
   },
   "id-contrast-frame": {
-   "id": 0.676
+   "id": 0.679
   },
   "id-importance-claim": {
-   "id": 1.555
+   "id": 1.564
   },
   "id-anonymous-quote": {
-   "id": 0.809
+   "id": 0.81
   },
   "id-lebih": {
-   "id": 0.478
+   "id": 0.482
   },
   "id-inflated-business": {
-   "id": 0.439
+   "id": 0.445
   },
   "id-inflated-words": {
-   "id": 0.557
+   "id": 0.56
   },
   "id-jujur-opener": {
-   "id": 0.683
+   "id": 0.685
   },
   "id-product-cliche": {
-   "id": 0.466
+   "id": 0.467
   },
   "id-vague-amount": {
    "id": 0
   },
   "id-filler": {
-   "id": 0.624
+   "id": 0.629
   },
   "id-stiff-translation": {
-   "id": 0.46
+   "id": 0.469
   },
   "id-noun-pile": {
-   "id": 0.309
+   "id": 0.322
   },
   "id-tail-clause": {
-   "id": 0.456
+   "id": 0.462
   },
   "id-stock-opening": {
-   "id": 0.402
+   "id": 0.407
   },
   "id-generic-cta": {
-   "id": 0.267
+   "id": 0.272
   },
   "id-colon-turn": {
-   "id": 0.293
+   "id": 0.299
   },
   "id-quick-question": {
-   "id": 0.196
-  },
-  "id-self-answer": {
-   "id": 0
+   "id": 0.199
   },
   "id-staged-reveal": {
+   "id": 0
+  },
+  "id-self-answer": {
    "id": 0
   },
   "id-vague-authority": {
@@ -261,8 +261,8 @@
   }
  },
  "bias": {
-  "en": -0.819,
-  "id": -1.539,
+  "en": -0.821,
+  "id": -1.54,
   "zh": -0.269,
   "ja": -0.043,
   "ko": 0,
