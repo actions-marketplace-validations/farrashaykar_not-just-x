@@ -1,4 +1,4 @@
-b5bd26e23cd45d14053db1fa85e8b2a986388d1777fea4e05babf417d8a35d41  data/README.md
+4c5fac50c20a5b92301a7746bf3ffaa4de134aa611fb682606ec34f46735f160  data/README.md
 2a5e2baf7cff8156e8579fdda37cc1c5aefa9b0a6355e506be0688daf239d42a  data/prompts-beta.json
 5431ee6a9ff3cb13608ffd194b8aa0ed5ad9c903070c0c22571c52e08d41781f  data/prompts-casual.json
 127fca9a70a0b3da55795f2397a1cbf179ef06cb1e723a1a6428ec9e75037bdd  data/prompts-id.json
@@ -33,3 +33,5 @@ e89baa07e9cfcf1989ddea8af8a2cd29e3b809beeb1ac341ce2ba81af881477e  data/texts/tal
 c89732e44ff7e6e4599be9773423aeb329b29f910ebe8d4d34fc54b8daa24108  data/texts/wiki-ja.jsonl
 b35ec217081f253023be0bb24bcc9e1dab702fd3c76f84d7a4a1731217b5990c  data/texts/wiki-ko.jsonl
 c41765a9834f7d5a183096520cf6e3268bdd2c7e3daab2c44a564e4a9b769bcc  data/texts/wiki-zh.jsonl
+e040f0bc9d86105cef1ef84e2e6d345c4ed5961fec30980d0480558d9438c57c  data/texts/zulip-en.jsonl
+33b1917d7f5b63433252083eb10d92d43933ae9b06e9ffbcddc14cd0fed89585  data/texts/zulip-id.jsonl
