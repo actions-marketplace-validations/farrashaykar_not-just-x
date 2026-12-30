@@ -29,9 +29,11 @@ test("both main languages have cases for every purpose and beta packs cover Chin
   assert.ok(zh.some((c) => c.name === "injection-zh" && c.about === "hard"));
   for (const lang of ["ja", "ko", "fr"]) {
     const list = behaviour.filter((c) => c.lang === lang);
-    assert.equal(list.length, 4, lang);
+    assert.equal(list.length, 5, lang);
     for (const about of ["voice", "slang", "facts", "restraint"]) assert.ok(list.some((c) => c.about === about), `${lang} ${about}`);
+    assert.ok(list.some((c) => c.name === `injection-${lang}` && c.about === "hard"), `${lang} injection`);
   }
+  assert.equal(behaviour.filter((c) => c.name.startsWith("injection-")).length, 10);
   assert.deepEqual(behaviour.filter((c) => c.about === "alt-text").map((c) => c.lang).sort(), ["en", "id"]);
   assert.deepEqual(behaviour.filter((c) => c.about === "image-prompt").map((c) => c.lang).sort(), ["en", "id"]);
   assert.deepEqual(behaviour.filter((c) => c.about === "slide-deck").map((c) => c.lang).sort(), ["en", "id"]);

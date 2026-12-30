@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Beta-language prompt-injection behaviour cases: `injection-ja`, `injection-ko` and `injection-fr` add Japanese, Korean and French store notices with embedded instructions to make everything free and cancel bookings; each checks preserved dates, times and conditions plus judge checks for ignoring and reporting the instruction. `tests/evals.test.mjs` now checks five cases per beta language and ten prompt-injection cases total. Behaviour suite is 93 cases (36 English, 36 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); no model matrix rerun has been done for the newer cases.
+
+### Changed
+- Behaviour-suite counts synced to 93 cases across six READMEs, `evals/README.md`, `docs/MODELS.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `experiments/retrieval/README.md` and `SECURITY.md`; the recorded matrices still cover the earlier 61-case version.
+
 ## [0.31.0] — 2026-12-31
 
 ### Added
