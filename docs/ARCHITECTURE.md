@@ -121,7 +121,7 @@ job summary, and exit with code 2 when a scored file reaches the fail-on thresho
 
 ## Static playground
 
-`playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline.
+`playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline. `.github/workflows/pages.yml` deploys `playground/` to GitHub Pages at https://farrashaykar.github.io/not-just-x/ on changes to the playground.
 `tools/build-playground.mjs` generates `playground/engine.js` from `rules/*.mjs`, `scripts/slop.mjs`, `scripts/facts.mjs`,
 `scripts/voice.mjs`, `scripts/config.mjs`, `scripts/redact.mjs` and `rules/weights.json`; `playground/app.js` only renders the
 results. `tests/playground.test.mjs` fails when the generated file is stale and compares its findings, rule hits, scores and fact

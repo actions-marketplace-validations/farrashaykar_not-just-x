@@ -2,6 +2,11 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Live playground on GitHub Pages: `.github/workflows/pages.yml` publishes `playground/` to https://farrashaykar.github.io/not-just-x/ on changes to `playground/**` or the workflow; six READMEs link the live page and note the offline copy, and `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` record the deployment. Pages uses workflow builds and the first deployment is live.
+
 ## [0.30.0] — 2026-12-31
 
 ### Added

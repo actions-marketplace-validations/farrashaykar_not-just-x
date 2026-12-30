@@ -64,7 +64,7 @@
 
 同行对比是 2026 年 12 月 30 日的留出运行（0.23.0 快照）；四个主要英文检测工具都已在该集合上重跑。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
 
-**立即开始：** 安装 npm CLI（`npm install -g not-just-x`，然后 `not-just-x slop draft.md`；也可用 `npx not-just-x`），安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，使用离线 [playground](playground/index.html)，或使用 [GitHub Action](docs/ACTION.md)。
+**立即开始：** 安装 npm CLI（`npm install -g not-just-x`，然后 `not-just-x slop draft.md`；也可用 `npx not-just-x`），安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，使用 [playground](https://farrashaykar.github.io/not-just-x/)，或使用 [GitHub Action](docs/ACTION.md)。
 
 **not-just-x 的工作流套件：** [`content-agent-kit`](https://github.com/farrashaykar/content-agent-kit) 把一个想法从 brief 和调研带到大纲、草稿、人性化、事实核查、QA，并改写到 12 种格式、11 个渠道。它把本技能作为质量层，因此反 AI 味、声音匹配和事实守卫贯穿整个内容流程。
 
@@ -222,7 +222,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 根据请求建议领域 core 和子媒介 |
 | [MCP 服务器](tools/mcp-server.mjs) | 通过 stdio 为 MCP 客户端提供六个工具；见 [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 检查变更的文档和 UI 文案；见 [ACTION.md](docs/ACTION.md) |
-| [静态演练场](playground/index.html) | 离线浏览器页面：同样的规则、发现项、规则命中、事实保护和短文本警告，无需安装或联网 |
+| [演练场](https://farrashaykar.github.io/not-just-x/) | 在线浏览器页面，提供同样的规则、发现项、规则命中、事实保护和短文本警告；离线副本在 [playground/index.html](playground/index.html)，无需安装或联网 |
 
 `slop.mjs`、`check.mjs` 和 `repro.mjs` 接受 `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` 以及另外六种）、`--only <ids>`（别名 `--rules`）和 `--skip <ids>` 来缩小规则包，也支持 `--lang <en|id|zh|ja|ko|fr>` 和 `--stdin`。`slop.mjs --list-rules` 显示适用于当前模式和语言的规则，`--json` 包含带规则 id 和次数的 `ruleHits` 以及生效的 `selection`。`slop.mjs` 和 `check.mjs` 还接受 `--fail-on <分数>`；`check.mjs` 接受三个或更多文件作为批处理，每个文件一份报告，任一计分文件达到阈值就以代码 2 退出。工作目录或其父目录下的 `.notjustx.json` 可以设置 `mode` 或 `preset`、`lang`、`failOn`、`only` 和 `skip`。[规则指南](docs/RULES.md) 提供预设表、各模式的规则数量和推荐默认值。需要硬性事实门禁时，用 `check.mjs original.md edited.md --fail-on-facts`：当 `changed` 级事实落在 `--allow-facts` 之外时以代码 3 退出；可在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。不用模型的纯脚本文档演示见 [examples/script-only-demo.md](examples/script-only-demo.md)。`facts.mjs`、`check.mjs`、`slop.mjs` 和 `repro.mjs` 的 `--redact` 会在文本和 JSON 报告中遮蔽邮箱、链接、电话号码和常见令牌格式。 npm 命令提供同样的脚本；`format.mjs` 用 `--json`、`--redact` 和 `--fail` 检查排版，[references/formatting.md](skills/not-just-x/references/formatting.md) 给出各媒介的字体、字号、行距和页边距指引。`alt.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML、SVG 和 Markdown 中的替代文本，指引见 [references/mediums/ux/alt-text.md](skills/not-just-x/references/mediums/ux/alt-text.md)。`register.mjs` 用 `--json` 和 `--fail` 比较草稿与修改版，在英文和印尼文中检查丢失的随性表达或新增的公文腔；指引见 [references/language/register.md](skills/not-just-x/references/language/register.md)。`seo.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 HTML 的标题、元描述和 H1，指引见 [references/mediums/product/seo.md](skills/not-just-x/references/mediums/product/seo.md)。`slides.mjs` 用 `--json`、`--redact` 和 `--fail` 检查 Markdown 幻灯片中的过密页面、过长或缺失的标题、过长行、流行套话、全大写、表情符号项目、套路结尾和占位声明，指引见 [references/mediums/formal/slides.md](skills/not-just-x/references/mediums/formal/slides.md)。
 
