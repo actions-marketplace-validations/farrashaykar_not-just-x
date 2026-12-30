@@ -51,6 +51,10 @@ Yes, as a prototype under Formal. `references/mediums/formal/slides.md` covers s
 
 Yes, as a prototype under Product. `references/mediums/product/seo.md` covers SEO titles, meta descriptions, URL slugs, heading order, internal link text and local search copy: it gives useful title and description length targets, keeps names, prices, hours and locations exact, bans keyword stuffing and fake urgency, and refuses ranking or search-volume promises. `route.mjs` suggests `product/seo` for meta title and description requests, and two paired behaviour cases exist. It does not do keyword research or promise a ranking.
 
+### Does it cover localisation?
+
+Yes, as a shared reference prototype. `references/localisation.md` covers adapting copy for another locale or market: keeping amounts, dates and names traceable, never converting currency or units without a supplied rate, asking instead of guessing ambiguous dates like `3/4/2026`, locale number/date/address/register conventions, layout expansion, images, alt text and legal wording that needs local confirmation. Two paired behaviour cases exist. It is not a translation service, does not cover right-to-left layouts, and still needs a local reviewer for legal, tax, shipping and market claims.
+
 ### Has it been tested on real text, not only a demo?
 
 Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin HC3 corpus is narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.

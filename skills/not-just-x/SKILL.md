@@ -36,6 +36,7 @@ Then read the files that fit, and only those:
 
 - Language: `references/language/english.md`, `references/language/indonesian.md`, `references/language/chinese.md`, or the beta packs `references/language/japanese.md`, `references/language/korean.md` and `references/language/french.md`. For slang, chat spelling, acronyms or abbreviations, also read `references/language/slang-abbreviations.md`. For a mixed text, use the main language and leave the mix as it is.
 - Formatting: `references/formatting.md` when fonts, font size, line height, margins or spacing matter (CV, paper, landing page, docs, UI, slides, formal notice).
+- Localisation: `references/localisation.md` when adapting a text for another locale or market (dates, numbers, currency, units, addresses, legal wording, layout and images); pair it with the language file and `references/language/register.md`.
 - Domain: `references/core.md` first, then `references/mediums/<domain>/core.md` and the one matching sub file
   `references/mediums/<domain>/<sub>.md` (the core alone if none fits). Domains and subs:
   - `content` (posts, captions, threads, newsletters, email, articles, ads, video and podcast scripts): `caption` (social posts, captions, threads), `email` (updates, replies, difficult emails), `long-form` (articles, newsletters, essays), `ads` (ad copy, campaign lines, promos), `script` (short-form video, YouTube, podcast intros, voiceovers)

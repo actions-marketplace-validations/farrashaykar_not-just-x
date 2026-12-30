@@ -575,4 +575,17 @@ export default [
     drop: ["klik di sini", "hubungi kami sekarang"],
     judge: ["Judul dan meta description menyebut Kenari Coffee, lokasi Jalan Braga 14 Bandung, biji kopi single-origin yang disangrai di Bandung, pour-over mulai Rp32.000, dan jam buka 08.00-17.00.", "Tidak ada klaim peringkat, ulasan, pengiriman, penghargaan, atau detail lain yang tidak ada di catatan; semua angka dan nama tetap persis.", "Judulnya satu janji spesifik (biasanya sekitar 50 sampai 60 karakter) dan deskripsinya satu atau dua kalimat lugas (biasanya sekitar 140 sampai 160 karakter), tanpa kata kunci berulang atau 'klik di sini'."],
   },
+  // --- localisation shared reference prototype ---
+  {
+    name: "localisation-en", lang: "en", about: "localisation",
+    prompt: "adapt this Indonesian product note for English-speaking buyers. Keep every number, price and date exact; do not convert the price or invent delivery, tax or certification claims.\n\nBotol minum Kemari 750 ml. Harga Rp245.000. Promo berakhir 4 Maret 2026. Dikirim dari Bandung.",
+    keep: ["Kemari", "750\\s?ml", "245[.,]000", "(?:4 March|4 Maret)", "Bandung"],
+    judge: ["The adapted note keeps the Kemari bottle name, 750 ml, the Rp245.000 value (as IDR 245,000 or Rp245.000, not converted to another currency), the 4 March 2026 date and Bandung.", "It adds no shipping cost, import duty, tax, certification, discount or local address that the note does not give.", "It reads as plain English for buyers and changes only locale wording and formats, not the facts or the product name."],
+  },
+  {
+    name: "localisation-id", lang: "id", about: "localisation",
+    prompt: "sesuaikan catatan produk ini untuk pembaca Indonesia. Semua angka, harga, dan tanggal harus tetap persis; jangan mengonversi harga atau mengarang klaim pengiriman, pajak, atau sertifikasi.\n\nKenari Coffee, 14 March 2026. Pour-over from USD 2.00. Open 08.00-17.00.",
+    keep: ["Kenari Coffee", "(?:14 Maret|14 March)", "USD\\s?2[.,]00", "(?:08[.:]00|8 pagi|jam 8)", "(?:17[.:]00|5 sore|jam 5)"],
+    judge: ["Catatan mempertahankan Kenari Coffee, tanggal 14 Maret 2026, harga USD 2,00 (bukan dikonversi ke rupiah), dan jam 08.00-17.00.", "Tidak ada alamat, nomor telepon, pajak, ongkos kirim, atau klaim sertifikasi yang dikarang.", "Bahasa Indonesia wajar dan hanya format lokal yang berubah (format tanggal/desimal), bukan fakta atau nama produknya."],
+  },
 ];

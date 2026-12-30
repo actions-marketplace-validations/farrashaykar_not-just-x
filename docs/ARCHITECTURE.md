@@ -11,6 +11,7 @@ skills/not-just-x/
 ├── references/
 │   ├── core.md                  universal contract for every medium
 │   ├── hardening.md             seven pre-handover checks: vocabulary, punctuation, rhythm, structure, voice, citations, final pass
+│   ├── localisation.md          locale adaptation: dates, numbers, currency, units, addresses, legal wording, layout and images
 │   ├── manifest.json            domains, cores, sub-mediums and when to use each
 │   ├── language/
 │   │   ├── english.md           English machine habits and spoken fixes

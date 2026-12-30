@@ -12,6 +12,7 @@
   "shared": [
     "formatting.md",
     "hardening.md",
+    "localisation.md",
     "language/register.md",
     "language/slang-abbreviations.md",
     "language/voice.md"
