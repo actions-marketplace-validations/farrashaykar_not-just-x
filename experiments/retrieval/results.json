@@ -1,16 +1,16 @@
 {
   "meta": {
-    "generatedAt": "2026-12-30T15:28:31.778Z",
+    "generatedAt": "2026-12-30T16:19:39.901Z",
     "node": "v26.15.1",
     "refsDir": "C:/Users/IP330.472/Documents/GitHub/not-just-x/skills/not-just-x/references",
     "refsDisplay": "skills/not-just-x/references",
     "refsLayout": "manifest",
-    "refsHash": "66b449e7b485996d",
+    "refsHash": "339669de03e7e059",
     "manifestVersion": 1,
     "indexed": {
       "domains": 11,
-      "subs": 42,
-      "files": 53,
+      "subs": 43,
+      "files": 54,
       "domainIds": [
         "academic",
         "career",
@@ -59,6 +59,7 @@
         "product/landing",
         "product/listing",
         "product/pricing-support",
+        "product/seo",
         "prompt/image-prompts",
         "prompt/rag-structured",
         "prompt/system",
@@ -68,7 +69,7 @@
         "ux/microcopy",
         "ux/notifications-a11y"
       ],
-      "chars": 185766
+      "chars": 191399
     },
     "method": {
       "bm25": {
@@ -148,7 +149,7 @@
       ],
       "casualSensitivity": 6,
       "behaviourLabelled": 25,
-      "behaviourAvailable": 85,
+      "behaviourAvailable": 87,
       "behaviourExcluded": [
         {
           "name": "newsletter-passives-id",
@@ -160,24 +161,24 @@
     }
   },
   "timing": {
-    "loadMs": 73.3916,
+    "loadMs": 67.0464,
     "buildMs": {
       "repeats": 25,
-      "median": 28.0221,
-      "min": 18.847,
-      "max": 94.6161,
-      "coldIncludingLoad": 168.0077
+      "median": 26.298,
+      "min": 20.9883,
+      "max": 56.4419,
+      "coldIncludingLoad": 123.4883
     },
     "queryLatencyMs": {
       "repeats": 40,
       "queries": 117,
       "bm25": {
-        "average": 0.41518,
-        "p95": 1.0729
+        "average": 0.38507,
+        "p95": 0.9363
       },
       "baseline": {
-        "average": 0.48308,
-        "p95": 1.211
+        "average": 0.49807,
+        "p95": 1.2311
       }
     }
   },
@@ -378,7 +379,7 @@
             "nSub": 40,
             "domainR1": 0.9,
             "domainR3": 1,
-            "domainMRR": 0.9375,
+            "domainMRR": 0.9417,
             "subR1": 0.925,
             "subR3": 1,
             "subMRR": 0.9625,
@@ -392,7 +393,7 @@
               "nSub": 20,
               "domainR1": 0.9,
               "domainR3": 1,
-              "domainMRR": 0.9333,
+              "domainMRR": 0.9417,
               "subR1": 0.9,
               "subR3": 1,
               "subMRR": 0.95,
@@ -550,7 +551,7 @@
               "nSub": 2,
               "domainR1": 0.5,
               "domainR3": 1,
-              "domainMRR": 0.6667,
+              "domainMRR": 0.75,
               "subR1": 0.5,
               "subR3": 1,
               "subMRR": 0.75,
@@ -1255,7 +1256,7 @@
             "domainMRR": 0.8611,
             "subR1": 0.8333,
             "subR3": 0.8333,
-            "subMRR": 0.8397,
+            "subMRR": 0.8395,
             "routedSubR1": 0.8333,
             "routedSubR3": 0.8333,
             "routedSubMRR": 0.8333
@@ -1269,7 +1270,7 @@
               "domainMRR": 0.7222,
               "subR1": 0.6667,
               "subR3": 0.6667,
-              "subMRR": 0.6795,
+              "subMRR": 0.679,
               "routedSubR1": 0.6667,
               "routedSubR3": 0.6667,
               "routedSubMRR": 0.6667
@@ -1297,7 +1298,7 @@
               "domainMRR": 0.8611,
               "subR1": 0.8333,
               "subR3": 0.8333,
-              "subMRR": 0.8397,
+              "subMRR": 0.8395,
               "routedSubR1": 0.8333,
               "routedSubR3": 0.8333,
               "routedSubMRR": 0.8333
@@ -1309,11 +1310,11 @@
             "n": 6,
             "nSub": 6,
             "domainR1": 0.8333,
-            "domainR3": 0.8333,
-            "domainMRR": 0.875,
+            "domainR3": 1,
+            "domainMRR": 0.8889,
             "subR1": 0.6667,
             "subR3": 0.8333,
-            "subMRR": 0.7543,
+            "subMRR": 0.7542,
             "routedSubR1": 0.6667,
             "routedSubR3": 0.8333,
             "routedSubMRR": 0.75
@@ -1323,11 +1324,11 @@
               "n": 3,
               "nSub": 3,
               "domainR1": 0.6667,
-              "domainR3": 0.6667,
-              "domainMRR": 0.75,
+              "domainR3": 1,
+              "domainMRR": 0.7778,
               "subR1": 0.3333,
               "subR3": 0.6667,
-              "subMRR": 0.5085,
+              "subMRR": 0.5083,
               "routedSubR1": 0.3333,
               "routedSubR3": 0.6667,
               "routedSubMRR": 0.5
@@ -1351,11 +1352,11 @@
               "n": 6,
               "nSub": 6,
               "domainR1": 0.8333,
-              "domainR3": 0.8333,
-              "domainMRR": 0.875,
+              "domainR3": 1,
+              "domainMRR": 0.8889,
               "subR1": 0.6667,
               "subR3": 0.8333,
-              "subMRR": 0.7543,
+              "subMRR": 0.7542,
               "routedSubR1": 0.6667,
               "routedSubR3": 0.8333,
               "routedSubMRR": 0.75
@@ -1502,11 +1503,11 @@
             "topDomains": [
               {
                 "id": "academic",
-                "score": 7.9791
+                "score": 8.0053
               },
               {
                 "id": "code",
-                "score": 0.5475
+                "score": 0.5565
               },
               {
                 "id": "career",
@@ -1516,15 +1517,15 @@
             "topSubs": [
               {
                 "key": "academic/abstract",
-                "score": 5.7937
+                "score": 5.8464
               },
               {
                 "key": "academic/paper",
-                "score": 5.4871
+                "score": 5.5413
               },
               {
                 "key": "academic/citations-stats",
-                "score": 1.4089
+                "score": 1.4358
               }
             ]
           },
@@ -1542,29 +1543,29 @@
             "topDomains": [
               {
                 "id": "academic",
-                "score": 6.6039
+                "score": 6.634
               },
               {
                 "id": "education",
-                "score": 2.1874
+                "score": 2.2085
               },
               {
                 "id": "prompt",
-                "score": 1.7989
+                "score": 1.8069
               }
             ],
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 5.5694
+                "score": 5.636
               },
               {
                 "key": "academic/citations-stats",
-                "score": 4.2311
+                "score": 4.2977
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 3.224
+                "score": 3.2792
               }
             ]
           },
@@ -1582,29 +1583,29 @@
             "topDomains": [
               {
                 "id": "academic",
-                "score": 6.8694
+                "score": 6.9151
               },
               {
                 "id": "career",
-                "score": 1.3121
+                "score": 1.318
               },
               {
                 "id": "code",
-                "score": 0.5475
+                "score": 0.5565
               }
             ],
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 8.74
+                "score": 8.8442
               },
               {
                 "key": "career/profile",
-                "score": 3.2364
+                "score": 3.2863
               },
               {
                 "key": "academic/abstract",
-                "score": 1.7421
+                "score": 1.7724
               }
             ]
           },
@@ -1622,29 +1623,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 13.755
+                "score": 13.8095
               },
               {
                 "id": "formal",
-                "score": 3.1748
+                "score": 3.1809
               },
               {
                 "id": "product",
-                "score": 2.9948
+                "score": 2.8238
               }
             ],
             "topSubs": [
               {
                 "key": "career/cover-letter",
-                "score": 19.7942
+                "score": 20.0094
               },
               {
                 "key": "formal/letters",
-                "score": 4.5715
+                "score": 4.6229
               },
               {
                 "key": "career/reviews",
-                "score": 4.4069
+                "score": 4.4587
               }
             ]
           },
@@ -1662,29 +1663,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 11.8742
+                "score": 11.9364
               },
               {
                 "id": "data",
-                "score": 2.516
+                "score": 2.5192
               },
               {
                 "id": "academic",
-                "score": 2.3533
+                "score": 2.3591
               }
             ],
             "topSubs": [
               {
                 "key": "career/cv",
-                "score": 9.6999
+                "score": 9.8224
               },
               {
                 "key": "career/profile",
-                "score": 4.4866
+                "score": 4.5572
               },
               {
                 "key": "career/cover-letter",
-                "score": 4.1771
+                "score": 4.2533
               }
             ]
           },
@@ -1702,29 +1703,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 11.815
+                "score": 11.8384
               },
               {
                 "id": "academic",
-                "score": 3.1147
+                "score": 3.1317
               },
               {
                 "id": "data",
-                "score": 2.516
+                "score": 2.5192
               }
             ],
             "topSubs": [
               {
                 "key": "career/profile",
-                "score": 19.8976
+                "score": 20.1092
               },
               {
                 "key": "data/dashboard",
-                "score": 3.7947
+                "score": 3.8457
               },
               {
                 "key": "academic/abstract",
-                "score": 3.7116
+                "score": 3.7622
               }
             ]
           },
@@ -1742,29 +1743,29 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 6.0017
+                "score": 6.0231
               },
               {
                 "id": "docs",
-                "score": 5.7326
+                "score": 5.7507
               },
               {
                 "id": "prompt",
-                "score": 4.4109
+                "score": 4.4252
               }
             ],
             "topSubs": [
               {
                 "key": "code/readme-docs",
-                "score": 9.3691
+                "score": 9.482
               },
               {
                 "key": "docs/readme-api",
-                "score": 5.9757
+                "score": 6.0616
               },
               {
                 "key": "prompt/system",
-                "score": 5.3456
+                "score": 5.4328
               }
             ]
           },
@@ -1782,29 +1783,29 @@
             "topDomains": [
               {
                 "id": "data",
-                "score": 2.1103
+                "score": 2.1198
               },
               {
                 "id": "content",
-                "score": 2.0896
+                "score": 2.0979
               },
               {
                 "id": "career",
-                "score": 2.005
+                "score": 2.0152
               }
             ],
             "topSubs": [
               {
                 "key": "career/cover-letter",
-                "score": 4.0331
+                "score": 4.106
               },
               {
                 "key": "data/dashboard",
-                "score": 3.6447
+                "score": 3.7111
               },
               {
                 "key": "content/email",
-                "score": 3.1033
+                "score": 3.1535
               }
             ]
           },
@@ -1822,29 +1823,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 5.1856
+                "score": 5.2107
               },
               {
                 "id": "docs",
-                "score": 2.0138
+                "score": 2.0163
               },
               {
                 "id": "product",
-                "score": 1.8715
+                "score": 1.83
               }
             ],
             "topSubs": [
               {
                 "key": "content/long-form",
-                "score": 6.451
+                "score": 6.5256
               },
               {
                 "key": "content/email",
-                "score": 4.8434
+                "score": 4.8987
               },
               {
                 "key": "docs/changelog-release",
-                "score": 4.2307
+                "score": 4.282
               }
             ]
           },
@@ -1862,29 +1863,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 10.897
+                "score": 10.9217
               },
               {
                 "id": "career",
-                "score": 7.9849
+                "score": 8.0227
               },
               {
                 "id": "formal",
-                "score": 3.6592
+                "score": 3.6729
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.6611
+                "score": 13.8096
               },
               {
                 "key": "career/profile",
-                "score": 11.1828
+                "score": 11.2204
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               }
             ]
           },
@@ -1902,29 +1903,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 12.4467
+                "score": 12.4903
               },
               {
                 "id": "career",
-                "score": 9.6295
+                "score": 9.6895
               },
               {
                 "id": "data",
-                "score": 4.1298
+                "score": 4.1416
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.6611
+                "score": 13.8096
               },
               {
                 "key": "career/profile",
-                "score": 11.1828
+                "score": 11.2204
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               }
             ]
           },
@@ -1942,29 +1943,29 @@
             "topDomains": [
               {
                 "id": "data",
-                "score": 14.2765
+                "score": 14.3239
               },
               {
                 "id": "academic",
-                "score": 4.2992
+                "score": 4.3276
               },
               {
                 "id": "career",
-                "score": 3.9524
+                "score": 3.9755
               }
             ],
             "topSubs": [
               {
                 "key": "data/dashboard",
-                "score": 18.1431
+                "score": 18.3737
               },
               {
                 "key": "data/charts",
-                "score": 4.512
+                "score": 4.571
               },
               {
                 "key": "academic/abstract",
-                "score": 4.086
+                "score": 4.1476
               }
             ]
           },
@@ -1982,29 +1983,29 @@
             "topDomains": [
               {
                 "id": "docs",
-                "score": 7.1093
+                "score": 7.1416
               },
               {
                 "id": "code",
-                "score": 1.5443
+                "score": 1.5624
               },
               {
                 "id": "career",
-                "score": 1.4308
+                "score": 1.4352
               }
             ],
             "topSubs": [
               {
                 "key": "docs/runbook-adr",
-                "score": 8.0652
+                "score": 8.162
               },
               {
                 "key": "docs/guide",
-                "score": 5.4828
+                "score": 5.5605
               },
               {
                 "key": "career/profile",
-                "score": 3.0364
+                "score": 3.0864
               }
             ]
           },
@@ -2022,29 +2023,29 @@
             "topDomains": [
               {
                 "id": "education",
-                "score": 10.5327
+                "score": 10.5803
               },
               {
                 "id": "content",
-                "score": 4.2142
+                "score": 4.2415
               },
               {
                 "id": "academic",
-                "score": 3.2558
+                "score": 3.2826
               }
             ],
             "topSubs": [
               {
                 "key": "education/feedback",
-                "score": 12.4234
+                "score": 12.5972
               },
               {
                 "key": "content/long-form",
-                "score": 5.3911
+                "score": 5.4547
               },
               {
                 "key": "education/rubric-lesson",
-                "score": 2.6852
+                "score": 2.7298
               }
             ]
           },
@@ -2062,29 +2063,29 @@
             "topDomains": [
               {
                 "id": "formal",
-                "score": 10.9806
+                "score": 11.0254
               },
               {
                 "id": "docs",
-                "score": 6.6357
+                "score": 6.3403
               },
               {
-                "id": "code",
-                "score": 3.3732
+                "id": "product",
+                "score": 4.5737
               }
             ],
             "topSubs": [
               {
                 "key": "formal/notices",
-                "score": 14.9308
+                "score": 15.0858
               },
               {
                 "key": "docs/changelog-release",
-                "score": 8.4624
+                "score": 8.5045
               },
               {
                 "key": "formal/policy-sop",
-                "score": 6.9053
+                "score": 6.9686
               }
             ]
           },
@@ -2102,29 +2103,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 11.2828
+                "score": 11.0551
               },
               {
                 "id": "prompt",
-                "score": 2.4995
+                "score": 2.5056
               },
               {
                 "id": "ux",
-                "score": 2.3243
+                "score": 2.3327
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 17.0087
+                "score": 16.4359
               },
               {
                 "key": "ux/alt-text",
-                "score": 7.0268
+                "score": 6.7548
               },
               {
-                "key": "prompt/image-prompts",
-                "score": 4.1497
+                "key": "product/seo",
+                "score": 5.1532
               }
             ]
           },
@@ -2142,29 +2143,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 13.5147
+                "score": 13.2086
               },
               {
                 "id": "content",
-                "score": 2.2198
+                "score": 2.2354
               },
               {
                 "id": "career",
-                "score": 1.8047
+                "score": 1.8133
               }
             ],
             "topSubs": [
               {
                 "key": "product/landing",
-                "score": 17.1102
+                "score": 15.8323
+              },
+              {
+                "key": "product/seo",
+                "score": 6.2529
               },
               {
                 "key": "content/ads",
-                "score": 4.7637
-              },
-              {
-                "key": "product/listing",
-                "score": 3.5443
+                "score": 4.5916
               }
             ]
           },
@@ -2182,29 +2183,29 @@
             "topDomains": [
               {
                 "id": "ux",
-                "score": 6.1057
+                "score": 6.1297
               },
               {
                 "id": "content",
-                "score": 5.3008
+                "score": 5.3281
               },
               {
                 "id": "code",
-                "score": 3.9245
+                "score": 3.9588
               }
             ],
             "topSubs": [
               {
                 "key": "ux/notifications-a11y",
-                "score": 7.9711
+                "score": 8.0752
               },
               {
                 "key": "docs/changelog-release",
-                "score": 6.2144
+                "score": 6.2608
               },
               {
                 "key": "product/pricing-support",
-                "score": 5.4172
+                "score": 5.4542
               }
             ]
           },
@@ -2222,29 +2223,29 @@
             "topDomains": [
               {
                 "id": "prompt",
-                "score": 11.9635
+                "score": 11.9963
               },
               {
                 "id": "education",
-                "score": 4.0504
+                "score": 4.0633
               },
               {
                 "id": "career",
-                "score": 2.4647
+                "score": 2.4975
               }
             ],
             "topSubs": [
               {
                 "key": "prompt/system",
-                "score": 11.5794
+                "score": 11.7285
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 8.7376
+                "score": 8.8759
               },
               {
                 "key": "education/quiz",
-                "score": 6.4105
+                "score": 6.5103
               }
             ]
           },
@@ -2262,29 +2263,29 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 5.762
+                "score": 5.7871
               },
               {
                 "id": "product",
-                "score": 4.879
+                "score": 4.5491
               },
               {
                 "id": "ux",
-                "score": 2.6214
+                "score": 2.6415
               }
             ],
             "topSubs": [
               {
                 "key": "code/errors-logs",
-                "score": 8.5012
+                "score": 8.4493
               },
               {
                 "key": "product/landing",
-                "score": 4.3441
+                "score": 4.1611
               },
               {
                 "key": "ux/errors",
-                "score": 3.6409
+                "score": 3.7186
               }
             ]
           },
@@ -2302,7 +2303,7 @@
             "topDomains": [
               {
                 "id": "academic",
-                "score": 7.7481
+                "score": 7.7697
               },
               {
                 "id": "career",
@@ -2316,15 +2317,15 @@
             "topSubs": [
               {
                 "key": "academic/abstract",
-                "score": 5.7937
+                "score": 5.8464
               },
               {
                 "key": "academic/paper",
-                "score": 5.7462
+                "score": 5.8041
               },
               {
                 "key": "academic/citations-stats",
-                "score": 1.4089
+                "score": 1.4358
               }
             ]
           },
@@ -2342,11 +2343,11 @@
             "topDomains": [
               {
                 "id": "academic",
-                "score": 7.896
+                "score": 7.9381
               },
               {
                 "id": "education",
-                "score": 0.9901
+                "score": 1.0032
               },
               {
                 "id": "career",
@@ -2356,15 +2357,15 @@
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 10.6442
+                "score": 10.7572
               },
               {
                 "key": "academic/abstract",
-                "score": 1.0687
+                "score": 1.0895
               },
               {
                 "key": "formal/slides",
-                "score": 0.7534
+                "score": 0.771
               }
             ]
           },
@@ -2382,29 +2383,29 @@
             "topDomains": [
               {
                 "id": "academic",
-                "score": 9.0865
+                "score": 9.1378
               },
               {
                 "id": "prompt",
-                "score": 1.7091
+                "score": 1.7157
               },
               {
                 "id": "career",
-                "score": 1.3121
+                "score": 1.318
               }
             ],
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 8.9991
+                "score": 9.1069
               },
               {
                 "key": "academic/citations-stats",
-                "score": 3.8395
+                "score": 3.8903
               },
               {
                 "key": "career/profile",
-                "score": 3.2364
+                "score": 3.2863
               }
             ]
           },
@@ -2422,29 +2423,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 10.5586
+                "score": 10.5804
               },
               {
                 "id": "data",
-                "score": 3.4408
+                "score": 3.457
               },
               {
                 "id": "academic",
-                "score": 2.3533
+                "score": 2.3591
               }
             ],
             "topSubs": [
               {
                 "key": "career/profile",
-                "score": 16.8612
+                "score": 17.0227
               },
               {
                 "key": "data/dashboard",
-                "score": 3.7947
+                "score": 3.8457
               },
               {
                 "key": "academic/abstract",
-                "score": 3.7116
+                "score": 3.7622
               }
             ]
           },
@@ -2462,29 +2463,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 12.0734
+                "score": 12.1155
               },
               {
                 "id": "academic",
-                "score": 3.9709
+                "score": 3.9972
               },
               {
                 "id": "data",
-                "score": 3.0033
+                "score": 3.0068
               }
             ],
             "topSubs": [
               {
                 "key": "career/profile",
-                "score": 17.0957
+                "score": 17.2645
               },
               {
                 "key": "data/dashboard",
-                "score": 4.5461
+                "score": 4.6185
               },
               {
                 "key": "academic/abstract",
-                "score": 3.7116
+                "score": 3.7622
               }
             ]
           },
@@ -2502,29 +2503,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 17.2066
+                "score": 17.2447
               },
               {
                 "id": "formal",
-                "score": 6.1278
+                "score": 6.141
               },
               {
                 "id": "prompt",
-                "score": 5.0022
+                "score": 5.0194
               }
             ],
             "topSubs": [
               {
                 "key": "career/cover-letter",
-                "score": 27.3392
+                "score": 27.6068
               },
               {
                 "key": "formal/letters",
-                "score": 10.0036
+                "score": 10.1099
               },
               {
                 "key": "prompt/tools",
-                "score": 4.9745
+                "score": 5.0489
               }
             ]
           },
@@ -2542,29 +2543,29 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 5.7877
+                "score": 5.8055
               },
               {
                 "id": "docs",
-                "score": 5.3354
+                "score": 5.3481
               },
               {
                 "id": "prompt",
-                "score": 4.778
+                "score": 4.798
               }
             ],
             "topSubs": [
               {
                 "key": "code/readme-docs",
-                "score": 9.5108
+                "score": 9.6257
               },
               {
                 "key": "docs/readme-api",
-                "score": 5.3715
+                "score": 5.4405
               },
               {
                 "key": "prompt/tools",
-                "score": 4.9745
+                "score": 5.0489
               }
             ]
           },
@@ -2582,29 +2583,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 9.9134
+                "score": 9.9281
               },
               {
                 "id": "career",
-                "score": 6.8393
+                "score": 6.8704
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.4311
+                "score": 13.5865
               },
               {
                 "key": "career/profile",
-                "score": 9.7101
+                "score": 9.8159
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               }
             ]
           },
@@ -2622,29 +2623,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 1.6285
+                "score": 1.6302
               },
               {
                 "id": "data",
-                "score": 1.533
+                "score": 1.5359
               },
               {
                 "id": "career",
-                "score": 1.5096
+                "score": 1.5131
               }
             ],
             "topSubs": [
               {
                 "key": "content/email",
-                "score": 3.1033
+                "score": 3.1535
               },
               {
                 "key": "career/cover-letter",
-                "score": 2.9375
+                "score": 2.9871
               },
               {
                 "key": "content/long-form",
-                "score": 2.9283
+                "score": 2.9778
               }
             ]
           },
@@ -2662,29 +2663,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 10.6231
+                "score": 10.6497
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 2.0723
+                "score": 2.0815
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.4311
+                "score": 13.5865
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               },
               {
                 "key": "data/charts",
-                "score": 4.0962
+                "score": 4.1478
               }
             ]
           },
@@ -2702,29 +2703,29 @@
             "topDomains": [
               {
                 "id": "data",
-                "score": 18.152
+                "score": 18.2437
               },
               {
                 "id": "academic",
-                "score": 3.8025
+                "score": 3.821
               },
               {
                 "id": "product",
-                "score": 3.6744
+                "score": 3.5438
               }
             ],
             "topSubs": [
               {
                 "key": "data/dashboard",
-                "score": 19.4877
+                "score": 19.7518
               },
               {
                 "key": "data/charts",
-                "score": 5.7939
+                "score": 5.8874
               },
               {
                 "key": "data/metrics-dictionary",
-                "score": 5.6395
+                "score": 5.7455
               }
             ]
           },
@@ -2742,29 +2743,29 @@
             "topDomains": [
               {
                 "id": "docs",
-                "score": 6.4312
+                "score": 6.4502
               },
               {
                 "id": "code",
-                "score": 6.2379
+                "score": 6.2673
               },
               {
                 "id": "product",
-                "score": 2.3249
+                "score": 2.2746
               }
             ],
             "topSubs": [
               {
                 "key": "docs/changelog-release",
-                "score": 12.0958
+                "score": 12.1957
               },
               {
                 "key": "code/readme-docs",
-                "score": 10.109
+                "score": 10.2021
               },
               {
                 "key": "product/pricing-support",
-                "score": 5.3253
+                "score": 5.358
               }
             ]
           },
@@ -2782,29 +2783,29 @@
             "topDomains": [
               {
                 "id": "education",
-                "score": 12.1042
+                "score": 12.1784
               },
               {
                 "id": "content",
-                "score": 3.1584
+                "score": 3.1702
               },
               {
                 "id": "academic",
-                "score": 2.8024
+                "score": 2.8229
               }
             ],
             "topSubs": [
               {
                 "key": "education/feedback",
-                "score": 10.5126
+                "score": 10.6619
               },
               {
                 "key": "content/long-form",
-                "score": 4.8648
+                "score": 4.9176
               },
               {
                 "key": "education/rubric-lesson",
-                "score": 2.3486
+                "score": 2.4027
               }
             ]
           },
@@ -2822,29 +2823,29 @@
             "topDomains": [
               {
                 "id": "formal",
-                "score": 17.2698
+                "score": 17.322
               },
               {
                 "id": "docs",
-                "score": 2.6918
+                "score": 2.7133
               },
               {
                 "id": "career",
-                "score": 1.4052
+                "score": 1.4243
               }
             ],
             "topSubs": [
               {
                 "key": "formal/policy-sop",
-                "score": 28.4312
+                "score": 28.7273
               },
               {
                 "key": "docs/runbook-adr",
-                "score": 3.3367
+                "score": 3.3863
               },
               {
                 "key": "formal/notices",
-                "score": 1.7904
+                "score": 1.834
               }
             ]
           },
@@ -2862,29 +2863,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 7.3659
+                "score": 7.0486
               },
               {
                 "id": "docs",
-                "score": 6.9223
+                "score": 6.955
               },
               {
                 "id": "formal",
-                "score": 5.7808
+                "score": 5.8025
               }
             ],
             "topSubs": [
               {
                 "key": "docs/changelog-release",
-                "score": 12.9817
+                "score": 13.0935
               },
               {
                 "key": "formal/notices",
-                "score": 10.304
+                "score": 10.3623
               },
               {
                 "key": "product/pricing-support",
-                "score": 9.9909
+                "score": 10.0148
               }
             ]
           },
@@ -2902,29 +2903,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 5.7761
+                "score": 5.6968
               },
               {
                 "id": "academic",
-                "score": 0.6551
+                "score": 0.6628
               },
               {
                 "id": "docs",
-                "score": 0.5055
+                "score": 0.5122
               }
             ],
             "topSubs": [
               {
                 "key": "product/landing",
-                "score": 10.3417
+                "score": 9.1636
+              },
+              {
+                "key": "product/seo",
+                "score": 2.6346
               },
               {
                 "key": "ux/alt-text",
-                "score": 1.7934
-              },
-              {
-                "key": "docs/guide",
-                "score": 1.1295
+                "score": 1.7313
               }
             ]
           },
@@ -2942,29 +2943,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 17.1094
+                "score": 16.7648
               },
               {
                 "id": "content",
-                "score": 4.4038
+                "score": 4.4515
               },
               {
                 "id": "prompt",
-                "score": 2.4097
+                "score": 2.4145
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 22.8118
+                "score": 22.2914
               },
               {
                 "key": "ux/alt-text",
-                "score": 6.7973
+                "score": 6.5287
               },
               {
-                "key": "prompt/tools",
-                "score": 3.7641
+                "key": "product/seo",
+                "score": 4.828
               }
             ]
           },
@@ -2982,29 +2983,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 17.1094
+                "score": 16.7648
               },
               {
                 "id": "content",
-                "score": 4.4038
+                "score": 4.4515
               },
               {
                 "id": "prompt",
-                "score": 2.4097
+                "score": 2.4145
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 22.8118
+                "score": 22.2914
               },
               {
                 "key": "ux/alt-text",
-                "score": 6.7973
+                "score": 6.5287
               },
               {
-                "key": "prompt/tools",
-                "score": 3.7641
+                "key": "product/seo",
+                "score": 4.828
               }
             ]
           },
@@ -3022,29 +3023,29 @@
             "topDomains": [
               {
                 "id": "prompt",
-                "score": 15.7198
+                "score": 15.7717
               },
               {
                 "id": "education",
-                "score": 3.7042
+                "score": 3.7128
               },
               {
                 "id": "ux",
-                "score": 2.3023
+                "score": 2.3179
               }
             ],
             "topSubs": [
               {
                 "key": "prompt/system",
-                "score": 15.8525
+                "score": 16.056
               },
               {
                 "key": "prompt/tools",
-                "score": 9.6107
+                "score": 9.7504
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 8.6612
+                "score": 8.8004
               }
             ]
           },
@@ -3062,29 +3063,29 @@
             "topDomains": [
               {
                 "id": "ux",
-                "score": 7.2314
+                "score": 7.2834
               },
               {
                 "id": "code",
-                "score": 3.6247
+                "score": 3.6516
               },
               {
                 "id": "product",
-                "score": 2.7646
+                "score": 2.4669
               }
             ],
             "topSubs": [
               {
                 "key": "ux/errors",
-                "score": 6.8356
+                "score": 6.9659
               },
               {
                 "key": "code/errors-logs",
-                "score": 5.5533
+                "score": 5.6611
               },
               {
                 "key": "ux/notifications-a11y",
-                "score": 4.5275
+                "score": 4.5879
               }
             ]
           }
@@ -3108,7 +3109,7 @@
               },
               {
                 "id": "product",
-                "score": 0.2656
+                "score": 0.2413
               },
               {
                 "id": "code",
@@ -3122,11 +3123,11 @@
               },
               {
                 "key": "academic/paper",
-                "score": 0.9619
+                "score": 0.9565
               },
               {
                 "key": "product/pricing-support",
-                "score": 0.359
+                "score": 0.357
               }
             ]
           },
@@ -3148,25 +3149,25 @@
               },
               {
                 "id": "education",
-                "score": 0.2958
+                "score": 0.2965
               },
               {
                 "id": "career",
-                "score": 0.251
+                "score": 0.2511
               }
             ],
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 0.9914
+                "score": 0.9872
               },
               {
                 "key": "academic/citations-stats",
-                "score": 0.7178
+                "score": 0.7202
               },
               {
                 "key": "academic/abstract",
-                "score": 0.5085
+                "score": 0.5103
               }
             ]
           },
@@ -3188,11 +3189,11 @@
               },
               {
                 "id": "career",
-                "score": 0.2637
+                "score": 0.2635
               },
               {
                 "id": "content",
-                "score": 0.23
+                "score": 0.2305
               }
             ],
             "topSubs": [
@@ -3202,11 +3203,11 @@
               },
               {
                 "key": "academic/abstract",
-                "score": 0.3793
+                "score": 0.3839
               },
               {
                 "key": "career/profile",
-                "score": 0.3679
+                "score": 0.3697
               }
             ]
           },
@@ -3228,11 +3229,11 @@
               },
               {
                 "id": "formal",
-                "score": 0.3935
+                "score": 0.3926
               },
               {
                 "id": "product",
-                "score": 0.3812
+                "score": 0.3442
               }
             ],
             "topSubs": [
@@ -3242,11 +3243,11 @@
               },
               {
                 "key": "career/profile",
-                "score": 0.3331
+                "score": 0.3304
               },
               {
                 "key": "formal/policy-sop",
-                "score": 0.2983
+                "score": 0.2974
               }
             ]
           },
@@ -3264,29 +3265,29 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 0.8854
+                "score": 0.8867
               },
               {
                 "id": "education",
-                "score": 0.4878
+                "score": 0.4885
               },
               {
                 "id": "academic",
-                "score": 0.3393
+                "score": 0.3397
               }
             ],
             "topSubs": [
               {
                 "key": "career/cv",
-                "score": 0.7847
+                "score": 0.7846
               },
               {
                 "key": "career/profile",
-                "score": 0.4583
+                "score": 0.4601
               },
               {
                 "key": "education/rubric-lesson",
-                "score": 0.4332
+                "score": 0.4335
               }
             ]
           },
@@ -3308,11 +3309,11 @@
               },
               {
                 "id": "academic",
-                "score": 0.2884
+                "score": 0.2889
               },
               {
                 "id": "product",
-                "score": 0.2438
+                "score": 0.2255
               }
             ],
             "topSubs": [
@@ -3322,11 +3323,11 @@
               },
               {
                 "key": "career/cv",
-                "score": 0.3166
+                "score": 0.3168
               },
               {
-                "key": "product/listing",
-                "score": 0.1976
+                "key": "data/dashboard",
+                "score": 0.1937
               }
             ]
           },
@@ -3348,25 +3349,25 @@
               },
               {
                 "id": "docs",
-                "score": 0.7733
+                "score": 0.7736
               },
               {
                 "id": "prompt",
-                "score": 0.6317
+                "score": 0.6313
               }
             ],
             "topSubs": [
               {
                 "key": "code/readme-docs",
-                "score": 0.9743
+                "score": 0.9751
               },
               {
                 "key": "docs/readme-api",
-                "score": 0.5719
+                "score": 0.5737
               },
               {
                 "key": "prompt/tools",
-                "score": 0.5713
+                "score": 0.5734
               }
             ]
           },
@@ -3384,29 +3385,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.8653
+                "score": 0.8655
               },
               {
                 "id": "data",
-                "score": 0.675
+                "score": 0.6753
               },
               {
                 "id": "career",
-                "score": 0.6741
+                "score": 0.6747
               }
             ],
             "topSubs": [
               {
                 "key": "content/email",
-                "score": 0.8617
+                "score": 0.8608
               },
               {
                 "key": "data/dashboard",
-                "score": 0.6267
+                "score": 0.6274
               },
               {
                 "key": "career/cover-letter",
-                "score": 0.6239
+                "score": 0.6232
               }
             ]
           },
@@ -3428,11 +3429,11 @@
               },
               {
                 "id": "product",
-                "score": 0.5995
+                "score": 0.5522
               },
               {
                 "id": "code",
-                "score": 0.3688
+                "score": 0.3685
               }
             ],
             "topSubs": [
@@ -3442,11 +3443,11 @@
               },
               {
                 "key": "content/email",
-                "score": 0.5541
+                "score": 0.5537
               },
               {
                 "key": "product/pricing-support",
-                "score": 0.5359
+                "score": 0.5332
               }
             ]
           },
@@ -3468,25 +3469,25 @@
               },
               {
                 "id": "career",
-                "score": 0.6808
+                "score": 0.6824
               },
               {
                 "id": "product",
-                "score": 0.4462
+                "score": 0.4011
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 0.6383
+                "score": 0.6394
               },
               {
                 "key": "career/profile",
-                "score": 0.5819
+                "score": 0.5815
               },
               {
                 "key": "content/long-form",
-                "score": 0.5787
+                "score": 0.5785
               }
             ]
           },
@@ -3504,29 +3505,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.9486
+                "score": 0.9836
               },
               {
                 "id": "career",
-                "score": 0.7308
+                "score": 0.7603
               },
               {
                 "id": "product",
-                "score": 0.5454
+                "score": 0.5346
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 0.6565
-              },
-              {
-                "key": "content/long-form",
-                "score": 0.5873
+                "score": 0.6574
               },
               {
                 "key": "career/profile",
-                "score": 0.5838
+                "score": 0.5813
+              },
+              {
+                "key": "content/long-form",
+                "score": 0.5751
               }
             ]
           },
@@ -3548,11 +3549,11 @@
               },
               {
                 "id": "content",
-                "score": 0.3388
+                "score": 0.3379
               },
               {
                 "id": "career",
-                "score": 0.2599
+                "score": 0.2604
               }
             ],
             "topSubs": [
@@ -3562,11 +3563,11 @@
               },
               {
                 "key": "data/charts",
-                "score": 0.2611
+                "score": 0.2623
               },
               {
                 "key": "content/ads",
-                "score": 0.2562
+                "score": 0.2555
               }
             ]
           },
@@ -3588,11 +3589,11 @@
               },
               {
                 "id": "career",
-                "score": 0.3276
+                "score": 0.327
               },
               {
                 "id": "product",
-                "score": 0.3251
+                "score": 0.2977
               }
             ],
             "topSubs": [
@@ -3602,11 +3603,11 @@
               },
               {
                 "key": "docs/guide",
-                "score": 0.4456
+                "score": 0.4469
               },
               {
                 "key": "docs/readme-api",
-                "score": 0.3292
+                "score": 0.3331
               }
             ]
           },
@@ -3628,11 +3629,11 @@
               },
               {
                 "id": "content",
-                "score": 0.4478
+                "score": 0.4476
               },
               {
                 "id": "academic",
-                "score": 0.4033
+                "score": 0.4037
               }
             ],
             "topSubs": [
@@ -3642,11 +3643,11 @@
               },
               {
                 "key": "content/long-form",
-                "score": 0.4565
+                "score": 0.4544
               },
               {
                 "key": "academic/paper",
-                "score": 0.3251
+                "score": 0.325
               }
             ]
           },
@@ -3668,11 +3669,11 @@
               },
               {
                 "id": "docs",
-                "score": 0.3888
+                "score": 0.3711
               },
               {
                 "id": "product",
-                "score": 0.2539
+                "score": 0.3659
               }
             ],
             "topSubs": [
@@ -3682,11 +3683,11 @@
               },
               {
                 "key": "formal/policy-sop",
-                "score": 0.4004
+                "score": 0.4008
               },
               {
                 "key": "docs/changelog-release",
-                "score": 0.3961
+                "score": 0.3946
               }
             ]
           },
@@ -3708,11 +3709,11 @@
               },
               {
                 "id": "prompt",
-                "score": 0.1447
+                "score": 0.1494
               },
               {
                 "id": "ux",
-                "score": 0.1419
+                "score": 0.1474
               }
             ],
             "topSubs": [
@@ -3722,11 +3723,11 @@
               },
               {
                 "key": "ux/alt-text",
-                "score": 0.3052
+                "score": 0.3031
               },
               {
-                "key": "prompt/image-prompts",
-                "score": 0.2345
+                "key": "product/seo",
+                "score": 0.2382
               }
             ]
           },
@@ -3744,29 +3745,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 0.924
+                "score": 0.8904
               },
               {
                 "id": "content",
-                "score": 0.4986
+                "score": 0.5015
               },
               {
                 "id": "career",
-                "score": 0.3169
+                "score": 0.3203
               }
             ],
             "topSubs": [
               {
                 "key": "product/landing",
-                "score": 0.8422
+                "score": 0.8432
               },
               {
                 "key": "content/ads",
-                "score": 0.567
+                "score": 0.574
               },
               {
-                "key": "ux/notifications-a11y",
-                "score": 0.2939
+                "key": "product/seo",
+                "score": 0.3068
               }
             ]
           },
@@ -3784,29 +3785,29 @@
             "topDomains": [
               {
                 "id": "ux",
-                "score": 0.91
+                "score": 0.9415
               },
               {
                 "id": "content",
-                "score": 0.8016
+                "score": 0.8306
               },
               {
                 "id": "product",
-                "score": 0.6753
+                "score": 0.6642
               }
             ],
             "topSubs": [
               {
                 "key": "ux/notifications-a11y",
-                "score": 0.9102
+                "score": 0.912
               },
               {
                 "key": "product/pricing-support",
-                "score": 0.8078
+                "score": 0.8053
               },
               {
                 "key": "docs/changelog-release",
-                "score": 0.7402
+                "score": 0.7359
               }
             ]
           },
@@ -3828,11 +3829,11 @@
               },
               {
                 "id": "education",
-                "score": 0.3112
+                "score": 0.3109
               },
               {
                 "id": "academic",
-                "score": 0.2412
+                "score": 0.2416
               }
             ],
             "topSubs": [
@@ -3842,11 +3843,11 @@
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 0.7204
+                "score": 0.7261
               },
               {
                 "key": "education/quiz",
-                "score": 0.4884
+                "score": 0.4922
               }
             ]
           },
@@ -3857,36 +3858,36 @@
             "lang": "en",
             "expectedDomain": "ux",
             "expectedSub": "ux/errors",
-            "domainRank": 3,
+            "domainRank": 2,
             "subRank": 2,
             "routedDomain": "code",
             "routedSubRank": null,
             "topDomains": [
               {
                 "id": "code",
-                "score": 0.842
-              },
-              {
-                "id": "product",
-                "score": 0.7324
+                "score": 0.8413
               },
               {
                 "id": "ux",
-                "score": 0.673
+                "score": 0.6739
+              },
+              {
+                "id": "product",
+                "score": 0.6693
               }
             ],
             "topSubs": [
               {
                 "key": "code/errors-logs",
-                "score": 0.9586
+                "score": 0.9583
               },
               {
                 "key": "ux/errors",
-                "score": 0.657
+                "score": 0.6641
               },
               {
                 "key": "prompt/tools",
-                "score": 0.4747
+                "score": 0.4783
               }
             ]
           },
@@ -3912,21 +3913,21 @@
               },
               {
                 "id": "education",
-                "score": 0.0773
+                "score": 0.0772
               }
             ],
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 0.9951
+                "score": 0.9957
               },
               {
                 "key": "academic/abstract",
-                "score": 0.6833
+                "score": 0.6838
               },
               {
                 "key": "academic/citations-stats",
-                "score": 0.2614
+                "score": 0.2639
               }
             ]
           },
@@ -3948,11 +3949,11 @@
               },
               {
                 "id": "education",
-                "score": 0.1112
+                "score": 0.1119
               },
               {
                 "id": "data",
-                "score": 0.0471
+                "score": 0.0472
               }
             ],
             "topSubs": [
@@ -3962,11 +3963,11 @@
               },
               {
                 "key": "academic/abstract",
-                "score": 0.1552
+                "score": 0.1563
               },
               {
                 "key": "formal/slides",
-                "score": 0.1457
+                "score": 0.1472
               }
             ]
           },
@@ -3988,17 +3989,17 @@
               },
               {
                 "id": "prompt",
-                "score": 0.1922
+                "score": 0.1915
               },
               {
                 "id": "career",
-                "score": 0.1722
+                "score": 0.1723
               }
             ],
             "topSubs": [
               {
                 "key": "academic/paper",
-                "score": 0.9901
+                "score": 0.9947
               },
               {
                 "key": "prompt/system",
@@ -4006,7 +4007,7 @@
               },
               {
                 "key": "academic/citations-stats",
-                "score": 0.3827
+                "score": 0.3845
               }
             ]
           },
@@ -4028,11 +4029,11 @@
               },
               {
                 "id": "data",
-                "score": 0.2605
+                "score": 0.2611
               },
               {
                 "id": "academic",
-                "score": 0.2162
+                "score": 0.2165
               }
             ],
             "topSubs": [
@@ -4042,11 +4043,11 @@
               },
               {
                 "key": "prompt/tools",
-                "score": 0.3496
+                "score": 0.352
               },
               {
                 "key": "data/dashboard",
-                "score": 0.249
+                "score": 0.2509
               }
             ]
           },
@@ -4068,17 +4069,17 @@
               },
               {
                 "id": "academic",
-                "score": 0.3818
+                "score": 0.3824
               },
               {
                 "id": "data",
-                "score": 0.3139
+                "score": 0.3135
               }
             ],
             "topSubs": [
               {
                 "key": "career/profile",
-                "score": 0.8248
+                "score": 0.8477
               },
               {
                 "key": "formal/notices",
@@ -4086,7 +4087,7 @@
               },
               {
                 "key": "data/metrics-dictionary",
-                "score": 0.2987
+                "score": 0.3212
               }
             ]
           },
@@ -4108,11 +4109,11 @@
               },
               {
                 "id": "formal",
-                "score": 0.4012
+                "score": 0.4008
               },
               {
                 "id": "prompt",
-                "score": 0.2123
+                "score": 0.2125
               }
             ],
             "topSubs": [
@@ -4122,7 +4123,7 @@
               },
               {
                 "key": "formal/letters",
-                "score": 0.4209
+                "score": 0.4218
               },
               {
                 "key": "formal/policy-sop",
@@ -4144,29 +4145,29 @@
             "topDomains": [
               {
                 "id": "docs",
-                "score": 0.6827
+                "score": 0.6926
               },
               {
                 "id": "code",
-                "score": 0.6797
+                "score": 0.6861
               },
               {
                 "id": "prompt",
-                "score": 0.5535
+                "score": 0.5589
               }
             ],
             "topSubs": [
               {
                 "key": "code/readme-docs",
-                "score": 0.7004
+                "score": 0.701
               },
               {
                 "key": "docs/readme-api",
-                "score": 0.4829
+                "score": 0.4841
               },
               {
                 "key": "docs/guide",
-                "score": 0.4431
+                "score": 0.4419
               }
             ]
           },
@@ -4184,29 +4185,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.9667
+                "score": 0.9997
               },
               {
                 "id": "career",
-                "score": 0.714
+                "score": 0.7434
               },
               {
-                "id": "product",
-                "score": 0.4
+                "id": "ux",
+                "score": 0.4042
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 0.8616
+                "score": 0.8605
               },
               {
                 "key": "career/profile",
-                "score": 0.4338
+                "score": 0.4335
               },
               {
                 "key": "content/ads",
-                "score": 0.41
+                "score": 0.4097
               }
             ]
           },
@@ -4224,7 +4225,7 @@
             "topDomains": [
               {
                 "id": "career",
-                "score": 0.9562
+                "score": 0.9569
               },
               {
                 "id": "data",
@@ -4232,21 +4233,21 @@
               },
               {
                 "id": "content",
-                "score": 0.6971
+                "score": 0.6966
               }
             ],
             "topSubs": [
               {
                 "key": "content/email",
-                "score": 0.9963
+                "score": 1
               },
               {
                 "key": "career/cover-letter",
-                "score": 0.9168
+                "score": 0.9205
               },
               {
                 "key": "data/dashboard",
-                "score": 0.8349
+                "score": 0.8353
               }
             ]
           },
@@ -4268,11 +4269,11 @@
               },
               {
                 "id": "data",
-                "score": 0.2266
+                "score": 0.2261
               },
               {
                 "id": "career",
-                "score": 0.184
+                "score": 0.1843
               }
             ],
             "topSubs": [
@@ -4282,11 +4283,11 @@
               },
               {
                 "key": "content/ads",
-                "score": 0.4206
+                "score": 0.4212
               },
               {
                 "key": "content/script",
-                "score": 0.2308
+                "score": 0.2323
               }
             ]
           },
@@ -4307,26 +4308,26 @@
                 "score": 1
               },
               {
-                "id": "product",
-                "score": 0.234
+                "id": "academic",
+                "score": 0.2245
               },
               {
-                "id": "academic",
-                "score": 0.2246
+                "id": "product",
+                "score": 0.2224
               }
             ],
             "topSubs": [
               {
                 "key": "data/dashboard",
-                "score": 0.9039
+                "score": 0.9072
               },
               {
                 "key": "product/landing",
-                "score": 0.5503
+                "score": 0.5502
               },
               {
                 "key": "data/metrics-dictionary",
-                "score": 0.4606
+                "score": 0.4636
               }
             ]
           },
@@ -4344,29 +4345,29 @@
             "topDomains": [
               {
                 "id": "docs",
-                "score": 0.8905
+                "score": 0.892
               },
               {
                 "id": "code",
-                "score": 0.7142
+                "score": 0.7156
               },
               {
                 "id": "product",
-                "score": 0.4706
+                "score": 0.4533
               }
             ],
             "topSubs": [
               {
                 "key": "docs/changelog-release",
-                "score": 0.9613
+                "score": 1
               },
               {
                 "key": "code/readme-docs",
-                "score": 0.6982
+                "score": 0.7187
               },
               {
                 "key": "product/pricing-support",
-                "score": 0.523
+                "score": 0.5469
               }
             ]
           },
@@ -4388,25 +4389,25 @@
               },
               {
                 "id": "academic",
-                "score": 0.53
+                "score": 0.5285
               },
               {
                 "id": "content",
-                "score": 0.2031
+                "score": 0.2028
               }
             ],
             "topSubs": [
               {
                 "key": "education/feedback",
-                "score": 0.743
+                "score": 0.744
               },
               {
                 "key": "academic/paper",
-                "score": 0.4915
+                "score": 0.4924
               },
               {
                 "key": "content/long-form",
-                "score": 0.2864
+                "score": 0.2851
               }
             ]
           },
@@ -4428,11 +4429,11 @@
               },
               {
                 "id": "academic",
-                "score": 0.2866
+                "score": 0.2887
               },
               {
                 "id": "career",
-                "score": 0.2382
+                "score": 0.2398
               }
             ],
             "topSubs": [
@@ -4442,11 +4443,11 @@
               },
               {
                 "key": "docs/runbook-adr",
-                "score": 0.1478
+                "score": 0.1485
               },
               {
                 "key": "data/dashboard",
-                "score": 0.1102
+                "score": 0.1107
               }
             ]
           },
@@ -4468,25 +4469,25 @@
               },
               {
                 "id": "docs",
-                "score": 0.6329
+                "score": 0.667
               },
               {
                 "id": "code",
-                "score": 0.4985
+                "score": 0.5268
               }
             ],
             "topSubs": [
               {
                 "key": "product/pricing-support",
-                "score": 0.8618
+                "score": 0.8589
               },
               {
                 "key": "docs/changelog-release",
-                "score": 0.6242
+                "score": 0.6236
               },
               {
                 "key": "formal/notices",
-                "score": 0.4832
+                "score": 0.482
               }
             ]
           },
@@ -4508,25 +4509,25 @@
               },
               {
                 "id": "academic",
-                "score": 0.2149
+                "score": 0.236
               },
               {
                 "id": "career",
-                "score": 0.0863
+                "score": 0.0948
               }
             ],
             "topSubs": [
               {
                 "key": "product/landing",
-                "score": 0.63
+                "score": 0.6324
+              },
+              {
+                "key": "product/seo",
+                "score": 0.5609
               },
               {
                 "key": "formal/notices",
                 "score": 0.4
-              },
-              {
-                "key": "product/pricing-support",
-                "score": 0.3044
               }
             ]
           },
@@ -4548,25 +4549,25 @@
               },
               {
                 "id": "content",
-                "score": 0.2818
+                "score": 0.3002
               },
               {
                 "id": "ux",
-                "score": 0.141
+                "score": 0.1496
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 0.9222
+                "score": 0.9242
               },
               {
                 "key": "product/pricing-support",
-                "score": 0.4133
+                "score": 0.413
               },
               {
-                "key": "content/email",
-                "score": 0.2788
+                "key": "product/seo",
+                "score": 0.302
               }
             ]
           },
@@ -4588,11 +4589,11 @@
               },
               {
                 "id": "content",
-                "score": 0.2195
+                "score": 0.2323
               },
               {
                 "id": "ux",
-                "score": 0.1253
+                "score": 0.1328
               }
             ],
             "topSubs": [
@@ -4602,11 +4603,11 @@
               },
               {
                 "key": "product/pricing-support",
-                "score": 0.3895
+                "score": 0.3877
               },
               {
-                "key": "ux/alt-text",
-                "score": 0.1934
+                "key": "product/seo",
+                "score": 0.2838
               }
             ]
           },
@@ -4628,25 +4629,25 @@
               },
               {
                 "id": "education",
-                "score": 0.3602
+                "score": 0.3606
               },
               {
                 "id": "academic",
-                "score": 0.1846
+                "score": 0.1859
               }
             ],
             "topSubs": [
               {
                 "key": "prompt/system",
-                "score": 0.7695
+                "score": 0.7707
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 0.7278
+                "score": 0.7289
               },
               {
                 "key": "prompt/tools",
-                "score": 0.7165
+                "score": 0.7169
               }
             ]
           },
@@ -4668,11 +4669,11 @@
               },
               {
                 "id": "code",
-                "score": 0.4211
+                "score": 0.421
               },
               {
-                "id": "product",
-                "score": 0.2911
+                "id": "prompt",
+                "score": 0.2632
               }
             ],
             "topSubs": [
@@ -4682,11 +4683,11 @@
               },
               {
                 "key": "code/errors-logs",
-                "score": 0.6971
+                "score": 0.6978
               },
               {
                 "key": "ux/notifications-a11y",
-                "score": 0.434
+                "score": 0.4308
               }
             ]
           }
@@ -5325,12 +5326,12 @@
                 "score": 8
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 3
               },
               {
-                "key": "ux/alt-text",
-                "score": 2
+                "key": "prompt/tools",
+                "score": 3
               }
             ]
           },
@@ -5369,8 +5370,8 @@
                 "score": 3
               },
               {
-                "key": "career/cv",
-                "score": 1
+                "key": "product/seo",
+                "score": 3
               }
             ]
           },
@@ -6165,12 +6166,12 @@
                 "score": 9
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 3
               },
               {
-                "key": "ux/alt-text",
-                "score": 2
+                "key": "prompt/tools",
+                "score": 3
               }
             ]
           },
@@ -6205,12 +6206,12 @@
                 "score": 9
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 3
               },
               {
-                "key": "ux/alt-text",
-                "score": 2
+                "key": "prompt/tools",
+                "score": 3
               }
             ]
           },
@@ -6927,12 +6928,12 @@
                 "score": 0.6
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 0.225
               },
               {
-                "key": "ux/alt-text",
-                "score": 0.15
+                "key": "prompt/tools",
+                "score": 0.225
               }
             ]
           },
@@ -7811,7 +7812,7 @@
                 "score": 0.4
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 0.2
               }
             ]
@@ -7916,29 +7917,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 15.3417
+                "score": 15.4134
               },
               {
                 "id": "data",
-                "score": 9.4043
+                "score": 9.4482
               },
               {
                 "id": "career",
-                "score": 7.9685
+                "score": 8.0093
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 14.6513
+                "score": 14.8201
               },
               {
                 "key": "data/charts",
-                "score": 10.3867
+                "score": 9.9556
               },
               {
-                "key": "content/ads",
-                "score": 9.89
+                "key": "career/profile",
+                "score": 9.9535
               }
             ]
           },
@@ -7956,29 +7957,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 11.1422
+                "score": 11.1747
               },
               {
                 "id": "data",
-                "score": 4.1623
+                "score": 4.1737
               },
               {
                 "id": "career",
-                "score": 2.0723
+                "score": 2.0815
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.4311
+                "score": 13.5865
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               },
               {
-                "key": "data/charts",
-                "score": 4.6105
+                "key": "product/seo",
+                "score": 7.8519
               }
             ]
           },
@@ -7996,29 +7997,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 5.6394
+                "score": 5.6682
               },
               {
                 "id": "formal",
-                "score": 3.4494
+                "score": 3.4658
               },
               {
                 "id": "academic",
-                "score": 1.8321
+                "score": 1.8611
               }
             ],
             "topSubs": [
               {
                 "key": "formal/notices",
-                "score": 6.0691
+                "score": 6.1102
               },
               {
                 "key": "content/long-form",
-                "score": 5.8871
+                "score": 5.9228
               },
               {
                 "key": "content/email",
-                "score": 4.8434
+                "score": 4.8987
               }
             ]
           },
@@ -8036,29 +8037,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 4.1411
+                "score": 4.1488
               },
               {
                 "id": "education",
-                "score": 1.9803
+                "score": 2.0065
               },
               {
                 "id": "academic",
-                "score": 1.3695
+                "score": 1.3912
               }
             ],
             "topSubs": [
               {
                 "key": "content/long-form",
-                "score": 5.5333
+                "score": 5.5872
               },
               {
                 "key": "content/email",
-                "score": 4.8434
+                "score": 4.8987
               },
               {
                 "key": "formal/speech",
-                "score": 1.3586
+                "score": 1.3874
               }
             ]
           },
@@ -8076,29 +8077,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 5.9291
+                "score": 5.9593
               },
               {
                 "id": "data",
-                "score": 3.9447
+                "score": 3.9756
               },
               {
                 "id": "career",
-                "score": 3.1864
+                "score": 3.2071
               }
             ],
             "topSubs": [
               {
                 "key": "content/email",
-                "score": 11.2063
+                "score": 11.3374
               },
               {
                 "key": "data/dashboard",
-                "score": 4.126
+                "score": 4.166
               },
               {
                 "key": "career/cover-letter",
-                "score": 3.8174
+                "score": 3.8615
               }
             ]
           },
@@ -8116,29 +8117,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 15.4785
+                "score": 15.6297
               },
               {
                 "id": "formal",
-                "score": 4.8954
+                "score": 4.936
               },
               {
                 "id": "academic",
-                "score": 3.2786
+                "score": 3.3142
               }
             ],
             "topSubs": [
               {
                 "key": "content/long-form",
-                "score": 10.155
+                "score": 10.2605
               },
               {
                 "key": "content/email",
-                "score": 7.741
+                "score": 7.845
               },
               {
                 "key": "formal/notices",
-                "score": 6.2653
+                "score": 6.3135
               }
             ]
           },
@@ -8156,29 +8157,29 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 9.4226
+                "score": 9.5133
               },
               {
                 "id": "education",
-                "score": 8.9822
+                "score": 9.0314
               },
               {
                 "id": "product",
-                "score": 5.7849
+                "score": 5.294
               }
             ],
             "topSubs": [
               {
                 "key": "code/comments",
-                "score": 9.8471
+                "score": 10.0268
               },
               {
                 "key": "prompt/tools",
-                "score": 5.8463
+                "score": 5.9199
               },
               {
                 "key": "education/quiz",
-                "score": 5.0499
+                "score": 5.13
               }
             ]
           },
@@ -8196,29 +8197,29 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 14.6765
+                "score": 14.7838
               },
               {
                 "id": "career",
-                "score": 4.6272
+                "score": 4.6776
               },
               {
                 "id": "docs",
-                "score": 3.7111
+                "score": 3.7391
               }
             ],
             "topSubs": [
               {
                 "key": "code/commits-pr",
-                "score": 13.7608
+                "score": 13.9652
               },
               {
                 "key": "code/comments",
-                "score": 7.544
+                "score": 7.6619
               },
               {
                 "key": "docs/guide",
-                "score": 4.2994
+                "score": 4.3583
               }
             ]
           },
@@ -8236,29 +8237,29 @@
             "topDomains": [
               {
                 "id": "docs",
-                "score": 28.593
+                "score": 28.8462
               },
               {
                 "id": "code",
-                "score": 17.0171
+                "score": 17.1324
               },
               {
                 "id": "product",
-                "score": 5.9156
+                "score": 5.5434
               }
             ],
             "topSubs": [
               {
                 "key": "code/readme-docs",
-                "score": 27.5122
+                "score": 27.9369
               },
               {
                 "key": "docs/readme-api",
-                "score": 22.9407
+                "score": 23.3274
               },
               {
                 "key": "docs/changelog-release",
-                "score": 10.8758
+                "score": 10.9568
               }
             ]
           },
@@ -8276,29 +8277,29 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 8.5052
+                "score": 8.5369
               },
               {
                 "id": "ux",
-                "score": 6.3995
+                "score": 6.4526
               },
               {
                 "id": "data",
-                "score": 2.585
+                "score": 2.591
               }
             ],
             "topSubs": [
               {
                 "key": "code/errors-logs",
-                "score": 16.0331
+                "score": 16.2918
               },
               {
                 "key": "ux/errors",
-                "score": 10.0424
+                "score": 10.2525
               },
               {
                 "key": "code/commits-pr",
-                "score": 4.3741
+                "score": 4.4732
               }
             ]
           },
@@ -8316,29 +8317,29 @@
             "topDomains": [
               {
                 "id": "ux",
-                "score": 8.6742
+                "score": 8.7587
               },
               {
                 "id": "code",
-                "score": 8.0634
+                "score": 8.0907
               },
               {
                 "id": "prompt",
-                "score": 3.098
+                "score": 3.1288
               }
             ],
             "topSubs": [
               {
                 "key": "code/errors-logs",
-                "score": 15.7215
+                "score": 15.9933
               },
               {
                 "key": "ux/errors",
-                "score": 10.1701
+                "score": 10.3756
               },
               {
                 "key": "prompt/tools",
-                "score": 4.1534
+                "score": 4.237
               }
             ]
           },
@@ -8356,29 +8357,29 @@
             "topDomains": [
               {
                 "id": "ux",
-                "score": 13.6571
+                "score": 13.7927
               },
               {
                 "id": "code",
-                "score": 7.1784
+                "score": 7.2245
               },
               {
                 "id": "data",
-                "score": 5.5205
+                "score": 5.5413
               }
             ],
             "topSubs": [
               {
                 "key": "ux/errors",
-                "score": 18.558
+                "score": 18.9473
               },
               {
                 "key": "code/errors-logs",
-                "score": 10.1543
+                "score": 10.368
               },
               {
                 "key": "data/dashboard",
-                "score": 5.5211
+                "score": 5.5884
               }
             ]
           },
@@ -8396,29 +8397,29 @@
             "topDomains": [
               {
                 "id": "ux",
-                "score": 17.5335
+                "score": 17.7157
               },
               {
                 "id": "code",
-                "score": 5.4861
+                "score": 5.5273
               },
               {
                 "id": "product",
-                "score": 3.444
+                "score": 3.2131
               }
             ],
             "topSubs": [
               {
                 "key": "ux/errors",
-                "score": 16.4178
+                "score": 16.737
               },
               {
                 "key": "code/errors-logs",
-                "score": 8.387
+                "score": 8.5581
               },
               {
                 "key": "code/commits-pr",
-                "score": 4.6985
+                "score": 4.7989
               }
             ]
           },
@@ -8436,29 +8437,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 26.263
+                "score": 24.6533
               },
               {
                 "id": "ux",
-                "score": 4.0022
+                "score": 4.0357
               },
               {
                 "id": "prompt",
-                "score": 3.3791
+                "score": 3.3984
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 20.382
+                "score": 19.8123
               },
               {
                 "key": "prompt/image-prompts",
-                "score": 13.4859
+                "score": 12.8837
               },
               {
-                "key": "ux/alt-text",
-                "score": 6.6275
+                "key": "product/seo",
+                "score": 11.7763
               }
             ]
           },
@@ -8476,29 +8477,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 28.7475
+                "score": 26.8555
               },
               {
                 "id": "content",
-                "score": 3.5027
+                "score": 3.5362
               },
               {
                 "id": "ux",
-                "score": 2.8483
+                "score": 2.8719
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 11.5157
+                "score": 11.5595
               },
               {
                 "key": "product/pricing-support",
-                "score": 9.7947
+                "score": 9.8728
               },
               {
-                "key": "prompt/image-prompts",
-                "score": 6.8339
+                "key": "product/seo",
+                "score": 8.4304
               }
             ]
           },
@@ -8516,29 +8517,29 @@
             "topDomains": [
               {
                 "id": "product",
-                "score": 12.74
+                "score": 12.3814
               },
               {
                 "id": "career",
-                "score": 2.969
+                "score": 3.0072
               },
               {
                 "id": "content",
-                "score": 2.5558
+                "score": 2.5963
               }
             ],
             "topSubs": [
               {
                 "key": "product/listing",
-                "score": 16.5155
+                "score": 15.9409
               },
               {
                 "key": "ux/alt-text",
-                "score": 6.8856
+                "score": 6.6225
               },
               {
-                "key": "prompt/tools",
-                "score": 4.0691
+                "key": "product/seo",
+                "score": 4.6627
               }
             ]
           },
@@ -8556,29 +8557,29 @@
             "topDomains": [
               {
                 "id": "prompt",
-                "score": 22.6309
+                "score": 22.7909
               },
               {
                 "id": "education",
-                "score": 6.7109
+                "score": 6.7445
               },
               {
-                "id": "career",
-                "score": 4.4287
+                "id": "product",
+                "score": 4.6334
               }
             ],
             "topSubs": [
               {
                 "key": "prompt/system",
-                "score": 21.9458
+                "score": 22.2071
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 13.4688
+                "score": 13.7023
               },
               {
                 "key": "education/quiz",
-                "score": 8.9857
+                "score": 9.1346
               }
             ]
           },
@@ -8596,29 +8597,29 @@
             "topDomains": [
               {
                 "id": "prompt",
-                "score": 14.3062
+                "score": 14.3741
               },
               {
                 "id": "education",
-                "score": 6.2711
+                "score": 6.3137
               },
               {
                 "id": "career",
-                "score": 3.0433
+                "score": 3.0847
               }
             ],
             "topSubs": [
               {
                 "key": "prompt/system",
-                "score": 11.488
+                "score": 11.6384
               },
               {
                 "key": "prompt/rag-structured",
-                "score": 8.9252
+                "score": 9.0717
               },
               {
                 "key": "education/quiz",
-                "score": 7.0311
+                "score": 7.1434
               }
             ]
           },
@@ -8636,29 +8637,29 @@
             "topDomains": [
               {
                 "id": "data",
-                "score": 31.9443
+                "score": 32.1792
               },
               {
                 "id": "content",
-                "score": 14.1221
+                "score": 14.2077
               },
               {
                 "id": "career",
-                "score": 6.7614
+                "score": 6.821
               }
             ],
             "topSubs": [
               {
                 "key": "data/dashboard",
-                "score": 33.8068
+                "score": 34.2159
               },
               {
                 "key": "content/ads",
-                "score": 11.7236
+                "score": 11.8246
               },
               {
                 "key": "data/metrics-dictionary",
-                "score": 9.3957
+                "score": 9.5678
               }
             ]
           },
@@ -8676,29 +8677,29 @@
             "topDomains": [
               {
                 "id": "data",
-                "score": 23.8279
+                "score": 23.9875
               },
               {
                 "id": "ux",
-                "score": 5.6336
+                "score": 5.6741
               },
               {
                 "id": "career",
-                "score": 5.4849
+                "score": 5.5304
               }
             ],
             "topSubs": [
               {
                 "key": "data/dashboard",
-                "score": 23.6141
+                "score": 23.8204
               },
               {
                 "key": "ux/microcopy",
-                "score": 7.6403
+                "score": 7.7334
               },
               {
                 "key": "data/charts",
-                "score": 4.4004
+                "score": 4.461
               }
             ]
           },
@@ -8716,29 +8717,29 @@
             "topDomains": [
               {
                 "id": "education",
-                "score": 20.7567
+                "score": 20.9016
               },
               {
                 "id": "content",
-                "score": 5.9628
+                "score": 6.0165
               },
               {
                 "id": "career",
-                "score": 4.8909
+                "score": 4.9377
               }
             ],
             "topSubs": [
               {
                 "key": "education/feedback",
-                "score": 22.3456
+                "score": 22.6982
               },
               {
                 "key": "content/long-form",
-                "score": 5.8174
+                "score": 5.8794
               },
               {
                 "key": "education/rubric-lesson",
-                "score": 4.6298
+                "score": 4.717
               }
             ]
           },
@@ -8756,29 +8757,29 @@
             "topDomains": [
               {
                 "id": "education",
-                "score": 18.5661
+                "score": 18.723
               },
               {
                 "id": "academic",
-                "score": 4.9622
+                "score": 5.015
               },
               {
                 "id": "formal",
-                "score": 2.6582
+                "score": 2.6985
               }
             ],
             "topSubs": [
               {
                 "key": "education/feedback",
-                "score": 12.986
+                "score": 13.1747
               },
               {
                 "key": "formal/letters",
-                "score": 3.6281
+                "score": 3.6887
               },
               {
                 "key": "formal/notices",
-                "score": 3.4281
+                "score": 3.4763
               }
             ]
           },
@@ -8796,29 +8797,29 @@
             "topDomains": [
               {
                 "id": "formal",
-                "score": 19.642
+                "score": 19.772
               },
               {
                 "id": "career",
-                "score": 16.8657
+                "score": 17.0134
               },
               {
                 "id": "academic",
-                "score": 7.128
+                "score": 7.2141
               }
             ],
             "topSubs": [
               {
                 "key": "formal/letters",
-                "score": 28.3285
+                "score": 28.6141
               },
               {
                 "key": "career/cover-letter",
-                "score": 12.0131
+                "score": 12.1396
               },
               {
                 "key": "formal/notices",
-                "score": 7.8074
+                "score": 7.8466
               }
             ]
           },
@@ -8836,29 +8837,29 @@
             "topDomains": [
               {
                 "id": "formal",
-                "score": 18.0642
+                "score": 18.2237
               },
               {
                 "id": "docs",
-                "score": 5.7454
+                "score": 5.773
               },
               {
                 "id": "academic",
-                "score": 4.1987
+                "score": 4.2413
               }
             ],
             "topSubs": [
               {
                 "key": "formal/notices",
-                "score": 20.8565
+                "score": 21.1343
               },
               {
                 "key": "formal/policy-sop",
-                "score": 8.8466
+                "score": 8.9151
               },
               {
                 "key": "docs/changelog-release",
-                "score": 8.6481
+                "score": 8.738
               }
             ]
           },
@@ -8876,29 +8877,29 @@
             "topDomains": [
               {
                 "id": "formal",
-                "score": 26.0398
+                "score": 26.2779
               },
               {
                 "id": "academic",
-                "score": 5.2717
+                "score": 5.3421
               },
               {
                 "id": "career",
-                "score": 4.2427
+                "score": 4.3057
               }
             ],
             "topSubs": [
               {
                 "key": "formal/notices",
-                "score": 27.857
+                "score": 28.2204
               },
               {
                 "key": "formal/letters",
-                "score": 17.0923
+                "score": 17.2949
               },
               {
                 "key": "formal/policy-sop",
-                "score": 11.5721
+                "score": 11.7486
               }
             ]
           }
@@ -9457,12 +9458,12 @@
                 "score": 8
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 3
               },
               {
-                "key": "ux/alt-text",
-                "score": 2
+                "key": "prompt/tools",
+                "score": 3
               }
             ]
           },
@@ -9501,8 +9502,8 @@
                 "score": 3
               },
               {
-                "key": "content/ads",
-                "score": 1
+                "key": "product/seo",
+                "score": 3
               }
             ]
           },
@@ -9541,7 +9542,7 @@
                 "score": 3
               },
               {
-                "key": "prompt/tools",
+                "key": "product/seo",
                 "score": 3
               }
             ]
@@ -9920,35 +9921,35 @@
             "expectedDomain": "content",
             "expectedSub": "content/caption",
             "domainRank": 6,
-            "subRank": 26,
+            "subRank": 27,
             "routedDomain": "code",
             "routedSubRank": null,
             "topDomains": [
               {
                 "id": "code",
-                "score": 7.1292
+                "score": 7.1572
               },
               {
                 "id": "academic",
-                "score": 2.6355
+                "score": 2.66
               },
               {
                 "id": "career",
-                "score": 2.5889
+                "score": 2.6002
               }
             ],
             "topSubs": [
               {
                 "key": "code/commits-pr",
-                "score": 6.1877
+                "score": 6.0649
               },
               {
                 "key": "code/errors-logs",
-                "score": 4.7303
+                "score": 4.7861
               },
               {
                 "key": "code/comments",
-                "score": 4.2036
+                "score": 4.2661
               }
             ]
           },
@@ -9966,29 +9967,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 16.0065
+                "score": 16.0759
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 3.1333
+                "score": 3.1594
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.4311
+                "score": 13.5865
               },
               {
                 "key": "content/long-form",
-                "score": 10.6356
+                "score": 10.773
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               }
             ]
           },
@@ -10006,29 +10007,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 9.9134
+                "score": 9.9281
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 2.0723
+                "score": 2.0815
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.4311
+                "score": 13.5865
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               },
               {
                 "key": "data/charts",
-                "score": 4.0962
+                "score": 4.1478
               }
             ]
           },
@@ -10046,11 +10047,11 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 4.0014
+                "score": 4.0111
               },
               {
                 "id": "education",
-                "score": 0.9901
+                "score": 1.0032
               },
               {
                 "id": "academic",
@@ -10060,7 +10061,7 @@
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 6.5742
+                "score": 6.6292
               },
               {
                 "key": "academic/abstract",
@@ -10086,29 +10087,29 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 9.9134
+                "score": 9.9281
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 2.0723
+                "score": 2.0815
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 13.4311
+                "score": 13.5865
               },
               {
                 "key": "content/ads",
-                "score": 8.2325
+                "score": 8.337
               },
               {
                 "key": "data/charts",
-                "score": 4.0962
+                "score": 4.1478
               }
             ]
           },
@@ -10126,11 +10127,11 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 7.2533
+                "score": 7.2668
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "academic",
@@ -10140,15 +10141,15 @@
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 10.7556
+                "score": 10.8618
               },
               {
                 "key": "data/charts",
-                "score": 4.0962
+                "score": 4.1478
               },
               {
                 "key": "content/script",
-                "score": 3.878
+                "score": 3.9298
               }
             ]
           }
@@ -10161,36 +10162,36 @@
             "lang": "en",
             "expectedDomain": "content",
             "expectedSub": "content/caption",
-            "domainRank": 4,
-            "subRank": 39,
+            "domainRank": 3,
+            "subRank": 40,
             "routedDomain": "code",
             "routedSubRank": null,
             "topDomains": [
               {
                 "id": "code",
-                "score": 0.7322
+                "score": 0.7426
               },
               {
                 "id": "career",
-                "score": 0.5894
+                "score": 0.618
               },
               {
-                "id": "product",
-                "score": 0.4551
+                "id": "content",
+                "score": 0.4451
               }
             ],
             "topSubs": [
               {
                 "key": "code/commits-pr",
-                "score": 0.6494
+                "score": 0.6496
               },
               {
                 "key": "code/errors-logs",
-                "score": 0.5939
+                "score": 0.6096
               },
               {
                 "key": "code/comments",
-                "score": 0.5614
+                "score": 0.5697
               }
             ]
           },
@@ -10212,25 +10213,25 @@
               },
               {
                 "id": "product",
-                "score": 0.2643
+                "score": 0.2356
               },
               {
                 "id": "data",
-                "score": 0.2246
+                "score": 0.2245
               }
             ],
             "topSubs": [
               {
                 "key": "content/long-form",
-                "score": 0.8751
+                "score": 0.8758
               },
               {
                 "key": "content/caption",
-                "score": 0.6903
+                "score": 0.6894
               },
               {
                 "key": "content/ads",
-                "score": 0.5769
+                "score": 0.573
               }
             ]
           },
@@ -10252,7 +10253,7 @@
               },
               {
                 "id": "career",
-                "score": 0.307
+                "score": 0.3076
               },
               {
                 "id": "data",
@@ -10262,15 +10263,15 @@
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 0.7965
+                "score": 0.7931
               },
               {
                 "key": "career/profile",
-                "score": 0.4554
+                "score": 0.4577
               },
               {
                 "key": "content/script",
-                "score": 0.4278
+                "score": 0.4239
               }
             ]
           },
@@ -10288,7 +10289,7 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.8542
+                "score": 0.857
               },
               {
                 "id": "formal",
@@ -10296,13 +10297,13 @@
               },
               {
                 "id": "academic",
-                "score": 0.2895
+                "score": 0.2915
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 0.677
+                "score": 0.6733
               },
               {
                 "key": "formal/notices",
@@ -10310,7 +10311,7 @@
               },
               {
                 "key": "formal/policy-sop",
-                "score": 0.3725
+                "score": 0.3715
               }
             ]
           },
@@ -10332,11 +10333,11 @@
               },
               {
                 "id": "career",
-                "score": 0.3123
+                "score": 0.3124
               },
               {
                 "id": "data",
-                "score": 0.2832
+                "score": 0.2831
               }
             ],
             "topSubs": [
@@ -10346,11 +10347,11 @@
               },
               {
                 "key": "content/script",
-                "score": 0.4207
+                "score": 0.4334
               },
               {
                 "key": "content/ads",
-                "score": 0.3678
+                "score": 0.3682
               }
             ]
           },
@@ -10372,21 +10373,21 @@
               },
               {
                 "id": "data",
-                "score": 0.3094
+                "score": 0.3092
               },
               {
                 "id": "career",
-                "score": 0.1995
+                "score": 0.1991
               }
             ],
             "topSubs": [
               {
                 "key": "content/caption",
-                "score": 0.7731
+                "score": 0.773
               },
               {
                 "key": "content/script",
-                "score": 0.4128
+                "score": 0.4134
               },
               {
                 "key": "formal/speech",
@@ -10894,15 +10895,15 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 7.1292
+                "score": 7.1572
               },
               {
                 "id": "academic",
-                "score": 2.6355
+                "score": 2.66
               },
               {
                 "id": "career",
-                "score": 2.5889
+                "score": 2.6002
               }
             ]
           },
@@ -10914,15 +10915,15 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 16.0065
+                "score": 16.0759
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 3.1333
+                "score": 3.1594
               }
             ]
           },
@@ -10934,15 +10935,15 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 9.9134
+                "score": 9.9281
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 2.0723
+                "score": 2.0815
               }
             ]
           },
@@ -10954,15 +10955,15 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 2.4596
-              },
-              {
-                "id": "product",
-                "score": 1.7464
+                "score": 2.4827
               },
               {
                 "id": "career",
-                "score": 1.5648
+                "score": 1.5856
+              },
+              {
+                "id": "product",
+                "score": 1.5527
               }
             ]
           },
@@ -10974,11 +10975,11 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 4.0014
+                "score": 4.0111
               },
               {
                 "id": "education",
-                "score": 0.9901
+                "score": 1.0032
               },
               {
                 "id": "academic",
@@ -10994,15 +10995,15 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 9.9134
+                "score": 9.9281
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "career",
-                "score": 2.0723
+                "score": 2.0815
               }
             ]
           },
@@ -11014,11 +11015,11 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 7.2533
+                "score": 7.2668
               },
               {
                 "id": "data",
-                "score": 3.2031
+                "score": 3.2071
               },
               {
                 "id": "academic",
@@ -11034,15 +11035,15 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 7.6086
+                "score": 7.6259
               },
               {
                 "id": "docs",
-                "score": 3.0016
+                "score": 3.0089
               },
               {
                 "id": "product",
-                "score": 2.9468
+                "score": 2.6668
               }
             ]
           }
@@ -11056,15 +11057,15 @@
             "topDomains": [
               {
                 "id": "code",
-                "score": 0.7322
+                "score": 0.7426
               },
               {
                 "id": "career",
-                "score": 0.5894
+                "score": 0.618
               },
               {
-                "id": "product",
-                "score": 0.4551
+                "id": "content",
+                "score": 0.4451
               }
             ]
           },
@@ -11080,11 +11081,11 @@
               },
               {
                 "id": "product",
-                "score": 0.2643
+                "score": 0.2356
               },
               {
                 "id": "data",
-                "score": 0.2246
+                "score": 0.2245
               }
             ]
           },
@@ -11100,7 +11101,7 @@
               },
               {
                 "id": "career",
-                "score": 0.307
+                "score": 0.3076
               },
               {
                 "id": "data",
@@ -11116,15 +11117,15 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.8063
+                "score": 0.806
               },
               {
                 "id": "product",
-                "score": 0.769
+                "score": 0.6761
               },
               {
                 "id": "career",
-                "score": 0.6086
+                "score": 0.6106
               }
             ]
           },
@@ -11136,7 +11137,7 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.8542
+                "score": 0.857
               },
               {
                 "id": "formal",
@@ -11144,7 +11145,7 @@
               },
               {
                 "id": "academic",
-                "score": 0.2895
+                "score": 0.2915
               }
             ]
           },
@@ -11160,11 +11161,11 @@
               },
               {
                 "id": "career",
-                "score": 0.3123
+                "score": 0.3124
               },
               {
                 "id": "data",
-                "score": 0.2832
+                "score": 0.2831
               }
             ]
           },
@@ -11180,11 +11181,11 @@
               },
               {
                 "id": "data",
-                "score": 0.3094
+                "score": 0.3092
               },
               {
                 "id": "career",
-                "score": 0.1995
+                "score": 0.1991
               }
             ]
           },
@@ -11196,7 +11197,7 @@
             "topDomains": [
               {
                 "id": "content",
-                "score": 0.994
+                "score": 0.9926
               },
               {
                 "id": "education",
@@ -11204,7 +11205,7 @@
               },
               {
                 "id": "product",
-                "score": 0.3648
+                "score": 0.3252
               }
             ]
           }

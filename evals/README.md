@@ -2,14 +2,14 @@
 
 An anti-slop or humanizer skill can do harm quietly. It can drop a "maybe", invent a customer, or flatten a person's voice, and the text still looks
 better. So every change is checked for that first, and for style second. Everything is counted per language; English and Indonesian
-have full paired coverage, including paired alt-text, image-prompt and slide-deck cases for the UI/UX, Prompt and Formal prototypes, beta Chinese has three slang and abbreviation cases plus casual voice, and beta Japanese, Korean and French have four cases each: casual voice, a slang-to-formal register shift, facts and restraint.
+have full paired coverage, including paired alt-text, image-prompt, slide-deck and SEO-copy cases for the UI/UX, Prompt, Formal and Product prototypes, beta Chinese has three slang and abbreviation cases plus casual voice, and beta Japanese, Korean and French have four cases each: casual voice, a slang-to-formal register shift, facts and restraint.
 
 | Question | Where | Judged by |
 |---|---|---|
 | Does each rule fire where it should, and stay silent where it should? | `tests/`, runs on every push | code |
 | How often does a rule fire on people, and how often on machines? | `tools/measure.mjs`, results in [docs/evidence.md](../docs/evidence.md) | code |
 | Does the skill start when it should, and stay out when it should not? 10 prompts each | `cases/trigger.mjs` | code |
-| Does it follow the task, keep facts and hedges, match a voice, leave good text alone, cope with hard input? 85 cases (34 English, 34 Indonesian, 5 Chinese beta, 4 each Japanese, Korean and French beta); recorded matrix runs cover the earlier 61-case version | `cases/behaviour.mjs` | code and a model |
+| Does it follow the task, keep facts and hedges, match a voice, leave good text alone, cope with hard input? 87 cases (35 English, 35 Indonesian, 5 Chinese beta, 4 each Japanese, Korean and French beta); recorded matrix runs cover the earlier 61-case version | `cases/behaviour.mjs` | code and a model |
 | Do the scripts run on real files in Claude Code? | `scripts.mjs` | code |
 | Is the result better than no skill, and than seven other skills? | [compare/](compare/README.md) | a model that does not know who wrote what |
 | How do texts score on AI detectors, before and after? | [detectors/](detectors/README.md) | seven open detectors |

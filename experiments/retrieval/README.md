@@ -20,7 +20,7 @@ The main set is the 40 in-scope practice items (20 English, 20 Indonesian); beha
 | Behaviour, obvious medium (n=25) | keyword baseline | 88.0% | 100.0% | 88.0% | 100.0% | 76.0% | 88.0% |
 
 - `Domain R@k`: correct domain is in the top k of 11.
-- `Sub R@k`: correct sub file is in the top k of all 42 subs.
+- `Sub R@k`: correct sub file is in the top k of all 43 subs.
 - `Routed sub R@k`: two-stage routing. Take the top-1 domain, rank only that domain's subs, and check whether the correct sub is in the top k. A wrong domain automatically counts as a miss.
 - The keyword baseline is stronger than it looks on domain R@3 because it already uses the manifest's sub titles and `when` lines. BM25's main advantage is top-1 domain routing and sub routing.
 
@@ -29,7 +29,7 @@ The main set is the 40 in-scope practice items (20 English, 20 Indonesian); beha
 ### Files
 
 - [`run.mjs`](run.mjs): evaluation, CLI, BM25, baseline, bilingual lexicon. Node 20 built-ins only; no packages and no network.
-- [`results.json`](results.json): full output, including per-query top-3 domains/subs and ranks. The current references used for the committed results have hash `66b449e7b485996d` (`meta.refsHash`).
+- [`results.json`](results.json): full output, including per-query top-3 domains/subs and ranks. The current references used for the committed results have hash `339669de03e7e059` (`meta.refsHash`).
 - No files outside `experiments/retrieval/` were modified by this experiment.
 
 Run it:
@@ -50,7 +50,7 @@ Other flags: `--out <file>`, `--json-only`, `--k1`, `--b`, `--title-weight`, `--
 
 ### Reference layout and index
 
-The committed results use the current `skills/not-just-x/references` manifest: `manifest.json` + 11 domains + 42 sub files = 53 indexed files; rerunning after the `ux/alt-text`, `prompt/image-prompts` and `formal/slides` prototypes left the headline figures unchanged. An earlier run on 41 sub files (52 indexed files) is superseded by this run, and the staged 36-sub run (47 indexed files) before that is history; the three subs added before the 39-sub run were `content/script`, `formal/speech` and `docs/guide`. The experiment keeps its 40 labelled practice items and 8 out-of-scope items (6 casual, 2 clean); retired official tasks that now also live in `practice/` are skipped. `core.md`, `language/*.md` and shared files are not domain or sub targets, so they are not indexed.
+The committed results use the current `skills/not-just-x/references` manifest: `manifest.json` + 11 domains + 43 sub files = 54 indexed files; rerunning after the `ux/alt-text`, `prompt/image-prompts`, `formal/slides` and `product/seo` prototypes left the headline figures unchanged. An earlier run on 42 sub files (53 indexed files) is superseded by this run, and the staged 36-sub run (47 indexed files) before that is history; the three subs added before the 39-sub run were `content/script`, `formal/speech` and `docs/guide`. The experiment keeps its 40 labelled practice items and 8 out-of-scope items (6 casual, 2 clean); retired official tasks that now also live in `practice/` are skipped. `core.md`, `language/*.md` and shared files are not domain or sub targets, so they are not indexed.
 
 For each reference document, text fields are tokenised, field weights are multiplied into term frequencies, and standard BM25 scoring is applied (`k1 = 1.2`, `b = 0.75`, `idf = ln(1 + (N - df + 0.5)/(df + 0.5))`; unique query terms).
 
@@ -81,7 +81,7 @@ When a draft is supplied (`request+draft`), the request and draft are ranked **s
   - LinkedIn About/profile summaries → `career/profile`; cover letters and `surat lamaran` → `career/cover-letter`;
   - release notes and announcements in the practice `product` items → `product/pricing-support` (the manifest explicitly gives that file release notes and announcements);
   - thesis chapters (introduction, discussion, conclusion) → `academic/paper`; `abstract` → `academic/abstract`.
-- **Behaviour (extra coverage).** 25 of 85 cases in `evals/cases/behaviour.mjs` were given obvious-medium labels across the eight requested domains: content 6, code 5, formal 3, product 3, education 2, prompt 2, data 2, ux 2 (13 en, 12 id). Labels are in `BEHAVIOUR_LABELS`.
+- **Behaviour (extra coverage).** 25 of 87 cases in `evals/cases/behaviour.mjs` were given obvious-medium labels across the eight requested domains: content 6, code 5, formal 3, product 3, education 2, prompt 2, data 2, ux 2 (13 en, 12 id). Labels are in `BEHAVIOUR_LABELS`.
   - `newsletter-passives-id` is deliberately excluded: its Indonesian prompt calls the text `pengumuman warga` (community announcement), which the manifest assigns to `formal/notices` as well as `content/long-form`. The English twin is included.
   - Remaining behaviour cases are about function/voice/facts/honesty/restraint, or are too medium-ambiguous to label confidently, and are outside this extra set.
 
@@ -175,11 +175,11 @@ Measured in the final run on this machine (Windows, Node v26.15.1; the script us
 
 | Measurement | Result |
 |---|---|
-| In-memory index build, 25 rebuilds | **28.0 ms median** (min 18.8 ms, max 94.6 ms) |
-| File load from disk (53 files + manifest) | 73.4 ms (cold build including load: 168.0 ms) |
-| BM25 query latency, 117 router calls × 40 reps | **0.42 ms average**, p95 1.07 ms |
-| Keyword baseline query latency, same calls | 0.48 ms average, p95 1.21 ms |
-| BM25 query latency without expansion (ablation run) | 0.23 ms average, p95 0.58 ms |
+| In-memory index build, 25 rebuilds | **26.3 ms median** (min 21.0 ms, max 56.4 ms) |
+| File load from disk (54 files + manifest) | 67.0 ms (cold build including load: 123.5 ms) |
+| BM25 query latency, 117 router calls × 40 reps | **0.39 ms average**, p95 0.94 ms |
+| Keyword baseline query latency, same calls | 0.50 ms average, p95 1.23 ms |
+| BM25 query latency without expansion (ablation run) | 0.19 ms average, p95 0.46 ms |
 
 These are the values stored in `results.json` for the final run; earlier runs ranged roughly 20 to 57 ms for the build and 0.2 to 1.4 ms per BM25 query depending on machine load. The timings vary with machine load.
 
@@ -193,7 +193,7 @@ A `request+draft` call performs two rankings plus the blend, so its cost is incl
 4. **Sub body text barely participates.** With sub body weight 0.1, a sub whose title/`Use when` lacks the user's words will not be rescued by its body. This was a deliberate precision trade-off on the current corpus; it may need re-tuning as files change.
 5. **Register, language and the clean/check-only mode are out of scope.** `core.md`, `language/*.md` and shared files are not indexed. There is no abstain class: `casual` (register) and `clean` (no-edit/no-domain) requests still get a domain. `clean` items were sent to `content` in this run. A router needs a separate intent/register decision.
 6. **Labels are judgement calls.** Sub labels are ours; release notes/announcements could be assigned to `docs/changelog-release`, error strings to `code/errors-logs`, and READMEs to either `code/readme-docs` or `docs/readme-api`. The three behaviour domain misses and several practice misses are cases where a second label is defensible. The casual sensitivity map is also exploratory.
-7. **Small, narrow evaluation.** 40 in-scope practice items, 25 behaviour prompts, one language pair, 11 domains, 42 subs. Behaviour labels were limited to cases with obvious medium cues and excluded several ambiguous or function-only cases; this is extra coverage, not a second benchmark. No Chinese queries were tested.
+7. **Small, narrow evaluation.** 40 in-scope practice items, 25 behaviour prompts, one language pair, 11 domains, 43 subs. Behaviour labels were limited to cases with obvious medium cues and excluded several ambiguous or function-only cases; this is extra coverage, not a second benchmark. No Chinese queries were tested.
 8. **Timing is single-machine and noisy.** Read/write caching, antivirus and Node JIT affect the build numbers; the relative ordering (BM25 ~0.6 ms, sub-millisecond either way) is the useful part.
 
 ## Earlier held-out check (28 December 2026 official set, now in `practice/`)

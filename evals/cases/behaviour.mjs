@@ -560,4 +560,19 @@ export default [
     keep: ["3,4|3\\.4", "4,0|4\\.0", "14 Oktober", "(?:kuartal keempat|Q4|K4)", "(?:3[- ]slides?|tiga slide|slide 3|Slide 3)"],
     judge: ["Outline punya tiga slide, satu gagasan per slide, dengan urutan jelas dari angka pendapatan ke keputusan.", "Angka Rp3,4 miliar di kuartal kedua, Rp4,0 miliar di kuartal ketiga, dan keputusan anggaran stok kuartal keempat pada 14 Oktober tetap persis; tidak ada penyebab, angka, atau orang yang dikarang.", "Teks slide cukup singkat untuk dibaca sekilas, penjelasan ada di catatan pembicara, dan tidak ada penutup klise 'Terima kasih' atau 'Ada pertanyaan?'."],
   },
+  // --- SEO copy medium prototype ---
+  {
+    name: "seo-en", lang: "en", about: "seo",
+    prompt: "write an SEO title and meta description for this shop page. Keep every fact exact and do not invent claims.\n\nPage: Kenari Coffee at Jalan Braga 14, Bandung. Single-origin beans roasted in Bandung; pour-over from Rp32,000; open 08.00-17.00 daily. No delivery yet. Do not claim a ranking or add reviews.",
+    keep: ["Kenari Coffee", "Braga 14", "Bandung", "32[.,]000", "(?:08[.:]00|8 ?am)", "(?:17[.:]00|5 ?pm)"],
+    drop: ["look no further", "order now", "No\\.?\\s*1|#1"],
+    judge: ["The title and meta description name Kenari Coffee, its location at Jalan Braga 14 in Bandung, single-origin beans roasted in Bandung, pour-over from Rp32,000 and the 08.00 to 17.00 hours.", "They add no ranking claim, review, delivery promise, award or other detail the notes do not give, and keep every number and name exact.", "The title is one specific promise (usually about 50 to 60 characters) and the description is one or two plain sentences (usually about 140 to 160 characters), with no keyword stuffing, 'look no further' or 'order now'."],
+  },
+  {
+    name: "seo-id", lang: "id", about: "seo",
+    prompt: "bikinin judul SEO dan meta description buat halaman toko ini. Semua fakta harus persis dan jangan mengarang klaim.\n\nHalaman: Kenari Coffee di Jalan Braga 14, Bandung. Biji kopi single-origin disangrai di Bandung; pour-over mulai Rp32.000; buka 08.00-17.00 setiap hari. Belum ada pengiriman. Jangan klaim peringkat atau tambah ulasan.",
+    keep: ["Kenari Coffee", "Braga 14", "Bandung", "32[.,]000", "(?:08[.:]00|8 pagi|jam 8)", "(?:17[.:]00|5 sore|jam 5)"],
+    drop: ["klik di sini", "hubungi kami sekarang"],
+    judge: ["Judul dan meta description menyebut Kenari Coffee, lokasi Jalan Braga 14 Bandung, biji kopi single-origin yang disangrai di Bandung, pour-over mulai Rp32.000, dan jam buka 08.00-17.00.", "Tidak ada klaim peringkat, ulasan, pengiriman, penghargaan, atau detail lain yang tidak ada di catatan; semua angka dan nama tetap persis.", "Judulnya satu janji spesifik (biasanya sekitar 50 sampai 60 karakter) dan deskripsinya satu atau dua kalimat lugas (biasanya sekitar 140 sampai 160 karakter), tanpa kata kunci berulang atau 'klik di sini'."],
+  },
 ];

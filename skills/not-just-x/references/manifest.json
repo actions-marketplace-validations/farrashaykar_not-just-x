@@ -175,6 +175,27 @@
             "rilis fitur",
             "new feature"
           ]
+        },
+        "seo": {
+          "file": "mediums/product/seo.md",
+          "when": "SEO titles, meta descriptions, URL slugs, search snippets and local search copy",
+          "aliases": [
+            "seo",
+            "seo title",
+            "meta title",
+            "meta description",
+            "title tag",
+            "search snippet",
+            "serp snippet",
+            "url slug",
+            "slug",
+            "seo copy",
+            "local seo",
+            "judul seo",
+            "deskripsi meta",
+            "optimasi seo",
+            "cuplikan pencarian"
+          ]
         }
       }
     },
