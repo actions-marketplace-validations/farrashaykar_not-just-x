@@ -1,6 +1,6 @@
 # Development plan
 
-Updated 31 December 2026. The released baseline is v0.31.0; the 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 31 December 2026. The released baseline is v0.31.0; the 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The autonomous overnight queue and big targets are in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md); the backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta and beta packs for Japanese, Korean and French. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, units, time windows, names, dates, quotes, citations, qualifiers, duties, layout and register. Three pillars: **Detect**, **Transform**, **Guard**.
 

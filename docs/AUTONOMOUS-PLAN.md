@@ -1,0 +1,102 @@
+# Autonomous continuous improvement plan
+
+This plan is written so an AI coding agent can keep improving `not-just-x` without supervision, including overnight, and hand back a clean repository, honest evidence and a short report in the morning. It is a working queue, not a promise of results.
+
+## Operating loop
+
+1. **Rehydrate.** Run `git fetch origin`, check `git status`, read `CHANGELOG.md` top, `docs/ROADMAP.md`, this file's run log, and the last ten commits.
+2. **Pick one batch.** Take the first unblocked batch from the queue below. Do not start a second batch until the first is committed and pushed.
+3. **Timebox discovery.** Give external searches, licence checks and unclear data work 20 to 30 minutes. If the bar is not met, record what was checked, mark the batch blocked and move on. Do not lower the bar to finish a batch.
+4. **Build and verify.** Make the smallest coherent change. Run the full gates below, not only the tests near the edit.
+5. **Ship one commit.** Commit in the repository style, push `main`, wait for CI and the playground deployment if touched. If CI fails, fix it within the same batch; after two failed fix attempts, revert the batch and log it.
+6. **Leave a trail.** Append one row to the run log with the batch, result, evidence and commit. Update the queue if priorities changed.
+7. **Finish with a handoff.** When the night's queue is done, or time runs out, run the final checks and write the handoff summary. Do not leave an uncommitted half-batch.
+
+## Non-negotiable guardrails
+
+- **Zero runtime dependencies.** Scripts use Node 20+ built-ins only. Never add packages to runtime code.
+- **No invented evidence.** Never fabricate data, labels, licences, provenance, citations, test results, benchmark numbers, model runs, native-speaker review or pass rates. If something was generated, estimated or checked only by one person, say so.
+- **Beta stays beta.** Mandarin, Japanese, Korean and French remain beta until a wider corpus and real native review exist. Brazilian Portuguese stays deferred behind the same gate.
+- **Licences and privacy.** Every data row needs a clear licence and source reference. Do not add private messages, CVs, emails, phone numbers, handles or personal data without consent. Filter, scan with `tests/data.test.mjs`, record checksums and run `node tools/measure.mjs --write` for any data change.
+- **README discipline.** Keep all six READMEs in sync. Do not add em dashes or dash-bullet lists to READMEs. Preserve the badge layout, the official-token notice sections and `docs/TOKEN-DISCLAIMER.md`. Public docs name models and harnesses, never compute providers or gateways.
+- **Git safety.** `git fetch origin` before every push. Never force-push, never move or delete a tag or release, never rewrite pushed history. If a remote badge commit arrives, rebase local work on top of it. Preserve unrelated user changes.
+- **External actions.** Do not send outreach, post on social media, open paid accounts, change account security, or make purchases. GitHub repository changes are limited to normal commits, tags, releases sanctioned by the release batch, and the existing Pages workflow. Model generation through the Claude CLI is allowed only when a batch explicitly calls for it and total spend stays under US$1 for the night.
+- **Stop and report instead of guessing** when a licence is unclear, private data appears, a test fails twice after a fix attempt, remote history conflicts, or a task needs a human decision or native review.
+
+## Quality gates
+
+Run these before every push that changes code, data or docs:
+
+```sh
+npm test
+npm run lint
+npm run links
+npm run visuals:check
+npm run meta:check
+npm run data:check
+npm run playground:check
+npm run coverage
+```
+
+If rules, weights or data changed, also run `node tools/measure.mjs --write` and inspect the diff in `docs/evidence.md`. If tracked data changed, run `node tools/checksums.mjs --write`. If weights changed, run `node tools/build-playground.mjs`. If a new behaviour case was added, say clearly that no model matrix rerun has been done for it.
+
+## Baseline at the start of this plan
+
+Recorded 31 December 2026 after 0.31.0 and `ce405b0`:
+
+| Area | Current state |
+|---|---|
+| Skill surface | 11 domains, 43 sub-mediums, 185 rules, 6 languages, 11 modes and 13 job presets |
+| Evidence | English AUC 0.804, Indonesian 0.919, Mandarin 0.599, Japanese 0.570, Korean 0.662, French 0.574; all four non-EN/ID packs remain beta |
+| Shareable texts | 1,794 human / 1,592 machine English; 2,577 / 232 Indonesian; 320 / 288 Mandarin; 100 / 68 each Japanese, Korean and French; 300 UI strings per language from Hoppscotch, Jitsi Meet and Zulip |
+| Tests | 372 unit tests, 93 behaviour cases, 10 prompt-injection cases, 37 hashed data files and 7,107 text rows |
+| Coverage floors | CI enforces 85% lines, 70% branches, 80% functions; suite is at about 92.6% lines, 82.2% branches, 89.7% functions |
+| Distribution | npm `not-just-x@0.31.0` with OIDC provenance; live playground at https://farrashaykar.github.io/not-just-x/; Claude Code and OpenCode install paths |
+| Known open gaps | Written casual Indonesian from 2016 to 2026; human Indonesian career texts; UI strings from more products; wider beta corpora and native review; Indonesian detector hand check; macOS push CI; model runs for newer behaviour cases |
+
+## Big targets
+
+These are the north stars. Each batch should move at least one metric, and every claim must survive the gates above.
+
+| ID | Target | Exit condition | Horizon |
+|---|---|---|---|
+| T1 | **Stronger English and Indonesian evidence** | Indonesian has at least 100 human career texts and 300 licence-clear written casual texts from 2016 to 2026; English and Indonesian UI evidence covers at least 5 products and 500 short strings each; false-alarm notes are updated by genre | 0.32 to 0.35 |
+| T2 | **Deeper beta language corpora** | Japanese, Korean and French each have at least 300 human rows and 150 machine rows across at least 4 genres, plus another model or prompt set; Mandarin has a wider genre mix and newer models; native review sign-off is recorded before any stable label | 0.32 to 0.40 |
+| T3 | **Trustworthy evaluation** | Every published score names its corpus and limits; newer behaviour cases have recorded model runs before any pass-rate claim; Indonesian detector has a documented hand check or an explicit blocked note; calibration notes cover short UI, career, casual and beta text | 0.33 to 0.40 |
+| T4 | **Engineering quality** | 400+ unit tests, 100+ behaviour cases, coverage at 95% lines / 85% branches / 90% functions, zero open P0/P1 audit findings, deterministic golden CLI outputs, browser playground parity with CLI | 0.32 to 0.36 |
+| T5 | **Distribution and product polish** | A docs landing page sits beside the live playground; every release passes OIDC publishing, release notes, local plugin update and live URL checks; install paths stay short and tested | 0.32 to 0.36 |
+| T6 | **Governance and reproducibility** | Every tracked data file is hashed and has a licence/provenance row; PII scans stay green; Code of Conduct, security policy, changelog, roadmap and six READMEs stay aligned; no fabricated, misleading or provider-named public claim survives a batch | Continuous |
+| T7 | **Medium coverage depth** | All five C9 prototypes have paired English/Indonesian cases, reference cross-links and deterministic guards where a guard makes sense; retrieval results are rerun after manifest changes; practice tasks cover each new medium | 0.33 to 0.40 |
+
+## Overnight queue
+
+Take batches in order. Skip a batch only when it is clearly blocked or already done, and log the reason.
+
+| Batch | Scope | Deliverable and acceptance | Fallback if blocked |
+|---|---|---|---|
+| A | **UI source #4** | Find one more open-source product with English and Indonesian UI strings under MIT, Apache-2.0, BSD or CC; pin a commit; add 100 clean strings per language with the existing `uiSource` pattern; update data README, tests, checksums, measure, weights, playground, six READMEs and docs. Target: 4 products, 400 strings per language | Search for 30 minutes, list checked repositories and reasons in the run log, move to B |
+| B | **Coverage hardening** | Cover the largest remaining branch gaps without lowering gates, especially `repro.mjs`, `format.mjs`, `checksums.mjs`, `social-curate.mjs` and untested `tools/` branches where practical. Aim for 95% lines / 85% branches / 90% functions and at least 380 unit tests; keep docs test counts synced | If a branch is intentionally unreachable or needs a refactor, record why and cover the next best gap |
+| C | **Indonesian career and casual discovery** | Search for licence-clear human Indonesian career texts and written casual texts from 2016 to 2026. Add data only if licence, provenance and privacy are clear; otherwise document checked sources, licence reasons and the remaining gap in `data/README.md` and `docs/DATASETS.md` | Never use unclear licences or personal CVs. Record findings honestly and move on |
+| D | **Beta corpus depth** | Add another model or prompt set for Japanese, Korean and French using the pinned `generate-beta.mjs` pattern, staying under the US$1 nightly generation cap, or add a licence-clear human genre. Update measure, evidence, weights, playground, beta caveats and tests | If generation is unavailable or over budget, record it and try a licence-clear human source; otherwise mark blocked |
+| E | **Behaviour coverage** | Add remaining high-value hard-input or injection cases, for example Indonesian/English UI or tool-output injection and short UI restraint. Keep paired EN/ID purpose coverage and valid regex checks; update all counts and docs; no model pass claims without a run | If a case cannot be made fair and unambiguous, choose a different uncovered purpose from `evals/cases/behaviour.mjs` |
+| F | **Docs site polish** | Turn the GitHub Pages root into a small static landing page that links to the live playground, README languages, docs, npm, releases and security policy, while keeping `playground/` reachable. Add link checks and update all six READMEs if navigation changes | If the Pages layout would break the existing playground URL, keep the playground and add only a small footer/navigation change |
+| G | **Release 0.32.0** | Only after at least two substantive batches are green: update changelog and roadmap, set version 0.32.0, run every gate and coverage, commit, tag, push, verify publish workflow, create release notes, verify npm registry and provenance, update local plugins | If publish fails, fix the workflow and retry once; do not move the tag. If the failure is external, stop and report with logs |
+| H | **Morning handoff** | Run all gates, confirm clean tree, live playground HTTP 200 and npm latest, update the run log, and write a short report covering commits, evidence changes, blockers and the next three decisions for the maintainer | If time runs out mid-batch, revert unfinished work and report the last clean commit |
+
+## Definition of done for every batch
+
+- The change is on `main`, CI is green, and the working tree is clean.
+- New data has licence, source, provenance, privacy scan, checksums and fresh evidence; no row is invented.
+- New claims distinguish measured results from hypotheses and keep beta labels honest.
+- Six READMEs stay in sync when counts, links, commands or limits change.
+- `CHANGELOG.md` has an `Unreleased` entry or the batch is part of a properly versioned release.
+- The run log has one factual row and the final handoff names anything blocked.
+
+## Run log
+
+Append newest row at the bottom. Keep entries short and factual.
+
+| Date | Batch | Result | Evidence | Commit |
+|---|---|---|---|---|
+| 2026-12-31 | Beta prompt-injection cases | Done before handoff | 93 behaviour cases, 10 prompt-injection cases, 372 tests | `ce405b0` |
+| 2026-12-31 | Autonomous plan | Added | This file, linked from roadmap and changelog | included in the plan commit |
