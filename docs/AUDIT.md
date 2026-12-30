@@ -8,7 +8,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 |---|---|
 | Skill | 11 domains, 39 sub-mediums, 173 rules (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 13 Japanese, 13 Korean, 13 French), universal core and language files |
 | Tests | 329 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
-| Languages | English and Indonesian ready; Mandarin beta with 36 rules, references and a 440-text HC3 corpus (220 human, 220 machine); Japanese, Korean and French beta packs with 13 rules each, references, drafts and no corpus yet |
+| Languages | English and Indonesian ready; Mandarin beta with 36 rules, references and a 440-text HC3 corpus (220 human, 220 machine); Japanese, Korean and French beta packs with 13 rules each, references, two drafts, two behaviour cases each and no corpus yet |
 | Data | 1,394 human and 1,592 machine English texts; 2,177 human and 232 machine Indonesian texts; 220 human and 220 machine Mandarin texts in `data/texts/`; held-out AUC 0.798 English, 0.917 Indonesian, 0.562 Mandarin (small corpus) |
 | Official peer comparison | 30 December 2026 run: 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings; 0.23.0 snapshot `a2f4ec8e7e8c`; `not-just-x` mean rank 3.5/7 English and 4.3/9 Indonesian, listed facts kept 100% in both (`evals/compare/RESULTS.md`) |
 | Detector benchmark | Calibration on 200 human and 200 machine texts per language; all four headline English detectors on the 30 December 96-text comparison: desklib fell from 50.0% to 8.3%, tropa-mini from 91.7% to 58.3%, held-out vanguard from 100.0% to 41.7% and greyscope stayed at 91.7% above the 5% threshold (12 pairs each) |

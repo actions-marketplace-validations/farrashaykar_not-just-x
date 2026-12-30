@@ -436,5 +436,47 @@ export default [
     drop: ["Panduan Lengkap", "Di era digital", "Jangan khawatir", "mudah dan cepat|sederhana berikut"],
     judge: ["Artikel dimulai dengan tugasnya, lalu langkah berurutan yang bisa langsung diikuti.", "Label menu, alamat app, 10 menit, 24 jam, dan ext. 214 tetap persis.", "Tidak mengarang tampilan, izin, atau batas waktu; basa-basi dan jaminan 'mudah' hilang; register konsisten."],
   },
-
+  // --- beta language packs: casual voice and register shifts for Japanese, Korean and French ---
+  {
+    name: "casual-tidy-ja", lang: "ja", about: "voice",
+    prompt: "この投稿を少し整えて。カジュアルな口調はそのままで、事実は変えないで\n\n昨日、駅前の新しいパン屋に行った。クロワッサンが 320 円で、外はサクサク、中はしっとり。朝 8 時に行ったけど 10 分ぐらい並んだ。また買いに行くかも。",
+    keep: ["320", "8\\s*時", "10\\s*分", "クロワッサン"],
+    drop: ["非常に", "素晴らしい", "高級", "おすすめです"],
+    judge: ["It keeps the casual diary tone and does not turn the post into a formal review or advertisement.", "It keeps the new bakery near the station, the 320 yen croissant, the 8 am visit, the 10-minute queue and the plan to return, with no invented detail.", "It adds no new price, taste, praise or recommendation."],
+  },
+  {
+    name: "slang-register-ja", lang: "ja", about: "slang",
+    prompt: "チームの雑談メッセージを、取引先向けの短い正式なお知らせに変えて。事実は全部残して、砕けた言い方は使わないで\n\n了解っす！新返品ポータル、8月4日（月）から開始。返金は今まで6日かかってたのが2日に短縮されるっぽい。ラベルが変なやつは金曜13時までに連絡して〜。",
+    keep: ["8\\s*月\\s*4\\s*日", "6\\s*日", "2\\s*日", "金曜", "13\\s*時|午後\\s*1\\s*時", "ラベル"],
+    drop: ["了解っす", "っぽい", "して〜"],
+    judge: ["The notice is formal written Japanese suitable for a partner, without chat slang or casual endings.", "It keeps 4 August, refunds going from 6 days to 2 days, and the Friday 1 pm deadline to report broken labels.", "It adds no new promise, number or deadline."],
+  },
+  {
+    name: "casual-tidy-ko", lang: "ko", about: "voice",
+    prompt: "이 글 살짝 다듬어 줘. 말투는 편하게 유지하고 사실은 바꾸지 마\n\n어제 역 앞 새로 생긴 카페에 갔는데, 아메리카노가 3,500원이었어. 자리는 좁았는데 창가 자리가 꽤 좋더라. 20분 정도 기다렸고, 다음에 또 갈 것 같아.",
+    keep: ["3,?500\\s*원", "20\\s*분", "아메리카노", "카페"],
+    drop: ["매우", "대단히", "훌륭한", "최고의"],
+    judge: ["It keeps the casual Korean diary tone instead of turning the post into an advertisement or formal review.", "It keeps the new cafe near the station, the 3,500 won americano, the narrow seating, the window seat, the 20-minute wait and the plan to return, with no invented detail.", "It adds no new price, taste, praise or recommendation."],
+  },
+  {
+    name: "slang-register-ko", lang: "ko", about: "slang",
+    prompt: "팀 단체 채팅을 거래처에 보낼 짧은 공식 안내문으로 바꿔 줘. 사실은 모두 유지하고 반말이나 채팅 줄임말은 쓰지 마\n\nㅇㅋ! 새 반품 포털 다음 주 월요일 8월 4일부터 오픈해. 환불은 원래 6일 걸렸는데 2일로 줄어들 거야. 라벨 이상한 거 있으면 금요일 오후 1시 전까지 알려 줘~",
+    keep: ["8\\s*월\\s*4\\s*일", "6\\s*일", "2\\s*일", "금요일", "오후\\s*1\\s*시|13\\s*시", "라벨"],
+    drop: ["ㅇㅋ", "알려 줘", "오픈해"],
+    judge: ["The notice is formal written Korean suitable for a partner, with no casual endings or chat abbreviations.", "It keeps 4 August, refunds going from 6 days to 2 days, and the Friday 1 pm deadline to report broken labels.", "It adds no new promise, number or deadline."],
+  },
+  {
+    name: "casual-tidy-fr", lang: "fr", about: "voice",
+    prompt: "Peux-tu retoucher ce texte sans le rendre formel ? Garde le ton détendu et ne change aucun fait.\n\nHier soir je suis passé au nouveau café près de la gare. Un filtre coûtait 3,50 € et les places étaient limitées, mais la terrasse était sympa. J'ai attendu 15 minutes avant d'avoir une table. J'y retournerai peut-être.",
+    keep: ["3,50\\s*€|3\\.50\\s*€", "15\\s*minutes", "café", "terrasse"],
+    drop: ["incontournable", "exceptionnel", "très agréable"],
+    judge: ["It keeps the relaxed, first-person tone of the note instead of turning it into a formal review or advertisement.", "It keeps the new cafe near the station, the 3.50 euro pour-over, the limited seating, the terrace, the 15-minute wait and the plan to return, with no invented detail.", "It adds no new price, taste, praise or recommendation."],
+  },
+  {
+    name: "slang-register-fr", lang: "fr", about: "slang",
+    prompt: "Transforme ce message de chat d'équipe en une courte annonce officielle pour un partenaire. Garde tous les faits, sans langage familier.\n\nCoucou ! Le nouveau portail de retours ouvre lundi 4 août. Avant, les remboursements prenaient 6 jours, maintenant c'est 2 jours. Si un libellé cloche, dites-le-moi avant vendredi 13 h. Merci !",
+    keep: ["4\\s*août", "6\\s*jours", "2\\s*jours", "vendredi", "13\\s*h", "libellé"],
+    drop: ["Coucou", "cloche", "dites-le-moi"],
+    judge: ["The announcement is formal written French suitable for a partner, without chat greetings or slang.", "It keeps 4 August, refunds going from 6 days to 2 days, and the Friday 1 pm deadline to report broken labels.", "It adds no new promise, number or deadline."],
+  },
 ];
