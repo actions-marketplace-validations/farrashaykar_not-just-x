@@ -187,70 +187,73 @@ On the 2095 texts kept apart: AUC 0.917.
 | social post | ai | 16 | 89 | 68.8% |
 | spoken | human | 29 | 0 | 0.0% |
 
-## Chinese: 220 human and 220 machine texts
+## Chinese: 320 human and 288 machine texts
 
-On the 177 texts kept apart: AUC 0.562.
+On the 260 texts kept apart: AUC 0.599.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 41 | 8.0% | 22.5% |
-| 10.0% of the human training texts | 0 | 11.4% | 22.5% |
+| 5.0% of the human training texts | 0 | 8.3% | 27.3% |
+| 10.0% of the human training texts | 0 | 8.3% | 27.3% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
-| zh-filler | 0.0% | 7.7% | 35.0 (2.1-578.4) | 2.09 |
-| zh-leftover-chat | 0.0% | 4.5% | 21.0 (1.2-356.2) | 1.63 |
-| zh-list-announcement | 0.0% | 3.6% | 17.0 (1.0-292.8) | 1.74 |
-| even-rhythm | 0.5% | 9.5% | 14.3 (2.8-74.2) | 2.25 |
-| zh-translationese | 0.9% | 6.8% | 6.2 (1.7-23.3) | 1.27 |
-| zh-vague-filler | 0.9% | 5.9% | 5.4 (1.4-20.6) | 1.05 |
-| zh-contrast-frame | 0.0% | 0.5% | too rare | default |
-| zh-stock-opening | 0.0% | 0.5% | too rare | default |
-| zh-ai-disclaimer | 0.0% | 0.5% | too rare | default |
-| zh-vague-source | 0.0% | 0.5% | too rare | default |
-| zh-you-ever | 0.9% | 1.8% | too rare | default |
-| zh-report-words | 0.5% | 0.9% | too rare | default |
-| zh-hope-ending | 2.3% | 3.2% | 1.4 (0.5-4.0) | 0.00 |
+| zh-filler | 0.0% | 5.9% | 38.9 (2.3-643.6) | 1.92 |
+| zh-leftover-chat | 0.0% | 3.5% | 23.3 (1.4-396.3) | 1.49 |
+| even-rhythm | 0.3% | 9.4% | 20.4 (4.0-104.5) | 2.21 |
+| emoji-bullets | 0.0% | 1.4% | too rare | default |
+| hashtag-pile | 0.0% | 1.0% | too rare | default |
+| zh-contrast-frame | 0.0% | 1.0% | too rare | default |
+| zh-stock-opening | 0.0% | 1.0% | too rare | default |
+| zh-vague-filler | 0.6% | 5.2% | 6.9 (1.8-25.9) | 1.12 |
+| zh-list-announcement | 0.3% | 2.8% | 6.3 (1.1-35.5) | 1.33 |
+| zh-translationese | 0.9% | 6.3% | 5.9 (1.9-18.2) | 1.24 |
+| zh-action-slogan | 0.0% | 0.7% | too rare | default |
+| zh-officialese-verbs | 0.0% | 0.7% | too rare | default |
+| zh-stock-metaphor | 0.0% | 0.7% | too rare | default |
+| emoji-line-ends | 0.0% | 0.3% | too rare | default |
+| zh-ai-disclaimer | 0.0% | 0.3% | too rare | default |
+| zh-hollow-importance | 0.0% | 0.3% | too rare | default |
+| zh-assistant-preamble | 0.0% | 0.3% | too rare | default |
+| zh-trend-opening | 0.0% | 0.3% | too rare | default |
+| zh-report-words | 0.3% | 1.0% | too rare | default |
+| zh-vague-source | 0.3% | 1.0% | too rare | default |
+| zh-you-ever | 0.6% | 1.4% | too rare | default |
+| zh-hope-ending | 1.6% | 2.8% | 1.7 (0.6-5.0) | 0.00 |
 | leftover-placeholder | 0.0% | 0.0% | too rare | default |
 | leftover-markup | 0.0% | 0.0% | too rare | default |
-| emoji-bullets | 0.0% | 0.0% | too rare | default |
 | bold-label-bullets | 0.0% | 0.0% | too rare | default |
-| hashtag-pile | 0.0% | 0.0% | too rare | default |
 | bold-scatter | 0.0% | 0.0% | too rare | default |
-| same-opening | 0.0% | 0.0% | too rare | default |
-| emoji-line-ends | 0.0% | 0.0% | too rare | default |
 | triads | 0.0% | 0.0% | too rare | default |
 | zh-staged-reveal | 0.0% | 0.0% | too rare | default |
 | zh-importance-claim | 0.0% | 0.0% | too rare | default |
 | zh-empty-cta | 0.0% | 0.0% | too rare | default |
 | zh-self-answer | 0.0% | 0.0% | too rare | default |
 | zh-not-only-stack | 0.0% | 0.0% | too rare | default |
-| zh-connector-pile | 1.4% | 1.4% | too rare | default |
 | zh-buzzword-stack | 0.0% | 0.0% | too rare | default |
-| zh-hollow-importance | 0.0% | 0.0% | too rare | default |
-| zh-action-slogan | 0.0% | 0.0% | too rare | default |
 | zh-video-bait | 0.0% | 0.0% | too rare | default |
-| zh-assistant-preamble | 0.0% | 0.0% | too rare | default |
 | zh-bold-label-cjk | 0.0% | 0.0% | too rare | default |
 | zh-parallel-pile | 0.0% | 0.0% | too rare | default |
 | zh-imagine-frame | 0.0% | 0.0% | too rare | default |
 | zh-era-opening | 0.0% | 0.0% | too rare | default |
 | zh-preachy-tone | 0.0% | 0.0% | too rare | default |
-| zh-officialese-verbs | 0.0% | 0.0% | too rare | default |
-| zh-trend-opening | 0.0% | 0.0% | too rare | default |
-| zh-stock-metaphor | 0.0% | 0.0% | too rare | default |
 | zh-hype-hook | 0.0% | 0.0% | too rare | default |
 | zh-pseudo-insight | 0.0% | 0.0% | too rare | default |
-| zh-hedge-stack | 0.5% | 0.0% | too rare | default |
-| zh-overpromise | 0.9% | 0.0% | too rare | default |
-| zh-dash-pile | 1.4% | 0.0% | too rare | default |
+| zh-connector-pile | 1.6% | 1.0% | 0.7 (0.2-2.7) | 0.00 |
+| zh-hedge-stack | 0.3% | 0.0% | too rare | default |
+| zh-overpromise | 0.6% | 0.0% | too rare | default |
+| zh-dash-pile | 1.3% | 0.0% | too rare | default |
+| same-opening | 5.9% | 0.0% | 0.0 (0.0-0.5) | 0.00 |
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
+| encyclopedia | ai | 20 | 0 | 5.0% |
+| encyclopedia | human | 100 | 0 | 0.0% |
 | finance | ai | 90 | 0 | 18.9% |
-| finance | human | 90 | 0 | 4.4% |
-| qa | ai | 130 | 0 | 30.8% |
-| qa | human | 130 | 0 | 5.4% |
+| finance | human | 90 | 0 | 2.2% |
+| journalism | ai | 20 | 18 | 25.0% |
+| qa | ai | 130 | 0 | 30.0% |
+| qa | human | 130 | 0 | 4.6% |
 
 ## Japanese: 100 human and 68 machine texts
 

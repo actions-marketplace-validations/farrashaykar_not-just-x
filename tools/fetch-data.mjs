@@ -111,6 +111,7 @@ const SOURCES = {
   "wiki-ja": wikiBeta("ja", "20231101.ja", "Japanese"),
   "wiki-ko": wikiBeta("ko", "20231101.ko", "Korean"),
   "wiki-fr": wikiBeta("fr", "20231101.fr", "French"),
+  "wiki-zh": wikiBeta("zh", "20231101.zh", "Chinese"),
   "talk-id": async () => {
     // Comments in the archives of Warung Kopi, the village pump of Indonesian Wikipedia: the only informal Indonesian here that may be shared
     const out = [], pages = (await wiki({ list: "allpages", apprefix: "Warung Kopi", apnamespace: 4, aplimit: 500 })).allpages.filter((p) => /arsip/i.test(p.title));

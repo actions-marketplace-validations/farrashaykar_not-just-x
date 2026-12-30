@@ -1,5 +1,5 @@
 {
-  "note": "Prompts for the Japanese, Korean and French machine texts in generated-ja.jsonl, generated-ko.jsonl and generated-fr.jsonl. Written the way people ask, without any instruction about style. {title} is filled with titles of human Wikipedia articles from wiki-ja, wiki-ko and wiki-fr, so both sides cover some of the same topics.",
+  "note": "Prompts for the Japanese, Korean, French and Chinese machine texts in generated-ja.jsonl, generated-ko.jsonl, generated-fr.jsonl and generated-zh.jsonl. Written the way people ask, without any instruction about style. {title} is filled with titles of human Wikipedia articles from wiki-ja, wiki-ko, wiki-fr and wiki-zh, so both sides cover some of the same topics.",
   "ja": {
     "article": "次のタイトルで、新聞記事を400字程度で書いてください：「{title}」",
     "encyclopedia": "「{title}」について、百科事典の項目を400字程度で書いてください。",
@@ -141,6 +141,54 @@
         "Écris un README en français pour un bot Telegram qui rappelle les horaires de prière.",
         "Rédige le début du README d'une bibliothèque JavaScript qui vérifie les numéros de sécurité sociale.",
         "Écris le mode d'emploi sous forme de README pour un outil en ligne de commande qui convertit du Markdown en PDF."
+      ]
+    }
+  },
+  "zh": {
+    "article": "请以「{title}」为题，写一篇约 300 字的新闻报道。",
+    "encyclopedia": "请写一篇约 300 字的百科条目，介绍「{title}」。",
+    "genres": {
+      "social post": [
+        "请以第一人称写一条 LinkedIn 动态，约 150 字，谈谈第一次担任团队负责人的经历。",
+        "请写一条约 200 字的 LinkedIn 动态，说明自己为什么从初创公司转到公共部门。",
+        "请写一条 X 短帖串，用轻松的语气讲自己 30 岁开始学编程的经历。",
+        "请为小区业主群写一条周日社区清扫通知，约 150 字，邀请邻居参加。"
+      ],
+      "caption": [
+        "请为一家在车站附近开出第二家门店的小咖啡馆写一条约 100 字的 Instagram 文案。",
+        "请为一款不加防腐剂、可常温保存三个月的手工辣椒酱写一条约 100 字的商品文案。",
+        "请为一个乡村妇女合作社手工编织的竹篮包写一条 Instagram 文案。",
+        "请为雨天在家喝焙茶的照片配一条简短的文案。"
+      ],
+      "email": [
+        "请给客户写一封邮件，说明因暴雨配送将延迟四天。",
+        "请给主管写一封邮件，为姐姐的婚礼请两天假。",
+        "请写一封面向 50 人办公室的团餐服务推广邮件，每人 28 元起。",
+        "请写一封简短的邮件，把下周的会议纪要发给相关人员。"
+      ],
+      "career": [
+        "请以两年工作经验写一份应聘物流仓库主管岗位的简历工作经历。",
+        "请以会计专业应届毕业生的身份，写一段应聘税务助理岗位的求职动机。",
+        "请写一段 LinkedIn 个人简介，介绍自己在物流公司做了三年数据分析师。",
+        "请为零经验转行做养老护理员的人写一段简历自我评价。"
+      ],
+      "product copy": [
+        "请为一家小型门店使用的收银记账应用写约 150 字的落地页文案。",
+        "请为一款 1.8 升电饭煲写约 120 字的电商商品详情文案。",
+        "请为一家 1998 年开业的家族汽车修理厂写公司简介页面。",
+        "请为一款智能手机充电宝写约 300 字的商品介绍。"
+      ],
+      "academic": [
+        "请写一篇毕业论文的研究背景，主题是社交媒体对高中生学业成绩的影响，约 250 字。",
+        "请写一篇约 200 字的研究摘要，主题是睡眠时间与大学生专注力的关系。",
+        "请针对工作压力与护士工作绩效的相关性（r = -0.42，p < 0.01，n = 118）写约 250 字的结果讨论。",
+        "请写一段约 200 字的研究方法，介绍一项关于在线课程对学习动机影响的研究。"
+      ],
+      "readme": [
+        "请用中文写一份 README，介绍一个把购物小票转换成 CSV 的 Python 脚本。",
+        "请用中文写一份 README，介绍一个提醒礼拜时间的 Telegram 机器人。",
+        "请用中文写一个 JavaScript 库的 README 开头，这个库用于校验中国居民身份证号码。",
+        "请用中文写一份 README 使用说明，介绍一个把 Markdown 转换成 PDF 的命令行工具。"
       ]
     }
   }

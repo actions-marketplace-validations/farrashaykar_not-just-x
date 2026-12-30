@@ -7,7 +7,7 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const DATA = join(import.meta.dirname, "../data"), LANGS = ["ja", "ko", "fr"], prompts = JSON.parse(readFileSync(join(DATA, "prompts-beta.json"), "utf8"));
+const DATA = join(import.meta.dirname, "../data"), LANGS = ["ja", "ko", "fr", "zh"], prompts = JSON.parse(readFileSync(join(DATA, "prompts-beta.json"), "utf8"));
 const read = (f) => (existsSync(f) ? readFileSync(f, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
 const pick = (f, n) => read(join(DATA, "texts", f)).sort((a, b) => (a.id < b.id ? -1 : 1)).filter((r) => r.title && r.title.length < 90).filter((_, i, a) => i % Math.ceil(a.length / n) === 0).slice(0, n);
 // Same contact pattern as tools/fetch-data.mjs, with the two placeholders that masking writes.

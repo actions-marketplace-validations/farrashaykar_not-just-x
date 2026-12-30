@@ -57,7 +57,7 @@ Yes, as a shared reference prototype. `references/localisation.md` covers adapti
 
 ### Has it been tested on real text, not only a demo?
 
-Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin HC3 corpus is narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.
+Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the beta Mandarin corpus is still narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.
 
 ### Can I run only some rules or pick a pack for my medium?
 
@@ -116,7 +116,7 @@ Code and accept `--model` and `--judge`, so different models can be measured wit
 
 English, Indonesian and Mandarin Chinese (beta), plus beta packs for Japanese, Korean and French. English and Indonesian include casual Indonesian, `gue/nggak`, mixed
 Indonesian–English and formal Indonesian; all three are written separately, not translated from one another. Mandarin has a
-reference file, 36 rules, a 440-text HC3 corpus (220 human, 220 machine) and tests; the corpus is narrow, so it stays beta. Japanese, Korean and French have beta packs with 17 rules, references, four drafts and four behaviour cases each; each has a first measured corpus of 100 human Wikipedia articles and 68 generated texts (held-out AUC 0.570, 0.662 and 0.574), still without native review. More languages may come later; do not claim one is stable before a wider corpus and native review exist.
+reference file, 36 rules, a 608-text corpus (`hc3-zh`, `wiki-zh` and `generated-zh`: 320 human, 288 machine) and tests; the corpus is broader but still narrow, so it stays beta. Japanese, Korean and French have beta packs with 17 rules, references, four drafts and four behaviour cases each; each has a first measured corpus of 100 human Wikipedia articles and 68 generated texts (held-out AUC 0.570, 0.662 and 0.574), still without native review. More languages may come later; do not claim one is stable before a wider corpus and native review exist.
 
 ### Why does not-just-x keep some phrases that look like AI habits?
 

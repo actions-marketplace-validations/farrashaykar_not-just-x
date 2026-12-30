@@ -79,7 +79,7 @@
   "even-rhythm": {
    "en": 0.783,
    "id": 1.734,
-   "zh": 2.25,
+   "zh": 2.21,
    "ja": 2.122
   },
   "en-held-back": {
@@ -132,6 +132,7 @@
   "same-opening": {
    "en": 0,
    "id": 0.23,
+   "zh": 0,
    "ko": 0,
    "fr": 0
   },
@@ -235,21 +236,24 @@
    "id": 0
   },
   "zh-filler": {
-   "zh": 2.09
+   "zh": 1.922
   },
   "zh-leftover-chat": {
-   "zh": 1.626
-  },
-  "zh-list-announcement": {
-   "zh": 1.736
-  },
-  "zh-translationese": {
-   "zh": 1.269
+   "zh": 1.488
   },
   "zh-vague-filler": {
-   "zh": 1.046
+   "zh": 1.123
+  },
+  "zh-list-announcement": {
+   "zh": 1.332
+  },
+  "zh-translationese": {
+   "zh": 1.244
   },
   "zh-hope-ending": {
+   "zh": 0
+  },
+  "zh-connector-pile": {
    "zh": 0
   },
   "fr-dash-pile": {
@@ -259,7 +263,7 @@
  "bias": {
   "en": -0.816,
   "id": -1.538,
-  "zh": -0.318,
+  "zh": -0.269,
   "ja": -0.043,
   "ko": 0,
   "fr": 0

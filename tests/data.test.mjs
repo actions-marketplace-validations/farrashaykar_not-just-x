@@ -45,9 +45,9 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
   }
 });
 
-test("Japanese, Korean and French beta corpora keep 100 human Wikipedia rows and 68 machine rows each", () => {
+test("Beta corpora keep 100 human Wikipedia rows and 68 machine rows each for Japanese, Korean, French and Chinese", () => {
   const prompts = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta.json"), "utf8"));
-  for (const lang of ["ja", "ko", "fr"]) {
+  for (const lang of ["ja", "ko", "fr", "zh"]) {
     const wiki = readRows(`wiki-${lang}.jsonl`), gen = readRows(`generated-${lang}.jsonl`);
     assert.equal(wiki.length, 100, `wiki-${lang} rows`);
     assert.equal(gen.length, 68, `generated-${lang} rows`);

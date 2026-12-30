@@ -6,7 +6,7 @@ This page answers one question with files you can rerun: does not-just-x work on
 |---|---|---|---|---|---|---|---|---|
 | [English product page](#english-product-page) | English | product (`listing`) | [HumanizerBench](https://huggingface.co/datasets/HumanizerBench/humanizerbench), model `gemini-3-8-flash`, CC-BY-4.0 | 183 to 88 | 99 to 0 | 0 | 0 | 196.8 ms |
 | [Indonesian academic paragraph](#indonesian-academic-paragraph) | Indonesian | academic (`paper`) | `generated-id` corpus, model `claude-haiku-5-5`, CC0-1.0 | 207 to 149 | 93 to 0 | 0 | 1 | 216.0 ms |
-| [Mandarin release note](#mandarin-release-note-beta-example) | Mandarin (beta) | general | Realistic example from the beta draft suite, MIT; narrow HC3 corpus only | 63 to 30 | 98 to 0 | 0 | 0 | 301.4 ms |
+| [Mandarin release note](#mandarin-release-note-beta-example) | Mandarin (beta) | general | Realistic example from the beta draft suite, MIT; beta corpus still narrow | 63 to 30 | 98 to 0 | 0 | 0 | 301.4 ms |
 
 The JSON files next to the texts are `*.result.json`. Every number in the table comes from those files. `facts.mjs` reports two levels: `changed` means a value, name, date, quote, link or citation was altered or invented; `check` means a wording signal such as a removed qualifier or hedge that a person should confirm.
 
@@ -46,7 +46,7 @@ node skills/not-just-x/scripts/repro.mjs docs/case-studies/id-plastic.before.md 
 
 ## Mandarin release note (beta example)
 
-- Before: [case-studies/zh-app-release.before.md](case-studies/zh-app-release.before.md), a realistic release-note draft from the focused draft suite in `tests/zh.test.mjs` (MIT, written for this repository). The Mandarin HC3 corpus covers only open QA and finance answers, so this release-note example is not corpus evidence.
+- Before: [case-studies/zh-app-release.before.md](case-studies/zh-app-release.before.md), a realistic release-note draft from the focused draft suite in `tests/zh.test.mjs` (MIT, written for this repository). The beta Mandarin corpus remains narrow, so this release-note example is not corpus evidence.
 - After: [case-studies/zh-app-release.after.md](case-studies/zh-app-release.after.md), edited by hand for this case.
 - Result: [case-studies/zh-app-release.result.json](case-studies/zh-app-release.result.json).
 - What the edit removed: 2 hits of `zh-stock-metaphor`, and 1 each of `zh-buzzword-stack`, `zh-era-opening`, `zh-hollow-importance` and `zh-officialese-verbs`.
@@ -76,5 +76,5 @@ For a single text you get the score, findings, `ruleHits` and timing. For a pair
 - The source texts are real and licensed, but the edits were written by the maintainers of this repository. They show that the scripts and rules can produce these results, not that every writer or model will get the same edit.
 - The slop score is our own rule detector. It is useful for a before/after comparison and is not a neutral quality measure. The official peer comparison uses a blind judge and is the place to look for quality claims.
 - `facts.mjs` checks numbers, units, dates, names, quotes, links, citations, qualifiers, bounds, duties and hedges. It does not prove every sentence keeps its full meaning; read the diff.
-- One text per language is a small sample. English and Indonesian readers can explore the full corpora in `data/texts/`; Mandarin has only a narrow HC3 corpus (open QA and finance) and remains beta. Japanese, Korean and French now have a first small corpus each (100 human Wikipedia articles and 68 generated texts; held-out AUC 0.570, 0.662 and 0.574) but no native review, so they remain beta.
+- One text per language is a small sample. English and Indonesian readers can explore the full corpora in `data/texts/`; Mandarin now has 320 human and 288 machine texts (`hc3-zh`, `wiki-zh`, `generated-zh`; held-out AUC 0.599) but remains beta without native review. Japanese, Korean and French now have a first small corpus each (100 human Wikipedia articles and 68 generated texts; held-out AUC 0.570, 0.662 and 0.574) but no native review, so they remain beta.
 - Timings are single runs on one machine and include module load inside the process, not disk or browser time. Your numbers will differ.
