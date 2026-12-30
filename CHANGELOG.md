@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.29.0] — 2026-12-31
 
 ### Added
 - Beta language depth for Japanese, Korean and French: each pack grows from 13 to 17 rules with `*-meta-opening`, `*-popularity-claim`, `*-thanks-closer` and `*-pseudo-insight`; rule counts are 185 total (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 each beta). References `references/language/{japanese,korean,french}.md` now have one habit row per rule (17 each, adding the missing buzzword row) plus before/after examples for meta openings and stock closers.
@@ -20,7 +20,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Beta corpora for Japanese, Korean and French: `wiki-ja`, `wiki-ko` and `wiki-fr` add 100 human CC-BY-SA-3.0 Wikipedia articles each from the Wikimedia 20231101 dump; `generated-ja`, `generated-ko` and `generated-fr` add 68 machine CC0-1.0 texts each from `data/prompts-beta.json` with `claude-haiku-5-5`; `tools/fetch-data.mjs`, `tools/generate-beta.mjs`, `tests/data.test.mjs`, `data/README.md`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; held-out AUC 0.570 Japanese, 0.662 Korean and 0.574 French on these small corpora, 371 tests pass.
 
 ### Changed
-- READMEs (six languages), `docs/RULES.md` mode table and preset label, `docs/AUDIT.md`, `docs/ROADMAP.md` (0.29.0 candidate slices), `docs/FAQ.md`, `docs/COMMUNITY.md`, `docs/BENCHMARKS.md`, `docs/MODELS.md`, `evals/README.md`, `docs/ARCHITECTURE.md`, `SKILL.md`, `bin/not-just-x.mjs`, `package.json`, `references/localisation.md`, `references/mediums/{ux/alt-text,prompt/image-prompts,formal/slides,product/seo}.md`, `references/language/register.md`, `experiments/retrieval/README.md` + `results.json` and `playground/engine.js` synced to the new rule, reference, fact-guard, alt-text, image-prompt, register, slide-deck, slide-deck-check, SEO-copy, SEO-check, localisation and test counts.
+- READMEs (six languages), `docs/RULES.md` mode table and preset label, `docs/AUDIT.md`, `docs/ROADMAP.md` (0.29.0 slices), `docs/FAQ.md`, `docs/COMMUNITY.md`, `docs/BENCHMARKS.md`, `docs/MODELS.md`, `evals/README.md`, `docs/ARCHITECTURE.md`, `SKILL.md`, `bin/not-just-x.mjs`, `package.json`, `references/localisation.md`, `references/mediums/{ux/alt-text,prompt/image-prompts,formal/slides,product/seo}.md`, `references/language/register.md`, `experiments/retrieval/README.md` + `results.json` and `playground/engine.js` synced to the new rule, reference, fact-guard, alt-text, image-prompt, register, slide-deck, slide-deck-check, SEO-copy, SEO-check, localisation and test counts.
 - Beta corpus counts, held-out AUCs and limits synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/RULES.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `docs/BENCHMARKS.md` and `docs/DATASETS.md`; `data/README.md` documents every new source and licence.
 
 ### Still gated
