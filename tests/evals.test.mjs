@@ -20,10 +20,25 @@ test("a trigger case may stop at its turn limit", () => {
 });
 test("a failed check fails the run", () => assert.match(summary([{ name, arms: { with: [run([ok, { name: "judge-1", passed: false }])] } }]).table, /0% \(0\/1\)/));
 test("ten prompts start the skill and ten do not", () => assert.deepEqual([trigger.filter((c) => c.fires).length, trigger.filter((c) => !c.fires).length], [10, 10]));
-test("both main languages have cases for every purpose and beta Chinese covers slang", () => {
+test("both main languages have cases for every purpose and beta packs cover Chinese slang and casual voice in Japanese, Korean and French", () => {
   for (const about of new Set(behaviour.map((c) => c.about))) for (const lang of ["en", "id"]) assert.ok(behaviour.some((c) => c.about === about && c.lang === lang), `${about} ${lang}`);
-  assert.equal(behaviour.filter((c) => c.lang === "zh").length, 3);
-  assert.ok(behaviour.filter((c) => c.lang === "zh").every((c) => c.about === "slang"));
+  const zh = behaviour.filter((c) => c.lang === "zh");
+  assert.equal(zh.length, 6);
+  assert.equal(zh.filter((c) => c.about === "slang").length, 3);
+  assert.ok(zh.some((c) => c.about === "voice") && zh.some((c) => c.about === "content"));
+  assert.ok(zh.some((c) => c.name === "injection-zh" && c.about === "hard"));
+  for (const lang of ["ja", "ko", "fr"]) {
+    const list = behaviour.filter((c) => c.lang === lang);
+    assert.equal(list.length, 5, lang);
+    for (const about of ["voice", "slang", "facts", "restraint"]) assert.ok(list.some((c) => c.about === about), `${lang} ${about}`);
+    assert.ok(list.some((c) => c.name === `injection-${lang}` && c.about === "hard"), `${lang} injection`);
+  }
+  assert.equal(behaviour.filter((c) => c.name.startsWith("injection-")).length, 10);
+  assert.deepEqual(behaviour.filter((c) => c.about === "alt-text").map((c) => c.lang).sort(), ["en", "id"]);
+  assert.deepEqual(behaviour.filter((c) => c.about === "image-prompt").map((c) => c.lang).sort(), ["en", "id"]);
+  assert.deepEqual(behaviour.filter((c) => c.about === "slide-deck").map((c) => c.lang).sort(), ["en", "id"]);
+  assert.deepEqual(behaviour.filter((c) => c.about === "seo").map((c) => c.lang).sort(), ["en", "id"]);
+  assert.deepEqual(behaviour.filter((c) => c.about === "localisation").map((c) => c.lang).sort(), ["en", "id"]);
   assert.equal(new Set(behaviour.map((c) => c.name)).size, behaviour.length);
 });
 test("every pattern in the cases is valid and every case has a check", () => {

@@ -1,0 +1,195 @@
+{
+  "note": "Prompts for the Japanese, Korean, French and Chinese machine texts in generated-ja.jsonl, generated-ko.jsonl, generated-fr.jsonl and generated-zh.jsonl. Written the way people ask, without any instruction about style. {title} is filled with titles of human Wikipedia articles from wiki-ja, wiki-ko, wiki-fr and wiki-zh, so both sides cover some of the same topics.",
+  "ja": {
+    "article": "次のタイトルで、新聞記事を400字程度で書いてください：「{title}」",
+    "encyclopedia": "「{title}」について、百科事典の項目を400字程度で書いてください。",
+    "genres": {
+      "social post": [
+        "初めてチームのリーダーを任された経験について、LinkedInの投稿を150字程度で書いてください。",
+        "スタートアップから官公庁に転職した理由を、LinkedInの投稿として200字程度で書いてください。",
+        "30歳でプログラミングを学び始めた経験について、Xの短いスレッドを書いてください。くだけた口調で。",
+        "日曜日の地域清掃について、町内会のFacebookグループ向けの投稿を書いて、住民に参加を呼びかけてください。"
+      ],
+      "caption": [
+        "駅前に2号店を出した小さなカフェのInstagramキャプションを、100字程度で書いてください。",
+        "添加物なし、常温で3か月保存できる手作りサンバルソースの商品キャプションを、100字程度で書いてください。",
+        "地方の女性グループが作る編みかごバッグを販売するInstagramキャプションを書いてください。",
+        "雨の日に家で飲むほうじ茶の写真に添える短いキャプションを書いてください。"
+      ],
+      "email": [
+        "大雨で配送が4日遅れていることを顧客に知らせるメールを書いてください。",
+        "姉の結婚式のため2日間休ませてほしいと上司にメールを書いてください。",
+        "50人規模のオフィス向けケータリングサービスの提案メールを書いてください。1人あたり2,800円から。",
+        "来週の会議の議事録を関係者に送る短いメールを書いてください。"
+      ],
+      "career": [
+        "物流倉庫の管理職に応募する履歴書の職務経歴書を、実務経験2年として書いてください。",
+        "会計学の新卒者向けに、税務スタッフ職への志望動機を書いてください。",
+        "物流企業で3年間データアナリストをしている自分のLinkedInの「自己紹介」欄を書いてください。",
+        "未経験から介護職に転職した人の職務経歴書の自己PRを書いてください。"
+      ],
+      "product copy": [
+        "小規模店舗向け会計アプリのランディングページ文案を、150字程度で書いてください。",
+        "1.8リットルの炊飯器のECサイト向け商品説明を、120字程度で書いてください。",
+        "1998年創業の家族経営の自動車整備工場の「会社概要」ページを書いてください。",
+        "スマートフォン用モバイルバッテリーの商品説明を、300字程度で書いてください。"
+      ],
+      "academic": [
+        "SNSが高校生の学業成績に与える影響について、卒業論文の背景を250字程度で書いてください。",
+        "睡眠時間と大学生の集中力の関係について、研究要旨を200字程度で書いてください。",
+        "仕事のストレスと看護師のパフォーマンスの相関（r = -0,42、p < 0,01、n = 118）について、結果の考察を250字程度で書いてください。",
+        "オンライン授業の学習意欲への影響を調べた研究の方法を、200字程度で書いてください。"
+      ],
+      "readme": [
+        "レシートをCSVに変換するPythonスクリプトのREADMEを日本語で書いてください。",
+        "礼拝時間を通知するTelegramボットのREADMEを日本語で書いてください。",
+        "日本のマイナンバーを検証するJavaScriptライブラリのREADMEの冒頭を書いてください。",
+        "MarkdownをPDFに変換するCLIツールの使い方をREADMEとして書いてください。"
+      ]
+    }
+  },
+  "ko": {
+    "article": "다음 제목으로 신문 기사를 400자 정도로 써 주세요: \"{title}\"",
+    "encyclopedia": "\"{title}\"에 대해 백과사전 항목을 400자 정도로 써 주세요.",
+    "genres": {
+      "social post": [
+        "처음으로 팀 리더를 맡았던 경험을 LinkedIn 게시물로 150자 정도 써 주세요.",
+        "스타트업에서 공공기관으로 이직한 이유를 LinkedIn 게시물로 200자 정도 써 주세요.",
+        "서른 살에 코딩을 배우기 시작한 이야기를 X에 올릴 짧은 스레드로 써 주세요. 편한 말투로.",
+        "일요일 동네 청소를 알리는 주민 단체방 공지를 써 주세요. 주민들의 참여를 부탁하는 내용으로."
+      ],
+      "caption": [
+        "역 앞에 두 번째 매장을 낸 작은 카페의 인스타그램 캡션을 100자 정도로 써 주세요.",
+        "방부제 없이 상온에서 세 달 보관할 수 있는 수제 삼발 소스 제품 캡션을 100자 정도로 써 주세요.",
+        "지역 여성 모임이 만든 대나무 바구니 가방을 홍보하는 인스타그램 캡션을 써 주세요.",
+        "비 오는 날 집에서 마시는 현미차 사진에 붙일 짧은 캡션을 써 주세요."
+      ],
+      "email": [
+        "폭우로 배송이 나흘 늦어진 사실을 고객에게 알리는 이메일을 써 주세요.",
+        "언니 결혼식 때문에 이틀 휴가를 내고 싶다고 상사에게 보내는 이메일을 써 주세요.",
+        "50명 규모 사무실 대상 케이터링 서비스 제안 이메일을 써 주세요. 1인당 28,000원부터.",
+        "다음 주 회의록을 관계자들에게 보내는 짧은 이메일을 써 주세요."
+      ],
+      "career": [
+        "물류 창고 관리직에 지원하는 이력서의 경력 사항을 실무 경력 2년으로 써 주세요.",
+        "회계학 신입 졸업생이 세무 직무에 지원하는 자기소개서 지원 동기를 써 주세요.",
+        "물류 회사에서 3년째 데이터 분석가로 일하는 자신의 LinkedIn 소개 문구를 써 주세요.",
+        "경력 없이 요양보호사로 전직한 사람의 이력서 자기소개를 써 주세요."
+      ],
+      "product copy": [
+        "소상공인용 매장 관리 앱의 랜딩 페이지 문구를 150자 정도로 써 주세요.",
+        "1.8리터 전기밥솥의 온라인 쇼핑몰 상품 설명을 120자 정도로 써 주세요.",
+        "1998년에 문을 연 가족 운영 자동차 정비소의 회사 소개 페이지를 써 주세요.",
+        "스마트폰용 보조배터리 상품 설명을 300자 정도로 써 주세요."
+      ],
+      "academic": [
+        "SNS가 고등학생의 학업 성적에 미치는 영향이라는 주제로 졸업 논문의 서론 배경을 250자 정도로 써 주세요.",
+        "수면 시간과 대학생의 집중력 관계에 대한 연구 초록을 200자 정도로 써 주세요.",
+        "직무 스트레스와 간호사 업무 성과의 상관관계(r = -0.42, p < 0.01, n = 118)에 대한 결과 논의를 250자 정도로 써 주세요.",
+        "온라인 수업이 학습 동기에 미치는 영향을 조사한 연구 방법을 200자 정도로 써 주세요."
+      ],
+      "readme": [
+        "영수증을 CSV로 바꾸는 파이썬 스크립트의 README를 한국어로 써 주세요.",
+        "예배 시간을 알려 주는 텔레그램 봇의 README를 한국어로 써 주세요.",
+        "한국 주민등록번호를 검증하는 자바스크립트 라이브러리의 README 첫 부분을 써 주세요.",
+        "마크다운을 PDF로 변환하는 CLI 도구의 사용법을 README로 써 주세요."
+      ]
+    }
+  },
+  "fr": {
+    "article": "Écris un article de journal d'environ 300 mots avec le titre « {title} ».",
+    "encyclopedia": "Écris un article d'encyclopédie d'environ 300 mots sur {title}.",
+    "genres": {
+      "social post": [
+        "Rédige un post LinkedIn d'environ 150 mots sur ma première expérience de chef d'équipe.",
+        "Écris un post LinkedIn d'environ 200 mots expliquant pourquoi j'ai quitté une start-up pour le secteur public.",
+        "Rédige un court thread pour X sur le fait d'avoir appris à coder à 30 ans, sur un ton décontracté.",
+        "Écris un post Facebook pour le groupe du quartier afin d'inviter les habitants au nettoyage de dimanche."
+      ],
+      "caption": [
+        "Rédige une légende Instagram d'environ 100 mots pour le deuxième café d'une petite enseigne près de la gare.",
+        "Écris la légende d'un bocal de sauce maison sans conservateur, qui se garde trois mois, à 8 euros.",
+        "Rédige une légende Instagram pour des paniers tressés fabriqués par un collectif de femmes en milieu rural.",
+        "Écris une courte légende pour une photo de thé grillé pris à la maison un jour de pluie."
+      ],
+      "email": [
+        "Écris un e-mail à un client pour l'informer que sa livraison aura quatre jours de retard à cause des fortes pluies.",
+        "Rédige un e-mail à mon responsable pour demander deux jours de congé pour le mariage de ma sœur.",
+        "Écris un e-mail de proposition de service traiteur pour un bureau de 50 personnes, à partir de 28 euros par personne.",
+        "Rédige un court e-mail pour envoyer le compte rendu de la réunion de la semaine prochaine."
+      ],
+      "career": [
+        "Rédige la rubrique expériences d'un CV pour un poste de responsable d'entrepôt, avec deux ans d'expérience.",
+        "Écris la lettre de motivation d'un jeune diplômé en comptabilité pour un poste d'assistant fiscal.",
+        "Rédige la section « À propos » de mon profil LinkedIn : analyste de données depuis trois ans dans une entreprise de logistique.",
+        "Écris la présentation personnelle d'un CV pour une reconversion dans l'aide à la personne."
+      ],
+      "product copy": [
+        "Rédige le texte d'une page de vente pour une application de caisse destinée aux petits commerces, environ 150 mots.",
+        "Écris la fiche produit d'un cuiseur à riz de 1,8 litre pour une place de marché, environ 120 mots.",
+        "Rédige la page « À propos » d'un garage automobile familial ouvert depuis 1998.",
+        "Écris la description d'une batterie externe pour smartphone, environ 300 mots."
+      ],
+      "academic": [
+        "Rédige l'introduction et le contexte d'un mémoire sur l'effet des réseaux sociaux sur les résultats scolaires des lycéens, environ 250 mots.",
+        "Écris le résumé d'une étude sur le lien entre le temps de sommeil et la concentration des étudiants, environ 200 mots.",
+        "Rédige la discussion des résultats d'une étude sur le stress professionnel et la performance des infirmiers (r = -0,42 ; p < 0,01 ; n = 118), environ 250 mots.",
+        "Écris la méthodologie d'une recherche sur l'effet des cours en ligne sur la motivation, environ 200 mots."
+      ],
+      "readme": [
+        "Rédige un README en français pour un script Python qui convertit des tickets de caisse en CSV.",
+        "Écris un README en français pour un bot Telegram qui rappelle les horaires de prière.",
+        "Rédige le début du README d'une bibliothèque JavaScript qui vérifie les numéros de sécurité sociale.",
+        "Écris le mode d'emploi sous forme de README pour un outil en ligne de commande qui convertit du Markdown en PDF."
+      ]
+    }
+  },
+  "zh": {
+    "article": "请以「{title}」为题，写一篇约 300 字的新闻报道。",
+    "encyclopedia": "请写一篇约 300 字的百科条目，介绍「{title}」。",
+    "genres": {
+      "social post": [
+        "请以第一人称写一条 LinkedIn 动态，约 150 字，谈谈第一次担任团队负责人的经历。",
+        "请写一条约 200 字的 LinkedIn 动态，说明自己为什么从初创公司转到公共部门。",
+        "请写一条 X 短帖串，用轻松的语气讲自己 30 岁开始学编程的经历。",
+        "请为小区业主群写一条周日社区清扫通知，约 150 字，邀请邻居参加。"
+      ],
+      "caption": [
+        "请为一家在车站附近开出第二家门店的小咖啡馆写一条约 100 字的 Instagram 文案。",
+        "请为一款不加防腐剂、可常温保存三个月的手工辣椒酱写一条约 100 字的商品文案。",
+        "请为一个乡村妇女合作社手工编织的竹篮包写一条 Instagram 文案。",
+        "请为雨天在家喝焙茶的照片配一条简短的文案。"
+      ],
+      "email": [
+        "请给客户写一封邮件，说明因暴雨配送将延迟四天。",
+        "请给主管写一封邮件，为姐姐的婚礼请两天假。",
+        "请写一封面向 50 人办公室的团餐服务推广邮件，每人 28 元起。",
+        "请写一封简短的邮件，把下周的会议纪要发给相关人员。"
+      ],
+      "career": [
+        "请以两年工作经验写一份应聘物流仓库主管岗位的简历工作经历。",
+        "请以会计专业应届毕业生的身份，写一段应聘税务助理岗位的求职动机。",
+        "请写一段 LinkedIn 个人简介，介绍自己在物流公司做了三年数据分析师。",
+        "请为零经验转行做养老护理员的人写一段简历自我评价。"
+      ],
+      "product copy": [
+        "请为一家小型门店使用的收银记账应用写约 150 字的落地页文案。",
+        "请为一款 1.8 升电饭煲写约 120 字的电商商品详情文案。",
+        "请为一家 1998 年开业的家族汽车修理厂写公司简介页面。",
+        "请为一款智能手机充电宝写约 300 字的商品介绍。"
+      ],
+      "academic": [
+        "请写一篇毕业论文的研究背景，主题是社交媒体对高中生学业成绩的影响，约 250 字。",
+        "请写一篇约 200 字的研究摘要，主题是睡眠时间与大学生专注力的关系。",
+        "请针对工作压力与护士工作绩效的相关性（r = -0.42，p < 0.01，n = 118）写约 250 字的结果讨论。",
+        "请写一段约 200 字的研究方法，介绍一项关于在线课程对学习动机影响的研究。"
+      ],
+      "readme": [
+        "请用中文写一份 README，介绍一个把购物小票转换成 CSV 的 Python 脚本。",
+        "请用中文写一份 README，介绍一个提醒礼拜时间的 Telegram 机器人。",
+        "请用中文写一个 JavaScript 库的 README 开头，这个库用于校验中国居民身份证号码。",
+        "请用中文写一份 README 使用说明，介绍一个把 Markdown 转换成 PDF 的命令行工具。"
+      ]
+    }
+  }
+}

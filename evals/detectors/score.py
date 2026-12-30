@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scores texts with open AI-text detectors. Made for Google Colab with a T4 GPU; also runs on a CPU, slowly.
+"""Scores texts with open AI-text detectors. Made for a cloud GPU notebook with a T4 GPU; also runs on a CPU, slowly.
 
   pip install -q transformers==5.24.1 accelerate emoji onnxruntime
   python score.py texts.jsonl scores.jsonl

@@ -24,6 +24,14 @@ jobs:
       - run: node tools/visuals.mjs --check
       - run: node tools/links.mjs
       - run: node tools/lint.mjs
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run coverage
   # GitHub-hosted macOS arms have been cancelled while queued for 15 minutes because of capacity limits
   # (actions/runner#4833). Keep macOS coverage on manual dispatch instead of blocking every push; return it
   # to the matrix once GitHub reports normal macOS capacity.

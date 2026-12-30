@@ -1,5 +1,5 @@
-// Focused Mandarin suite: 12 realistic before/after drafts. The new rules must flag the habits in the draft,
-// stay quiet on the edit, and the fact guard must keep numbers, dates, links and qualifiers intact.
+// Focused Mandarin suite: 17 realistic before/after drafts plus 3 casual cases. The rules must flag the habits in
+// the draft, stay quiet on the edit, and the fact guard must keep numbers, dates, links and qualifiers intact.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { compare } from "../skills/not-just-x/scripts/facts.mjs";
@@ -90,15 +90,50 @@ export const drafts = [
     after: "我每天背 20 个单词，坚持了 90 天，词汇量测试从 3200 涨到 4700。方法很普通：早上复习旧词，晚上记新词。",
     keep: ["20 个单词", "90 天", "3200", "4700"],
   },
+  {
+    id: "ai-reply-product",
+    rules: ["zh-leftover-chat", "zh-hedge-stack", "zh-translationese"],
+    before: "作为一个AI语言模型，我无法确认这款净水器的滤芯寿命。我们对产品进行了全面的评估，这一变化可能会在一定程度上影响用户的选择，或许也说明了某种趋势。滤芯建议 6 个月更换一次，售价 1299 元。",
+    after: "我查不到这款净水器滤芯的实测寿命。说明书建议 6 个月更换一次，售价 1299 元。",
+    keep: ["6 个月", "1299 元"],
+  },
+  {
+    id: "launch-article",
+    rules: ["zh-stock-opening", "zh-contrast-frame", "zh-staged-reveal", "zh-importance-claim"],
+    before: "在当今快速发展的时代，数字化转型已成为企业的必然选择。这次升级不是简单的功能更新，而是全方位的体验革新。值得注意的是，本次合作具有深远意义，将为行业发展奠定坚实基础。新版本 3 月上线，导出速度快了 2 秒。",
+    after: "新版本 3 月上线，导出速度快了 2 秒。这次升级新增了离线导出，包月价格没变。",
+    keep: ["3 月", "2 秒"],
+  },
+  {
+    id: "ops-update",
+    rules: ["zh-filler", "zh-report-words", "zh-self-answer"],
+    before: "下面让我们一起深入探讨一下这个问题。为什么团队效率低？答案很简单：沟通不畅。我们致力于赋能中小企业，打造全方位的数字化生态闭环。三月起，仓库盘点从两天压到四小时，订单 132 单，失败 4 单。",
+    after: "三月起，仓库盘点从两天压到四小时。上个月订单 132 单，其中 4 单因为地址写错退回。",
+    keep: ["三月", "两天", "四小时", "132 单", "4 单"],
+  },
+  {
+    id: "post-cta",
+    rules: ["zh-bold-label-cjk", "zh-empty-cta", "zh-hope-ending"],
+    before: "- **效率：** 导出更快\n- **价格：** 每月 29 元\n- **支持：** 中文客服\n\n你怎么看？欢迎在评论区留言，点赞关注不迷路！希望这篇分享能帮到你们！",
+    after: "导出更快，月费 29 元，客服支持中文。",
+    keep: ["29 元"],
+  },
+  {
+    id: "hype-tutorial",
+    rules: ["zh-dash-pile", "zh-hype-hook", "zh-pseudo-insight"],
+    before: "保姆级教程！一文看懂全网最全的报销流程，干货满满。这背后的本质是流程问题——也是协作问题——更是沟通问题。真正的关键在于执行。报销分三步：贴票、主管签字、财务周二打款。",
+    after: "报销分三步：贴票、主管签字、财务周二打款。审批卡了四天，因为财务只在周二审核。",
+    keep: ["三步", "周二"],
+  },
 ];
 
 test("Mandarin has at least 30 rules and the beta list keeps growing in its own file", () => {
   const zh = RULES.filter((r) => r.lang === "zh");
   assert.ok(zh.length >= 30, `expected at least 30 zh rules, got ${zh.length}`);
-  assert.equal(zh.length, 33);
+  assert.equal(zh.length, 36);
 });
 
-test("12 realistic Mandarin drafts flag the new habits, stay quiet on the edit and keep facts", () => {
+test("17 realistic Mandarin drafts flag the new habits, stay quiet on the edit and keep facts", () => {
   for (const d of drafts) {
     const before = inspect(d.before, { lang: "zh", mode: "general" });
     const after = inspect(d.after, { lang: "zh", mode: "general" });
@@ -110,5 +145,41 @@ test("12 realistic Mandarin drafts flag the new habits, stay quiet on the edit a
     assert.equal(facts.changed, 0, `${d.id}: ${JSON.stringify(facts.items)}`);
     for (const kind of ["qualifier", "date", "modality"]) assert.ok(!facts.items.some((x) => x.kind === kind), `${d.id}: ${kind} changed: ${JSON.stringify(facts.items)}`);
     for (const p of d.keep) assert.match(d.after, new RegExp(p), `${d.id}: kept fact missing: ${p}`);
+  }
+});
+
+test("casual Mandarin edits keep particles and slang while removing template habits", () => {
+  const casual = [
+    {
+      id: "food-caption",
+      rule: "zh-video-bait",
+      before: "姐妹们！楼下新开的牛肉面真的绝了，汤底熬了 8 小时，一碗 18 块，加面免费，还送卤蛋。老板人超好，xswl！看到最后记得点赞关注，一键三连哦！",
+      after: "姐妹们！楼下新开的牛肉面真的绝了，汤底熬了 8 小时，一碗 18 块，加面免费，还送卤蛋。老板人超好，xswl！",
+      keep: ["姐妹们", "绝了", "xswl", "8 小时", "18 块", "免费", "卤蛋"],
+    },
+    {
+      id: "hiking-chat",
+      rule: "zh-hope-ending",
+      before: "家人们谁懂啊！周末去爬山忘带充电宝，真的会谢，手机只剩 12%，缆车还要 20 分钟。总之，这次经历让我明白了出门前一定要检查必备物品。希望这篇分享能帮到你们！",
+      after: "家人们谁懂啊！周末去爬山忘带充电宝，真的会谢，手机只剩 12%，缆车还要 20 分钟。",
+      keep: ["家人们谁懂啊", "会谢", "12%", "20 分钟"],
+    },
+    {
+      id: "cafe-post",
+      rule: "zh-empty-cta",
+      before: "周末去试了新开的咖啡店，手冲 32 块，豆子偏酸，甜点一般。你怎么看？欢迎在评论区留言，点赞关注不迷路！",
+      after: "周末去试了新开的咖啡店，手冲 32 块，豆子偏酸，甜点一般，下次换一家。",
+      keep: ["周末", "32 块", "偏酸"],
+    },
+  ];
+  for (const d of casual) {
+    const before = inspect(d.before, { lang: "zh", mode: "content" }), after = inspect(d.after, { lang: "zh", mode: "content" });
+    assert.ok(before.findings.some((f) => f.rule === d.rule), `${d.id}: ${d.rule} should fire, got ${before.findings.map((f) => f.rule).join(", ")}`);
+    assert.ok(!after.findings.some((f) => f.rule === d.rule), `${d.id}: ${d.rule} still fires`);
+    assert.ok(after.score <= before.score, `${d.id}: score rose (${before.score} -> ${after.score})`);
+    for (const p of d.keep) assert.ok(d.after.includes(p), `${d.id}: kept voice marker missing: ${p}`);
+    const facts = compare(d.before, d.after);
+    assert.equal(facts.changed, 0, `${d.id}: ${JSON.stringify(facts.items)}`);
+    for (const kind of ["qualifier", "date", "modality"]) assert.ok(!facts.items.some((x) => x.kind === kind), `${d.id}: ${kind} changed: ${JSON.stringify(facts.items)}`);
   }
 });

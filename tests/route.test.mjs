@@ -24,6 +24,18 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["write a short wedding toast", "formal", "speech"],
     ["buat panduan cara reset password untuk pengguna", "docs", "guide"],
     ["write a help center article about refunds", "docs", "guide"],
+    ["write alt text for a photo of a red bike outside the shop", "ux", "alt-text"],
+    ["tulis deskripsi gambar untuk foto produk sepatu", "ux", "alt-text"],
+    ["write chart alt text for this bar chart", "data", "charts"],
+    ["write an image prompt for a product photo of a red bike", "prompt", "image-prompts"],
+    ["bikinin prompt gambar untuk thumbnail podcast", "prompt", "image-prompts"],
+    ["turn these notes into a prompt for an image generation model", "prompt", "image-prompts"],
+    ["turn these notes into a 3-slide deck outline with speaker notes", "formal", "slides"],
+    ["rapihin slide presentasi ini", "formal", "slides"],
+    ["bikinin outline pitch deck untuk investor", "formal", "slides"],
+    ["write an SEO title and meta description for this coffee shop page", "product", "seo"],
+    ["tulis judul SEO dan meta description untuk halaman produk ini", "product", "seo"],
+    ["optimasi slug url dan heading halaman", "product", "seo"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);

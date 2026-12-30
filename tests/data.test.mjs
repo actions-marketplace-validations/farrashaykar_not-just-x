@@ -2,10 +2,32 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { checkManifest, manifest } from "../tools/checksums.mjs";
 
 const ROOT = join(import.meta.dirname, ".."), DIR = join(ROOT, "data/texts");
 const files = readdirSync(DIR).filter((f) => f.endsWith(".jsonl")).sort();
 const readRows = (f) => readFileSync(join(DIR, f), "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+
+test("data files match the checksum manifest", () => {
+  const result = checkManifest(ROOT);
+  assert.deepEqual(result, { ok: true, changed: [], missing: [], extra: [] });
+  const listed = manifest(ROOT).trim().split("\n").map((line) => line.split("  ").slice(1).join("  "));
+  for (const name of files) assert.ok(listed.includes(`data/texts/${name}`), `not hashed: data/texts/${name}`);
+  for (const name of ["data/README.md", "data/prompts-casual.json", "data/prompts-id.json", "data/prompts-beta.json"]) assert.ok(listed.includes(name), `not hashed: ${name}`);
+  assert.ok(!listed.some((path) => path.includes("/cache/")), "cache files must not be hashed");
+});
+
+test("no real email addresses or phone numbers are passed on in texts", () => {
+  // Same contact pattern as tools/fetch-data.mjs, with the two placeholders that masking writes.
+  const CONTACT = /[\w.+-]+@[\w-]+\.\w[\w.]*\w|(?<![\d.\-/])(?:\+\d{1,3}[ -]?)?(?:\(\d{2,4}\)[ -]?)?\d{3,4}[ -]\d{3,4}[ -]?\d{3,4}(?![\d-])|(?<!\d)08\d{8,11}(?!\d)/g;
+  const ALLOW = new Set(["name@example.com", "000-0000"]);
+  for (const f of files) {
+    for (const r of readRows(f)) {
+      const hits = (r.text.match(CONTACT) ?? []).filter((hit) => !ALLOW.has(hit));
+      assert.deepEqual(hits, [], `${f}: contact in ${r.id}`);
+    }
+  }
+});
 
 test("data files follow the JSONL schema and do not reuse ids", () => {
   const ids = new Set();
@@ -14,12 +36,51 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
     assert.ok(rows.length > 0, f);
     for (const r of rows) {
       assert.ok(r.id && r.lang && r.label && r.genre && r.licence && r.text, `${f}: missing field in ${r.id}`);
-      assert.ok(["en", "id"].includes(r.lang), `${f}: bad lang in ${r.id}`);
+      assert.ok(["en", "id", "zh", "ja", "ko", "fr"].includes(r.lang), `${f}: bad lang in ${r.id}`);
       assert.ok(["human", "ai"].includes(r.label), `${f}: bad label in ${r.id}`);
       assert.ok(!r.text.includes("\uFFFD"), `${f}: replacement character in ${r.id}`);
       assert.ok(!ids.has(r.id), `${f}: duplicate id ${r.id}`);
       ids.add(r.id);
     }
+  }
+  for (const [project, licence, credit, repo] of [["hoppscotch", "MIT", "Hoppscotch contributors", "hoppscotch/hoppscotch"], ["jitsi", "Apache-2.0", "Jitsi Meet contributors", "jitsi/jitsi-meet"], ["zulip", "Apache-2.0", "Zulip contributors", "zulip/zulip"]]) {
+    for (const lang of ["en", "id"]) {
+      const rows = readRows(`${project}-${lang}.jsonl`);
+      assert.equal(rows.length, 100, `${project}-${lang} rows`);
+      assert.equal(new Set(rows.map((r) => r.text.toLowerCase())).size, 100, `${project}-${lang} unique`);
+      for (const r of rows) {
+        assert.equal(r.lang, lang); assert.equal(r.label, "human"); assert.equal(r.genre, "ui");
+        assert.equal(r.licence, licence); assert.match(r.credit, new RegExp(`^${credit}`));
+        assert.match(r.ref, new RegExp(`^https://github\\.com/${repo}/blob/[0-9a-f]{40}/`));
+        assert.ok(r.key && r.text.length >= 3 && r.text.length <= 160, `bad UI row ${r.id}`);
+        assert.ok(!/https?:\/\/|@[\w.-]+|\{|\}|<[^>]+>/i.test(r.text), `unsafe UI text ${r.id}`);
+      }
+    }
+  }
+});
+
+test("Beta corpora keep 100 human Wikipedia rows and 68 machine rows each for Japanese, Korean, French and Chinese", () => {
+  const prompts = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta.json"), "utf8"));
+  for (const lang of ["ja", "ko", "fr", "zh"]) {
+    const wiki = readRows(`wiki-${lang}.jsonl`), gen = readRows(`generated-${lang}.jsonl`);
+    assert.equal(wiki.length, 100, `wiki-${lang} rows`);
+    assert.equal(gen.length, 68, `generated-${lang} rows`);
+    assert.equal(new Set(wiki.map((r) => r.text.toLowerCase())).size, 100, `wiki-${lang} unique`);
+    assert.equal(new Set(gen.map((r) => r.prompt)).size, 68, `generated-${lang} unique prompts`);
+    for (const r of wiki) {
+      assert.equal(r.lang, lang); assert.equal(r.label, "human"); assert.equal(r.genre, "encyclopedia");
+      assert.equal(r.licence, "CC-BY-SA-3.0"); assert.match(r.credit, /Wikipedia contributors$/);
+      assert.match(r.ref, new RegExp(`^https://${lang}\\.wikipedia\\.org/wiki/`));
+      assert.ok(r.title && r.text.length >= 80, `short wiki row ${r.id}`);
+      assert.ok(!/https?:\/\/|\{\{|\[\[|<[a-z/]/i.test(r.text), `markup in ${r.id}`);
+    }
+    for (const r of gen) {
+      assert.equal(r.lang, lang); assert.equal(r.label, "ai"); assert.equal(r.model, "claude-haiku-5-5");
+      assert.equal(r.licence, "CC0-1.0"); assert.match(r.prompt, /\S/); assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(r.text.length >= 40, `short generated row ${r.id}`);
+    }
+    assert.equal(new Set(gen.map((r) => r.genre)).size, 9, `generated-${lang} genres`);
+    assert.equal(Object.values(prompts[lang].genres).flat().length + 2, 30, `prompts-${lang} templates`);
   }
 });
 

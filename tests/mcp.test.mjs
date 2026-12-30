@@ -57,7 +57,7 @@ test("MCP reports unknown methods, unknown tools and invalid parameters as JSON-
     { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "missing", arguments: {} } },
     { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "score_text", arguments: {} } },
     { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", mode: "wrong" } } },
-    { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", lang: "fr" } } },
+    { jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", lang: "de" } } },
     { jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", preset: "poem" } } },
     { jsonrpc: "2.0", id: 7, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", only: ["en-nope"] } } },
     { jsonrpc: "2.0", id: 8, method: "tools/call", params: { name: "score_text", arguments: { text: "Hello world.", mode: "product", preset: "caption" } } }

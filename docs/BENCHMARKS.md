@@ -6,32 +6,33 @@ This page summarises the published measurements. Details and method live next to
 
 - Source: [evals/compare/RESULTS.md](../evals/compare/RESULTS.md)
 - Method: [evals/compare/README.md](../evals/compare/README.md)
-- Date: 28 December 2026
+- Date: 30 December 2026
+- Snapshot: not-just-x 0.23.0 files, hash `a2f4ec8e7e8c`
 - Editor: `deepseek/deepseek-v4.1-flash-1214`; judge: `deepseek/deepseek-v4.1-flash-1214` (same model, three readings)
-- Tasks: 24 held-out drafts (12 English, 12 Indonesian) from the new set; the previous draft set moved to `practice/`
+- Tasks: 24 held-out drafts (12 English, 12 Indonesian) from the set written on 30 December 2026; the 28 December set moved to `practice/`
 - Arms: plain prompt, not-just-x and seven peer skills, including `petergyang/no-ai-slop`
 
 ### Mean rank (rank 1 is best)
 
 | English (7 arms) | Mean rank | | Indonesian (9 arms) | Mean rank |
 |---|---|---|---|---|
-| humanizer | 2.6 | | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | | humanizer-id | 4.4 |
-| plain | 4.2 | | humanizer | 4.4 |
-| no-ai-slop | 4.2 | | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | | plain | 4.7 |
-| **not-just-x** | **4.3** | | anti-slop | 5.3 |
-| stop-slop | 4.7 | | humanizer-indonesia | 5.9 |
-| | | | no-ai-slop | 6.0 |
-| | | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | | anti-slop | 4.4 |
+| stop-slop | 4.2 | | plain | 4.7 |
+| plain | 4.2 | | no-ai-slop | 5.4 |
+| humanizer | 4.4 | | humanizer-id | 5.8 |
+| | | | stop-slop | 5.8 |
+| | | | humanizer | 6.4 |
 
-`not-just-x` kept **100%** of listed facts in English and **99%** in Indonesian, with 0.0 statements added per text and 0.2 changed
-statements in English, 0.0 in Indonesian. Its strongest scores were clarity (English 4.5/5, Indonesian 4.9/5) and keeping the meaning
-(English 4.5/5, Indonesian 4.3/5). The plain prompt was ahead in English (4.2 against 4.3); in Indonesian not-just-x was fourth of
-nine arms. Full intervals and per-task reasons are in `RESULTS.md`.
+`not-just-x` kept **100%** of listed facts in English and Indonesian, with 0.0 statements added per text and 0.1 changed statements
+per text in both languages. Its strongest scores were clarity (4.9/5 in both languages) and keeping the meaning (4.4/5 in both). It
+ranked first of seven arms in English (mean 3.5, 95% interval 2.6 to 4.5) and third of nine in Indonesian (mean 4.3, 3.2 to 5.4).
+The intervals are wide and the judge was the same model as the editor. Full intervals and per-task reasons are in `RESULTS.md`.
 
-The skill changed after that run through tuning on a separate practice set and a reference reorganisation. Practice numbers are
-never published as final results.
+These are the 0.23.0 files at the time of the run. Later tuning happens on a separate practice set; practice numbers are never
+published as final results.
 
 ## Detector benchmark
 
@@ -40,33 +41,27 @@ never published as final results.
 - English calibration: greyscope 96.0% found (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), fast-detectgpt 12.0%
   (0.533, excluded from before/after).
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% at 5% false alarms, neither reached the 50% bar, so no Indonesian before/after table.
+- Test compute: CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM); detector calibration on an NVIDIA T4 16 GB; 30 December greyscope and vanguard rerun on an NVIDIA RTX 3090 24 GB with a 96-vCPU, 110 GB RAM host.
 
-On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new held-out comparison (12 pairs per arm):
-
-| Detector | Before above threshold | After not-just-x |
-|---|---|---|
-| desklib | 41.7% | 8.3% |
-| plain prompt, for reference | 41.7% | 25.0% |
-
-Four texts crossed down and none crossed up (exact McNemar p=0.125); the median score change was -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set.
-
-The earlier comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the latest available result for the larger detectors that still need a GPU for the new set:
+On 30 December 2026, desklib and tropa-mini were rescored on CPU and greyscope and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 pairs per arm):
 
 | Detector | Before above threshold | After not-just-x | Plain prompt |
 |---|---|---|---|
-| tropa-mini | 50.0% | 41.7% | 33.3% |
-| greyscope | 91.7% | 83.3% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% | 75.0% |
+| desklib | 50.0% | 8.3% | 18.2% (11 pairs) |
+| tropa-mini | 91.7% | 58.3% | 63.6% (11 pairs) |
+| greyscope | 91.7% | 91.7% | 90.9% (11 pairs) |
+| vanguard (held out) | 100.0% | 41.7% | 63.6% (11 pairs) |
 
-Every arm lowered scores a little and the plain prompt did about as much. Detector scores show how text looks to these tools at this
-date; they do not prove who wrote it, and the skill does not promise a pass rate.
+For not-just-x, desklib had five texts cross down and none cross up (exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14), tropa-mini had four down and none up (p=0.125; median change -5.16, -8.25 to -2.63), greyscope had none cross either way (p=1.000; median change -0.32, -0.37 to -0.17) and vanguard had seven down and none up (p=0.016; median change -18.56, -20.49 to -11.85). One plain-prompt version was under 50 words, so the plain column has 11 pairs. Other skill arms ended between 0.0% and 16.7% on desklib, between 33.3% and 66.7% on tropa-mini, at 91.7% on greyscope except stop-slop at 83.3%, and between 50.0% and 66.7% on vanguard. On tropa-mini no-ai-slop and stop-slop ended lower than not-just-x (33.3%), on desklib no-ai-slop ended at 0.0%, and on vanguard not-just-x ended lowest. Full arm tables are in [evals/detectors/README.md](../evals/detectors/README.md). All four headline English detectors now use the 30 December 96-text set; the earlier 84-text comparison is superseded.
+
+Detector scores show how text looks to these tools at this date; they do not prove who wrote it, and the skill does not promise a pass rate.
 
 ## Rule evidence
 
 - Source: [docs/evidence.md](evidence.md), generated by `node tools/measure.mjs --write`.
-- Texts: English 2,596 human + 1,602 machine; Indonesian 2,925 human + 1,386 machine (including measured cache texts).
-- Held-out AUC: English 0.795, Indonesian 0.920.
-- 131 rules: 19 shared, 44 English, 35 Indonesian, 33 Mandarin Chinese. Mandarin rules are tested against their own examples and 12 focused drafts, but not yet measured against a Mandarin corpus and still labelled beta.
+- Texts: English 3,233 human + 1,602 machine; Indonesian 3,994 human + 1,386 machine; Mandarin 320 human + 288 machine (HC3 answers, `wiki-zh` articles and `generated-zh` texts); Japanese, Korean and French 100 human + 68 machine each (`wiki-*` and `generated-*`).
+- Held-out AUC: English 0.804, Indonesian 0.919, Mandarin 0.599 (beta corpus: `hc3-zh`, `wiki-zh` and `generated-zh`), Japanese 0.570, Korean 0.662 and French 0.574 (first small corpora: 100 human Wikipedia articles and 68 generated texts from one model and prompt set each, no native review).
+- 185 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese, 17 each for beta Japanese, Korean and French. All four beta packs have fitted weights and stay labelled beta: Mandarin is measured on `hc3-zh`, `wiki-zh` and `generated-zh`, and Japanese, Korean and French on their first small corpora, until wider data and native review exist.
 
 ## Model runs
 

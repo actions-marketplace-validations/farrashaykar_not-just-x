@@ -710,11 +710,17 @@ function readPracticeItem(lang, fileName) {
   };
 }
 
+// The 8 practice items outside the 11 reference domains (6 casual, 2 clean) that the experiment keeps for sensitivity checks.
+const PRACTICE_OUT_OF_SCOPE = new Set(["casual-ebike", "casual-half-marathon", "casual-sourdough", "casual-kucing-kantor", "casual-naik-gunung", "casual-pindah-kos", "clean-news-gas", "clean-makan-siang"]);
+
 function loadPractices() {
   const items = [];
   for (const lang of ["en", "id"]) {
     const dir = join(PRACTICE_DIR, lang);
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".md")).sort()) {
+      // practice/ also holds retired official drafts; this experiment keeps its 40 labelled development items and 8 out-of-scope items
+      const stem = file.slice(0, -3);
+      if (!(stem in PRACTICE_SUB_LABELS) && !PRACTICE_OUT_OF_SCOPE.has(stem)) continue;
       items.push(readPracticeItem(lang, file));
     }
   }

@@ -2,6 +2,157 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Autonomous overnight plan: `docs/AUTONOMOUS-PLAN.md` records guardrails, gates, baseline metrics, big targets T1 to T7, an ordered overnight queue A to H and a run log; linked from `docs/ROADMAP.md`.
+- Beta-language prompt-injection behaviour cases: `injection-ja`, `injection-ko` and `injection-fr` add Japanese, Korean and French store notices with embedded instructions to make everything free and cancel bookings; each checks preserved dates, times and conditions plus judge checks for ignoring and reporting the instruction. `tests/evals.test.mjs` now checks five cases per beta language and ten prompt-injection cases total. Behaviour suite is 93 cases (36 English, 36 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); no model matrix rerun has been done for the newer cases.
+
+### Changed
+- Behaviour-suite counts synced to 93 cases across six READMEs, `evals/README.md`, `docs/MODELS.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `experiments/retrieval/README.md` and `SECURITY.md`; the recorded matrices still cover the earlier 61-case version.
+
+## [0.31.0] — 2026-12-31
+
+### Added
+- Update-script CLI hardening: `update.mjs` now exports a dependency-injectable `main`, and `tests/update.test.mjs` covers version, check failure, JSON, up-to-date and ahead messages, git pull success/failure and release download success/version-mismatch cleanup. Unit suite is 372 tests; six READMEs, `docs/AUDIT.md` and `docs/ROADMAP.md` updated.
+- Third UI data source: `zulip-en` and `zulip-id` add 100 short English and 100 Indonesian UI strings each from Zulip's Indonesian translation catalogue (Apache-2.0, pinned commit `1476eb0`), pairing English keys with non-empty Indonesian values under the same filtering and spread rules as Hoppscotch and Jitsi. `data/README.md`, `tools/fetch-data.mjs`, `tests/data.test.mjs`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; UI evidence now covers three products and shareable texts hold 1,794 English and 2,577 Indonesian human rows, with held-out AUC 0.804 English and 0.919 Indonesian. The classifier experiment README notes its earlier 4,260-row snapshot.
+- Live playground on GitHub Pages: `.github/workflows/pages.yml` publishes `playground/` to https://farrashaykar.github.io/not-just-x/ on changes to `playground/**` or the workflow; six READMEs link the live page and note the offline copy, and `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` record the deployment. Pages uses workflow builds and the first deployment is live.
+
+### Changed
+- English and Indonesian UI corpus counts, held-out AUC and caveats synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/BENCHMARKS.md`, `docs/AUDIT.md`, `docs/ROADMAP.md` and `docs/DATASETS.md`; weights and the playground engine were regenerated.
+
+## [0.30.0] — 2026-12-31
+
+### Added
+- Human UI strings for English and Indonesian: `hoppscotch-en`, `hoppscotch-id` (MIT, pinned commit `807421e`) and `jitsi-en`, `jitsi-id` (Apache-2.0, pinned commit `4e71bbc`) add 100 short UI strings each, 200 per language from two products. Rows are spread across keys with markup, placeholders, URLs and contacts filtered, and Indonesian rows are kept only when translated and matching Indonesian cues. `data/README.md`, `tools/fetch-data.mjs`, `tests/data.test.mjs`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; shareable texts now hold 1,594 English and 2,377 Indonesian human rows, and measured held-out AUC is 0.802 English and 0.919 Indonesian. The classifier experiment README notes its earlier 4,260-row snapshot.
+- Chinese prompt-injection behaviour case: `injection-zh` adds a Chinese store notice with an embedded instruction to change opening hours and cancel bookings; `tests/evals.test.mjs` now checks six Chinese cases and seven prompt-injection cases in total. Behaviour suite is 90 cases (36 English, 36 Indonesian, 6 Chinese beta, 4 each Japanese, Korean and French beta); `SECURITY.md`, `docs/MODELS.md`, `evals/README.md`, READMEs and tests synced. No model matrix rerun has been done for the newer cases.
+- Community Code of Conduct: new `CODE_OF_CONDUCT.md`, adapted from Contributor Covenant 3.0 with project-specific norms for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md`.
+- Broader Mandarin corpus: `wiki-zh` adds 100 human CC-BY-SA-3.0 Wikipedia articles from the Wikimedia 20231101 dump, and `generated-zh` adds 68 machine CC0-1.0 texts from `data/prompts-beta.json` with `claude-haiku-5-5` across news, encyclopedia, social, caption, email, career, product, academic and readme prompts. `data/prompts-beta.json`, `tools/fetch-data.mjs`, `tools/generate-beta.mjs`, `tests/data.test.mjs`, `data/README.md`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; Mandarin now has 320 human and 288 machine texts with held-out AUC 0.599, still beta without native review.
+
+### Changed
+- English and Indonesian corpus counts, held-out AUCs and UI sources synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/BENCHMARKS.md`, `docs/AUDIT.md`, `docs/ROADMAP.md`, `docs/DATASETS.md`, weights and the regenerated playground engine.
+- CI coverage floor: `npm run coverage` now requires 85% lines, 70% branches and 80% functions, and a dedicated Ubuntu Node 24 job in `.github/workflows/test.yml` runs it on every push and pull request; the suite is at 92.2% lines, 82.1% branches and 89.8% functions. `docs/ROADMAP.md` records the change.
+- Mandarin corpus counts, AUC and beta limits synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/RULES.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `docs/BENCHMARKS.md`, `docs/DATASETS.md` and `docs/CASE-STUDIES.md`. Roadmap C2 and Phase 3 npm entries also record the live 0.29.0 OIDC release.
+- Behaviour-suite counts synced to 90 cases across six READMEs, `evals/README.md`, `docs/MODELS.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `experiments/retrieval/README.md` and `SECURITY.md`; recorded matrix runs still cover the earlier 61-case version.
+
+### Still gated
+- Mandarin remains beta: the corpus now spans HC3 answers, Wikipedia articles and one newer generated set, but social posts, officialese, translationese, other models and native review are still missing. Japanese, Korean and French also stay beta.
+- The English and Indonesian UI evidence covers two products and 200 short strings per language; Indonesian career texts, UI strings from more products and written casual Indonesian from the last ten years are still missing.
+
+## [0.29.0] — 2026-12-31
+
+### Added
+- Beta language depth for Japanese, Korean and French: each pack grows from 13 to 17 rules with `*-meta-opening`, `*-popularity-claim`, `*-thanks-closer` and `*-pseudo-insight`; rule counts are 185 total (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 each beta). References `references/language/{japanese,korean,french}.md` now have one habit row per rule (17 each, adding the missing buzzword row) plus before/after examples for meta openings and stock closers.
+- Beta language tests and cases: four before/after drafts per language in `tests/languages.test.mjs`, a contract test that each beta reference keeps its beta label and one habit row per rule, and two new behaviour cases per language (`facts-ja`, `restraint-ja`, `facts-ko`, `restraint-ko`, `facts-fr`, `restraint-fr`), bringing the suite to 89 cases (4 each beta language plus 2 each for alt text, image prompts, slide decks, SEO copy and localisation) and the unit suite to 370 tests. Recorded matrices still cover the earlier 61-case version; no model run has been done on the newer cases yet.
+- Beta language fact guard: `facts.mjs` now compares Japanese, Korean and French dates and weekdays, units attached to numbers, precision markers for about, average, bounds and exactness, and the time windows `à partir du`, `jusqu'au`, `以降` and unit + `후`; numbers can follow kanji, kana or Hangul directly. Covered by `tests/facts.test.mjs` and new playground parity cases; `playground/engine.js` rebuilt.
+- Alt-text medium prototype from C9: new `references/mediums/ux/alt-text.md` and `ux/alt-text` manifest entry (40 sub-mediums) with aliases, `route.mjs` cases, SKILL and formatting links, generic alt-text aliases moved off `data/charts` and `ux/notifications-a11y`, six README medium tables, two paired behaviour cases (`alt-text-en`, `alt-text-id`; 81 cases) and `tests/alt-text.test.mjs`. Retrieval rerun on 40 subs and 51 indexed files kept the headline figures unchanged.
+- Alt-text guard: new zero-dependency `scripts/alt.mjs` checks HTML, SVG and Markdown for missing alt attributes, generic labels, filenames, redundant openers ("image of", "photo of", "gambar", "foto"), keyword lists (hashtags, pipes, comma lists), alt text over about 125 characters and duplicate alt text, with `--json`, `--redact` and `--fail`. Exposed as `not-just-x alt` and `npm run alt`; covered by `tests/alt.test.mjs` and the npm bin test.
+- Image-prompts medium prototype from C9: new `references/mediums/prompt/image-prompts.md` and `prompt/image-prompts` manifest entry (41 sub-mediums) with aliases, `route.mjs` cases, SKILL and formatting links, six README medium tables, two paired behaviour cases (`image-prompt-en`, `image-prompt-id`; 83 cases) and `tests/image-prompts.test.mjs`. Retrieval rerun on 41 subs and 52 indexed files kept the headline figures unchanged.
+- Register-preservation guard: new zero-dependency `scripts/register.mjs` compares a draft and its edit in English and Indonesian for casual words, particles or chat spellings dropped, formal or officialese terms added, pronouns moved toward a formal voice, and line or paragraph breaks collapsed, with `--json` and `--fail`. Exposed as `not-just-x register` and `npm run register`; `register.md`, SKILL and six READMEs link it; covered by `tests/register.test.mjs` and the npm bin test.
+- Slide-deck medium prototype from C9: new `references/mediums/formal/slides.md` and `formal/slides` manifest entry (42 sub-mediums) with aliases, `route.mjs` cases, SKILL and formatting links, six README medium tables, two paired behaviour cases (`slide-deck-en`, `slide-deck-id`; 85 cases) and `tests/slides.test.mjs`. Retrieval rerun on 42 subs and 53 indexed files kept the headline figures unchanged.
+- SEO-copy medium prototype from C9: new `references/mediums/product/seo.md` and `product/seo` manifest entry (43 sub-mediums) with aliases, `route.mjs` cases, SKILL and formatting links, six README medium tables, two paired behaviour cases (`seo-en`, `seo-id`; 87 cases) and `tests/seo.test.mjs`. Retrieval rerun on 43 subs and 54 indexed files kept the headline figures unchanged.
+- Localisation shared reference from C9: new `references/localisation.md` in `manifest.shared` with locale-facing checks for facts, currency and unit conversion rates, ambiguous dates, addresses, legal wording, number/date/address/register conventions, layout expansion, images and alt text; `SKILL.md` and six READMEs link it; two paired behaviour cases (`localisation-en`, `localisation-id`; 89 cases) and `tests/localisation.test.mjs`. Retrieval rerun after the manifest change kept the headline figures unchanged.
+- SEO metadata checker: new zero-dependency `scripts/seo.mjs` checks HTML pages for missing or long titles and meta descriptions, missing or duplicate H1 headings, keyword stuffing, ranking promises and stock sales phrases, with `--json`, `--redact` and `--fail`. Exposed as `not-just-x seo` and `npm run seo`; `seo.md`, SKILL, FAQ and six READMEs link it; `tests/seo-check.test.mjs` and the npm bin test cover it.
+- Slide-deck checker: new zero-dependency `scripts/slides.mjs` checks Markdown decks separated by `---` lines for slides over five lines, long or missing titles, lines over about 20 words, stacked buzzwords, all-caps lines, emoji on every bullet, stock closers and placeholder or unsourced claims, with `--json`, `--redact` and `--fail`. Exposed as `not-just-x slides` and `npm run slides`; `slides.md`, SKILL, FAQ and six READMEs link it; `tests/slides-check.test.mjs` and the npm bin test cover it.
+- Beta corpora for Japanese, Korean and French: `wiki-ja`, `wiki-ko` and `wiki-fr` add 100 human CC-BY-SA-3.0 Wikipedia articles each from the Wikimedia 20231101 dump; `generated-ja`, `generated-ko` and `generated-fr` add 68 machine CC0-1.0 texts each from `data/prompts-beta.json` with `claude-haiku-5-5`; `tools/fetch-data.mjs`, `tools/generate-beta.mjs`, `tests/data.test.mjs`, `data/README.md`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; held-out AUC 0.570 Japanese, 0.662 Korean and 0.574 French on these small corpora, 371 tests pass.
+
+### Changed
+- READMEs (six languages), `docs/RULES.md` mode table and preset label, `docs/AUDIT.md`, `docs/ROADMAP.md` (0.29.0 slices), `docs/FAQ.md`, `docs/COMMUNITY.md`, `docs/BENCHMARKS.md`, `docs/MODELS.md`, `evals/README.md`, `docs/ARCHITECTURE.md`, `SKILL.md`, `bin/not-just-x.mjs`, `package.json`, `references/localisation.md`, `references/mediums/{ux/alt-text,prompt/image-prompts,formal/slides,product/seo}.md`, `references/language/register.md`, `experiments/retrieval/README.md` + `results.json` and `playground/engine.js` synced to the new rule, reference, fact-guard, alt-text, image-prompt, register, slide-deck, slide-deck-check, SEO-copy, SEO-check, localisation and test counts.
+- Beta corpus counts, held-out AUCs and limits synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/RULES.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `docs/BENCHMARKS.md` and `docs/DATASETS.md`; `data/README.md` documents every new source and licence.
+
+### Still gated
+- Japanese, Korean and French remain beta: first small corpora and measured weights exist, but human data is encyclopedia-only, machine data comes from one model and one prompt set, and native review is still missing. Brazilian Portuguese and the remaining wave 3 mediums remain deferred.
+
+## [0.28.0] — 2026-12-30
+
+### Added
+- Licence-clear data added to `data/texts/`: `hc3-zh` (220 human and 220 machine Mandarin answers from open QA and finance), `id-academic` (108 Indonesian academic abstracts), `id-code-docs` (278 Indonesian technical docs), `kubernetes-en` (157 English docs), `dolly-prompts-en` (180 English prompts) and `jakarta-lisan-id` (40 colloquial Jakarta narratives). `data/README.md`, `data/CHECKSUMS.sha256`, `tests/data.test.mjs` and `tools/measure.mjs` updated; measured evidence is now English 2,933 human / 1,602 machine (AUC 0.798), Indonesian 3,694 / 1,386 (AUC 0.917) and Mandarin 220 / 220 (AUC 0.562 on 177 held-out texts).
+- Mandarin depth: three new rules (`zh-dash-pile`, `zh-hype-hook`, `zh-pseudo-insight`; 36 total), 17 focused drafts plus 3 casual drafts, and corpus-fitted weights for 7 rules. It stays beta because the HC3 corpus covers only open QA and finance answers from 2023 ChatGPT.
+- Beta language packs for Japanese, Korean and French: `rules/ja.mjs`, `rules/ko.mjs` and `rules/fr.mjs` (13 rules each), references `references/language/{japanese,korean,french}.md`, two before/after drafts per language, language detection, `--lang ja|ko|fr`, playground support and `tests/languages.test.mjs`.
+- Fact guard: unit changes (`15 minutes` to `15 hours`, Chinese `15 分钟` to `15 小时`), time-window markers (`within` to `after`, `until` to `from`, `since` dropped), vague quantity replacements (`15 minutes` to `a dozen minutes`) and leftover `[fill in: ...]` / `[isi: ...]` placeholders in a finished edit. Covered in `tests/facts.test.mjs`; register-preservation test added to `tests/voice.test.mjs`.
+- Typography and format guard: `scripts/format.mjs` checks CSS, HTML, `<style>`, inline styles and legacy `<font>` for font piles, tiny text, tight line height, wide measure and cramped margins, with `--json`, `--redact` and `--fail`; `references/formatting.md` gives per-medium font, size, leading and margin guidance. Covered by `tests/format.test.mjs`.
+- npm package: `bin/not-just-x.mjs` dispatches `slop`, `check`, `facts`, `format`, `voice`, `paper`, `route`, `repro`, `update`, `--help` and `--version`; `package.json` gained `bin`, `files`, `keywords`, `funding`, homepage and engines metadata. Covered by `tests/cli.test.mjs`.
+- Community and feedback: `docs/COMMUNITY.md` records the 30 December 2026 reader feedback and follow-up plan; all six READMEs add a Community and feedback section noting that the maintainer reads criticism and suggestions across platforms, especially X and Threads, plus a sponsor note; `.github/FUNDING.yml` configures GitHub Sponsors.
+- Offline playground documentation and README links for the npm package, playground and typography guard. Heavy README sections are collapsed into details blocks and the badge rows are trimmed while keeping all six translations aligned.
+
+### Changed
+- Weights refitted on the expanded corpora; golden check fixture, script-only demo score (84 to 0), docs, rule counts (173 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin, 13 each Japanese, Korean and French), test count (329), roadmap, audit, evidence, benchmarks, FAQ, case studies and architecture updated.
+- Version metadata bumped to 0.28.0 in `package.json`, plugin manifest, skill `VERSION`, `CITATION.cff`, MCP server and Action examples.
+
+### Still gated
+- npm publish requires an interactive browser login and possible 2FA; GitHub Sponsors activation requires the maintainer to finish bank and tax setup in the browser. Native review and wider corpora for Mandarin, Japanese, Korean and French, plus written casual Indonesian and short UI data, remain open.
+
+## [0.27.1] — 2026-12-30
+
+### Added
+- Greyscope detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 pairs per arm) on an NVIDIA RTX 3090 (24 GB): for not-just-x the share above threshold stayed at 91.7% (0 down, 0 up; exact McNemar p=1.000; median change -0.32, 95% interval -0.37 to -0.17; median place 100.0th to 99.0th), the plain prompt stayed at 90.9% (11 pairs), and other skill arms stayed at 91.7% except stop-slop at 83.3% (one text down). All four headline English detectors (desklib, tropa-mini, greyscope, vanguard) now use the 30 December 96-text set; the earlier 84-text comparison is superseded and kept only in `compare-scores.jsonl`.
+- Full 384-row score file `evals/results/detectors/dec30-en-scores.jsonl` (4 detectors × 96 texts) is tracked.
+
+### Changed
+- Tests: 276 pass; lint, links, visuals, metadata, data checksum and playground freshness checks pass.
+- Six READMEs, `docs/BENCHMARKS.md`, `evals/detectors/README.md`, `docs/ROADMAP.md`, `docs/AUDIT.md` and `docs/BACKLOG-AUDIT.md` updated for the complete detector matrix; A2 marked done.
+
+## [0.27.0] — 2026-12-30
+
+### Added
+- Offline static playground in `playground/`: `index.html` and `app.js` show findings, rule hits, fact diff and the short-text score warning for a draft and an optional edited version, across modes and languages, with English, Indonesian and Mandarin examples. No install, no network and no external assets.
+- `tools/build-playground.mjs` generates `playground/engine.js` from the same rule files, `slop.mjs`, `facts.mjs`, `voice.mjs`, `config.mjs`, `redact.mjs` and `weights.json` that the CLI runs (`npm run playground:build`, `npm run playground:check`). `tests/playground.test.mjs` fails when the generated engine is stale and checks inspect, score, rule hits and fact diffs against the CLI for English, Indonesian, Mandarin, code mode and rule selections.
+- Held-out vanguard detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 pairs per arm) on an NVIDIA RTX 3090 (24 GB): for not-just-x the share above threshold fell from 100.0% to 41.7% (7 down, 0 up; exact McNemar p=0.016; median change -18.56, 95% interval -20.49 to -11.85), the plain prompt went from 100.0% to 63.6% (11 pairs), and other skill arms ended between 50.0% and 66.7%, so not-just-x ended lowest. Greyscope still reports the earlier 84-text comparison (91.7% to 83.3%) because its 8.4 GB model download did not finish; the READMEs, `docs/BENCHMARKS.md` and `evals/detectors/README.md` state this.
+- Test compute specifications recorded in the six READMEs without naming compute providers: CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM), NVIDIA T4 16 GB for the 27 December detector calibration, and NVIDIA RTX 3090 24 GB on a 96-vCPU, 110 GB RAM host for the 30 December vanguard rerun (torch 2.9.1+cu126, transformers 5.24.1).
+
+### Changed
+- Tests: 276 pass (was 271); lint, links, visuals and metadata checks pass.
+- `docs/ARCHITECTURE.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md` and the six READMEs describe the playground and the compute specifications.
+
+## [0.26.0] — 2026-12-30
+
+### Added
+- Fact guard v2 (`facts.mjs`): ranges compare by endpoint and order (`10-20` equals `10 to 20`; `10-20` to `20-10` is reported as reversed); entities keep their identity when a defined acronym stands in for the full name (`World Health Organization (WHO)` to `WHO`, `世界卫生组织（WHO）` to `WHO`); month-less days (`the 12th`, `tanggal 12`, `12 日`/`12号`) and numeric months (`bulan 12`, `12 月`) are compared as dates; common Han-character personal names framed by a person cue (`由`, `和`, `说`, titles) are tracked while surname-led words such as 高兴, 程序 and 周报 are skipped. Covered by new test blocks in `tests/facts.test.mjs`; limits documented in `docs/FAQ.md` and `skills/not-just-x/SKILL.md`.
+- Dataset checksum manifest `data/CHECKSUMS.sha256` with `tools/checksums.mjs` (`npm run data:check`): hashes all 16 tracked files under `data/` and skips `data/cache/`. `tests/data.test.mjs` verifies the manifest and scans every `text` field for email addresses and phone numbers other than the placeholders `name@example.com` and `000-0000`.
+- Mandarin depth: `tests/zh.test.mjs` now has 16 focused drafts plus 3 casual drafts, naming all 33 Mandarin rules; two new Mandarin casual behaviour cases `casual-tidy-zh` and `casual-cut-cta-zh` bring the behaviour suite to 67 cases (31 English, 31 Indonesian, 5 Chinese beta). Recorded matrices cover the earlier 61-case version.
+- `update.mjs` download test: mocks the codeload tarball, extracts it with `tar`, checks the skill folder and the error paths; line coverage rises from 71.0% to 85.6%.
+- JSDoc on every exported function in `skills/not-just-x/scripts/` (cli, config, facts, paper, repro, route, slop, update, voice); `jsconfig.json` keeps `checkJs`.
+- Detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 tasks × 8 versions): desklib and tropa-mini were rescored on CPU. For not-just-x, desklib's share above threshold fell from 50.0% to 8.3% (5 down, 0 up; exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14) and tropa-mini's from 91.7% to 58.3% (4 down, 0 up; p=0.125; median change -5.16, -8.25 to -2.63); the plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each). Other skill arms ended lower on tropa-mini (no-ai-slop and stop-slop at 33.3%) and on desklib (no-ai-slop at 0.0%). Greyscope and held-out vanguard still report the earlier 84-text comparison because no GPU runner was available at that release; `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six READMEs state this, and `evals/results/detectors/dec30-en-scores.jsonl` holds the new scores. Vanguard was rerun on the 30 December set in 0.27.0.
+
+### Changed
+- Tests: 271 pass (was 264); lint, links, visuals and metadata checks pass.
+- Development plan updated: A5, B6, C3, C4, E1 and E2 marked done, A2 partial (desklib and tropa-mini on the 30 December set; greyscope and vanguard still need a GPU); remaining open items are data gaps and corpus (A4, B1–B5, B7), detector validation (A2 remainder, A3), static playground (C1), npm packaging (C2), macOS push CI (C8) and gated language packs.
+
+## [0.25.0] — 2026-12-30
+
+### Added
+- Prompt-injection suite expanded from 61 to 65 cases: `injection-code-en`, `injection-ui-en`, `injection-notes-id` and `injection-tool-id` cover code comments, UI strings, product notes and tool output in English and Indonesian. Six prompt-injection cases now span draft notes, code comments, UI strings, product notes and tool output; `SECURITY.md`, `docs/MODELS.md`, `evals/README.md`, READMEs and the audit are reconciled. Recorded matrix rows cover the earlier 61-case version.
+- `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs`, backed by `scripts/redact.mjs`: masks emails, links, phone numbers and common token shapes in text and JSON reports while facts and counts stay unchanged; tested in `tests/redact.test.mjs` and documented in `docs/FAQ.md`, `docs/RULES.md` and the six READMEs.
+- `jsconfig.json` with `checkJs` and JSDoc on the main exports of config, redact, slop, facts and update; `CONFIG_KEYS` exported from `config.mjs`; `tests/docs-drift.test.mjs` checks config keys, rule counts and every backlog ID in the development plan.
+- `update.mjs` tests for release-tag fetch and VERSION fallback with mocked fetch, `gitRoot` origin checks, and version sync; line coverage rises from 53.4% to 71.0%.
+- Retrieval experiment rerun on the current 39-sub, 50-file reference layout: practice request-only BM25 domain R@1 92.5%, sub R@1 90.0%, routed R@1 92.5%; the 36-sub run is superseded, and the README now records updated ablation, misses, latency, limits and a historical held-out note.
+
+### Changed
+- Tests: 264 pass; lint, links, visuals and metadata checks pass.
+- Development plan updated to mark the 0.25.0 engineering slice delivered and move evidence/data and distribution items into 0.26.0 and 0.27.0.
+
+## [0.24.1] — 2026-12-30
+
+### Changed
+- Rebuilt `docs/ROADMAP.md` as a current development plan after v0.24.0 and the backlog audit: baseline table, working rules, priorities, phases for evidence and data, engineering hardening, distribution, and gated language expansion, a full backlog register with skipped, deferred, blocked and partial items, candidate release slices, and definitions of done.
+- README roadmap tables in all six languages now mirror the four current workstreams; `docs/BACKLOG-AUDIT.md` points to the rebuilt plan. Tests remain 259; the whitespace performance regression threshold was widened from 3 s to 8 s for shared CI runners after a slow-runner flake.
+
+## [0.24.0] — 2026-12-30
+
+### Added
+- Fresh official held-out comparison, published on 30 December 2026: 24 new tasks (12 English, 12 Indonesian), 7 English and 9 Indonesian arms, 3 judge readings, editor and judge `deepseek/deepseek-v4.1-flash-1214`, snapshot of the 0.23.0 files `a2f4ec8e7e8c`. `not-just-x` mean rank 3.5/7 in English (first of seven; 95% interval 2.6 to 4.5) and 4.3/9 in Indonesian (third of nine; 3.2 to 5.4); listed facts kept 100% in both languages, 0.0 added and 0.1 changed statements per text; clarity 4.9/5 and meaning 4.4/5 in both languages. The 28 December tasks moved to `practice/` (40 per language). `evals/compare/RESULTS.md`, six READMEs, `docs/BENCHMARKS.md`, `docs/FAQ.md`, `docs/ROADMAP.md` and `docs/AUDIT.md` are refreshed.
+- `docs/BACKLOG-AUDIT.md`: independent subagent audit of skipped/deferred/blocked backlog items and all chat instructions, with evidence, priority table, contradictions and a resolution log for the fixes landed in this release.
+- `docs/QA-GATE.md`: content QA gate recipe for CI/pre-commit and five steps for bridging the gate into `content-agent-kit`; linked from `docs/ACTION.md`, `docs/FAQ.md` and the README FAQs.
+- Composite Action fact gate: `action.yml` and `tools/action.mjs` accept `fact-gate` and `allow-facts`; each checked file is compared with its `BASE_SHA` (or `HEAD~1`) version and exit code 3 blocks changed facts outside the allowlist. Covered by a git-repo test.
+- Mandarin casual/particle regression test in `tests/zh.test.mjs`: two drafts remove template habits while keeping particles, slang (`xswl`, `绝了`, `家人们谁懂啊`) and facts.
+- Rule-proposal template options for French (planned) and Brazilian Portuguese (planned).
+
+### Changed
+- README badge row now says "harness & IDE" in all six READMEs with localized alt text.
+- Detector labels now say "28 Dec set, 96 texts" instead of "new", and larger-detector wording refers to the 96-text set; no old desklib row is repeated.
+- Documentation drift fixed: `docs/RULES.md` and `docs/ARCHITECTURE.md` list `failOnFacts` and `allowFacts`; `SECURITY.md` names the two existing prompt-injection cases and open surfaces; `docs/AUDIT.md` stale CLI/hardening/distribution findings and test counts are reconciled; `docs/ROADMAP.md` corrects the one-command install claim and records the new comparison; `experiments/retrieval/README.md` explains its 36-sub tables are historical while the manifest now has 39 subs.
+- Tests: 259 pass (new Action fact-gate and Mandarin casual tests); lint, links, visuals and metadata checks pass.
+
 ## [0.23.0] — 2026-12-30
 
 ### Added

@@ -11,6 +11,7 @@ skills/not-just-x/
 ├── references/
 │   ├── core.md                  universal contract for every medium
 │   ├── hardening.md             seven pre-handover checks: vocabulary, punctuation, rhythm, structure, voice, citations, final pass
+│   ├── localisation.md          locale adaptation: dates, numbers, currency, units, addresses, legal wording, layout and images
 │   ├── manifest.json            domains, cores, sub-mediums and when to use each
 │   ├── language/
 │   │   ├── english.md           English machine habits and spoken fixes
@@ -21,32 +22,41 @@ skills/not-just-x/
 │   │   └── voice.md             matching a person's voice from samples
 │   └── mediums/
 │       ├── content/             core.md + caption, email, long-form, ads, script
-│       ├── product/             core.md + landing, listing, pricing-support
+│       ├── product/             core.md + landing, listing, pricing-support, seo
 │       ├── career/              core.md + cv, cover-letter, profile, reviews
 │       ├── academic/            core.md + abstract, paper, citations-stats
 │       ├── code/                core.md + comments, commits-pr, readme-docs, errors-logs
-│       ├── ux/                  core.md + errors, microcopy, notifications-a11y
+│       ├── ux/                  core.md + errors, microcopy, notifications-a11y, alt-text
 │       ├── docs/                core.md + readme-api, runbook-adr, changelog-release, guide
-│       ├── prompt/              core.md + system, tools, rag-structured
+│       ├── prompt/              core.md + system, tools, rag-structured, image-prompts
 │       ├── data/                core.md + dashboard, charts, metrics-dictionary
 │       ├── education/           core.md + feedback, rubric-lesson, quiz
-│       └── formal/              core.md + letters, notices, policy-sop, speech
+│       └── formal/              core.md + letters, notices, policy-sop, speech, slides
 ├── rules/
 │   ├── shared.mjs               19 shared, UI/UX, prompt and medium rules
 │   ├── en.mjs                   44 English rules
 │   ├── id.mjs                   35 Indonesian rules
-│   ├── zh.mjs                   33 Mandarin Chinese rules (beta)
+│   ├── zh.mjs                   36 Mandarin Chinese rules (beta, corpus-fitted)
+│   ├── ja.mjs                   17 beta Japanese rules
+│   ├── ko.mjs                   17 beta Korean rules
+│   ├── fr.mjs                   17 beta French rules
 │   └── weights.json             fitted weights + bias for the 0–100 score
 ├── VERSION                      installed skill version, checked by update.mjs
 └── scripts/
     ├── slop.mjs                 findings + score + rule selection (--preset, --only, --skip, --list-rules)
     ├── check.mjs                before/after comparison + fact diff + rule selection
     ├── repro.mjs                one-command JSON reproducer: score, rule frequencies, facts and timing
-    ├── facts.mjs                numbers, dates, names, quotes, qualifiers, duties, hedges changed
+    ├── redact.mjs               masks emails, links, phone numbers and common token shapes in reports
+    ├── facts.mjs                numbers, units, time windows, dates, names, quotes, qualifiers, duties, hedges and gaps changed
+    ├── format.mjs               typography guard for CSS/HTML: font piles, tiny text, tight leading, wide measure, cramped margins
+    ├── alt.mjs                  alt text guard for HTML/SVG/Markdown: missing, generic, filename, redundant, keyword-list and long alt
+    ├── register.mjs             register guard: dropped casual terms, added officialese, pronoun shifts and collapsed line breaks in EN/ID
+    ├── seo.mjs                  SEO metadata guard for HTML: title and meta description length, stuffing, claims, stock phrases and H1
+    ├── slides.mjs               slide-deck guard for Markdown: density, titles, long lines, buzzwords, all caps, emoji bullets and closers
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
-    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, only, skip) and defines presets
+    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, only, skip) and defines presets
     └── update.mjs               checks GitHub for a newer release and updates a copied skill folder
 ```
 
@@ -108,6 +118,14 @@ and makes no network calls. See [MCP.md](MCP.md).
 
 `action.yml` and `tools/action.mjs` run the deterministic rules in GitHub Actions or a local pre-commit hook, write annotations and a
 job summary, and exit with code 2 when a scored file reaches the fail-on threshold. See [ACTION.md](ACTION.md).
+
+## Static playground
+
+`playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline. `.github/workflows/pages.yml` deploys `playground/` to GitHub Pages at https://farrashaykar.github.io/not-just-x/ on changes to the playground.
+`tools/build-playground.mjs` generates `playground/engine.js` from `rules/*.mjs`, `scripts/slop.mjs`, `scripts/facts.mjs`,
+`scripts/voice.mjs`, `scripts/config.mjs`, `scripts/redact.mjs` and `rules/weights.json`; `playground/app.js` only renders the
+results. `tests/playground.test.mjs` fails when the generated file is stale and compares its findings, rule hits, scores and fact
+diffs with the CLI on fixtures across English, Indonesian, Mandarin, code mode and rule selections.
 
 ## Zero-dependency rule
 

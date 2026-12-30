@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -20,6 +20,47 @@ test("isMain accepts the real path and rejects other files", () => {
   assert.equal(isMain(url, join(ROOT, "package.json")), false);
   assert.equal(isMain(url, ""), false);
 });
+
+test("the npm bin dispatches commands, checks typography and prints its version", () => withTempDir((dir) => {
+  const bin = join(ROOT, "bin/not-just-x.mjs"), draft = join(dir, "draft.md"), page = join(dir, "page.html");
+  writeFileSync(draft, "It's not just a tool, it's a mindset. We shipped the update on Monday.");
+  writeFileSync(page, "<div style=\"font-family: Poppins, Inter, Roboto; font-size: 9px; line-height: 1.05; margin: 2px; width: 1600px\">Tiny</div>");
+  const version = spawnSync(process.execPath, [bin, "--version"], { encoding: "utf8" });
+  assert.equal(version.status, 0, version.stderr);
+  assert.equal(version.stdout.trim(), readFileSync(join(ROOT, "skills/not-just-x/VERSION"), "utf8").trim());
+  const help = spawnSync(process.execPath, [bin, "--help"], { encoding: "utf8" });
+  assert.match(help.stdout, /not-just-x slop draft\.md --mode general/);
+  const slop = spawnSync(process.execPath, [bin, "slop", draft, "--json"], { encoding: "utf8" });
+  assert.equal(slop.status, 0, slop.stderr);
+  assert.equal(JSON.parse(slop.stdout).language, "en");
+  const format = spawnSync(process.execPath, [bin, "format", page, "--json"], { encoding: "utf8" });
+  assert.equal(format.status, 0, format.stderr);
+  assert.ok(JSON.parse(format.stdout).findings.some((f) => f.rule === "format-tiny-text"));
+  const altPage = join(dir, "alt.html");
+  writeFileSync(altPage, "<img src=\"bike.jpg\">");
+  const alt = spawnSync(process.execPath, [bin, "alt", altPage, "--json"], { encoding: "utf8" });
+  assert.equal(alt.status, 0, alt.stderr);
+  assert.ok(JSON.parse(alt.stdout).findings.some((f) => f.rule === "alt-missing"));
+  const regBefore = join(dir, "before.md"), regAfter = join(dir, "after.md");
+  writeFileSync(regBefore, "Gue tadi ke kantor pagi banget dan nggak bisa masuk.");
+  writeFileSync(regAfter, "Saya datang ke kantor pada pagi hari dan tidak dapat masuk.");
+  const register = spawnSync(process.execPath, [bin, "register", regBefore, regAfter, "--json"], { encoding: "utf8" });
+  assert.equal(register.status, 0, register.stderr);
+  assert.ok(JSON.parse(register.stdout).findings.some((f) => f.rule === "register-pronoun-shift"));
+  const seoPage = join(dir, "seo.html");
+  writeFileSync(seoPage, "<title>No.1 Coffee | Bandung</title>");
+  const seo = spawnSync(process.execPath, [bin, "seo", seoPage, "--json"], { encoding: "utf8" });
+  assert.equal(seo.status, 0, seo.stderr);
+  assert.ok(JSON.parse(seo.stdout).findings.some((f) => f.rule === "seo-ranking-claim"));
+  const slideDeck = join(dir, "deck.md");
+  writeFileSync(slideDeck, "# Roadmap\n- Leveraging synergy in every team\n");
+  const slides = spawnSync(process.execPath, [bin, "slides", slideDeck, "--json"], { encoding: "utf8" });
+  assert.equal(slides.status, 0, slides.stderr);
+  assert.ok(JSON.parse(slides.stdout).findings.some((f) => f.rule === "slides-buzzword"));
+  const unknown = spawnSync(process.execPath, [bin, "nope"], { encoding: "utf8" });
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stderr, /Unknown command: nope/);
+}));
 
 for (const [script, args, expected] of [
   ["slop.mjs", ["draft.md"], /slop score \d+ of 100/],

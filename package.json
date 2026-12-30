@@ -1,10 +1,42 @@
 {
   "name": "not-just-x",
-  "version": "0.23.0",
-  "private": true,
-  "description": "Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). No frontier model required.",
+  "version": "0.31.0",
+  "description": "Anti-slop and humanizer skill and CLI for every medium, in English, Indonesian, Mandarin and beta language packs. No frontier model required.",
   "license": "MIT",
   "author": "Farras Haykar",
+  "bin": {
+    "not-just-x": "bin/not-just-x.mjs"
+  },
+  "files": [
+    "bin",
+    "skills/not-just-x",
+    "playground",
+    "tools/mcp-server.mjs",
+    "tools/action.mjs",
+    "action.yml",
+    "docs/RULES.md",
+    "docs/FAQ.md",
+    "docs/ARCHITECTURE.md",
+    "docs/ACTION.md",
+    "docs/MCP.md",
+    "docs/QA-GATE.md",
+    "docs/TOKEN-DISCLAIMER.md",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "anti-slop",
+    "humanizer",
+    "writing",
+    "editing",
+    "claude-code",
+    "opencode",
+    "skill",
+    "mcp"
+  ],
+  "funding": "https://github.com/sponsors/farrashaykar",
   "repository": {
     "type": "git",
     "url": "https://github.com/farrashaykar/not-just-x.git"
@@ -15,7 +47,10 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-lines=85 --test-coverage-branches=70 --test-coverage-functions=80 tests/*.test.mjs",
+    "data:check": "node tools/checksums.mjs",
+    "playground:build": "node tools/build-playground.mjs",
+    "playground:check": "node tools/build-playground.mjs --check",
     "measure": "node tools/measure.mjs",
     "measure:write": "node tools/measure.mjs --write",
     "visuals": "node tools/visuals.mjs",
@@ -35,6 +70,10 @@
     "voice": "node skills/not-just-x/scripts/voice.mjs",
     "paper": "node skills/not-just-x/scripts/paper.mjs",
     "update": "node skills/not-just-x/scripts/update.mjs",
-    "route": "node skills/not-just-x/scripts/route.mjs"
+    "route": "node skills/not-just-x/scripts/route.mjs",
+    "alt": "node skills/not-just-x/scripts/alt.mjs",
+    "register": "node skills/not-just-x/scripts/register.mjs",
+    "seo": "node skills/not-just-x/scripts/seo.mjs",
+    "slides": "node skills/not-just-x/scripts/slides.mjs"
   }
 }

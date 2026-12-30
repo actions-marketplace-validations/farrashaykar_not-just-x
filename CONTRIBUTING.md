@@ -2,6 +2,10 @@
 
 Thanks for helping improve the skill. The best contributions are small, testable and honest about what they change.
 
+## Community standards
+
+By taking part, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md). It covers respect, evidence honesty, data privacy, attribution and how to report a concern privately. For security vulnerabilities, follow [SECURITY.md](SECURITY.md) instead.
+
 ## Ways to help
 
 - **Report a false alarm.** Give the sentence, why it is fine, and the language and medium. This is the most useful report of all.

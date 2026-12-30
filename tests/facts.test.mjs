@@ -138,6 +138,105 @@ test("Chinese dates, Latin-script names and negation are tracked", () => {
   clean("这家店不错。", "这家店很好。");
 });
 
+test("ranges compare by value, catch endpoint changes and report a reversed order", () => {
+  clean("The range is 10-20.", "The range is 10 to 20.");
+  clean("The range is 10–20.", "The range is 10 to 20.");
+  clean("It covers 10 - 20 kg.", "It covers 10 to 20 kg.");
+  clean("The price is $10–$20.", "The price is $10 to $20.");
+  flags("The range is 10-20.", "The range is 10-25.", "changed:number");
+  flags("The price is $10–$20.", "The price is $10–$25.", "changed:number");
+  const reversed = compare("The range is 10-20.", "The range is 20-10.");
+  assert.ok(reversed.items.some((x) => x.level === "check" && x.kind === "number" && /reversed/.test(x.message)), JSON.stringify(reversed.items));
+});
+
+test("defined acronyms keep the entity, while translated or swapped entities are reported", () => {
+  clean("The report came from the World Health Organization (WHO).", "The report came from WHO.");
+  clean("世界卫生组织（WHO）发布报告。", "WHO 发布报告。");
+  clean("WHO 发布报告。", "世界卫生组织（WHO）发布报告。");
+  flags("The report came from the World Health Organization (WHO).", "The report came from the World Trade Organization (WTO).", "changed:name");
+  flags("The report came from the Ministry of Health.", "The report came from Kementerian Kesehatan.", "changed:name");
+});
+
+test("Han-character personal names framed by person cues are tracked", () => {
+  flags("由王小明负责。", "由李大明负责。", "changed:name");
+  flags("王小明说项目已完成。", "李大明说项目已完成。", "changed:name");
+  flags("张三和李四参加了会议。", "张三和王五参加了会议。", "changed:name");
+  flags("记者王小明报道了此事。", "记者李大明报道了此事。", "changed:name");
+  flags("会议由王小明主持。", "会议由李大明主持。", "changed:name");
+  clean("许多人参加了活动。", "很多人参加了活动。");
+  clean("程序运行正常。", "程序运行得很正常。");
+  clean("他高兴地笑了。", "他开心地笑了。");
+  clean("周报已经发了。", "周报上周就发了。");
+});
+
+test("month-less days and numeric months stay distinct in English, Indonesian and Chinese", () => {
+  flags("The meeting is on the 12th.", "The meeting is in December.", "changed:date");
+  flags("The 12th was rainy.", "December was rainy.", "changed:date");
+  flags("Rapat tanggal 12.", "Rapat bulan 12.", "changed:date");
+  flags("会议定在 12 日。", "会议定在 12 月。", "changed:date");
+  flags("会议定在 12 号。", "会议定在 13 号。", "changed:date");
+  clean("会议定在 12 日。", "会议定在 12 号。");
+  clean("会议定在 12 月。", "会议定在 12 月。");
+  clean("Rapat tanggal 12.", "Rapat 12.");
+  flags("The meeting is on the 12th.", "The meeting is on the 12th of May.", "changed:date");
+});
+
+test("units, vague quantities, time windows and leftover placeholders are guarded", () => {
+  flags("The session lasts 15 minutes.", "The session lasts 15 hours.", "changed:number");
+  clean("The session lasts 15 minutes.", "The session lasts 15 min.");
+  flags("The session lasts 15 minutes.", "The session lasts a dozen minutes.", "changed:number");
+  flags("会议持续 15 分钟。", "会议持续 15 小时。", "changed:number");
+  flags("会议持续 15 分钟。", "会议持续十几分钟。", "changed:number");
+  flags("请在 3 天内提交。", "请在 3 天后提交。", "check:window");
+  clean("Reply by Friday.", "Reply before Friday.");
+  flags("Reply within 2 days.", "Reply after 2 days.", "check:window");
+  flags("The trial runs until 30 June.", "The trial runs from 30 June.", "check:window");
+  flags("The rule has applied since 2021.", "The rule applied in 2021.", "check:window");
+  flags("It is 12 kg.", "It is 12.", "check:number");
+  flags("It is 12 kg.", "It is 12 km.", "changed:number");
+  flags("We will notify you by Friday.", "We will notify you [fill in: date] by Friday.", "check:gap");
+  flags("We will notify you [fill in: date] by Friday.", "We will notify you [fill in: date] by Friday.", "check:gap");
+  clean("We will notify you [fill in: date] by Friday.", "We will notify you by Friday.");
+});
+
+test("Japanese, Korean and French dates, units and precision markers are tracked", () => {
+  flags("毎日15分で練習します。", "毎日15時間で練習します。", "changed:number");
+  flags("作業は15分です。", "作業は15時間です。", "changed:number");
+  clean("毎日15分で練習します。", "毎日15 minで練習します。");
+  flags("最大で約40%削減されます。", "40%削減されます。", "check:qualifier");
+  flags("40%以上の人が賛成しています。", "40%の人が賛成しています。", "check:qualifier");
+  flags("4月15日まで無料です。", "4月16日まで無料です。", "changed:date");
+  flags("4月15日以降に申し込めます。", "4月15日までに申し込めます。", "check:window");
+  clean("この店は予約3件です。", "この店は3件です。");
+  flags("第3章の売上は12%増です。", "第3章の売上は13%増です。", "changed:number");
+
+  flags("작업 시간을 최대 약 40% 줄입니다.", "작업 시간을 40% 줄입니다.", "check:qualifier");
+  flags("무료 체험은 4월 15일까지입니다.", "무료 체험은 4월 16일까지입니다.", "changed:date");
+  flags("2026년 4월 15일 개강합니다.", "2026년 4월 16일 개강합니다.", "changed:date");
+  assert.deepEqual(extract("무료 체험은 4월 15일까지입니다.").date, ["month 4 day 15"]);
+  flags("15분 걸립니다.", "15시간 걸립니다.", "changed:number");
+  flags("참가자는 5명 이상입니다.", "참가자는 5명입니다.", "check:number");
+  clean("참가자는 5명 이상입니다.", "참가자는 최소 5명입니다.");
+
+  flags("Le délai est de 15 minutes.", "Le délai est de 15 heures.", "changed:number");
+  clean("Le délai est de 15 minutes.", "Le délai est de 15 min.");
+  flags("La réduction est d'environ 40 %.", "La réduction est de 40 %.", "check:qualifier");
+  clean("La réduction est d'environ 40 %.", "La réduction est d'à peu près 40 %.");
+  flags("L'essai est ouvert jusqu'au 15 avril.", "L'essai est ouvert jusqu'au 16 avril.", "changed:date");
+  flags("L'essai est ouvert jusqu'au 15 avril 2026.", "L'essai est ouvert jusqu'au 15 avril 2027.", "changed:date");
+  flags("La réunion est lundi.", "La réunion est mardi.", "changed:date");
+  flags("En mai 2026, nous ouvrons.", "En juin 2026, nous ouvrons.", "changed:date");
+  flags("En mai, nous ouvrons.", "En juin, nous ouvrons.", "changed:date");
+  clean("En mai, nous ouvrons.", "Nous ouvrons en mai.");
+  assert.deepEqual(extract("Mars is the fourth planet.").date, []);
+  flags("Les inscriptions sont ouvertes à partir du 15 avril.", "Les inscriptions sont ouvertes jusqu'au 15 avril.", "check:window");
+  assert.deepEqual(extract("L'essai est ouvert jusqu'au 15 avril 2026.").date, ["2026 year month 4 day 15"]);
+  flags("Il faut au moins 3 jours.", "Il faut 3 jours.", "check:qualifier");
+  flags("Le traitement prend 40 % maximum.", "Le traitement prend 40 %.", "check:qualifier");
+  clean("L'essai est ouvert jusqu'au 15 avril.", "L'essai court jusqu'au 15 avril.");
+  clean("La réunion est lundi.", "La réunion aura lieu lundi.");
+});
+
 test("the fact guard checks fidelity to the draft, not whether the draft is true", () => {
   const r = compare("The study reports a 42% saving in 2025.", "The study reports a 42% saving in 2025.");
   assert.deepEqual(r.items, []);

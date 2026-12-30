@@ -25,6 +25,14 @@ inputs:
     description: "Comma-separated rule ids or trailing-* prefixes to leave out."
     required: false
     default: ""
+  fact-gate:
+    description: "Set to true to compare each file with its BASE_SHA version and exit 3 when a changed fact is outside allow-facts."
+    required: false
+    default: ""
+  allow-facts:
+    description: "Comma-separated values or phrases allowed through the fact gate."
+    required: false
+    default: ""
   fail-on:
     description: "Exit with code 2 when a scored file reaches this score (0-100). Set empty to report without failing."
     required: false
@@ -41,6 +49,8 @@ runs:
         INPUT_LANG: ${{ inputs.lang }}
         INPUT_ONLY: ${{ inputs.only }}
         INPUT_SKIP: ${{ inputs.skip }}
+        INPUT_FACT_GATE: ${{ inputs.fact-gate }}
+        INPUT_ALLOW_FACTS: ${{ inputs.allow-facts }}
         INPUT_FAIL_ON: ${{ inputs.fail-on }}
         BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         HEAD_SHA: ${{ github.sha }}

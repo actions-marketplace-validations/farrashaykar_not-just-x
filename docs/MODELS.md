@@ -11,7 +11,7 @@ Both suites live in [evals/cases](../evals/cases) and run through [evals/run.mjs
 | Suite | Size | What a pass means |
 |---|---|---|
 | Trigger | 20 prompts (10 should start the skill, 10 near misses that should stay quiet) | The skill tool was called for every positive and not called for any negative |
-| Behaviour | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | Every regex and judge check in the case passed |
+| Behaviour | 93 cases today (36 English, 36 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); the recorded matrix rows below cover the earlier 61-case version (29 English, 29 Indonesian, 3 Chinese beta) | Every regex and judge check in the case passed |
 
 The Claude Code rows use `--runner claude --model claude-sonnet-5-6`; each judge question there gets three votes. The OpenCode rows use the default
 model from `opencode.json` for both the edit and the judge, or `--model` and `--judge` to choose another model that OpenCode can use. The judge can
@@ -35,7 +35,9 @@ The trigger description change was verified on the default OpenCode model (16/20
 four quiet cases that had failed on Kimi (4/4 after; a full Kimi retest stopped on model errors). The free runs already used the current
 description.
 
-## Behaviour suite: current 61-case suite (29 English, 29 Indonesian, 3 Chinese beta)
+## Behaviour suite: recorded 61-case run (29 English, 29 Indonesian, 3 Chinese beta)
+
+The suite now has 93 cases: four prompt-injection cases were added in 0.25.0 (`injection-code-en`, `injection-ui-en`, `injection-notes-id`, `injection-tool-id`), a Mandarin prompt-injection case (`injection-zh`) was added in 0.30.0, three beta-language prompt-injection cases (`injection-ja`, `injection-ko`, `injection-fr`) were added after 0.31.0, two Mandarin casual cases in 0.26.0 (`casual-tidy-zh`, `casual-cut-cta-zh`), twelve beta-language cases added after 0.28.0: casual voice and a slang-to-formal register shift for each of Japanese, Korean and French (`casual-tidy-ja`, `slang-register-ja`, `casual-tidy-ko`, `slang-register-ko`, `casual-tidy-fr`, `slang-register-fr`), then facts and restraint cases for each pack (`facts-ja`, `restraint-ja`, `facts-ko`, `restraint-ko`, `facts-fr`, `restraint-fr`), two paired alt-text cases (`alt-text-en`, `alt-text-id`) for the UI/UX alt-text prototype, two paired image-prompt cases (`image-prompt-en`, `image-prompt-id`) for the Prompt image-prompts prototype, two paired slide-deck cases (`slide-deck-en`, `slide-deck-id`) for the Formal slides prototype, two paired SEO-copy cases (`seo-en`, `seo-id`) for the Product SEO prototype, and two paired localisation cases (`localisation-en`, `localisation-id`) for the shared localisation reference. The recorded matrix rows below still cover the earlier 61-case version and have not been rerun on the newer cases, so rerun them before quoting 93-case totals.
 
 Run on 29 and 30 December 2026, 1 run per case, without a baseline arm. The Claude Code row used the 0.19.0 files and the case files as they
 stood then; the OpenCode row used the 0.21.0 files and the current cases. The clean count is based on the checks of the answer, so an answer
@@ -93,7 +95,7 @@ comparison: its files and cases differ, so compare checks within each run rather
 ## Earlier 46-case suite (historical)
 
 This was the suite before the slang, script, speech and guide cases were added. It is kept for comparison; the OpenCode default-model row here is
-historical, and the current 61-case OpenCode run is above.
+historical, and the recorded 61-case OpenCode run is above.
 
 | Model | Harness | English clean runs | English checks | Indonesian clean runs | Indonesian checks | Notes |
 |---|---|---|---|---|---|---|

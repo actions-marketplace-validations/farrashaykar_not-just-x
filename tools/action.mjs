@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // Checks docs, UI strings and prose with the deterministic not-just-x rules. Used by action.yml and local pre-commit hooks.
 //   node tools/action.mjs --fail-on 60 docs/*.md
+//   node tools/action.mjs --fact-gate --allow-facts "40 loaves,18 April" docs/*.md
 //   node tools/action.mjs [--mode content] [--fail-on 0..100] [files...]
 // With no file arguments it reads INPUT_FILES (one per line), or files changed in the GitHub event when BASE_SHA/HEAD_SHA are set.
-// Exit codes: 0 clean or below threshold, 1 usage or file error, 2 a scored file reached the fail-on threshold.
+// Fact gate compares each file with its version at BASE_SHA (or HEAD~1) and exits 3 on a changed fact outside allow-facts.
+// Exit codes: 0 clean or below threshold, 1 usage or file error, 2 a scored file reached the fail-on threshold, 3 fact gate blocked a change.
 import { execFileSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join, relative, resolve, sep } from "node:path";
 import { CODE_FILES, MODES, inspect, resolveSelection } from "../skills/not-just-x/scripts/slop.mjs";
-import { LANGUAGES, PRESETS } from "../skills/not-just-x/scripts/config.mjs";
+import { LANGUAGES, PRESETS, parseSelectors } from "../skills/not-just-x/scripts/config.mjs";
+import { compare } from "../skills/not-just-x/scripts/facts.mjs";
 
 const ROOT = process.cwd();
 const TEXT_EXT = new Set([".md", ".mdx", ".markdown", ".txt", ".rst", ".adoc", ".html", ".htm", ".css", ".scss", ".json", ".yml", ".yaml", ".toml", ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".py", ".rb", ".go", ".rs", ".java", ".kt", ".php", ".sh", ".bash", ".ps1", ".sql"]);
@@ -18,11 +21,11 @@ const esc = (s) => String(s).replace(/%/g, "%25").replace(/\r/g, "%0D").replace(
 
 function usage(message) {
   if (message) console.error(message);
-  console.error(`Usage: node tools/action.mjs [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--fail-on 0..100] [--only ids] [--skip ids] [files or globs...]`);
+  console.error(`Usage: node tools/action.mjs [--mode ${MODES.join("|")}] [--preset ${Object.keys(PRESETS).join("|")}] [--lang ${LANGUAGES.join("|")}] [--fail-on 0..100] [--fact-gate] [--allow-facts list] [--only ids] [--skip ids] [files or globs...]`);
   process.exit(1);
 }
 
-let mode = "", preset = "", lang = "", failRaw = "", onlyRaw = "", skipRaw = "", cliFiles = [], sawFail = false;
+let mode = "", preset = "", lang = "", failRaw = "", onlyRaw = "", skipRaw = "", allowRaw = "", cliFiles = [], sawFail = false, factGate = false;
 const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
@@ -31,6 +34,8 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === "--lang") lang = argv[++i] ?? "";
   else if (a === "--only" || a === "--rules") onlyRaw = argv[++i] ?? "";
   else if (a === "--skip") skipRaw = argv[++i] ?? "";
+  else if (a === "--allow-facts") allowRaw = argv[++i] ?? "";
+  else if (a === "--fact-gate") factGate = true;
   else if (a === "--fail-on") { failRaw = argv[++i] ?? ""; sawFail = true; }
   else if (a === "--help" || a === "-h") usage();
   else if (a.startsWith("--")) usage(`Unknown flag: ${a}`);
@@ -41,7 +46,10 @@ if (!preset && process.env.INPUT_PRESET) preset = process.env.INPUT_PRESET.trim(
 if (!lang && process.env.INPUT_LANG) lang = process.env.INPUT_LANG.trim();
 if (!onlyRaw && process.env.INPUT_ONLY) onlyRaw = process.env.INPUT_ONLY.trim();
 if (!skipRaw && process.env.INPUT_SKIP) skipRaw = process.env.INPUT_SKIP.trim();
+if (!allowRaw && process.env.INPUT_ALLOW_FACTS) allowRaw = process.env.INPUT_ALLOW_FACTS.trim();
+if (!factGate && /^(?:1|true|yes)$/i.test((process.env.INPUT_FACT_GATE ?? "").trim())) factGate = true;
 if (!sawFail && process.env.INPUT_FAIL_ON !== undefined) failRaw = process.env.INPUT_FAIL_ON.trim();
+const allowFacts = parseSelectors(allowRaw).map((x) => x.toLowerCase());
 if (mode && preset) usage("Use either --mode or --preset, not both");
 if (mode && !MODES.includes(mode)) usage(`Unknown mode: ${mode}`);
 if (preset && !(preset in PRESETS)) usage(`Unknown preset: ${preset}`);
@@ -124,7 +132,8 @@ if (!files.length) {
   process.exit(0);
 }
 
-let failed = false, checked = 0, skipped = 0;
+let failed = false, factsFailed = false, gateChecked = 0, gateBlockedFiles = 0, checked = 0, skipped = 0;
+const baseRef = (process.env.BASE_SHA ?? "").trim() || "HEAD~1";
 const summary = ["## not-just-x check", "", "| File | Mode | Score | Findings |", "|---|---|---|---|"];
 for (const file of files) {
   const rel = posix(relative(ROOT, file)) || file;
@@ -148,7 +157,23 @@ for (const file of files) {
     console.log(`  ${f.line ? `line ${f.line}: ` : ""}${f.rule}: ${f.why} ${f.fix}${f.quote ? ` (${JSON.stringify(f.quote)})` : ""}`);
   }
   if (r.findings.length > 20) console.log(`  ... ${r.findings.length - 20} more findings`);
+  if (factGate) {
+    let baseText = null;
+    try { baseText = execFileSync("git", ["show", `${baseRef}:${rel}`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }); } catch {}
+    if (baseText === null) console.log(`${rel}: fact gate skipped (no base version in ${baseRef})`);
+    else {
+      gateChecked++;
+      const facts = compare(baseText, text);
+      const blocked = facts.items.filter((x) => x.level === "changed" && !allowFacts.some((needle) => `${x.kind} ${x.message} ${x.from ?? ""} ${x.to ?? ""}`.toLowerCase().includes(needle)));
+      if (blocked.length) {
+        factsFailed = true; gateBlockedFiles++;
+        console.log(`::error file=${esc(rel)}::fact gate blocked ${blocked.length} changed fact${blocked.length === 1 ? "" : "s"} outside allow-facts`);
+        for (const x of blocked) console.log(`  [changed] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(String(v).length > 90 ? `${String(v).slice(0, 87)}...` : v)).join(" -> ")}`);
+      } else if (facts.changed) console.log(`${rel}: fact gate passed with ${facts.changed} allowed change${facts.changed === 1 ? "" : "s"}`);
+    }
+  }
 }
-summary.push("", `${checked} file${checked === 1 ? "" : "s"} checked, ${skipped} skipped.` + (failOn !== null ? ` Threshold: ${failOn}.` : ""));
+summary.push("", `${checked} file${checked === 1 ? "" : "s"} checked, ${skipped} skipped.` + (failOn !== null ? ` Threshold: ${failOn}.` : "") + (factGate ? ` Fact gate: ${gateChecked} compared against ${baseRef}, ${gateBlockedFiles} blocked.` : ""));
 if (process.env.GITHUB_STEP_SUMMARY) { try { appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.join("\n") + "\n"); } catch {} }
-if (failed) { console.error(`not-just-x: at least one file reached the score threshold ${failOn}.`); process.exitCode = 2; }
+if (factsFailed) { console.error("not-just-x: fact gate blocked changed facts outside allow-facts."); process.exitCode = 3; }
+else if (failed) { console.error(`not-just-x: at least one file reached the score threshold ${failOn}.`); process.exitCode = 2; }

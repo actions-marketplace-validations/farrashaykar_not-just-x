@@ -37,9 +37,64 @@ function wikitext(t) {
   return s.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1").replace(/\[https?:\S+ ?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]+>/g, "").split("\n").filter((l) => /[.!?]["”)]?\s*$/.test(l) && !/^[=*#:;|!]/.test(l)).join("\n\n").trim();
 }
 const wiki = async (q) => { await wait(1500); return (await get(`https://id.wikipedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", formatversion: 2, ...q })}`)).query; };
-const words = (t) => t.split(/\s+/).length;
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+const words = (t) => (t.match(CJK)?.length ?? 0) + (t.replace(CJK, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
 // Long texts are cut at a sentence end, so that both sides have similar lengths
 const cut = (t, max = 450) => { const s = t.split(/(?<=[.!?]["”)]?\s)/); let out = "", n = 0; for (const x of s) { if (n && n + words(x) > max) break; out += x; n += words(x); } return out.trim(); };
+const cutBeta = (t, max = 450) => { const s = t.split(/(?<=[.!?])(?=\s|$)|(?<=[。！？])/); let out = "", n = 0; for (const x of s) { if (n && n + words(x) > max) break; out += x; n += words(x); } return out.trim(); };
+// A spread sample of the Wikimedia article dump on Hugging Face (CC-BY-SA-3.0), filtered to readable prose and cut at a sentence end.
+const wikiBeta = (lang, config, name) => async ()=>{
+  const probe = await get(`${HF}/rows?dataset=wikimedia%2Fwikipedia&config=${config}&split=train&offset=0&length=1`);
+  const total = probe.num_rows_total, out = [], seen = new Set();
+  for (const frac of [0.03, 0.17, 0.31, 0.45, 0.59, 0.73, 0.87]) {
+    const offset = Math.floor(total * frac);
+    const j = await get(`${HF}/rows?dataset=wikimedia%2Fwikipedia&config=${config}&split=train&offset=${offset}&length=100`);
+    for (const item of j.rows ?? []) {
+      const r = item.row, title = String(r.title ?? "");
+      let raw = String(r.text ?? "").replace(/\[\d+\]/g, "").replace(/\n{2,}/g, "\n\n").trim();
+      if (/https?:\/\/|\{\{|\[\[|\]\]|<[a-z/]|\|/i.test(raw)) continue;
+      if (lang === "ko") raw = raw.replace(/([.!?])(?=[가-힣A-Za-z0-9])/g, "$1 ");
+      const text = cutBeta(raw, 450);
+      if (!title || title.length > 90 || words(text) < 80) continue;
+      const key = text.slice(0, 120).toLowerCase(); if (seen.has(key)) continue; seen.add(key);
+      out.push({ id: `${lang}wiki-${r.id}`, lang, label: "human", genre: "encyclopedia", model: null, licence: "CC-BY-SA-3.0", credit: `${name} Wikipedia contributors`, ref: r.url, title, text });
+      if (out.length >= 100) return out;
+    }
+  }
+  return out;
+};
+
+// Open-source UI copy (MIT or Apache-2.0), pinned to one commit each. Short human interface strings for English and Indonesian.
+const UI_PROJECTS = {
+  hoppscotch: { repo: "hoppscotch/hoppscotch", sha: "807421e03691b6c0c1355a34b7dbde17a7a16200", en: "packages/hoppscotch-common/locales/en.json", id: "packages/hoppscotch-common/locales/id.json", licence: "MIT", credit: "Hoppscotch contributors" },
+  jitsi: { repo: "jitsi/jitsi-meet", sha: "4e71bbc5ab578931ce6eac9ef471a9069b8b05af", en: "lang/main.json", id: "lang/main-id.json", licence: "Apache-2.0", credit: "Jitsi Meet contributors" },
+  zulip: { repo: "zulip/zulip", sha: "1476eb0b3d5adcfa8e159b3c0e58bfa027cc4cce", pair: "locale/id/translations.json", licence: "Apache-2.0", credit: "Zulip contributors" },
+};
+const UI_ID_CUE = /\b(?:yang|dan|atau|untuk|tidak|belum|sudah|dengan|pada|dari|ini|itu|anda|kamu|pilih|buka|tutup|simpan|hapus|salin|tempel|cari|muat|kirim|ubah|tambah|semua|gagal|berhasil|sedang|akan|harus|bisa|dapat|lagi|juga|hanya|lebih|paling|setiap|saat|jika|agar|supaya|karena|oleh|dalam|atas|bawah|sebelum|sesudah|kembali|ulang|lanjut|selesai|mulai|hentikan|jalankan|gunakan|masukkan|keluar|masuk|daftar|halaman|pengaturan|tema|bahasa|waktu|tanggal|nama|kunci|nilai|ukuran|jumlah|hasil|kesalahan|pesan|contoh|kode|berkas|folder|proyek|koleksi|lingkungan|permintaan|respons|akun|pengguna|profil|izin|akses|sandi|rahasia|aman|bahaya|bersihkan|perbarui|segarkan|unduh|unggah|impor|ekspor|bagikan|hubungkan|putuskan|aktif|nonaktif|aktifkan|nonaktifkan|tersedia|diperlukan|opsional|otomatis|manual|bawaan|kustom|acak|urutkan|saring|tampilkan|sembunyikan|perluas|perkecil|potong|batalkan|ulangi|tunggu|memuat|memproses|menyimpan|mengunggah|mengunduh|menghapus|membuat|mengubah|menambah|memilih|membuka|menutup|mencari|mengirim|menerima|menjalankan|menghentikan|menggunakan|mengatur|melihat|menampilkan|menyembunyikan|mendukung|mendapatkan|memerlukan|memiliki|berisi|termasuk|salah|benar|kosong|penuh|baru|lama|cepat|lambat|besar|kecil|tinggi|rendah|panjang|pendek|mudah|sulit|sama|berbeda|lain|lainnya|beberapa|banyak|sedikit|satu|dua|tiga|pertama|terakhir|sekarang|nanti|segera|minggu|bulan|tahun|menit|detik)\b|\p{L}{3,}(?:kan|nya)\b/iu;
+const flattenUi = (o, p = "", out = []) => { for (const [k, v] of Object.entries(o)) { if (typeof v === "string") out.push([p + k, v.trim().replace(/\s+/g, " ")]); else if (v && typeof v === "object") flattenUi(v, p + k + ".", out); } return out; };
+const uiClean = (t) => t.length >= 3 && t.length <= 160 && /[A-Za-z]/.test(t) && !/https?:\/\/|www\.|@[\w.-]+|\{|\}|<[^>]+>|<\/?[a-z]|\n|\t|\\n|`|\*\*|\]\(|\b(?:sk-|ghp_|xoxb-)/i.test(t);
+const uiSource = (project, lang) => async () => {
+  const cfg = UI_PROJECTS[project], raw = (path) => `https://raw.githubusercontent.com/${cfg.repo}/${cfg.sha}/${path}`, path = cfg.pair ?? cfg[lang];
+  const trim = (s) => s.trim().replace(/\s+/g, " ");
+  let en, src;
+  if (cfg.pair) {
+    const pairs = Object.entries(JSON.parse(await get(raw(path), "text"))).filter(([, v]) => typeof v === "string" && v.trim());
+    en = new Map(pairs.map(([k]) => [k, trim(k)]));
+    src = pairs.map(([k, v]) => [k, lang === "en" ? en.get(k) : trim(v)]);
+  } else {
+    en = new Map(flattenUi(JSON.parse(await get(raw(cfg.en), "text"))));
+    src = flattenUi(JSON.parse(await get(raw(path), "text")));
+  }
+  const seen = new Set(), rows = [];
+  for (const [key, text] of src) {
+    if (!uiClean(text)) continue;
+    if (lang === "id" && (en.get(key) === text || !UI_ID_CUE.test(text))) continue;
+    const k = text.toLowerCase(); if (seen.has(k)) continue; seen.add(k);
+    rows.push({ key, text });
+  }
+  const picked = Array.from({ length: 100 }, (_, i) => rows[Math.floor(i * rows.length / 100)]);
+  return picked.map(({ key, text }, i) => ({ id: `ui-${project}-${lang}-${String(i + 1).padStart(3, "0")}`, lang, label: "human", genre: "ui", model: null, licence: cfg.licence, credit: `${cfg.credit}${lang === "id" ? " (Indonesian translation)" : ""}`, ref: `https://github.com/${cfg.repo}/blob/${cfg.sha}/${path}`, key, text }));
+};
 
 // Free licences by their SPDX name. Non-commercial and "research use" texts are left out on purpose
 const FREE = [
@@ -85,6 +140,16 @@ const SOURCES = {
     }
     return out;
   },
+  "wiki-ja": wikiBeta("ja", "20231101.ja", "Japanese"),
+  "wiki-ko": wikiBeta("ko", "20231101.ko", "Korean"),
+  "wiki-fr": wikiBeta("fr", "20231101.fr", "French"),
+  "wiki-zh": wikiBeta("zh", "20231101.zh", "Chinese"),
+  "hoppscotch-en": uiSource("hoppscotch", "en"),
+  "hoppscotch-id": uiSource("hoppscotch", "id"),
+  "jitsi-en": uiSource("jitsi", "en"),
+  "jitsi-id": uiSource("jitsi", "id"),
+  "zulip-en": uiSource("zulip", "en"),
+  "zulip-id": uiSource("zulip", "id"),
   "talk-id": async () => {
     // Comments in the archives of Warung Kopi, the village pump of Indonesian Wikipedia: the only informal Indonesian here that may be shared
     const out = [], pages = (await wiki({ list: "allpages", apprefix: "Warung Kopi", apnamespace: 4, aplimit: 500 })).allpages.filter((p) => /arsip/i.test(p.title));
@@ -153,7 +218,7 @@ if (process.argv[1]?.endsWith("fetch-data.mjs")) {
   const wanted = process.argv.slice(2), missing = (s) => !["texts", "cache"].some((d) => existsSync(join(DATA, d, `${s}.jsonl`)));
   await Promise.all(Object.keys(SOURCES).filter((s) => (wanted.length ? wanted.includes(s) : missing(s))).map(async (s) => {
     try {
-      const min = s === "talk-id-recent" ? 35 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
+      const min = s === "talk-id-recent" ? 35 : /^(?:hoppscotch|jitsi|zulip)-/.test(s) ? 1 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
       console.log(`${s}: ${list.filter((r) => r.label === "human").length} human, ${list.filter((r) => r.label === "ai").length} ai; ${n.free} free to share, ${n.rest} only for measuring`);
     } catch (e) { console.error(`${s}: ${e.message}`); process.exitCode = 1; }
   }));

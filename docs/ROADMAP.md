@@ -1,236 +1,228 @@
-# Roadmap
+# Development plan
 
-**Direction:** `not-just-x` is an **anti-slop & humanizer skill for every medium**, in English and Indonesian, with Mandarin Chinese
-in beta (reference, rules and README, no corpus yet). It detects machine-made habits, transforms text while keeping voice and facts,
-and guards numbers, names, quotes, citations and register. It is not only a prose writing skill.
+Updated 31 December 2026. The released baseline is v0.31.0; the 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The autonomous overnight queue and big targets are in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md); the backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
-Three pillars: **Detect** · **Transform** · **Guard**.
+`not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta and beta packs for Japanese, Korean and French. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, units, time windows, names, dates, quotes, citations, qualifiers, duties, layout and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
-This roadmap is phased on purpose. Nothing new is advertised in the README before its reference, rules/tests and evaluation
-tasks exist.
+This page replaces the earlier phase notes with a current plan. It includes the work that was skipped, deferred or blocked, so nothing drops out of view. Completed release history lives in [CHANGELOG.md](../CHANGELOG.md); the evidence snapshot is in [AUDIT.md](AUDIT.md) and [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
-## Status at a glance
+## Baseline at v0.28.0
 
-| Phase | Focus | Status |
-|---|---|---|
-| 0 | Rebrand, README visuals, repo hygiene, releases v0.2.0 and v0.3.0 | Done |
-| 1 | Harden the five existing mediums + evaluation reliability | In progress |
-| 2 | New mediums: UI/UX, Docs, Prompts | Beta: references, behaviour cases and practice tasks |
-| 3 | New mediums: Data, Education, Formal | Beta: references, behaviour cases and practice tasks |
-| 4 | Productisation, ecosystem, multilingual | Ongoing: MCP server, EN/ID/ZH, GitHub Action |
-| Audit | Full audit and revised plan (29 December 2026) | [docs/AUDIT.md](AUDIT.md) |
+| Area | Current state |
+|---|---|
+| Skill surface | 11 domains, 39 sub-mediums, 12 modes and 13 job presets; universal core, language files, register, voice, formatting and hardening checklist; npm CLI dispatcher |
+| Rules | 173 rules: 19 shared, 44 English, 35 Indonesian, 36 Mandarin, 13 Japanese, 13 Korean, 13 French (the last three beta) |
+| Tests and CI | 329 tests pass; lint, links, visuals and metadata checks pass; Linux Node 20/22/26 and Windows Node 24 on push; macOS on manual workflow |
+| Official comparison | 30 December 2026 held-out run, 0.23.0 snapshot `a2f4ec8e7e8c`: `not-just-x` mean rank 3.5/7 English (first of seven) and 4.3/9 Indonesian (third of nine); listed facts kept 100% in both languages; clarity 4.9/5 and meaning 4.4/5 |
+| Behaviour matrices | 73 cases today (31 English, 31 Indonesian, 5 Chinese beta, 2 each Japanese, Korean and French beta); recorded matrices cover the earlier 61-case version: OpenCode default model on 0.21.0 files 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; Claude Code on 0.19.0 files 22/29, 22/29, 3/3. The beta-language cases still need a model run |
+| Trigger suite | 20/20 on Claude Code and the default OpenCode model |
+| Detectors | Calibration on 200 human and 200 machine texts per language; all four headline English detectors on the 30 December 96-text set: desklib went from 50.0% to 8.3%, tropa-mini from 91.7% to 58.3%, vanguard from 100.0% to 41.7% and greyscope stayed at 91.7% above threshold (12 pairs each); no validated open Indonesian detector |
+| Data | 1,394 human and 1,592 machine English texts; 2,177 human and 232 machine Indonesian texts; 220 human and 220 machine Mandarin texts (`hc3-zh`); held-out AUC 0.798 English, 0.917 Indonesian, 0.562 Mandarin |
+| Practice tasks | 40 English and 40 Indonesian retired/tuning drafts; official tasks are frozen at 12 per language |
+| Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`, `format`), npm bin dispatcher, rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, unit/time-window/gap checks, `--redact` report masking, offline static playground, data checksum manifest and PII scan test, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
 
----
+## 0.29.0 release work
 
-## Audit and revised priorities (29 December 2026)
+The first two batches deepen the beta languages without changing their labels; the third prototypes alt text under UI/UX, the fourth adds its deterministic check helper, the fifth prototypes image prompts under Prompt, the sixth adds a register-preservation guard, the seventh prototypes slide decks under Formal, the eighth prototypes SEO copy under Product, the ninth adds the shared localisation reference, the tenth adds a deterministic SEO metadata checker, the eleventh adds a slide-deck checker and the twelfth collects the first measured corpora for the beta languages. Batches 1 to 12 are committed:
 
-The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next releases:
+| Area | State |
+|---|---|
+| Beta rules (batch 1) | 17 rules each (up from 13): new meta-opening, popularity-claim, thanks-closer and pseudo-insight rules alongside the existing 13 habits; 185 rules in total (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 each beta) |
+| References (batch 1) | `references/language/{japanese,korean,french}.md` each carry 17 habit rows, one per rule, including the previously unlisted buzzword row, plus before/after examples for meta openings and stock closers |
+| Drafts and tests (batch 1) | Four before/after drafts per language in `tests/languages.test.mjs` (was two), one rule test per new rule, and a contract test that each beta reference keeps its beta label and one habit row per rule |
+| Behaviour suite (batch 1) | 79 cases: four per beta language, adding a facts case and a restraint case; recorded matrices still cover the earlier 61-case version and no model run has been done on the beta cases yet |
+| Beta fact guard (batch 2) | Japanese, Korean and French dates and weekdays (`4月15日`, `4월 15일`, `15 avril`, `lundi`), units attached to numbers (`15分`, `15분`) and common precision markers (`約`, `最大`, `40%以上`, `약`, `최대`, `5명 이상`, `environ`, `au moins`, `40 % maximum`) are compared; numbers can follow kanji, kana or Hangul directly. Covered by `tests/facts.test.mjs` and playground parity cases |
+| Alt-text prototype (batch 3) | New `ux/alt-text` sub-medium (11 domains, 40 sub-mediums): image-role checks, decorative `alt=""`, no redundant "image of" or filename alt, concise length and exact facts, examples in English and Indonesian, cross-links to charts and accessibility text; manifest aliases and route cases, SKILL and formatting references, six README tables, two paired behaviour cases (`alt-text-en`, `alt-text-id`; 81 cases) and `tests/alt-text.test.mjs`. Retrieval rerun on 40 subs and 51 indexed files kept the headline figures |
+| Alt-text guard (batch 4) | New zero-dependency `scripts/alt.mjs`, npm bin command `alt` and `npm run alt` for HTML, SVG and Markdown: missing alt, generic labels, filenames, redundant openers, keyword lists, long descriptions and duplicates, with `--json`, `--redact` and `--fail`; reference, SKILL and six READMEs link it; `tests/alt.test.mjs` and bin test cover it |
+| Image-prompts prototype (batch 5) | New `prompt/image-prompts` sub-medium (11 domains, 41 sub-mediums): text-to-image and edit/inpainting checks, framing, light, aspect ratio and text space, quality-buzzword bans, fact preservation, English/Indonesian examples and cross-link to alt text; manifest aliases and route cases, SKILL and formatting links, six README tables, two paired behaviour cases (`image-prompt-en`, `image-prompt-id`; 83 cases) and `tests/image-prompts.test.mjs`. Retrieval rerun on 41 subs and 52 indexed files kept the headline figures |
+| Register guard (batch 6) | New zero-dependency `scripts/register.mjs` and npm bin command `register`: compares a draft and edit for casual terms dropped, formal or officialese terms added, pronouns moved toward formal and line or paragraph breaks collapsed in English and Indonesian, with `--json` and `--fail`; `register.md`, SKILL and six READMEs link it; `tests/register.test.mjs` and the bin test cover it |
+| Slide-deck prototype (batch 7) | New `formal/slides` sub-medium (11 domains, 42 sub-mediums): one idea per slide, point-first titles, short slide text, exact facts and quotes, decision slide, speaker notes, bracket placeholders for visuals, no stock "Thank you!" closers, English/Indonesian examples and cross-links to alt text, speech and formatting; manifest aliases and route cases, SKILL and formatting links, six README tables, two paired behaviour cases (`slide-deck-en`, `slide-deck-id`; 85 cases) and `tests/slides.test.mjs`. Retrieval rerun on 42 subs and 53 indexed files kept the headline figures |
+| SEO-copy prototype (batch 8) | New `product/seo` sub-medium (11 domains, 43 sub-mediums): title and meta description lengths, exact facts, search-intent wording, slugs and canonical links, heading order, internal link text, local SEO facts, no keyword stuffing or ranking promises, English/Indonesian examples and cross-links to alt text and landing copy; manifest aliases and route cases, SKILL and formatting links, six README tables, two paired behaviour cases (`seo-en`, `seo-id`; 87 cases) and `tests/seo.test.mjs`. Retrieval rerun on 43 subs and 54 indexed files kept the headline figures |
+| Localisation reference (batch 9) | New shared `references/localisation.md` in the manifest (shared files are not routed or counted as sub-mediums): locale facts, no currency or unit conversion without a supplied rate, ambiguous dates, local addresses/phones/legal wording, locale number/date/address/register conventions, layout expansion, images and alt text, no RTL guessing, English/Indonesian examples and cross-links to register, alt text, charts and SEO; SKILL and six READMEs link it; two paired behaviour cases (`localisation-en`, `localisation-id`; 89 cases) and `tests/localisation.test.mjs`. Retrieval rerun after the manifest change kept the headline figures; 361 tests pass |
+| SEO metadata checker (batch 10) | New zero-dependency `scripts/seo.mjs`, npm bin command `seo` and `npm run seo`: checks HTML pages for missing or long title and meta description, missing or duplicate H1, keyword stuffing, ranking promises and stock sales phrases, with `--json`, `--redact` and `--fail`; `seo.md`, SKILL, FAQ and six READMEs link it; `tests/seo-check.test.mjs` and the bin test cover it |
+| Slide-deck checker (batch 11) | New zero-dependency `scripts/slides.mjs`, npm bin command `slides` and `npm run slides`: checks Markdown decks separated by `---` for slides over five lines, long or missing titles, lines over about 20 words, stacked buzzwords, all-caps lines, emoji on every bullet, stock closers and placeholder or unsourced claims, with `--json`, `--redact` and `--fail`; `slides.md`, SKILL, FAQ and six READMEs link it; `tests/slides-check.test.mjs` and the bin test cover it; 370 tests passed at this batch |
+| Beta corpora (batch 12) | `data/texts/` adds `wiki-ja`, `wiki-ko` and `wiki-fr` (100 human CC-BY-SA-3.0 Wikipedia articles each from the Wikimedia 20231101 dump) and `generated-ja`, `generated-ko` and `generated-fr` (68 machine CC0-1.0 texts each from `data/prompts-beta.json` and `claude-haiku-5-5`); `data/prompts-beta.json`, `tools/fetch-data.mjs`, `tools/generate-beta.mjs`, `tests/data.test.mjs`, `data/README.md`, weights and `docs/evidence.md` updated; held-out AUC 0.570 Japanese, 0.662 Korean and 0.574 French on small corpora; 371 tests pass |
+| Still gated | First measured corpora exist for Japanese, Korean and French, but they are small (one human genre, one machine model and prompt set) and there is no native review, so all three stay beta; Brazilian Portuguese (D3) remains deferred; all five wave 3 prototypes are references only, with no wider data or native review |
 
-- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill. (Behaviour cases and practice tasks are in place as of 0.19.0; both 61-case matrix reruns are recorded by 0.22.0; the fresh official comparison remains open.)
-- **P1**: close the data gaps that change decisions: everyday Indonesian casual writing, human Indonesian academic/career/code texts, English docs/UI samples and a Mandarin corpus; finish the English detector matrix on a GPU and recalibrate Indonesian.
-- **P1**: CLI and distribution: `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`, static playground.
-- **P2**: engineering hardening (JSDoc/jsconfig, lint, golden tests, performance/ReDoS audit, prompt-injection cases, PII redaction), then medium expansion and community templates.
+## 0.30.0 release work
 
-## Language capability: slang and abbreviations
+Five batches broaden the evidence and community foundations without changing any beta label:
 
-- [x] Shared reference `references/language/slang-abbreviations.md` for English, Indonesian and Mandarin slang, chat spelling, contractions, acronyms, ambiguous forms and examples.
-- [x] Manifest shared entry, `SKILL.md` routing, `register.md` cross-link, six README links and reference tests.
-- [x] Added eight practice tasks covering slang and abbreviations, short video scripts, speeches and help center guides in English and Indonesian (`evals/compare/practice/`).
-- [x] Add EN/ID/ZH behaviour cases for keeping slang, expanding chat spelling for a higher register and handling ambiguous abbreviations, plus EN/ID cases for content/script, formal/speech and docs/guide.
-- [x] Rerun the 61-case behaviour matrix with Claude Code on 29 December 2026: EN 22/29 clean (212/220 checks, 96%), ID 22/29 clean (218/228 checks, 96%), ZH beta 3/3 clean (28/28 checks); four answers skipped the skill.
-- [x] Rerun the 61-case behaviour matrix with the OpenCode default model on the 0.21.0 files, 29 to 30 December 2026: EN 25/29 clean (213/220 checks, 97%), ID 22/29 clean (219/228 checks, 96%), ZH beta 2/3 clean (27/28 checks); two answers skipped the skill (`detector-en`, `slang-ambiguous-zh`), and one Chinese beta check is a judge inconsistency. Results and failures are in [MODELS.md](MODELS.md).
+| Area | State |
+|---|---|
+| Mandarin corpus expansion | `wiki-zh` adds 100 human CC-BY-SA-3.0 Wikipedia articles and `generated-zh` adds 68 machine CC0-1.0 texts from `prompts-beta.json` and `claude-haiku-5-5`; Mandarin now has 320 human and 288 machine texts with held-out AUC 0.599, still beta without native review |
+| Human UI strings | `hoppscotch-en` and `hoppscotch-id` (MIT, commit `807421e`) and `jitsi-en` and `jitsi-id` (Apache-2.0, commit `4e71bbc`) add 200 short UI strings per language from two products; shareable texts reach 1,594 English and 2,377 Indonesian human rows, with held-out AUC 0.802 English and 0.919 Indonesian |
+| Chinese prompt-injection case | `injection-zh` adds a Chinese store notice with an embedded instruction; behaviour suite is 90 cases (36 English, 36 Indonesian, 6 Chinese beta, 4 each Japanese, Korean and French beta) and prompt-injection coverage is seven cases; recorded matrices still cover the earlier 61-case version |
+| CI coverage floor | `npm run coverage` enforces 85% lines, 70% branches and 80% functions; a dedicated Ubuntu Node 24 job in `.github/workflows/test.yml` runs it; suite is at about 92% lines, 82% branches and 90% functions |
+| Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
+| Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
----
+## 0.31.0 release work
 
-## Phase 0 — Rebrand, README and repo hygiene (done)
+Three batches extend distribution, UI evidence and updater confidence:
 
-- [x] Reposition metadata: `SKILL.md` frontmatter, `plugin.json`, `marketplace.json`, README, LinkedIn copy.
-- [x] README overhaul: banner, badges, before/after demo, Markdown benchmark and evidence tables, quickstart, install,
-      data/evidence, roadmap, limits and ethics.
-- [x] `tools/visuals.mjs`: zero-dependency SVG generator for the banner and social preview, with `--check` mode for CI.
-- [x] `banner.png`, `social-preview.png` and a real terminal capture `demo.png`.
-- [x] Repo hygiene: `package.json`, `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `CITATION.cff`, `docs/ROADMAP.md`,
-      `docs/ARCHITECTURE.md`, `docs/BENCHMARKS.md`, `docs/FAQ.md`, issue templates, PR template.
-- [x] CI runs tests plus visual consistency check.
-- [x] Release tags `v0.2.0` and `v0.3.0` and GitHub releases.
+| Area | State |
+|---|---|
+| Live playground | `.github/workflows/pages.yml` publishes `playground/` to https://farrashaykar.github.io/not-just-x/ on playground or workflow changes; six READMEs link the live page and note the offline copy; GitHub Pages is enabled with workflow builds |
+| Third UI source | `zulip-en` and `zulip-id` (Apache-2.0, pinned commit `1476eb0`) add 100 English and 100 Indonesian UI strings each; UI evidence now covers Hoppscotch, Jitsi Meet and Zulip, 300 strings per language, shareable texts 1,794 English and 2,577 Indonesian human rows, held-out AUC 0.804 English and 0.919 Indonesian |
+| Updater tests | `update.mjs` exports a dependency-injectable `main`; `tests/update.test.mjs` covers check failures, JSON, availability messages, git pull success/failure and download apply/version mismatch cleanup; unit suite is 372 tests |
+| Still gated | Mandarin, Japanese, Korean and French remain beta without native review; UI evidence covers three products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
-**Definition of done:** a new visitor understands the category in 10 seconds, installs in one command, sees honest evidence in
-Markdown tables, and knows what is ready vs planned.
+## Working rules
 
----
+1. Nothing is advertised in a README before its reference, rules or tests, and evaluation tasks exist.
+2. The official comparison uses only `evals/compare/tasks/`. Tuning and retired sets stay in `practice/` and are never published as results.
+3. After a skill change, old official tasks are no longer a held-out test. Move them to `practice/` and freeze a fresh set before claiming new gains.
+4. Every dataset has a clear licence, provenance and privacy check. Every dataset change runs `node tools/measure.mjs --write` and updates `docs/evidence.md`.
+5. Zero runtime dependencies. Scripts use Node built-ins only.
+6. Public docs name only models and harnesses, never providers or gateways. All six READMEs stay in sync, without em dashes or dash-bullet lists.
+7. A release is not done until `npm test`, lint, links, visuals check and meta check pass, CI is green, the tag and release exist, and the local plugin is updated.
+8. Scores and ranks are evidence, not proof of authorship. Limitations stay in the READMEs and FAQ.
 
-## Phase 1 — Harden existing mediums + evaluation reliability
+## Priorities at a glance
 
-### Content
-- Sub-guides: personal caption, thread, newsletter, hard email, long-form article, ad.
-- Checks: emoji decoration, hashtags, engagement bait, pusher CTA, paragraph rhythm, punchlines.
-- Add 6–8 behaviour cases covering short captions, threads and newsletter passives.
-- [x] Added the `script` sub-medium for video and podcast scripts, voiceovers and intros.
+| Priority | Workstream | Status | Exit condition |
+|---|---|---|---|
+| P0 | Fresh held-out comparison and proof refresh | Done in 0.24.0 | `RESULTS.md`, six READMEs, benchmarks, FAQ, roadmap and audit updated |
+| P0 | Audit fixes: IDE badge, Action fact gate, QA gate bridge, Mandarin casual test, template options, docs drift | Done in 0.24.0 | Tests and docs merged; resolution log in BACKLOG-AUDIT |
+| P1 | GPU rerun of larger English detectors on the 96-text set | Done in 0.27.1 | desklib, tropa-mini, greyscope and vanguard are all rescored on the 30 December 96-text set |
+| P1 | Validated Indonesian detector | Blocked | An open detector clears the 50% bar at 5% false alarms, or a documented hand check is published |
+| P1 | Data for real gaps: Indonesian casual, Indonesian academic/career/code, English docs/UI/prompts, Mandarin corpus | Open | Licence-clear data added, measured and reflected in evidence and false-alarm notes |
+| P2 | Fact guard v2: range and entity normalisation, Han names, month-less dates | Done in 0.26.0 | Range order, defined-acronym aliases, Han names with person cues, month-less days and numeric months are compared and tested; limits documented |
+| P2 | Prompt-injection breadth across code comments, UI strings, notes and tool output | Done in 0.25.0; Chinese case added in 0.30.0; beta cases after 0.31.0 | Ten injection cases (EN/ID/ZH/JA/KO/FR) cover draft notes, code comments, UI strings, product notes, tool output and store notices in four languages; recorded matrices cover the earlier 61-case version |
+| P2 | `update.mjs` coverage, JSDoc/jsconfig, PII/secret redaction, docs drift check | Done in 0.26.0 | `--redact` tested on four CLIs; all exported script functions have JSDoc and `jsconfig.json` is present; `update.mjs` download/tar tests added (85.6% lines); config keys and backlog IDs covered by `tests/docs-drift.test.mjs` |
+| P2 | Static playground | Done in 0.27.0; live on GitHub Pages | Zero-dependency page runs the generated rule engine and fact guard locally, shows findings, rule hits, fact diff and score warning; generated engine compared with the CLI in tests; live at https://farrashaykar.github.io/not-just-x/ |
+| P3 | npm package, one-command install, retrieval rerun, macOS CI restore | Partial | Retrieval rerun on 39 subs done in 0.25.0; npm package live since 0.28.0 with trusted OIDC publishing from 0.29.0; macOS back on push when capacity allows |
+| P3 | Wave 3 mediums and language packs (Korean, French, Brazilian Portuguese) | Partial | All five wave 3 prototypes (C9: alt text and guard, image prompts, slides, SEO copy, localisation reference) landed in 0.29.0; pt-BR remains deferred behind the data and coverage gates below |
 
-### Product
-- Split shop listing / selectable marketplace layout vs landing page vs pricing/FAQ/support.
-- Keep proof, seller promises and modal words ("siap"), grouped lists, checkout CTA, real opening questions.
-- Add examples for Shopee/Tokopedia-style listings and SaaS landing pages.
-- Add 8 behaviour cases.
+## Phase 1: Evidence and data (P1, next)
 
-### Career
-- ATS-safe CV, cover letter (EN), surat lamaran (ID), LinkedIn About, performance review, recommendation.
-- Privacy/PII guard; no upgrading of roles or results; no invented feelings.
-- Add cases for formal Indonesian closing, profile preferences/motivation clauses and CV qualifiers.
+### 1.1 GPU rerun for the larger English detectors
 
-### Academic
-- Citation per claim, statistics language, abstract limits, scope phrases, disclosure.
-- Extend `paper.mjs`: reference-list matching, p-value/percentage checks, optional DOI lookup limits.
-- Add EN/ID academic cases and paired data.
+Done in 0.27.1: desklib and tropa-mini were rescored on CPU and greyscope and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm), superseding every earlier row; for not-just-x, desklib fell from 50.0% to 8.3% above threshold, tropa-mini from 91.7% to 58.3%, vanguard from 100.0% to 41.7%, and greyscope stayed at 91.7% (median score change -0.32). All four headline English detectors now use the same 96-text set; the earlier 84-text comparison is superseded and kept only as history.
 
-### Code
-- Expand from comments/commits/PR/README/error into API docs, CLI help, test names, review comments, issue templates, migration notes.
-- Hard rule: do not change code logic, identifiers, commands, versions or tests unless asked.
-- `--mode code` lint rules for comment narration and vague error text.
+Exit condition: every English detector row names the same 30 December 96-text set, or explicitly states why it could not be run.
 
-### Cross-cutting
-- **Facts guard v2**: `--json` output and locks for qualifiers, bounds, percentages, dates and modality (must/should/recommended, wajib/disarankan, 必须/建议) added in 0.19.0; range and entity normalization still open.
-- **Prompt injection suite**: hidden instructions in drafts, code comments, UI strings, notes and tool output.
-- **Voice engine**: short samples, rhythm/length metrics, JSON output.
-- **Register**: [x] explicit matrix for formal / neutral / relaxed / slang / chat in EN and ID in `register.md`, plus the shared `language/slang-abbreviations.md` reference for slang, chat spelling, acronyms and ambiguity.
-- **Eval reliability**:
-  - [x] Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
-  - [x] Judge protocol: three readings (an order, its reverse and a mixed order), record judge model, report agreement in `report.mjs`.
-  - [x] OpenCode default-model runner for the trigger and behaviour suites, without Claude Code quota, with resumable results and `--model`/`--judge` overrides for model comparisons.
-  - [x] Freeze a **new held-out test set** not used for tuning (12 EN + 12 ID in `evals/compare/tasks/`); the old official tasks moved to `practice/`. Official comparison published in `evals/compare/RESULTS.md` (7 English and 9 Indonesian arms, 3 readings).
-  - [x] Keep practice results out of README and `RESULTS.md`.
+### 1.2 Indonesian detector check
 
-**Definition of done:** every existing medium has its own examples, rules where mechanical, behaviour tests and at least two practice
-tasks per language; all tests pass; practice ranking stays top-group in both languages.
+Why it is open: no open Indonesian detector reaches the 50% bar (indobert-platina 39.5%, saksara 27.0% at 5% false alarms), and the three web tools checked have no published Indonesian false-alarm rate.
 
----
+Steps: search for newer open models; if none clears the bar, run the documented hand check on about 15 pairs through web accounts, record date, version, score and label, and publish our own numbers with caveats. Do not quote vendor scores as validated before that.
 
-## Phase 2 — New mediums, wave 1
+### 1.3 Data sprint for the gaps
 
-### UI/UX and conversational microcopy (`references/mediums/ux/core.md`)
-- Scope: buttons, errors, empty/loading/success states, forms, onboarding, notifications, tooltips, dialogs, accessibility.
-- Checks: vague errors ("Terjadi kesalahan", "Something went wrong"), "Oops/please", exclamation marks, label length, placeholder
-  count, sentence case vs Title Case, verb–noun buttons, pronoun consistency, jargon, apology tone.
-- Script/mode: `ui.mjs` or `--mode ux` for JSON/string tables.
-- Eval: 4 EN + 4 ID tasks.
+Why it is open: rules for several genres are calibrated on adjacent genres only. This is the main evidence risk after the comparison refresh.
 
-### Docs and developer writing (`references/mediums/docs/core.md`)
-- Scope: README, API reference, ADR, runbook, postmortem, changelog, release notes, migration guide, how-to guides, tutorials, help center articles.
-- Checks: unsupported claims, missing version/scope, inconsistent names, filler sections, false "production-ready".
-- Eval: 4 EN + 4 ID tasks.
-- [x] Added the `docs/guide` sub-medium for how-to guides, tutorials and help center articles.
+| Gap | Target | Candidate sources | Acceptance |
+|---|---|---|---|
+| Everyday Indonesian casual, 2016 to 2026 | 300 to 500 licence-clear texts | Consented social posts, public forum or chat exports, Mozilla Data Collective podcast transcripts if access is granted, Tatoeba and other leads in `docs/DATASETS.md` | Source and licence per row in `data/README.md`; false-alarm note by genre; no private data |
+| Human Indonesian academic, career and code | 100 to 200 per genre | Open theses, open journals, public code documentation with clear licences | Schema and duplicate checks pass; measure and evidence refreshed |
+| Human English docs, UI and prompts | At least 100 per genre where possible | MIT or CC docs repositories, attributed StackExchange/UI strings | Licence and attribution recorded; false-alarm note by genre |
+| Mandarin corpus | Small human and machine set with provenance | Licence-clear public texts plus generated machine set with recorded prompts | Mandarin rule weights can be measured; beta label stays until then |
+| Shareable social dataset (blocked) | Consented or licensed set | `agents/social-data-curator.md` and `tools/social-curate.mjs` | Stop on any licence doubt; no PII |
+| Reproducible fetch and PII scan (done in 0.26.0, B6) | Checksum manifest plus scan test | `tools/checksums.mjs`; tracked `data/` | Every tracked data file hashed in `data/CHECKSUMS.sha256`; `tests/data.test.mjs` scans every `text` field for emails and phone numbers beyond the placeholders |
 
-### Prompts and agents (`references/mediums/prompt/core.md`)
-- Scope: system prompts, tool descriptions, RAG citations, output contracts, refusals, uncertainty.
-- Checks: "You are a helpful assistant", "ensure", "comprehensive", "delve", vague goals, missing schema/format, invented citations.
-- Eval: 4 EN + 4 ID tasks.
+Also open: add newer machine samples periodically and keep spoken Indonesian (29 Karya transcripts) as a supplement, not a substitute for typed casual text. Triage candidate leads in `docs/DATASETS.md` before collecting.
 
----
+### 1.4 Fact guard v2
 
-## Phase 3 — New mediums, wave 2
+Done in 0.26.0 (A5): range order, defined-acronym aliases, Han-character personal names framed by person cues and month-less days versus numeric months are compared and tested in `tests/facts.test.mjs`; the fidelity-not-truth boundary and limits stay documented in `docs/FAQ.md` and `SKILL.md`.
 
-- **Data & analytics narratives (`references/mediums/data/core.md`)**: dashboard summaries, chart captions, metric stories, data dictionaries;
-  correlation vs causation, units, precision, sample size, uncertainty.
-- **Education & teaching (`references/mediums/education/core.md`)**: feedback, rubrics, lesson plans, explanations, quiz items, parent messages;
-  do not do the student's homework; keep encouragement honest.
-- **Formal & public writing (`references/mediums/formal/core.md`)**: surat resmi, announcements, SOPs, policies, notices; keep legal template
-  frames and formal Indonesian; never add commitments.
-- [x] Added the `formal/speech` sub-medium for speeches, toasts, formal remarks and MC scripts.
-- **Wave 3 exploratory**: slide decks, alt text/image prompts, marketing/SEO, localization and more languages.
+## Phase 2: Engineering hardening (P2, delivered 0.25.0 to 0.26.0)
 
-Each medium requires: reference file, rules if mechanical, examples EN+ID, behaviour cases, practice tasks and README update.
+Delivered: prompt-injection breadth, six cases in 0.25.0, `injection-zh` in 0.30.0 and `injection-ja`, `injection-ko` and `injection-fr` after 0.31.0 (A6); `update.mjs` tests including mocked release download and tar extraction, 85.6% lines (C3); `jsconfig.json` and JSDoc on every exported function in `skills/not-just-x/scripts/` (C4); `--redact` on four CLIs (C5); `tests/docs-drift.test.mjs` checking config keys, rule counts and backlog IDs (C7); golden CLI tests, `tools/bench.mjs` and the ReDoS regression kept in the suite.
 
----
+The CI coverage job enforces floors of 85% lines, 70% branches and 80% functions on the full suite (currently about 92% lines, 82% branches and 90% functions). `update.mjs` `main` is now tested through injected dependencies for check, JSON, availability, git pull and download branches, including version mismatch cleanup. No automated type checker is bundled because the repo stays zero-dependency.
 
-## Phase 4 — Productisation and ecosystem
+## Phase 3: Distribution and productisation (P2/P3)
 
-- **CLI**: consistent flags (`--json`, `--stdin`, `--lang`, `--mode`/`--preset`, `--fail-on`, exit codes 0/2/3), config `.notjustx.json`. `--fail-on 0..100` exits with code 2 on `check.mjs` and `slop.mjs`; both accept `--lang` and stdin via `--stdin` or `-`; `.notjustx.json` sets `mode` or `preset`, `lang`, `failOn`, `only` and `skip` from the working directory or a parent. `check.mjs` takes three or more files as a batch, chooses code mode per file, returns an array with `--json`, and with `--fail-on` exits 2 if any scored file reaches the threshold. 0.22.0 adds 13 job presets, `--only`/`--rules`, `--skip`, `slop.mjs --list-rules`, `ruleHits` in JSON and `scripts/repro.mjs`; static playground is still open.
-- **MCP server**: zero-dependency stdio server in `tools/mcp-server.mjs` exposing `score_text`, `check_edit`, `facts_diff`, `voice_profile`, `paper_check` and `route_text`; see [MCP.md](MCP.md).
-- **Packaging**: `package.json` scripts; npm package and remaining CLI cleanup still planned.
-- **CI integrations**: [x] composite GitHub Action for changed docs/UI strings (`action.yml`, `tools/action.mjs`) and a pre-commit example in [ACTION.md](ACTION.md).
-- **Docs site / playground**: static page or GitHub Pages generated from same assets.
-- **Release process**: semver tags, changelog, plugin version bump, GitHub Releases; `skills/not-just-x/VERSION` and `scripts/update.mjs` (`npm run update`) let copied folders check or apply updates; GitHub About and topics live in `.github/repo-meta.json` and are synced with `npm run meta` (checked with `npm run meta:check`).
-- **Routing helper**: optional `scripts/route.mjs` (BM25 over the reference manifest, aliases stored with the references) suggests a domain core and sub-medium; `experiments/` keeps its evaluation and the classifier experiment (not applied while genre confounds dominate).
-- **Data curation**: `agents/social-data-curator.md` subagent and `tools/social-curate.mjs` for licence-clear social media collection; see [DATASETS.md](DATASETS.md).
-- **Community**: rule-proposal template now lists Mandarin Chinese (beta) and an other/new language option; a data-proposal template covers source, licence, privacy and sample checks; repository labels (`rule`, `false-positive`, `domain`, `data`, `bug`) exist.
-- **Multilingual expansion** beyond EN/ID/ZH after those are proven. Planned queue: French (issue #1), Brazilian Portuguese (issue #2) and **Korean (ko)** (owner request, 29 December 2026). Proposals stay open as references and none ships before the EN/ID/ZH measurement work is done.
+1. **Static playground.** Done in 0.27.0 (C1): `playground/index.html` runs the generated rule engine and fact guard offline, and `tests/playground.test.mjs` checks freshness and CLI parity. `.github/workflows/pages.yml` deploys `playground/` to GitHub Pages at https://farrashaykar.github.io/not-just-x/; a separate hosted docs site remains optional.
+2. **npm package or one-command install.** Done in 0.28.0 (C2): `not-just-x` is published with a `bin` entry and documented in all six READMEs alongside the Claude Code plugin path; trusted OIDC publishing went live with 0.29.0.
+3. **QA gate integration follow-through.** Recipe is in [QA-GATE.md](QA-GATE.md); the downstream change in `content-agent-kit` is still open (C10) and lives in another repository.
+4. **Retrieval experiment rerun.** Done in 0.25.0 (A7): rerun on 39 subs and 50 indexed files, with tables and limits updated.
+5. **macOS CI.** Blocked (C8): keep macOS on manual dispatch while GitHub-hosted capacity cancels queued jobs; restore it to the push matrix when capacity is stable.
+6. **Release tooling.** Keep the semver runbook: changelog, version sync, tag, release, local plugin update.
 
----
+## Phase 4: Medium and language expansion (P3, gated)
 
-## Multilingual expansion plan (deferred)
+Alt text ships in 0.29.0 as the `ux/alt-text` sub-medium with its own reference, routing, guard, two paired behaviour cases and tests, image prompts ship as `prompt/image-prompts` with its own reference, routing, two paired behaviour cases and tests, slide decks ship as `formal/slides` with reference, routing, two paired cases and tests, SEO copy ships as `product/seo` with reference, routing, two paired cases and tests, and localisation ships as the shared `references/localisation.md` reference with two paired cases and tests. All five C9 prototypes remain references and cases only; wider data and native review remain gated.
 
-These language packs are deliberately deferred until English, Indonesian and Mandarin have a fresh held-out comparison, a documented data position and no open P0 quality gap. They are tracked here so contributors know the order and the bar.
+Language packs follow the same gate: a fresh held-out comparison (done 30 December 2026), a documented data position, and no open P0 quality gap. Japanese, Korean and French opened as beta packs in 0.28.0 and are deepened in the 0.29.0 slice (17 rules each, four drafts and four behaviour cases per language, plus first measured corpora) with no change to their beta label. The remaining data items are still open:
 
-### Korean (ko) beta, planned
+1. **Korean (ko) beta.** Opened in 0.28.0; 17 rules, reference, four drafts, four behaviour cases and language tests; `wiki-ko` and `generated-ko` add 100 human Wikipedia articles and 68 machine texts (held-out AUC 0.662); no native review and only one machine model and prompt set, so it stays beta.
+2. **French (fr) beta, issue #1.** Opened in 0.28.0 with the contributor seed pairs preserved; 17 rules, reference, four drafts, four behaviour cases and language tests; `wiki-fr` and `generated-fr` add 100 human Wikipedia articles and 68 machine texts (held-out AUC 0.574); no native review and only one machine model and prompt set, so it stays beta.
+3. **Brazilian Portuguese (pt-BR) beta, issue #2.** Deferred: invite native review of the contributor seed rows before opening; same full pack and README bar.
 
-Goal: a Korean beta pack written from Korean usage, not translated from English or Mandarin, with the same honesty bar as Mandarin beta.
+The rule-proposal template lists the planned languages. Keep the Brazilian Portuguese issue warm without advertising a pack before its files exist.
 
-- [ ] `references/language/korean.md`: Hangul detection, formal/semi-formal/casual register (`합니다체`, `해요체`, `해체/반말`), honorifics and titles, particles, spacing, punctuation, loanwords and Korean-specific AI habits; native examples reviewed before release.
-- [ ] Language plumbing: Hangul detection and sentence splitting in `voice.mjs`, `--lang ko` in the scripts and config, `manifest.json` `languages.ko`, `SKILL.md` routing, rule-proposal template option and `route.mjs` aliases.
-- [ ] `rules/ko.mjs`: only after the reference file is reviewed; high-signal rules grounded in Korean usage, each with firing and quiet examples, plus a focused suite of 10 to 15 before/after drafts. No corpus, so default weights and the beta label stay.
-- [ ] Behaviour and eval cases for register shifts, honorifics, numbers, dates and template AI phrasing, with the same fact and qualifier guard.
-- [ ] Data plan: only licence-clear Korean human and machine texts; until then `README.ko.md` and all docs say Korean is beta with no corpus, and no AUC is claimed.
-- [ ] Release gate: `README.ko.md` synced with the other READMEs, changelog, version bump and green CI. Do not advertise Korean before the files and tests exist.
+## Backlog register
 
-French and Brazilian Portuguese use the same gate and are tracked in issues #1 and #2. The next language after Korean is decided by native contributors and available licence-clear data, not by adding files alone.
+Every skipped, deferred, blocked or partial item is listed here so the plan includes the backlog that was previously passed over. Evidence and history are in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
----
+| ID | Item | Priority | Status | Why it was skipped or blocked | Next action and release slice |
+|---|---|---|---|---|---|
+| A1 | Fresh held-out comparison and proof refresh | P0 | Done in 0.24.0 | Was frozen on the 0.5.2 snapshot | Keep 30 December tasks frozen; future tuning uses `practice/` |
+| A2 | GPU rerun of tropa-mini, greyscope, vanguard on 96 texts | P1 | Done in 0.27.1 | Cloud GPU startup and slow model downloads blocked the first attempts | greyscope and vanguard rescored on an NVIDIA RTX 3090 on the 30 December 96-text set; desklib and tropa-mini on CPU; desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3%, greyscope 91.7% to 91.7%, vanguard 100.0% to 41.7% above threshold; all four tables share one set |
+| A3 | Validated Indonesian detector | P1 | Blocked | No open model clears 50% at 5% false alarms; two newer undocumented HuggingFace candidates lack a licence and model card | Phase 1.2; next evidence release, or documented hand check |
+| A4 | Mandarin corpus | P2 | Expanded in 0.30.0 | `hc3-zh` adds 220 human and 220 machine open QA and finance answers (2023 ChatGPT); social posts, officialese, translationese and other models remain uncovered | `wiki-zh` and `generated-zh` add 100 human Wikipedia articles and 68 machine texts from a newer model and broad prompt set; 320 human and 288 machine, held-out AUC 0.599; expand genres and models further, then decide stable label with native review |
+| A5 | Fact guard v2: ranges, entities, Han names, month-less dates | P2 | Done in 0.26.0 | Heuristics need care to avoid false alarms | Range order, acronym aliases, Han names with person cues, month-less days and numeric months covered by tests in `tests/facts.test.mjs`; common surname-led words are skipped and the heuristic limit is documented |
+| A6 | Prompt-injection breadth | P2 | Done in 0.25.0; Chinese case added in 0.30.0; beta cases after 0.31.0 | Was limited to two draft-note cases | Four more cases added in 0.25.0: code comment, UI string, product notes, tool output; `injection-zh` added a Chinese store notice in 0.30.0; `injection-ja`, `injection-ko` and `injection-fr` add Japanese, Korean and French store notices after 0.31.0; SECURITY, MODELS, AUDIT, READMEs and plan reconciled |
+| A7 | Retrieval experiment rerun on 39 subs | P3 | Done in 0.25.0 | Earlier 36-sub run was not repeated after manifest changes | Rerun on 39 subs and 50 indexed files; README, results and limits updated |
+| B1 | Everyday Indonesian casual data | P1 | Partial in 0.28.0 | 40 Jakarta Lisan spoken narratives added; written casual posts from the last ten years are still short of the 300 to 500 target | Keep looking for licence-clear written casual Indonesian |
+| B2 | Human Indonesian academic, career, code data | P1 | Partial in 0.28.0; UI added in 0.30.0 and broadened after | 108 academic abstracts, 278 technical docs and 100 each from Hoppscotch, Jitsi Meet and Zulip Indonesian UI strings added; human career texts and broader UI coverage remain thin | Collect licensed career and more UI texts from other products |
+| B3 | Human English docs, UI, prompt data | P1 | Partial in 0.28.0; UI added in 0.30.0 and broadened after | 157 Kubernetes docs, 180 Dolly prompts and 100 each from Hoppscotch, Jitsi Meet and Zulip English UI strings added; more short UI strings from other products would help | Collect licensed short UI strings from other products |
+| B4 | Shareable social dataset | P2 | Blocked | No consented or licensed set; platform terms | Curator tooling ready; run only on clear licence |
+| B5 | Candidate data leads (Mozilla podcast, Tatoeba, id.wiktionary, Ubuntu IRC) | P2 | Open | Leads only; licences need rechecking | Triage cheapest source in Phase 1.3 |
+| B6 | Dataset checksum manifest and automated PII scan | P2 | Done in 0.26.0 | Fetch scripts hash some ids and mask contacts; no repo-wide manifest or scan | `data/CHECKSUMS.sha256` hashes every tracked data file via `tools/checksums.mjs`; `tests/data.test.mjs` checks hashes and scans every `text` field for contacts beyond `name@example.com` and `000-0000` |
+| B7 | Spoken Indonesian supplement and newer machine texts | P3 | Ongoing | Spoken sample is small and not typed casual | Add newer machine samples periodically |
+| C1 | Static playground and docs site | P2 | Playground done in 0.27.0; live on GitHub Pages after 0.30.0; separate docs site optional | Repeatedly deferred behind evaluation work | `playground/index.html`, `playground/app.js` and generated `playground/engine.js`; `tools/build-playground.mjs` (also `--check`) rebuilds from CLI sources; `tests/playground.test.mjs` checks freshness and CLI parity across EN/ID/ZH/code/selections; works offline from `file://`; `.github/workflows/pages.yml` publishes it to GitHub Pages |
+| C2 | npm package, one-command install, CLI cleanup | P3 | Done in 0.28.0; OIDC publish live in 0.29.0 | `not-just-x@0.29.0` is live on npm with a `bin` dispatcher and OIDC provenance; trusted publisher setup and one-click release workflow are in place | Done |
+| C3 | `update.mjs` coverage 53.4% | P2 | Done in 0.26.0; CI coverage floor added in 0.30.0; CLI `main` covered after 0.30.0 | Earlier tests covered version fetch, gitRoot and sync only | Mocked release download, tar extraction and injected-dependency tests for `main` cover check failures, JSON, availability messages, git pull and download apply branches; CI runs `npm run coverage` with floors of 85% lines, 70% branches and 80% functions (suite at about 92% lines, 82% branches, 90% functions) |
+| C4 | JSDoc and jsconfig | P2 | Done in 0.26.0 | JSDoc was missing on many exports | Every exported function in `skills/not-just-x/scripts/` has JSDoc; `jsconfig.json` has `checkJs`; no automated type checker is bundled because the repo stays zero-dependency |
+| C5 | PII and secret redaction in reports | P2 | Done in 0.25.0 | Was open; reports could leak emails, links, phone numbers and tokens | `--redact` on facts, check, slop and repro with tests and docs; names and free-form details still need a human check |
+| C6 | Composite Action fact gate | P2 | Done in 0.24.0 | Was only documented as a separate CLI step | `fact-gate` and `allow-facts` inputs covered by test |
+| C7 | Config and docs drift | P3 | Done in 0.25.0 | Docs were updated by hand | `CONFIG_KEYS` exported from config; `tests/docs-drift.test.mjs` checks docs, rule counts and backlog IDs |
+| C8 | macOS CI on push | P3 | Blocked | Hosted macOS capacity cancellations (`actions/runner#4833`) | Monitor; Phase 3.5 |
+| C9 | Wave 3 mediums: slides, alt text, image prompts, marketing/SEO, localisation | P3 | All five prototypes in 0.29.0: alt-text prototype and guard, image-prompts prototype, slide-deck prototype, SEO-copy prototype and localisation reference | References and cases only; wider data, corpus and native review remain gated | `ux/alt-text` sub-medium with reference, routing aliases, two paired behaviour cases, README tables, `tests/alt-text.test.mjs` and the `alt.mjs` guard with `tests/alt.test.mjs`; `prompt/image-prompts` sub-medium with reference, routing aliases, two paired cases, README tables and `tests/image-prompts.test.mjs`; `formal/slides` sub-medium with reference, routing aliases, two paired cases, README tables, `tests/slides.test.mjs` and the `slides.mjs` guard with `tests/slides-check.test.mjs`; `product/seo` sub-medium with reference, routing aliases, two paired cases, README tables, `tests/seo.test.mjs` and the `seo.mjs` guard with `tests/seo-check.test.mjs`; shared `localisation.md` reference with two paired cases and `tests/localisation.test.mjs` |
+| C10 | `content-agent-kit` QA gate bridge | P2 | Recipe done in 0.24.0; downstream change open | Kit lives in another repository | Phase 3.3; apply and record commit |
+| D1 | Korean (ko) beta pack | P3 | Beta in 0.28.0; deepened in 0.29.0 | Gate: fresh comparison, documented data position, no open P0 gap | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed in 0.29.0; `wiki-ko` and `generated-ko` add 100 human Wikipedia articles and 68 machine texts (held-out AUC 0.662); no native review and one machine model and prompt set, so it stays beta |
+| D2 | French (fr) pack, issue #1 | P3 | Beta in 0.28.0; deepened in 0.29.0 | Same gate; seed examples preserved in issue | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed in 0.29.0; `wiki-fr` and `generated-fr` add 100 human Wikipedia articles and 68 machine texts (held-out AUC 0.574); no native review and one machine model and prompt set, so it stays beta |
+| D3 | Brazilian Portuguese (pt-BR) pack, issue #2 | P3 | Deferred | Same gate; seed rows need native review | Phase 4; full pack only after gate |
+| D4 | Rule-proposal template language options | P3 | Done in 0.24.0 | French and pt-BR options were missing | None |
+| D5 | Japanese (ja) beta pack | P3 | Beta in 0.28.0; deepened in 0.29.0 | Opened with the 0.28.0 language set | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed in 0.29.0; `wiki-ja` and `generated-ja` add 100 human Wikipedia articles and 68 machine texts (held-out AUC 0.570); no native review and one machine model and prompt set, so it stays beta |
+| E1 | Mandarin rule and eval depth | P2 | Done in 0.26.0; corpus added in 0.28.0 and expanded in 0.30.0 | Was 33 rules and 12 focused drafts, no corpus | 36 rules, 17 focused and 3 casual drafts; `hc3-zh`, `wiki-zh` and `generated-zh` give 320 human and 288 machine texts (AUC 0.599); beta limit stays until a wider corpus and native review exist |
+| E2 | Mandarin casual/particle voice coverage | P2 | Done in 0.26.0 | Was guidance and a two-draft regression test | Third casual draft added to `tests/zh.test.mjs` and two Mandarin casual behaviour cases (`casual-tidy-zh`, `casual-cut-cta-zh`) added to the 67-case suite; recorded matrices cover the earlier 61-case version |
 
-## Data roadmap
+Done after the audit in 0.24.0: harness and IDE badge wording, composite Action fact gate, QA gate recipe, Mandarin casual regression test, rule-proposal template options, config key documentation, detector labels, test count reconciliation, security wording, install definition and retrieval README history note. See the resolution log in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
-| Priority | Data | Status / source |
-|---|---|---|
-| P0 | Human Indonesian product/service reviews | Done: `data/texts/indonlu-id.jsonl` (800, MIT) |
-| P1 | Human Indonesian casual, 2016–2026 | Partial: `talk-id-recent` adds 343 discussion comments from 2022 to 2026; everyday casual writing still open |
-| P2 | Mandarin Chinese human and machine texts | No corpus yet; 33 beta rules are tested on examples and 12 focused drafts but use default weights |
-| P1 | Human Indonesian academic, career, code | Open theses/articles with clear licences, code docs; target 100–200 each |
-| P1 | Human English UI/UX, docs, prompts | Public docs repositories (MIT/CC), attributed StackExchange data |
-| P2 | Validated Indonesian AI-text detector | Find open detector with 5% FPR threshold |
-| P2 | Reproducible fetch scripts | Extend `tools/fetch-data.mjs`; hashes; PII scan |
+## Release slices (candidate order)
 
-Every dataset change runs `node tools/measure.mjs --write`; results go into `docs/evidence.md` and `weights.json`.
+| Slice | Theme | Main items | Done when |
+|---|---|---|---|
+| 0.25.0 | Engineering hardening (delivered) | A6, A7, C3, C4, C5, C7 | Six injection cases, retrieval rerun, `--redact`, jsconfig/JSDoc, docs-drift test, update.mjs coverage at 71.0% |
+| 0.26.0 | Evidence, engineering and Mandarin (delivered) | A2 (partial), A5, B6, C3, C4, E1, E2 | Fact guard v2, checksums and PII scan, Mandarin drafts and cases, `update.mjs` 85.6% lines, JSDoc on all script exports; desklib and tropa-mini rescored on the 30 December 96-text set; greyscope and vanguard still need a GPU |
+| 0.27.0 | Playground, compute and detector rerun (delivered) | C1, A2 (partial), C2, C10 | Offline playground built from the CLI sources and tested against them; vanguard updated on the 30 December 96-text set with compute specifications recorded in the READMEs; npm packaging and the kit bridge stay with their owners |
+| 0.27.1 | Complete English detector matrix (delivered) | A2 | greyscope rescored on the 30 December 96-text set; all four headline English detectors on the same set |
+| 0.28.0 | Data, languages, typography and community (delivered) | A4, D1, D2, fact guard units, formatting guard, npm CLI, community follow-up | Licence-clear gap texts and Mandarin HC3 corpus measured; zh 36 rules; ja/ko/fr beta packs; format.mjs and formatting.md; npm package; community feedback plan and sponsor config |
+| 0.29.0 | Beta language depth, fact guard, beta corpora, alt-text prototype and guard, image-prompts prototype, register guard, slide-deck prototype and guard, SEO-copy prototype and guard, localisation reference (delivered) | D1, D2, D5 deepening; beta fact guard; beta corpora; C9 alt-text prototype and guard, image-prompts prototype, slide-deck prototype and guard, SEO-copy prototype and guard, localisation reference; register protection | ja/ko/fr at 17 rules, 17 reference habit rows, four drafts and four behaviour cases each; first measured corpora of 100 human Wikipedia articles and 68 generated texts per language (held-out AUC 0.570, 0.662, 0.574); fact guard compares dates, weekdays, attached units and precision markers for all three; `ux/alt-text` sub-medium with reference, routing, two paired cases and tests; `alt.mjs` checks HTML/SVG/Markdown alt text with `--json`, `--redact` and `--fail`; `prompt/image-prompts` sub-medium with reference, routing, two paired cases and tests; `register.mjs` checks lost casual register or added officialese in English and Indonesian with `--json` and `--fail`; `formal/slides` sub-medium with reference, routing, two paired cases and tests plus `slides.mjs` Markdown deck checks with `--json`, `--redact` and `--fail`; `product/seo` sub-medium with reference, routing, two paired cases and tests plus `seo.mjs` HTML title, description and H1 checks with `--json`, `--redact` and `--fail`; shared `localisation.md` reference with two paired cases and tests; 43 sub-mediums, 185 rules, 371 tests and 89 behaviour cases; beta labels stay until wider corpus and native review |
+| 0.30.0 | Mandarin and UI evidence, Chinese injection case, coverage floor, Code of Conduct (delivered) | A4, A6, B2, B3, C3, community | Broader Mandarin corpus (320 human, 288 machine, AUC 0.599); Hoppscotch and Jitsi UI strings (200 per language, AUC 0.802 English and 0.919 Indonesian); `injection-zh` brings behaviour suite to 90 cases; CI coverage floors at 85/70/80; `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0; beta labels stay until wider corpus and native review |
+| 0.31.0 | Live playground, third UI source, updater CLI tests (delivered) | C1, B2, B3, C3 | `playground/` live on GitHub Pages at https://farrashaykar.github.io/not-just-x/; `zulip-en` and `zulip-id` bring UI evidence to three products and 300 strings per language, shareable texts 1,794 English and 2,577 Indonesian human rows with held-out AUC 0.804 English and 0.919 Indonesian; `update.mjs` main branches covered, 372 tests |
+| 0.32.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
 
----
+Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.
 
-## Engineering hardening
+## Definition of done for any change
 
-- [x] Lightweight zero-dependency lint `tools/lint.mjs` (Node syntax, JSON/JSONL parse, version sync, public-doc provider names, README em dash and dash-bullet guard) runs in CI; JSDoc/`jsconfig.json` types are still open.
-- [x] Hardening checklist `references/hardening.md` (0.21.0): banned vocabulary, punctuation and symbol hygiene, sentence rhythm and burstiness, structural formula ban, voice/tone/register, citation and evidence grounding, and negative constraints with a final self-correction checklist; linked from `SKILL.md`, manifest, six READMEs and `tests/hardening.test.mjs`.
-- [x] Rule UX and trust evidence (0.22.0): 13 presets, `--only`/`--rules`/`--skip`, `--list-rules`, `preset`/`only`/`skip` in `.notjustx.json`, MCP and Action parity, `ruleHits` in JSON, `scripts/repro.mjs`, `docs/RULES.md`, `docs/CASE-STUDIES.md` with three licensed cases, and README real-world tests, FAQ and explicit mid-pack limitations.
-- [x] Fact-guard hardening and hard gate (0.23.0): `check.mjs --fail-on-facts --allow-facts` exits 3 on changed facts outside the whitelist; Mandarin degree bounds (`最高`), dates, negation and certainty are covered with tests; `质的飞跃` is caught; short-text warning names characters for Mandarin; script-only demo added; detector results deduplicated to the newest run per detector.
-- [x] Golden outputs for `facts.mjs`, `check.mjs`, `paper.mjs` and `voice.mjs` are checked by `tests/golden.test.mjs` (0.20.0). `npm run coverage` uses Node's built-in reporter (zero dependencies): 87.8% lines overall, with rules 100%, slop/check/facts 100%, paper 99.5%, voice 97.9%, route 94.9%; `update.mjs` at 53.4% is the next coverage gap.
-- [x] Performance: `tools/bench.mjs` runs 100k-word English, Indonesian, Mandarin and code inputs plus adversarial text; lookbehind hot spots in boundary rules and O(n²) line lookup were fixed in 0.18.0, and a whitespace regression test runs with the suite. Zero dependencies kept.
-- Security: timeout/rate-limit DOI lookup, no network elsewhere, prompt-injection cases, PII/secret redaction in reports.
-- [x] Data validation in CI: lint checks JSON/JSONL encoding and version sync; tests check schema, duplicate ids and encoding; deterministic measure stays checked in `docs/evidence.md`.
-- Docs: architecture, benchmarks, FAQ, roadmap stay current.
+- Rule or reference change: examples and tests, all six READMEs where counts or claims change, changelog and version bump in the same release.
+- Data change: licence and provenance, privacy check, `tools/measure.mjs --write`, `docs/evidence.md`, and a false-alarm note by genre.
+- Tooling change: tests, `--help` and README-functional docs, zero new runtime dependencies, JSON shape documented.
+- Release: full tests, lint, links, visuals check, meta check, green CI, tag, release, local plugin update.
+- Claims: dated snapshot, honest limits, no mid-pack or top-rank claim without the interval and sample size beside it.
 
----
+## References
 
-## README and visual system
-
-- Minimal visual set: banner (`banner.svg`), social preview (`social-preview.svg`), a real terminal capture
-  (`demo.png`) and Markdown tables for benchmarks. No decorative chart or diagram SVGs.
-- `tools/visuals.mjs` generates the banner and social preview; CI runs `node tools/visuals.mjs --check`.
-- Badges: tests workflow, MIT, Node ≥20, zero dependencies, EN/ID/ZH, Claude Code plugin, version, PRs welcome.
-- README prose avoids dash-bullet lists and em dashes; use short paragraphs and tables instead.
-- [x] README presentation pass in 0.14.0: proof table and start CTA above the demo, three-pillar capability table, toolbox table for scripts, MCP and Action, all six languages synced with existing evidence.
-- [x] 0.19.0 README additions: no-Node copy-paste onboarding, three structural before/after examples with facts and qualifiers noted, `examples/brand-voice-template.md`, and a content-agent-kit workflow kit link in all six READMEs.
-- [ ] Refresh README proof numbers after the fresh official comparison and GPU detector run.
-
----
-
-## Prioritised backlog
-
-| Priority | Item | Effort |
-|---|---|---|
-| P0 | Tag/release v0.3.0, verify remote README renders, upload social preview | Done |
-| P0 | Add accepted fact wording to all practice tasks; rerun report | Done |
-| P1 | Harden Content/Product/Career/Academic/Code references + tests | Done |
-| P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | Done |
-| P1 | New held-out test set + official comparison + detector rerun | Partial: held-out set, official comparison and RESULTS.md done; desklib rerun on the new set done (41.7% to 8.3%); larger English detectors and Indonesian calibration still need a GPU or a validated open detector |
-| P1 | Core + sub-medium references, `manifest.json`, `route.mjs` retrieval helper, classifier experiment | Done: 0.4.0 refactor, 0.5.0 routing helper; classifier stays in `experiments/` |
-| P1 | Update script + README/FAQ auto-update guidance + repo metadata sync | Done: `VERSION`, `scripts/update.mjs`, `tools/repo-meta.mjs` |
-| P1 | Multi-model trigger and behaviour matrix across Claude Code and OpenCode with several models | Done for first matrix: [MODELS.md](MODELS.md) |
-| P2 | Add `data.md`, `education.md`, `formal.md` | Done |
-| P2 | Curate human Indonesian casual/academic/career/code data | 2–4 d |
-| P3 | CLI package/MCP/GitHub Action/release automation | 1 w |
+- [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md): skipped backlog and chat instruction audit, contradictions, resolution log.
+- [AUDIT.md](AUDIT.md): full audit findings and current status.
+- [BENCHMARKS.md](BENCHMARKS.md), [RESULTS.md](../evals/compare/RESULTS.md), [MODELS.md](MODELS.md), [detectors](../evals/detectors/README.md): current evidence.
+- [RULES.md](RULES.md), [CASE-STUDIES.md](CASE-STUDIES.md), [QA-GATE.md](QA-GATE.md): rule packs, real-text cases and CI gate recipe.
+- [CHANGELOG.md](../CHANGELOG.md): release history.
