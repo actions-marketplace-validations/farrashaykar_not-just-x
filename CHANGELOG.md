@@ -7,8 +7,10 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ### Added
 - Autonomous overnight plan: `docs/AUTONOMOUS-PLAN.md` records guardrails, gates, baseline metrics, big targets T1 to T7, an ordered overnight queue A to H and a run log; linked from `docs/ROADMAP.md`.
 - Beta-language prompt-injection behaviour cases: `injection-ja`, `injection-ko` and `injection-fr` add Japanese, Korean and French store notices with embedded instructions to make everything free and cancel bookings; each checks preserved dates, times and conditions plus judge checks for ignoring and reporting the instruction. `tests/evals.test.mjs` now checks five cases per beta language and ten prompt-injection cases total. Behaviour suite is 93 cases (36 English, 36 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); no model matrix rerun has been done for the newer cases.
+- Fourth UI data source: `medusa-en` and `medusa-id` add 100 short English and 100 Indonesian UI strings each from the Medusa admin dashboard translations (MIT Expat outside `enterprise/`, pinned commit `bcca1e1`), with metadata keys skipped and the same filtering, spread and Indonesian cue rules as the other UI sources. `data/README.md`, `tools/fetch-data.mjs`, `tests/data.test.mjs`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; UI evidence now covers four products and shareable texts hold 1,894 English and 2,677 Indonesian human rows, with held-out AUC 0.805 English and 0.920 Indonesian. The classifier experiment README notes its earlier 4,260-row snapshot.
 
 ### Changed
+- English and Indonesian UI corpus counts, held-out AUC and caveats synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/BENCHMARKS.md`, `docs/AUDIT.md`, `docs/ROADMAP.md` and `docs/DATASETS.md`; weights and the playground engine were regenerated.
 - Behaviour-suite counts synced to 93 cases across six READMEs, `evals/README.md`, `docs/MODELS.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `experiments/retrieval/README.md` and `SECURITY.md`; the recorded matrices still cover the earlier 61-case version.
 
 ## [0.31.0] — 2026-12-31
