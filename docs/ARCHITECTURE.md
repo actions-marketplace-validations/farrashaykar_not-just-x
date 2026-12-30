@@ -49,6 +49,7 @@ skills/not-just-x/
     ├── facts.mjs                numbers, units, time windows, dates, names, quotes, qualifiers, duties, hedges and gaps changed
     ├── format.mjs               typography guard for CSS/HTML: font piles, tiny text, tight leading, wide measure, cramped margins
     ├── alt.mjs                  alt text guard for HTML/SVG/Markdown: missing, generic, filename, redundant, keyword-list and long alt
+    ├── register.mjs             register guard: dropped casual terms, added officialese, pronoun shifts and collapsed line breaks in EN/ID
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)

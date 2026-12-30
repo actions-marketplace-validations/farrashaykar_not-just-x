@@ -206,7 +206,7 @@ temporary folder and pass both files. Modes: `general`, `content`, `product`, `c
 - If your version has a new pattern that the original did not have, remove it.
 - In CI or a pre-commit hook, `check.mjs` with `--fail-on-facts` exits with code 3 when a fact changed outside the `--allow-facts` whitelist. Approve a line by adding its value or phrase to the whitelist; do not widen the whitelist to hide an accident.
 
-For a check without an edit, `check.mjs draft.md` is enough. `paper.mjs` checks citations, p-values and DOIs, see `references/mediums/academic/core.md`. For HTML, SVG or Markdown pages with images, `scripts/alt.mjs page.html` checks alt text for missing attributes, generic labels, filenames, redundant openers, keyword lists and long descriptions, with `--json`, `--redact` and `--fail`; the guidance is `references/mediums/ux/alt-text.md`. Without
+For a check without an edit, `check.mjs draft.md` is enough. `paper.mjs` checks citations, p-values and DOIs, see `references/mediums/academic/core.md`. For HTML, SVG or Markdown pages with images, `scripts/alt.mjs page.html` checks alt text for missing attributes, generic labels, filenames, redundant openers, keyword lists and long descriptions, with `--json`, `--redact` and `--fail`; the guidance is `references/mediums/ux/alt-text.md`. For a casual or spoken draft, `scripts/register.mjs draft.md edited.md` checks that casual terms and line breaks stayed and officialese was not added in English or Indonesian, with `--json` and `--fail`; the guidance is `references/language/register.md`. Without
 Node, go through the tables in the language file by eye and compare the facts line by line.
 
 ## 5. Hand over

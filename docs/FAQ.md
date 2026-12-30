@@ -39,6 +39,10 @@ Yes, as a prototype under UI/UX. `references/mediums/ux/alt-text.md` covers imag
 
 Yes, as a prototype under Prompt. `references/mediums/prompt/image-prompts.md` covers text-to-image prompts, image editing and inpainting, product scenes, covers and thumbnails: it keeps the notes' facts, asks for concrete subject, framing, light and aspect ratio, and replaces empty quality stacks ("masterpiece", "8k", "ultra-detailed") with visual direction. `route.mjs` suggests `prompt/image-prompts` for image prompt requests, and two paired behaviour cases exist. It does not call an image generator or promise a particular output.
 
+### Does it check that an edit keeps the draft's register?
+
+Yes, as a pattern check for English and Indonesian. `node skills/not-just-x/scripts/register.mjs draft.md edited.md` (also `not-just-x register draft.md edited.md`) flags casual words, particles or chat spellings dropped from the draft, formal or officialese terms added, pronouns moved toward a formal voice, and line or paragraph breaks collapsed, with `--json` and `--fail` (exit 2 on findings). It reports patterns, not a verdict: keep a change when the writer asked for a higher register, and use `voice.mjs` when you have writing samples. Other languages still need a human read against [register.md](../skills/not-just-x/references/language/register.md).
+
 ### Has it been tested on real text, not only a demo?
 
 Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin HC3 corpus is narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.
