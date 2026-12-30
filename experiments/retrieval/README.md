@@ -29,7 +29,7 @@ The main set is the 40 in-scope practice items (20 English, 20 Indonesian); beha
 ### Files
 
 - [`run.mjs`](run.mjs): evaluation, CLI, BM25, baseline, bilingual lexicon. Node 20 built-ins only; no packages and no network.
-- [`results.json`](results.json): full output, including per-query top-3 domains/subs and ranks. The current references used for the committed results have hash `17713f14121bd0ab` (`meta.refsHash`).
+- [`results.json`](results.json): full output, including per-query top-3 domains/subs and ranks. The current references used for the committed results have hash `df4db18434cbca27` (`meta.refsHash`).
 - No files outside `experiments/retrieval/` were modified by this experiment.
 
 Run it:
@@ -50,7 +50,7 @@ Other flags: `--out <file>`, `--json-only`, `--k1`, `--b`, `--title-weight`, `--
 
 ### Reference layout and index
 
-The committed results use the current `skills/not-just-x/references` manifest: `manifest.json` + 11 domains + 43 sub files = 54 indexed files; rerunning after the `ux/alt-text`, `prompt/image-prompts`, `formal/slides` and `product/seo` prototypes and adding the shared `localisation.md` reference left the headline figures unchanged. An earlier run on 42 sub files (53 indexed files) is superseded by this run, and the staged 36-sub run (47 indexed files) before that is history; the three subs added before the 39-sub run were `content/script`, `formal/speech` and `docs/guide`. The experiment keeps its 40 labelled practice items and 8 out-of-scope items (6 casual, 2 clean); retired official tasks that now also live in `practice/` are skipped. `core.md`, `language/*.md` and shared files are not domain or sub targets, so they are not indexed.
+The committed results use the current `skills/not-just-x/references` manifest: `manifest.json` + 11 domains + 43 sub files = 54 indexed files; rerunning after the `ux/alt-text`, `prompt/image-prompts`, `formal/slides` and `product/seo` prototypes, adding the shared `localisation.md` reference and updating the `product/seo.md` guidance left the headline figures unchanged. An earlier run on 42 sub files (53 indexed files) is superseded by this run, and the staged 36-sub run (47 indexed files) before that is history; the three subs added before the 39-sub run were `content/script`, `formal/speech` and `docs/guide`. The experiment keeps its 40 labelled practice items and 8 out-of-scope items (6 casual, 2 clean); retired official tasks that now also live in `practice/` are skipped. `core.md`, `language/*.md` and shared files are not domain or sub targets, so they are not indexed.
 
 For each reference document, text fields are tokenised, field weights are multiplied into term frequencies, and standard BM25 scoring is applied (`k1 = 1.2`, `b = 0.75`, `idf = ln(1 + (N - df + 0.5)/(df + 0.5))`; unique query terms).
 
@@ -175,11 +175,11 @@ Measured in the final run on this machine (Windows, Node v26.15.1; the script us
 
 | Measurement | Result |
 |---|---|
-| In-memory index build, 25 rebuilds | **22.0 ms median** (min 19.6 ms, max 32.4 ms) |
-| File load from disk (54 files + manifest) | 64.9 ms (cold build including load: 97.3 ms) |
-| BM25 query latency, 117 router calls × 40 reps | **0.36 ms average**, p95 0.86 ms |
-| Keyword baseline query latency, same calls | 0.47 ms average, p95 1.14 ms |
-| BM25 query latency without expansion (ablation run) | 0.25 ms average, p95 0.62 ms |
+| In-memory index build, 25 rebuilds | **24.1 ms median** (min 19.2 ms, max 41.6 ms) |
+| File load from disk (54 files + manifest) | 68.8 ms (cold build including load: 110.3 ms) |
+| BM25 query latency, 117 router calls × 40 reps | **0.42 ms average**, p95 1.08 ms |
+| Keyword baseline query latency, same calls | 0.52 ms average, p95 1.35 ms |
+| BM25 query latency without expansion (ablation run) | 0.22 ms average, p95 0.57 ms |
 
 These are the values stored in `results.json` for the final run; earlier runs ranged roughly 20 to 57 ms for the build and 0.2 to 1.4 ms per BM25 query depending on machine load. The timings vary with machine load.
 

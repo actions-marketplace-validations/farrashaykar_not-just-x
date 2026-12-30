@@ -16,6 +16,7 @@ A search result is read out of context, often cut off at the end. Write for the 
 - Category and product variants: say what makes this page different from its siblings; do not fill every category with the same "wide range of high-quality products at competitive prices" copy.
 - Image alt text and image SEO follow [alt-text.md](../ux/alt-text.md); hero and landing-page copy follow [landing.md](landing.md).
 - Do not promise a ranking, traffic number or search-volume figure, and do not invent keyword research numbers. Say what the page is; rankings are not facts the copy can promise.
+- With Node, `node scripts/seo.mjs page.html` checks an HTML page's title, meta description and H1 for missing or long fields, keyword stuffing, ranking claims and stock phrases (`--json`, `--redact`, `--fail`). It reports suggestions from the HTML alone; confirm any award or ranking claim with the page owner.
 
 ## Avoid
 - "Best coffee shop in Bandung | No.1 Coffee | Order Now!", "Look no further!", "Your one-stop shop", "Elevate your brand", "Unlock your potential", "Game-changer", "In today's digital world".

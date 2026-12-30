@@ -20,6 +20,7 @@ const COMMANDS = {
   format: "format.mjs",
   alt: "alt.mjs",
   register: "register.mjs",
+  seo: "seo.mjs",
 };
 
 const version = readFileSync(join(ROOT, "skills", "not-just-x", "VERSION"), "utf8").trim();
@@ -35,6 +36,7 @@ Commands:
   format    check CSS/HTML typography: font families, font sizes, spacing and margins
   alt       check image alt text in HTML, SVG and Markdown: missing, generic, filename, redundant, keyword and long alt
   register  compare a draft and edit for lost casual register or added officialese in English and Indonesian
+  seo       check HTML SEO title, meta description and H1 for length, stuffing, claims and stock phrases
   voice     voice profile from samples and differences in a draft
   paper     citation, statistics and percentage checks for research drafts
   route     suggest a domain core and sub-medium from a request
@@ -51,6 +53,7 @@ Examples:
   not-just-x format styles.css
   not-just-x alt page.html
   not-just-x register draft.md edited.md
+  not-just-x seo page.html
 
 All commands run locally. Only paper --lookup and update use the network.
 `;

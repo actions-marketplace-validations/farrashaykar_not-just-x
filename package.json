@@ -72,6 +72,7 @@
     "update": "node skills/not-just-x/scripts/update.mjs",
     "route": "node skills/not-just-x/scripts/route.mjs",
     "alt": "node skills/not-just-x/scripts/alt.mjs",
-    "register": "node skills/not-just-x/scripts/register.mjs"
+    "register": "node skills/not-just-x/scripts/register.mjs",
+    "seo": "node skills/not-just-x/scripts/seo.mjs"
   }
 }

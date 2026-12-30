@@ -47,6 +47,11 @@ test("the npm bin dispatches commands, checks typography and prints its version"
   const register = spawnSync(process.execPath, [bin, "register", regBefore, regAfter, "--json"], { encoding: "utf8" });
   assert.equal(register.status, 0, register.stderr);
   assert.ok(JSON.parse(register.stdout).findings.some((f) => f.rule === "register-pronoun-shift"));
+  const seoPage = join(dir, "seo.html");
+  writeFileSync(seoPage, "<title>No.1 Coffee | Bandung</title>");
+  const seo = spawnSync(process.execPath, [bin, "seo", seoPage, "--json"], { encoding: "utf8" });
+  assert.equal(seo.status, 0, seo.stderr);
+  assert.ok(JSON.parse(seo.stdout).findings.some((f) => f.rule === "seo-ranking-claim"));
   const unknown = spawnSync(process.execPath, [bin, "nope"], { encoding: "utf8" });
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /Unknown command: nope/);

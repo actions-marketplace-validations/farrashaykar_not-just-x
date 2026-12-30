@@ -49,7 +49,7 @@ Yes, as a prototype under Formal. `references/mediums/formal/slides.md` covers s
 
 ### Does it cover SEO copy?
 
-Yes, as a prototype under Product. `references/mediums/product/seo.md` covers SEO titles, meta descriptions, URL slugs, heading order, internal link text and local search copy: it gives useful title and description length targets, keeps names, prices, hours and locations exact, bans keyword stuffing and fake urgency, and refuses ranking or search-volume promises. `route.mjs` suggests `product/seo` for meta title and description requests, and two paired behaviour cases exist. It does not do keyword research or promise a ranking.
+Yes, as a prototype under Product. `references/mediums/product/seo.md` covers SEO titles, meta descriptions, URL slugs, heading order, internal link text and local search copy: it gives useful title and description length targets, keeps names, prices, hours and locations exact, bans keyword stuffing and fake urgency, and refuses ranking or search-volume promises. `route.mjs` suggests `product/seo` for meta title and description requests, and two paired behaviour cases exist. `node skills/not-just-x/scripts/seo.mjs page.html` (also `not-just-x seo page.html`) checks an HTML page's title, meta description and H1 for missing or long fields, keyword stuffing, ranking claims, stock phrases and duplicate H1s, with `--json`, `--redact` and `--fail` (exit 2 on findings). It does not do keyword research or promise a ranking.
 
 ### Does it cover localisation?
 
