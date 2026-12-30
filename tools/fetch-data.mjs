@@ -64,6 +64,25 @@ const wikiBeta = (lang, config, name) => async ()=>{
   return out;
 };
 
+// Hoppscotch UI copy (MIT), pinned to one commit. Short human interface strings for English and Indonesian.
+const UI_SHA = "807421e03691b6c0c1355a34b7dbde17a7a16200", UI_PATH = "packages/hoppscotch-common/locales";
+const UI_ID_CUE = /\b(?:yang|dan|atau|untuk|tidak|belum|sudah|dengan|pada|dari|ini|itu|anda|kamu|pilih|buka|tutup|simpan|hapus|salin|tempel|cari|muat|kirim|ubah|tambah|semua|gagal|berhasil|sedang|akan|harus|bisa|dapat|lagi|juga|hanya|lebih|paling|setiap|saat|jika|agar|supaya|karena|oleh|dalam|atas|bawah|sebelum|sesudah|kembali|ulang|lanjut|selesai|mulai|hentikan|jalankan|gunakan|masukkan|keluar|masuk|daftar|halaman|pengaturan|tema|bahasa|waktu|tanggal|nama|kunci|nilai|ukuran|jumlah|hasil|kesalahan|pesan|contoh|kode|berkas|folder|proyek|koleksi|lingkungan|permintaan|respons|akun|pengguna|profil|izin|akses|sandi|rahasia|aman|bahaya|bersihkan|perbarui|segarkan|unduh|unggah|impor|ekspor|bagikan|hubungkan|putuskan|aktif|nonaktif|aktifkan|nonaktifkan|tersedia|diperlukan|opsional|otomatis|manual|bawaan|kustom|acak|urutkan|saring|tampilkan|sembunyikan|perluas|perkecil|potong|batalkan|ulangi|tunggu|memuat|memproses|menyimpan|mengunggah|mengunduh|menghapus|membuat|mengubah|menambah|memilih|membuka|menutup|mencari|mengirim|menerima|menjalankan|menghentikan|menggunakan|mengatur|melihat|menampilkan|menyembunyikan|mendukung|mendapatkan|memerlukan|memiliki|berisi|termasuk|salah|benar|kosong|penuh|baru|lama|cepat|lambat|besar|kecil|tinggi|rendah|panjang|pendek|mudah|sulit|sama|berbeda|lain|lainnya|beberapa|banyak|sedikit|satu|dua|tiga|pertama|terakhir|sekarang|nanti|segera|minggu|bulan|tahun|menit|detik)\b|\p{L}{3,}(?:kan|nya)\b/iu;
+const flattenUi = (o, p = "", out = []) => { for (const [k, v] of Object.entries(o)) { if (typeof v === "string") out.push([p + k, v.trim().replace(/\s+/g, " ")]); else if (v && typeof v === "object") flattenUi(v, p + k + ".", out); } return out; };
+const uiClean = (t) => t.length >= 3 && t.length <= 160 && /[A-Za-z]/.test(t) && !/https?:\/\/|www\.|@[\w.-]+|\{|\}|<[^>]+>|<\/?[a-z]|\n|\t|\\n|`|\*\*|\]\(|\b(?:sk-|ghp_|xoxb-)/i.test(t);
+const uiSource = (lang) => async () => {
+  const url = `https://raw.githubusercontent.com/hoppscotch/hoppscotch/${UI_SHA}/${UI_PATH}/${lang}.json`;
+  const en = new Map(flattenUi(JSON.parse(await get(`https://raw.githubusercontent.com/hoppscotch/hoppscotch/${UI_SHA}/${UI_PATH}/en.json`, "text"))));
+  const src = flattenUi(JSON.parse(await get(url, "text"))), seen = new Set(), rows = [];
+  for (const [key, text] of src) {
+    if (!uiClean(text)) continue;
+    if (lang === "id" && (en.get(key) === text || !UI_ID_CUE.test(text))) continue;
+    const k = text.toLowerCase(); if (seen.has(k)) continue; seen.add(k);
+    rows.push({ key, text });
+  }
+  const picked = Array.from({ length: 100 }, (_, i) => rows[Math.floor(i * rows.length / 100)]);
+  return picked.map(({ key, text }, i) => ({ id: `ui-${lang}-${String(i + 1).padStart(3, "0")}`, lang, label: "human", genre: "ui", model: null, licence: "MIT", credit: `Hoppscotch contributors${lang === "id" ? " (Indonesian translation)" : ""}`, ref: `https://github.com/hoppscotch/hoppscotch/blob/${UI_SHA}/${UI_PATH}/${lang}.json`, key, text }));
+};
+
 // Free licences by their SPDX name. Non-commercial and "research use" texts are left out on purpose
 const FREE = [
   [/^CC0|arXiv metadata \(CC0\)|Dataverse, CC0/, "CC0-1.0"], [/^public domain|^US-PD/i, "public domain"], [/^CC[- ]BY[- ]SA[- ](\d\.\d)/, "CC-BY-SA-$1"], [/^CC[- ]BY[- ](\d\.\d)/, "CC-BY-$1"],
@@ -112,6 +131,8 @@ const SOURCES = {
   "wiki-ko": wikiBeta("ko", "20231101.ko", "Korean"),
   "wiki-fr": wikiBeta("fr", "20231101.fr", "French"),
   "wiki-zh": wikiBeta("zh", "20231101.zh", "Chinese"),
+  "hoppscotch-en": uiSource("en"),
+  "hoppscotch-id": uiSource("id"),
   "talk-id": async () => {
     // Comments in the archives of Warung Kopi, the village pump of Indonesian Wikipedia: the only informal Indonesian here that may be shared
     const out = [], pages = (await wiki({ list: "allpages", apprefix: "Warung Kopi", apnamespace: 4, aplimit: 500 })).allpages.filter((p) => /arsip/i.test(p.title));
@@ -180,7 +201,7 @@ if (process.argv[1]?.endsWith("fetch-data.mjs")) {
   const wanted = process.argv.slice(2), missing = (s) => !["texts", "cache"].some((d) => existsSync(join(DATA, d, `${s}.jsonl`)));
   await Promise.all(Object.keys(SOURCES).filter((s) => (wanted.length ? wanted.includes(s) : missing(s))).map(async (s) => {
     try {
-      const min = s === "talk-id-recent" ? 35 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
+      const min = s === "talk-id-recent" ? 35 : s.startsWith("hoppscotch-") ? 1 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
       console.log(`${s}: ${list.filter((r) => r.label === "human").length} human, ${list.filter((r) => r.label === "ai").length} ai; ${n.free} free to share, ${n.rest} only for measuring`);
     } catch (e) { console.error(`${s}: ${e.message}`); process.exitCode = 1; }
   }));

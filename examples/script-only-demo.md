@@ -17,7 +17,7 @@ node skills/not-just-x/scripts/check.mjs examples/script-only/before.md examples
 Output on the maintainer machine (Windows, Node 26.15.1):
 
 ```
-slop score 84 -> 0, words 51 -> 29
+slop score 85 -> 0, words 51 -> 29
 1 of 4 sentences are unchanged. A repair leaves most of them alone, a retelling leaves few
 
 No known pattern left.
