@@ -1,0 +1,26 @@
+name: publish to npm
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - run: npm test
+      - run: node tools/visuals.mjs --check
+      - run: node tools/links.mjs
+      - run: node tools/lint.mjs
+      - run: node tools/repo-meta.mjs --check
+      - run: node tools/checksums.mjs
+      - run: node tools/build-playground.mjs --check
+      - run: npm publish --access public
