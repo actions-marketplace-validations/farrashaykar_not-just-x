@@ -30,6 +30,9 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["write an image prompt for a product photo of a red bike", "prompt", "image-prompts"],
     ["bikinin prompt gambar untuk thumbnail podcast", "prompt", "image-prompts"],
     ["turn these notes into a prompt for an image generation model", "prompt", "image-prompts"],
+    ["turn these notes into a 3-slide deck outline with speaker notes", "formal", "slides"],
+    ["rapihin slide presentasi ini", "formal", "slides"],
+    ["bikinin outline pitch deck untuk investor", "formal", "slides"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);

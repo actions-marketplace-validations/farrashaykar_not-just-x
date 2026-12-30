@@ -7,15 +7,18 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="última versión"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licencia: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 o superior"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3837&logo=npm" alt="Versión npm"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="Descargas npm"></a>
   <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="Descargas de releases de GitHub"></a>
-  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Sin dependencias">
+  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Estrellas en GitHub"></a>
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Estrellas en GitHub"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar: #3 en Claude Code"></a>
@@ -49,7 +52,7 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 355 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 41 submedios y 185 reglas para inglés, indonesio, mandarín y packs beta de japonés, coreano y francés |
+| Pruebas y tamaño | 357 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 42 submedios y 185 reglas para inglés, indonesio, mandarín y packs beta de japonés, coreano y francés |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 100% en indonesio en la comparación oficial; 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas; también se comprueban unidades, ventanas de tiempo y huecos `[fill in: ...]` sobrantes |
 | Puntuación de reglas | AUC reservada 0.917 en indonesio, 0.798 en inglés y 0.562 en mandarín (corpus HC3 limitado, beta) |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento en las ejecuciones registradas de 61 casos superadas en ambos modelos |
@@ -139,11 +142,11 @@ Nota: las pasivas de nota de prensa y "will be held" se vuelven personas y fecha
 | Igualar y comprobar | Crea un perfil de voz con dos o tres muestras, revisa citas y valores p de artículos, separa inglés, indonesio, mandarín y packs beta de japonés, coreano y francés, y revisa fuentes, tamaños, interlineado y márgenes de CSS/HTML y el texto alternativo en HTML, SVG o Markdown | Un perfil de voz reutilizable, revisión de artículos, maquetación y texto alternativo, y sin traducción entre idiomas |
 
 <details>
-<summary>Qué cubre: 11 medios, 41 submedios y todos los enlaces de referencia</summary>
+<summary>Qué cubre: 11 medios, 42 submedios y todos los enlaces de referencia</summary>
 
 ## Qué cubre
 
-Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), la lista de siete comprobaciones [hardening.md](skills/not-just-x/references/hardening.md), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 41 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio. La guía de tipografía está en [formatting.md](skills/not-just-x/references/formatting.md).
+Cada solicitud parte del contrato universal [core.md](skills/not-just-x/references/core.md), los archivos de idioma ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), la lista de siete comprobaciones [hardening.md](skills/not-just-x/references/hardening.md), un core de dominio y el archivo de submedio más cercano. El [manifest](skills/not-just-x/references/manifest.json) lista los 11 dominios y 42 submedios, y `route.mjs` lo lee para sugerir un dominio y un archivo de submedio. La guía de tipografía está en [formatting.md](skills/not-just-x/references/formatting.md).
 
 | Medio | Estado | Submedios |
 |---|---|---|
@@ -157,7 +160,7 @@ Cada solicitud parte del contrato universal [core.md](skills/not-just-x/referenc
 | **[Prompts](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md), [image-prompts](skills/not-just-x/references/mediums/prompt/image-prompts.md) |
 | **[Datos](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[Educación](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
+| **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
 
 </details>
 
@@ -245,9 +248,9 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 355 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 357 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Casos de comportamiento | 83 casos (33 inglés, 33 indonesio, 5 chino beta y 4 de cada pack beta de japonés, coreano y francés); las ejecuciones registradas cubren la versión anterior de 61 casos | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Casos de comportamiento | 85 casos (34 inglés, 34 indonesio, 5 chino beta y 4 de cada pack beta de japonés, coreano y francés); las ejecuciones registradas cubren la versión anterior de 61 casos | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 3.5/7 inglés (primero de 7) y 4.3/9 indonesio (tercero de 9); hechos listados conservados 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); repetición en 96 textos del 30 dic: desklib 50.0% a 8.3%, tropa-mini 91.7% a 58.3%, greyscope 91.7% a 91.7% y vanguard 100.0% a 41.7% antes/después (12 pares cada uno) | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
@@ -303,7 +306,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,394 textos humanos y 1,592 de máquina en inglés, 2,177 humanos y 232 de máquina en indonesio, y 220 humanos y 220 de máquina en mandarín: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya, 40 narraciones habladas de Jakarta Lisan, 108 resúmenes académicos en indonesio, 278 documentos técnicos en indonesio, 157 documentos de Kubernetes en inglés, 180 prompts de Dolly, 440 respuestas de HC3 en mandarín y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 185: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino mandarín y 17 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con `hc3-zh` (220 respuestas humanas y 220 de máquina de preguntas abiertas y finanzas, ChatGPT 2023), con una AUC reservada pequeña de 0.562; la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 41 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.798 en inglés y 0.917 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 355 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 185: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino mandarín y 17 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con `hc3-zh` (220 respuestas humanas y 220 de máquina de preguntas abiertas y finanzas, ChatGPT 2023), con una AUC reservada pequeña de 0.562; la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 42 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.798 en inglés y 0.917 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 357 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 </details>
 

@@ -7,15 +7,18 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="最新版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="许可证：MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 或更高"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3837&logo=npm" alt="npm 版本"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm 下载量"></a>
   <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="GitHub 发布下载量"></a>
-  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="零依赖">
+  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar：Claude Code 排名第 3"></a>
@@ -49,7 +52,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 355 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、41 个子媒介、185 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
+| 测试与规模 | 357 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、42 个子媒介、185 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
 | 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条；现在还检查单位、时间范围和残留的 `[fill in: ...]` 空位 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.917、英文 0.798、中文 0.562（HC3 语料较窄，beta） |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；已记录的 61 用例运行中，行为检查在两个模型上的通过率为 96% 到 100% |
@@ -139,11 +142,11 @@
 | 匹配与检查 | 从两三个样本建立声音画像，检查论文引用和 p 值，把英文、印尼文、中文和日文、韩文、法文 beta 分开处理，从 CSS/HTML 检查字体、字号、行高和页边距，并检查 HTML、SVG 或 Markdown 中的替代文本 | 可复用的声音画像、论文、排版与替代文本检查，避免跨语言直译 |
 
 <details>
-<summary>适用媒介：11 个领域、41 个子媒介及全部参考链接</summary>
+<summary>适用媒介：11 个领域、42 个子媒介及全部参考链接</summary>
 
 ## 适用媒介
 
-每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、七项 [hardening.md](skills/not-just-x/references/hardening.md) 检查清单、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 41 个子媒介，`route.mjs` 读取它来建议领域和子文件。 排版指引见 [formatting.md](skills/not-just-x/references/formatting.md)。
+每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、七项 [hardening.md](skills/not-just-x/references/hardening.md) 检查清单、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 42 个子媒介，`route.mjs` 读取它来建议领域和子文件。 排版指引见 [formatting.md](skills/not-just-x/references/formatting.md)。
 
 | 媒介 | 状态 | 子媒介 |
 |---|---|---|
@@ -157,7 +160,7 @@
 | **[提示词](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md), [image-prompts](skills/not-just-x/references/mediums/prompt/image-prompts.md) |
 | **[数据](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[教育](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
+| **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
 
 </details>
 
@@ -245,9 +248,9 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 355 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 357 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 83 个用例（英文 33，印尼文 33，中文 beta 5，日文、韩文、法文 beta 各 4）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 85 个用例（英文 34，印尼文 34，中文 beta 5，日文、韩文、法文 beta 各 4）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到 8.3%，tropa-mini 91.7% 到 58.3%，greyscope 91.7% 到 91.7%，vanguard 100.0% 到 41.7%（各 12 对） | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
@@ -303,7 +306,7 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 `data/texts/` 中可共享的文本包括英文 1,394 篇人类文本和 1,592 篇机器文本，印尼文 2,177 篇人类文本和 232 篇机器文本，以及中文 220 篇人类文本和 220 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写、40 篇 Jakarta Lisan 口语叙述、108 篇印尼文学术摘要、278 篇印尼文技术文档、157 篇英文 Kubernetes 文档、180 条 Dolly 提示、440 条中文 HC3 回答以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 185 条：19 条共享，44 条英文，35 条印尼文，36 条中文，日文、韩文、法文 beta 各 17 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 `hc3-zh`（开放问答和金融领域的人类 220、机器 220 条回答，2023 年 ChatGPT）上测量，留出 AUC 为较小的 0.562，规则列表仍在演化。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 41 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.798，印尼文为 0.917。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 355 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 185 条：19 条共享，44 条英文，35 条印尼文，36 条中文，日文、韩文、法文 beta 各 17 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 `hc3-zh`（开放问答和金融领域的人类 220、机器 220 条回答，2023 年 ChatGPT）上测量，留出 AUC 为较小的 0.562，规则列表仍在演化。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 42 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.798，印尼文为 0.917。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 357 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
 
 </details>
 

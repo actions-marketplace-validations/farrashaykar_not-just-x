@@ -33,6 +33,7 @@ test("both main languages have cases for every purpose and beta packs cover Chin
   }
   assert.deepEqual(behaviour.filter((c) => c.about === "alt-text").map((c) => c.lang).sort(), ["en", "id"]);
   assert.deepEqual(behaviour.filter((c) => c.about === "image-prompt").map((c) => c.lang).sort(), ["en", "id"]);
+  assert.deepEqual(behaviour.filter((c) => c.about === "slide-deck").map((c) => c.lang).sort(), ["en", "id"]);
   assert.equal(new Set(behaviour.map((c) => c.name)).size, behaviour.length);
 });
 test("every pattern in the cases is valid and every case has a check", () => {

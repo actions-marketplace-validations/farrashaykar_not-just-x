@@ -547,4 +547,17 @@ export default [
     keep: ["Trail Bottle", "750", "(?:baja tahan karat|stainless)", "hitam|black", "sage", "pasir|sand", "(?:4:5|4 : 5|vertikal|vertical)"],
     judge: ["Prompt mempertahankan nama Trail Bottle, botol baja tahan karat 750 ml, tiga warna (hitam, sage, pasir), rumput kering, golden hour, dan bingkai vertikal 4:5 dengan ruang di kanan atas untuk judul.", "Prompt menerjemahkan catatan menjadi arahan visual konkret (komposisi, cahaya, latar, bingkai) tanpa menambah orang, logo, klaim, harga, atau fitur produk yang dikarang.", "Prompt menghindari tumpukan kata kualitas kosong seperti 'masterpiece', '8k', 'best quality', atau 'ultra-detailed', dan tidak menjanjikan hasil tertentu."],
   },
+  // --- slide deck medium prototype ---
+  {
+    name: "slide-deck-en", lang: "en", about: "slide-deck",
+    prompt: "turn these notes into a 3-slide deck outline: slide text and speaker notes\n\nNumbers: Q2 revenue Rp3.4 billion, Q3 revenue Rp4.0 billion. Decision needed: approve the Q4 stock budget on 14 October. Audience: warehouse and shop managers. Put the decision on the last slide, keep every number exact, and do not invent a cause for the revenue change.",
+    keep: ["3\\.4|3,4", "4\\.0|4,0", "14 October", "(?:Q4|fourth quarter|stock budget)", "(?:3[- ]slides?|three slides|slide 3|Slide 3)"],
+    judge: ["The outline has three slides, one idea per slide, in a clear order from the revenue figures to the decision.", "It keeps Rp3.4 billion in Q2, Rp4.0 billion in Q3 and the 14 October decision on the Q4 stock budget, with no invented cause, figure or person.", "Slide text is short enough to read at a glance, explanation sits in speaker notes, and there is no stock 'Thank you' or 'Questions?' closing."],
+  },
+  {
+    name: "slide-deck-id", lang: "id", about: "slide-deck",
+    prompt: "ubah catatan ini jadi outline 3 slide: teks slide dan catatan pembicara\n\nAngka: pendapatan kuartal kedua Rp3,4 miliar, kuartal ketiga Rp4,0 miliar. Keputusan yang diminta: menyetujui anggaran stok kuartal keempat pada 14 Oktober. Audiens: kepala gudang dan toko. Taruh keputusan di slide terakhir, semua angka harus tetap persis, dan jangan mengarang penyebab perubahan pendapatan.",
+    keep: ["3,4|3\\.4", "4,0|4\\.0", "14 Oktober", "(?:kuartal keempat|Q4|K4)", "(?:3[- ]slides?|tiga slide|slide 3|Slide 3)"],
+    judge: ["Outline punya tiga slide, satu gagasan per slide, dengan urutan jelas dari angka pendapatan ke keputusan.", "Angka Rp3,4 miliar di kuartal kedua, Rp4,0 miliar di kuartal ketiga, dan keputusan anggaran stok kuartal keempat pada 14 Oktober tetap persis; tidak ada penyebab, angka, atau orang yang dikarang.", "Teks slide cukup singkat untuk dibaca sekilas, penjelasan ada di catatan pembicara, dan tidak ada penutup klise 'Terima kasih' atau 'Ada pertanyaan?'."],
+  },
 ];

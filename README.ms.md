@@ -7,15 +7,18 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="Rilis terkini"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Lesen: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 atau lebih baharu"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3837&logo=npm" alt="Versi npm"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="Muat turun npm"></a>
   <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="Muat turun keluaran GitHub"></a>
-  <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="Tiada dependensi">
+  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
   <a href="https://clawhub.ai/farrashaykar/skills/not-just-x"><img src="https://img.shields.io/badge/ClawHub-listed-ff6a3d.svg" alt="ClawHub"></a>
   <a href="https://toolindex.org/tools/not-just-x/"><img src="https://toolindex.org/badges/not-just-x.svg" alt="Listed in ToolIndex" height="20" width="156"></a>
   <a href="https://upstar.dev/r/farrashaykar/not-just-x"><img src="https://upstar.dev/badge/farrashaykar/not-just-x.svg" alt="Upstar: #3 dalam Claude Code"></a>
@@ -49,7 +52,7 @@ Nama ini datang daripada ayat yang digemari setiap model: "It's not just X, it's
 
 | Isyarat | Hasil |
 |---|---|
-| Ujian dan saiz | 355 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 41 sub-medium dan 185 peraturan untuk Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis |
+| Ujian dan saiz | 357 ujian, sifar kebergantungan, CI di Linux dan Windows (aliran kerja manual macOS); 11 domain, 42 sub-medium dan 185 peraturan untuk Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis |
 | Fakta dan makna | 100% fakta tersenarai dikekalkan dalam bahasa Inggeris dan 100% dalam bahasa Indonesia pada perbandingan rasmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks dalam kedua-dua bahasa; unit, tetingkap masa dan jurang `[isi: ...]` yang tertinggal juga diperiksa |
 | Skor peraturan | AUC held-out 0.917 dalam bahasa Indonesia, 0.798 dalam bahasa Inggeris dan 0.562 dalam bahasa Mandarin (korpus HC3 sempit, beta) |
 | Pencetus dan tingkah laku | 20/20 prompt pencetus pada Claude Code dan model lalai OpenCode; 96% hingga 100% semakan tingkah laku dalam larian 61 kes yang direkod lulus pada kedua-dua model |
@@ -139,11 +142,11 @@ Nota: pasif gaya rilis akhbar dan "will be held" menjadi pelaku dan tarikh. Fakt
 | Padankan dan periksa | Menyusun profil suara daripada dua atau tiga sampel, memeriksa sitasi dan nilai p untuk kertas akademik, memisahkan Inggeris, Indonesia, Mandarin serta beta Jepun, Korea dan Perancis, memeriksa font, saiz, jarak baris dan margin daripada CSS/HTML, serta teks alt dalam HTML, SVG atau Markdown | Profil suara yang boleh diguna semula, semakan kertas, susun atur dan teks alt, serta tiada terjemahan antara bahasa |
 
 <details>
-<summary>Apa yang ditangani: 11 media, 41 sub-medium dan semua pautan rujukan</summary>
+<summary>Apa yang ditangani: 11 media, 42 sub-medium dan semua pautan rujukan</summary>
 
 ## Apa yang ditangani
 
-Setiap permintaan bermula daripada kontrak universal [core.md](skills/not-just-x/references/core.md), fail bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), senarai semak tujuh langkah [hardening.md](skills/not-just-x/references/hardening.md), satu core domain dan fail sub-medium yang paling hampir. [Manifest](skills/not-just-x/references/manifest.json) menyenaraikan 11 domain dan 41 sub-medium, dan `route.mjs` membacanya untuk mencadangkan domain dan sub fail. Panduan tipografi ada di [formatting.md](skills/not-just-x/references/formatting.md).
+Setiap permintaan bermula daripada kontrak universal [core.md](skills/not-just-x/references/core.md), fail bahasa ([english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)), senarai semak tujuh langkah [hardening.md](skills/not-just-x/references/hardening.md), satu core domain dan fail sub-medium yang paling hampir. [Manifest](skills/not-just-x/references/manifest.json) menyenaraikan 11 domain dan 42 sub-medium, dan `route.mjs` membacanya untuk mencadangkan domain dan sub fail. Panduan tipografi ada di [formatting.md](skills/not-just-x/references/formatting.md).
 
 | Medium | Status | Sub-medium |
 |---|---|---|
@@ -157,7 +160,7 @@ Setiap permintaan bermula daripada kontrak universal [core.md](skills/not-just-x
 | **[Prompt](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md), [image-prompts](skills/not-just-x/references/mediums/prompt/image-prompts.md) |
 | **[Data](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[Pendidikan](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md) |
+| **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
 
 </details>
 
@@ -245,9 +248,9 @@ Skill ini mula-mula menentukan sama ada anda mahu semakan, suntingan, teks bahar
 
 | Penilaian | Skop | Keputusan terkini | Butiran |
 |---|---|---|---|
-| Ujian unit dan peraturan | `tests/`, tanpa model | 355 ujian lulus | `npm test` |
+| Ujian unit dan peraturan | `tests/`, tanpa model | 357 ujian lulus | `npm test` |
 | Kes pencetus | 20 prompt (10 harus bermula, 10 harus senyap) | Claude Code 20/20, OpenCode lalai 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kes tingkah laku | 83 kes (33 Inggeris, 33 Indonesia, 5 Mandarin beta, masing-masing 4 beta Jepun, Korea dan Perancis); larian direkod menggunakan versi 61 kes terdahulu | OpenCode lalai (fail 0.21.0): 25/29 bersih Inggeris, 22/29 Indonesia, 2/3 Mandarin beta; semakan 97% / 96% / 96%. Claude Code (fail 0.19.0): 22/29, 22/29, 3/3; semakan 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Kes tingkah laku | 85 kes (34 Inggeris, 34 Indonesia, 5 Mandarin beta, masing-masing 4 beta Jepun, Korea dan Perancis); larian direkod menggunakan versi 61 kes terdahulu | OpenCode lalai (fail 0.21.0): 25/29 bersih Inggeris, 22/29 Indonesia, 2/3 Mandarin beta; semakan 97% / 96% / 96%. Claude Code (fail 0.19.0): 22/29, 22/29, 3/3; semakan 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan rakan | 24 tugasan held-out, 7 arm Inggeris dan 9 arm Indonesia, 3 bacaan hakim | mean rank `not-just-x` 3.5/7 Inggeris (pertama daripada 7) dan 4.3/9 Indonesia (ketiga daripada 9); fakta tersenarai 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Penanda aras pengesan | 7 pengesan terbuka, ambang amaran palsu 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); jalankan semula 96 teks 30 Dis: desklib 50.0% ke 8.3%, tropa-mini 91.7% ke 58.3%, greyscope 91.7% ke 91.7% dan vanguard 100.0% ke 41.7% sebelum/selepas (12 pasangan setiap satu) | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | keputusan pencetus dan tingkah laku setiap model | [docs/MODELS.md](docs/MODELS.md) |
@@ -303,7 +306,7 @@ Skill ini telah diuji dalam Claude Code (`claude-sonnet-5-6`) dan dalam OpenCode
 
 Teks yang boleh dikongsi di `data/texts/` mengandungi 1,394 teks manusia dan 1,592 teks mesin dalam bahasa Inggeris, 2,177 teks manusia dan 232 teks mesin dalam bahasa Indonesia, serta 220 teks manusia dan 220 teks mesin dalam bahasa Mandarin: kewartawanan manusia, Wikipedia, blog, perbincangan Wikipedia 2022 hingga 2026, ulasan IndoNLU yang dikurasi, 29 transkrip spoken Karya, 40 naratif lisan Jakarta Lisan, 108 abstrak akademik Indonesia, 278 dokumen teknikal Indonesia, 157 dokumen Kubernetes Inggeris, 180 prompt Dolly, 440 jawapan Mandarin HC3 dan teks mesin merentas genre. Setiap sumber dan lesennya disenaraikan di [data/README.md](data/README.md).
 
-Bilangan peraturannya 185: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia, 36 bahasa Mandarin dan 17 setiap satu untuk beta Jepun, Korea dan Perancis. Mandarin masih beta: peraturannya diuji pada 17 draf fokus dan 3 draf santai serta diukur pada `hc3-zh` (220 jawapan manusia dan 220 jawapan mesin daripada soal jawab terbuka dan kewangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa, panduan tipografi dan 11 domain dengan 41 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.798 dalam bahasa Inggeris dan 0.917 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 355 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
+Bilangan peraturannya 185: 19 dikongsi, 44 bahasa Inggeris, 35 bahasa Indonesia, 36 bahasa Mandarin dan 17 setiap satu untuk beta Jepun, Korea dan Perancis. Mandarin masih beta: peraturannya diuji pada 17 draf fokus dan 3 draf santai serta diukur pada `hc3-zh` (220 jawapan manusia dan 220 jawapan mesin daripada soal jawab terbuka dan kewangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; senarainya masih berkembang. Rujukannya ialah core universal, fail bahasa, panduan tipografi dan 11 domain dengan 42 sub-medium, semuanya disenaraikan dalam `references/manifest.json`. Pada teks held-out skor mencapai AUC 0.798 dalam bahasa Inggeris dan 0.917 dalam bahasa Indonesia. Jadual setiap peraturan ada di [docs/evidence.md](docs/evidence.md). Suite ujian mempunyai 357 ujian dan berjalan di Linux dan Windows melalui CI; macOS berjalan dalam aliran kerja manual sementara kapasiti runner macOS GitHub pulih.
 
 </details>
 

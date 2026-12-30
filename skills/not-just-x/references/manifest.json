@@ -754,6 +754,25 @@
             "master of ceremonies",
             "pembawa"
           ]
+        },
+        "slides": {
+          "file": "mediums/formal/slides.md",
+          "when": "slide decks, pitch decks, talk slides, title slides and speaker notes",
+          "aliases": [
+            "slide",
+            "slides",
+            "slide deck",
+            "deck",
+            "pitch deck",
+            "talk slides",
+            "speaker notes",
+            "slide notes",
+            "presentation",
+            "presentasi",
+            "slide presentasi",
+            "deck presentasi",
+            "catatan pembicara"
+          ]
         }
       }
     }
