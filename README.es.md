@@ -269,11 +269,11 @@ Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino
 
 | Fase | Enfoque | Estado |
 |---|---|---|
-| 0 | Rebranding, visuales del README, higiene del repo, release | Hecho |
-| 1 | Fortalecer Content, Product, Career, Academic, Code y la fiabilidad de la evaluación | En curso |
-| 2 | Nuevos medios: UI/UX, Docs, Prompts | Beta |
-| 3 | Nuevos medios: Data, Education, Formal | Beta |
-| 4 | Paquete CLI, GitHub Action, servidor MCP, multilingüe | Continuo |
+| 0 | Base: skill, referencias, reglas, arnés de evaluación | Hecho |
+| 1 | Evidencia y datos: comparación reservada, repetición de detectores, huecos de datos | En curso |
+| 2 | Endurecimiento de ingeniería: puertas, cobertura, redacción, casos de inyección, playground | Planificado |
+| 3 | Distribución: npm e instalación en un comando, integraciones | Planificado |
+| 4 | Expansión de idiomas: coreano, francés, portugués brasileño | Diferido tras la puerta |
 
 El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
 

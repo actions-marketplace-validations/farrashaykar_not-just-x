@@ -269,11 +269,11 @@ Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 M
 
 | Fase | Fokus | Status |
 |---|---|---|
-| 0 | Rebrand, visual README, kebersihan repo, rilis | Selesai |
-| 1 | Perkuat Content, Product, Career, Academic, Code dan keandalan evaluasi | Berjalan |
-| 2 | Medium baru: UI/UX, Docs, Prompts | Beta |
-| 3 | Medium baru: Data, Education, Formal | Beta |
-| 4 | CLI package, GitHub Action, MCP server, multibahasa | Berkelanjutan |
+| 0 | Fondasi: skill, referensi, aturan, harness evaluasi | Selesai |
+| 1 | Bukti dan data: perbandingan held-out, rerun detektor, celah data | Berjalan |
+| 2 | Pengerasan teknik: gate, coverage, redaksi, kasus injeksi, playground | Direncanakan |
+| 3 | Distribusi: npm dan install satu perintah, integrasi | Direncanakan |
+| 4 | Ekspansi bahasa: Korea, Prancis, Portugis Brasil | Ditunda di balik gate |
 
 Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 

@@ -269,11 +269,11 @@ The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Man
 
 | Phase | Focus | Status |
 |---|---|---|
-| 0 | Rebrand, README visuals, repo hygiene, release | Done |
-| 1 | Harden Content, Product, Career, Academic, Code and evaluation reliability | In progress |
-| 2 | New mediums: UI/UX, Docs, Prompts | Beta |
-| 3 | New mediums: Data, Education, Formal | Beta |
-| 4 | CLI package, GitHub Action, MCP server, multilingual | Ongoing |
+| 0 | Foundation: skill, references, rules, evaluation harness | Done |
+| 1 | Evidence and data: held-out comparison, detector reruns, data gaps | In progress |
+| 2 | Engineering hardening: gates, coverage, redaction, injection cases, playground | Planned |
+| 3 | Distribution: npm and one-command install, integrations | Planned |
+| 4 | Language expansion: Korean, French, Brazilian Portuguese | Deferred behind gate |
 
 Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 

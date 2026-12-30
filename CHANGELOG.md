@@ -2,6 +2,12 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.24.1] — 2026-12-30
+
+### Changed
+- Rebuilt `docs/ROADMAP.md` as a current development plan after v0.24.0 and the backlog audit: baseline table, working rules, priorities, phases for evidence and data, engineering hardening, distribution, and gated language expansion, a full backlog register with skipped, deferred, blocked and partial items, candidate release slices, and definitions of done.
+- README roadmap tables in all six languages now mirror the four current workstreams; `docs/BACKLOG-AUDIT.md` points to the rebuilt plan. Tests remain 259.
+
 ## [0.24.0] — 2026-12-30
 
 ### Added

@@ -1,7 +1,7 @@
 # Backlog audit: skipped, deferred and unfinished work
 
 Audit date: 30 December 2026. Baseline: release v0.23.0, commit `9c96772`.
-Working tree at audit time: `evals/compare/README.md` modified, 24 old held-out tasks moved to `practice/` and a new 12 EN + 12 ID task set added under `evals/compare/tasks/` (uncommitted). A fresh comparison is in progress. This audit created only this file and committed nothing.
+Working tree at audit time: `evals/compare/README.md` modified, 24 old held-out tasks moved to `practice/` and a new 12 EN + 12 ID task set added under `evals/compare/tasks/` (uncommitted). A fresh comparison is in progress. This audit created only this file and committed nothing. The rebuilt development plan is now in [ROADMAP.md](ROADMAP.md); line references below describe the v0.23.0 snapshot.
 
 Checks run: `npm test` (257 tests, 257 pass, Node 26.15.1), `gh issue list -R farrashaykar/not-just-x --state all`, `git status`, `git log --oneline -25`, and direct file, test and rule-module inspection. Changelog claims were checked against files where possible.
 

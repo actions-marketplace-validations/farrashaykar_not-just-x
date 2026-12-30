@@ -269,11 +269,11 @@ Bilangan peraturannya 131, terdiri daripada 19 dikongsi, 44 bahasa Inggeris, 35 
 
 | Fasa | Fokus | Status |
 |---|---|---|
-| 0 | Rebrand, visual README, kebersihan repo, rilis | Selesai |
-| 1 | Kuatkan Content, Product, Career, Academic, Code dan kebolehpercayaan penilaian | Sedang berjalan |
-| 2 | Medium baharu: UI/UX, Docs, Prompts | Beta |
-| 3 | Medium baharu: Data, Education, Formal | Beta |
-| 4 | Pakej CLI, GitHub Action, pelayan MCP, berbilang bahasa | Berterusan |
+| 0 | Asas: skill, rujukan, peraturan, harness penilaian | Selesai |
+| 1 | Bukti dan data: perbandingan held-out, jalankan semula pengesan, jurang data | Sedang berjalan |
+| 2 | Pengerasan kejuruteraan: get, liputan, redaksi, kes suntikan, playground | Dirancang |
+| 3 | Pengedaran: npm dan pemasangan satu perintah, integrasi | Dirancang |
+| 4 | Pengembangan bahasa: Korea, Perancis, Portugis Brazil | Ditangguh di sebalik get |
 
 Pelan terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 
