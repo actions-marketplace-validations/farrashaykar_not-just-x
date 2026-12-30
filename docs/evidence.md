@@ -251,3 +251,138 @@ On the 177 texts kept apart: AUC 0.562.
 | finance | human | 90 | 0 | 4.4% |
 | qa | ai | 130 | 0 | 30.8% |
 | qa | human | 130 | 0 | 5.4% |
+
+## Japanese: 100 human and 68 machine texts
+
+On the 86 texts kept apart: AUC 0.570.
+
+| Threshold set at | Score | Human texts above it | Machine texts above it |
+|---|---|---|---|
+| 5.0% of the human training texts | 0 | 6.1% | 18.9% |
+| 10.0% of the human training texts | 0 | 6.1% | 18.9% |
+
+| Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
+|---|---|---|---|---|
+| even-rhythm | 0.0% | 11.8% | 24.9 (1.5-424.1) | 2.12 |
+| emoji-bullets | 0.0% | 4.4% | too rare | default |
+| hashtag-pile | 0.0% | 4.4% | too rare | default |
+| emoji-line-ends | 0.0% | 2.9% | too rare | default |
+| leftover-markup | 0.0% | 1.5% | too rare | default |
+| ja-dash-pile | 0.0% | 1.5% | too rare | default |
+| leftover-placeholder | 0.0% | 0.0% | too rare | default |
+| bold-label-bullets | 0.0% | 0.0% | too rare | default |
+| bold-scatter | 0.0% | 0.0% | too rare | default |
+| triads | 0.0% | 0.0% | too rare | default |
+| ja-leftover-chat | 0.0% | 0.0% | too rare | default |
+| ja-contrast-frame | 0.0% | 0.0% | too rare | default |
+| ja-stock-opening | 0.0% | 0.0% | too rare | default |
+| ja-buzzword | 0.0% | 0.0% | too rare | default |
+| ja-popularity-claim | 0.0% | 0.0% | too rare | default |
+| ja-formal-pile | 0.0% | 0.0% | too rare | default |
+| ja-hype-hook | 0.0% | 0.0% | too rare | default |
+| ja-hope-ending | 0.0% | 0.0% | too rare | default |
+| ja-thanks-closer | 0.0% | 0.0% | too rare | default |
+| ja-connector-pile | 0.0% | 0.0% | too rare | default |
+| ja-vague-source | 0.0% | 0.0% | too rare | default |
+| ja-overpromise | 0.0% | 0.0% | too rare | default |
+| ja-empty-cta | 0.0% | 0.0% | too rare | default |
+| ja-hedge-stack | 0.0% | 0.0% | too rare | default |
+| ja-pseudo-insight | 0.0% | 0.0% | too rare | default |
+| ja-meta-opening | 2.0% | 0.0% | too rare | default |
+| same-opening | 3.0% | 0.0% | too rare | default |
+
+| Genre | Label | Texts | Median score | Above 60 |
+|---|---|---|---|---|
+| encyclopedia | ai | 20 | 0 | 10.0% |
+| encyclopedia | human | 100 | 0 | 0.0% |
+| journalism | ai | 20 | 0 | 15.0% |
+
+## Korean: 100 human and 68 machine texts
+
+On the 50 texts kept apart: AUC 0.662.
+
+| Threshold set at | Score | Human texts above it | Machine texts above it |
+|---|---|---|---|
+| 5.0% of the human training texts | 34 | 3.2% | 26.3% |
+| 10.0% of the human training texts | 0 | 3.2% | 36.8% |
+
+| Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
+|---|---|---|---|---|
+| even-rhythm | 0.0% | 7.4% | too rare | default |
+| emoji-line-ends | 0.0% | 5.9% | too rare | default |
+| emoji-bullets | 0.0% | 4.4% | too rare | default |
+| ko-formal-pile | 0.0% | 2.9% | too rare | default |
+| ko-hope-ending | 0.0% | 2.9% | too rare | default |
+| hashtag-pile | 0.0% | 1.5% | too rare | default |
+| ko-stock-opening | 0.0% | 1.5% | too rare | default |
+| ko-empty-cta | 0.0% | 1.5% | too rare | default |
+| leftover-placeholder | 0.0% | 0.0% | too rare | default |
+| leftover-markup | 0.0% | 0.0% | too rare | default |
+| bold-label-bullets | 0.0% | 0.0% | too rare | default |
+| bold-scatter | 0.0% | 0.0% | too rare | default |
+| triads | 0.0% | 0.0% | too rare | default |
+| ko-leftover-chat | 0.0% | 0.0% | too rare | default |
+| ko-contrast-frame | 0.0% | 0.0% | too rare | default |
+| ko-meta-opening | 0.0% | 0.0% | too rare | default |
+| ko-buzzword | 0.0% | 0.0% | too rare | default |
+| ko-hype-hook | 0.0% | 0.0% | too rare | default |
+| ko-thanks-closer | 0.0% | 0.0% | too rare | default |
+| ko-connector-pile | 0.0% | 0.0% | too rare | default |
+| ko-vague-source | 0.0% | 0.0% | too rare | default |
+| ko-pseudo-insight | 0.0% | 0.0% | too rare | default |
+| ko-dash-pile | 3.0% | 2.9% | too rare | default |
+| ko-popularity-claim | 2.0% | 1.5% | too rare | default |
+| ko-hedge-stack | 1.0% | 0.0% | too rare | default |
+| ko-overpromise | 2.0% | 0.0% | too rare | default |
+| same-opening | 15.0% | 0.0% | 0.0 (0.0-0.8) | 0.00 |
+
+| Genre | Label | Texts | Median score | Above 60 |
+|---|---|---|---|---|
+| encyclopedia | ai | 20 | 0 | 5.0% |
+| encyclopedia | human | 100 | 0 | 2.0% |
+| journalism | ai | 20 | 0 | 0.0% |
+
+## French: 100 human and 68 machine texts
+
+On the 65 texts kept apart: AUC 0.574.
+
+| Threshold set at | Score | Human texts above it | Machine texts above it |
+|---|---|---|---|
+| 5.0% of the human training texts | 0 | 5.1% | 19.2% |
+| 10.0% of the human training texts | 0 | 5.1% | 19.2% |
+
+| Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
+|---|---|---|---|---|
+| emoji-bullets | 0.0% | 7.4% | too rare | default |
+| leftover-placeholder | 0.0% | 5.9% | too rare | default |
+| hashtag-pile | 0.0% | 4.4% | too rare | default |
+| emoji-line-ends | 0.0% | 4.4% | too rare | default |
+| even-rhythm | 0.0% | 1.5% | too rare | default |
+| fr-contrast-frame | 0.0% | 1.5% | too rare | default |
+| leftover-markup | 0.0% | 0.0% | too rare | default |
+| bold-label-bullets | 0.0% | 0.0% | too rare | default |
+| bold-scatter | 0.0% | 0.0% | too rare | default |
+| triads | 0.0% | 0.0% | too rare | default |
+| fr-leftover-chat | 0.0% | 0.0% | too rare | default |
+| fr-stock-opening | 0.0% | 0.0% | too rare | default |
+| fr-meta-opening | 0.0% | 0.0% | too rare | default |
+| fr-buzzword | 0.0% | 0.0% | too rare | default |
+| fr-popularity-claim | 0.0% | 0.0% | too rare | default |
+| fr-hype-hook | 0.0% | 0.0% | too rare | default |
+| fr-hope-ending | 0.0% | 0.0% | too rare | default |
+| fr-thanks-closer | 0.0% | 0.0% | too rare | default |
+| fr-connector-pile | 0.0% | 0.0% | too rare | default |
+| fr-vague-source | 0.0% | 0.0% | too rare | default |
+| fr-overpromise | 0.0% | 0.0% | too rare | default |
+| fr-empty-cta | 0.0% | 0.0% | too rare | default |
+| fr-hedge-stack | 0.0% | 0.0% | too rare | default |
+| fr-pseudo-insight | 0.0% | 0.0% | too rare | default |
+| fr-dash-pile | 7.0% | 2.9% | 0.5 (0.1-2.0) | 0.00 |
+| fr-formal-pile | 4.0% | 0.0% | too rare | default |
+| same-opening | 10.0% | 0.0% | 0.1 (0.0-1.2) | 0.00 |
+
+| Genre | Label | Texts | Median score | Above 60 |
+|---|---|---|---|---|
+| encyclopedia | ai | 20 | 0 | 0.0% |
+| encyclopedia | human | 100 | 0 | 0.0% |
+| journalism | ai | 20 | 0 | 0.0% |

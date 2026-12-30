@@ -37,9 +37,32 @@ function wikitext(t) {
   return s.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1").replace(/\[https?:\S+ ?([^\]]*)\]/g, "$1").replace(/'{2,}/g, "").replace(/<[^>]+>/g, "").split("\n").filter((l) => /[.!?]["”)]?\s*$/.test(l) && !/^[=*#:;|!]/.test(l)).join("\n\n").trim();
 }
 const wiki = async (q) => { await wait(1500); return (await get(`https://id.wikipedia.org/w/api.php?${new URLSearchParams({ action: "query", format: "json", formatversion: 2, ...q })}`)).query; };
-const words = (t) => t.split(/\s+/).length;
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu;
+const words = (t) => (t.match(CJK)?.length ?? 0) + (t.replace(CJK, " ").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
 // Long texts are cut at a sentence end, so that both sides have similar lengths
 const cut = (t, max = 450) => { const s = t.split(/(?<=[.!?]["”)]?\s)/); let out = "", n = 0; for (const x of s) { if (n && n + words(x) > max) break; out += x; n += words(x); } return out.trim(); };
+const cutBeta = (t, max = 450) => { const s = t.split(/(?<=[.!?])(?=\s|$)|(?<=[。！？])/); let out = "", n = 0; for (const x of s) { if (n && n + words(x) > max) break; out += x; n += words(x); } return out.trim(); };
+// A spread sample of the Wikimedia article dump on Hugging Face (CC-BY-SA-3.0), filtered to readable prose and cut at a sentence end.
+const wikiBeta = (lang, config, name) => async ()=>{
+  const probe = await get(`${HF}/rows?dataset=wikimedia%2Fwikipedia&config=${config}&split=train&offset=0&length=1`);
+  const total = probe.num_rows_total, out = [], seen = new Set();
+  for (const frac of [0.03, 0.17, 0.31, 0.45, 0.59, 0.73, 0.87]) {
+    const offset = Math.floor(total * frac);
+    const j = await get(`${HF}/rows?dataset=wikimedia%2Fwikipedia&config=${config}&split=train&offset=${offset}&length=100`);
+    for (const item of j.rows ?? []) {
+      const r = item.row, title = String(r.title ?? "");
+      let raw = String(r.text ?? "").replace(/\[\d+\]/g, "").replace(/\n{2,}/g, "\n\n").trim();
+      if (/https?:\/\/|\{\{|\[\[|\]\]|<[a-z/]|\|/i.test(raw)) continue;
+      if (lang === "ko") raw = raw.replace(/([.!?])(?=[가-힣A-Za-z0-9])/g, "$1 ");
+      const text = cutBeta(raw, 450);
+      if (!title || title.length > 90 || words(text) < 80) continue;
+      const key = text.slice(0, 120).toLowerCase(); if (seen.has(key)) continue; seen.add(key);
+      out.push({ id: `${lang}wiki-${r.id}`, lang, label: "human", genre: "encyclopedia", model: null, licence: "CC-BY-SA-3.0", credit: `${name} Wikipedia contributors`, ref: r.url, title, text });
+      if (out.length >= 100) return out;
+    }
+  }
+  return out;
+};
 
 // Free licences by their SPDX name. Non-commercial and "research use" texts are left out on purpose
 const FREE = [
@@ -85,6 +108,9 @@ const SOURCES = {
     }
     return out;
   },
+  "wiki-ja": wikiBeta("ja", "20231101.ja", "Japanese"),
+  "wiki-ko": wikiBeta("ko", "20231101.ko", "Korean"),
+  "wiki-fr": wikiBeta("fr", "20231101.fr", "French"),
   "talk-id": async () => {
     // Comments in the archives of Warung Kopi, the village pump of Indonesian Wikipedia: the only informal Indonesian here that may be shared
     const out = [], pages = (await wiki({ list: "allpages", apprefix: "Warung Kopi", apnamespace: 4, aplimit: 500 })).allpages.filter((p) => /arsip/i.test(p.title));

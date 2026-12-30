@@ -56,7 +56,7 @@ if (isMain) {
   const texts = load().map((t) => ({ ...t, part: half(t), mode: MODE[t.genre] ?? "general" }));
   for (const t of texts) { const r = inspect(t.text, { mode: t.mode }); t.features = r.features; t.words = r.words; }
   const weights = { rules: {}, bias: {}, unmeasured: { 1: 0.2, 2: 0.6, 3: 1.5 } }, doc = [];
-  for (const lang of ["en", "id", "zh"]) {
+  for (const lang of ["en", "id", "zh", "ja", "ko", "fr"]) {
     const mine = texts.filter((t) => t.lang === lang), group = (label, part) => mine.filter((t) => t.label === label && (!part || t.part === part));
     const H = group("human"), A = group("ai"); if (!H.length || !A.length) continue;
     const table = RULES.filter((r) => !r.lang || r.lang === lang).map((r) => { const applies = (t) => !r.notIn?.includes(t.mode) && (!r.onlyIn || r.onlyIn.includes(t.mode)), h = H.filter(applies), a = A.filter(applies), hits = (l) => l.filter((t) => t.features[r.id]).length; return { id: r.id, h: h.length, a: a.length, hh: hits(h), ah: hits(a), ...ratio(hits(a), a.length, hits(h), h.length) }; }).filter((r) => r.h && r.a).sort((x, y) => y.ratio - x.ratio);
@@ -68,7 +68,7 @@ if (isMain) {
     const ht = group("human", "test"), at = group("ai", "test"), hs = ht.map(z), as = at.map(z);
     const cutAt = (fpr) => [...group("human", "train").map(z)].sort((x, y) => x - y)[Math.ceil((1 - fpr) * group("human", "train").length) - 1];
     const say = (s) => { console.log(s); doc.push(s); };
-    say(`\n## ${{ en: "English", id: "Indonesian", zh: "Chinese" }[lang] ?? lang}: ${H.length} human and ${A.length} machine texts\n`);
+    say(`\n## ${{ en: "English", id: "Indonesian", zh: "Chinese", ja: "Japanese", ko: "Korean", fr: "French" }[lang] ?? lang}: ${H.length} human and ${A.length} machine texts\n`);
     say(`On the ${ht.length + at.length} texts kept apart: AUC ${auc(hs, as).toFixed(3)}.\n\n| Threshold set at | Score | Human texts above it | Machine texts above it |\n|---|---|---|---|`);
     for (const f of [0.05, 0.1]) { const c = cutAt(f); say(`| ${pct(f)} of the human training texts | ${c.toFixed(0)} | ${pct(sum(hs.map((x) => (x > c ? 1 : 0))) / hs.length)} | ${pct(sum(as.map((x) => (x > c ? 1 : 0))) / as.length)} |`); }
     say(`\n| Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |\n|---|---|---|---|---|`);
