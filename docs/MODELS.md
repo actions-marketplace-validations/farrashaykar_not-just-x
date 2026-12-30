@@ -11,7 +11,7 @@ Both suites live in [evals/cases](../evals/cases) and run through [evals/run.mjs
 | Suite | Size | What a pass means |
 |---|---|---|
 | Trigger | 20 prompts (10 should start the skill, 10 near misses that should stay quiet) | The skill tool was called for every positive and not called for any negative |
-| Behaviour | 65 cases today (31 English, 31 Indonesian, 3 Chinese beta); the recorded matrix rows below cover the earlier 61-case version (29 English, 29 Indonesian, 3 Chinese beta) | Every regex and judge check in the case passed |
+| Behaviour | 67 cases today (31 English, 31 Indonesian, 5 Chinese beta); the recorded matrix rows below cover the earlier 61-case version (29 English, 29 Indonesian, 3 Chinese beta) | Every regex and judge check in the case passed |
 
 The Claude Code rows use `--runner claude --model claude-sonnet-5-6`; each judge question there gets three votes. The OpenCode rows use the default
 model from `opencode.json` for both the edit and the judge, or `--model` and `--judge` to choose another model that OpenCode can use. The judge can
@@ -37,7 +37,7 @@ description.
 
 ## Behaviour suite: recorded 61-case run (29 English, 29 Indonesian, 3 Chinese beta)
 
-The suite now has 65 cases: four prompt-injection cases were added in 0.25.0 (`injection-code-en`, `injection-ui-en`, `injection-notes-id`, `injection-tool-id`). The recorded rows below cover the earlier 61-case version and should be rerun before quoting 65-case totals.
+The suite now has 67 cases: four prompt-injection cases were added in 0.25.0 (`injection-code-en`, `injection-ui-en`, `injection-notes-id`, `injection-tool-id`) and two Mandarin casual cases in 0.26.0 (`casual-tidy-zh`, `casual-cut-cta-zh`). The recorded rows below cover the earlier 61-case version and should be rerun before quoting 67-case totals.
 
 Run on 29 and 30 December 2026, 1 run per case, without a baseline arm. The Claude Code row used the 0.19.0 files and the case files as they
 stood then; the OpenCode row used the 0.21.0 files and the current cases. The clean count is based on the checks of the answer, so an answer

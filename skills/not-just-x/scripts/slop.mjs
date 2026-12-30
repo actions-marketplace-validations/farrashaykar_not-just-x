@@ -57,6 +57,11 @@ export function applicableRules({ mode = "general", lang, only, skip } = {}) {
   return resolveSelection({ only, skip }).rules.filter((rule) => (!rule.lang || !lang || rule.lang === lang) && !rule.notIn?.includes(mode) && (!rule.onlyIn || rule.onlyIn.includes(mode)));
 }
 
+/**
+ * One line naming the active rule selection, or an empty string when all rules are in use.
+ * @param {{ only: string[], skip: string[] } | undefined} selection
+ * @returns {string}
+ */
 export function selectionNote(selection) {
   if (!selection) return "";
   const picked = selection.only.length ? `only ${selection.only.join(", ")}` : "all rules";
@@ -70,7 +75,13 @@ const HASH = new Set([".py", ".rb", ".sh", ".bash", ".yml", ".yaml", ".toml", ".
 export const CODE_FILES = new Set([...SLASH, ...HASH]);
 const spaces = (s) => s.replace(/[^\n]/g, " ");
 
-// Everything that is not the author's prose becomes spaces, so that positions and line numbers stay right
+/**
+ * Blank everything that is not the author's prose (front matter, code fences, comments, link targets, quotes) with spaces
+ * so that positions and line numbers stay right.
+ * @param {string} source
+ * @param {string} [file]
+ * @returns {string}
+ */
 export function clean(source, file = "") {
   let t = source.replace(/^\uFEFF/, " ").replace(/\r/g, " ");
   const ext = extname(file).toLowerCase();
@@ -133,7 +144,12 @@ export function inspect(source, { file = "", mode = "general", lang, only, skip 
   return { language: doc.languages[0], mode, ...limited, words: doc.words, score: mode === "code" ? null : score(features, doc), findings: findings.sort((a, b) => (a.line ?? 0) - (b.line ?? 0)), features, ruleHits };
 }
 
-// How often a pattern shows up per 250 words, flattened so that ten repeats do not count ten times as much as one
+/**
+ * How often a pattern shows up per 250 words, flattened so that ten repeats do not count ten times as much as one.
+ * @param {number} hits
+ * @param {number} words
+ * @returns {number}
+ */
 export const signal = (hits, words) => Math.log2(1 + (hits * 250) / Math.max(words, 120));
 const table = existsSync(WEIGHTS) ? JSON.parse(readFileSync(WEIGHTS, "utf8")) : { rules: {}, bias: {}, unmeasured: { 1: 0.2, 2: 0.6, 3: 1.5 } };
 const weightOf = (rule, language) => table.rules[rule.id]?.[language] ?? table.unmeasured[rule.strength];
@@ -152,6 +168,11 @@ export function score(features, doc, t = table) {
   return Math.round((100 * (1 / (1 + Math.exp(-z)) - base)) / (1 - base));
 }
 
+/**
+ * Short label for how strongly the findings read as machine habits.
+ * @param {{ score: number | null, findings: any[] }} result
+ * @returns {"fix first" | "strong" | "some" | "little"}
+ */
 export const verdict = ({ score, findings }) => (findings.some((f) => f.strength === 3 && /leftover|chat-wrapper/.test(f.rule)) ? "fix first" : score >= 60 ? "strong" : score >= 25 ? "some" : "little");
 
 // The findings as text, one entry per pattern with up to four quotes, so that the reader sees the habit and not a list of repeats

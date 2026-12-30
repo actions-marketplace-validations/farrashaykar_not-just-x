@@ -34,6 +34,8 @@ and the same licence. Did we label something wrong, or is a text yours and you w
 
 Markup, signatures and link targets were stripped, and long texts were cut at a sentence end after about 450 words. Email addresses and phone
 numbers were masked. The casual blog posts were also cut to about 220 words, and we removed links, handles and one first name.
+`data/CHECKSUMS.sha256` hashes every tracked file here (`node tools/checksums.mjs` checks it, `--write` rewrites it after an intended data change),
+and `tests/data.test.mjs` scans every `text` field for email addresses and phone numbers other than the `name@example.com` and `000-0000` placeholders.
 
 ## What is missing
 

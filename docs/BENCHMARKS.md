@@ -42,20 +42,19 @@ published as final results.
   (0.533, excluded from before/after).
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% at 5% false alarms, neither reached the 50% bar, so no Indonesian before/after table.
 
-On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the 28 December 2026 held-out comparison (12 pairs per arm):
-
-| Detector | Before above threshold | After not-just-x |
-|---|---|---|
-| desklib | 41.7% | 8.3% |
-| plain prompt, for reference | 41.7% | 25.0% |
-
-Four texts crossed down and none crossed up (exact McNemar p=0.125); the median score change was -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set.
-
-The earlier comparison on an older draft set (84 English texts, 12 pairs per arm) remains the latest available result for the larger detectors that still need a GPU for the 96-text set:
+On 30 December 2026, desklib and tropa-mini were rescored on CPU on the 96 English texts of the 30 December 2026 held-out comparison (12 pairs per arm):
 
 | Detector | Before above threshold | After not-just-x | Plain prompt |
 |---|---|---|---|
-| tropa-mini | 50.0% | 41.7% | 33.3% |
+| desklib | 50.0% | 8.3% | 18.2% (11 pairs) |
+| tropa-mini | 91.7% | 58.3% | 63.6% (11 pairs) |
+
+For not-just-x, desklib had five texts cross down and none cross up (exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14) and tropa-mini had four down and none up (p=0.125; median change -5.16, -8.25 to -2.63). One plain-prompt version was under 50 words, so the plain column has 11 pairs. Other skill arms ended between 0.0% and 16.7% on desklib and between 33.3% and 66.7% on tropa-mini; on tropa-mini no-ai-slop and stop-slop ended lower than not-just-x (33.3%), and on desklib no-ai-slop ended at 0.0%. Full arm tables are in [evals/detectors/README.md](../evals/detectors/README.md). Greyscope and held-out vanguard still need a GPU for this set.
+
+The earlier comparison on an older draft set (84 English texts, 12 pairs per arm) remains the latest available result for greyscope and vanguard:
+
+| Detector | Before above threshold | After not-just-x | Plain prompt |
+|---|---|---|---|
 | greyscope | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 83.3% | 83.3% | 75.0% |
 

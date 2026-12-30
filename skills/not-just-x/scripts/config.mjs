@@ -71,6 +71,11 @@ export function parseSelectors(value) {
   }).map((item) => item.trim()).filter(Boolean);
 }
 
+/**
+ * Find the nearest .notjustx.json at or above start, or null.
+ * @param {string} [start]
+ * @returns {string | null}
+ */
 export function findConfig(start = process.cwd()) {
   let dir = resolve(start);
   for (;;) {

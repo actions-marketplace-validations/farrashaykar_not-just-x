@@ -25,6 +25,11 @@ const unchanged = (before, after) => {
   return { same: old.filter((s) => now.has(s)).length, of: old.length };
 };
 
+/**
+ * Run one reproducible report: score a text, or score and compare two versions, with fact changes and timings.
+ * @param {{ before: string, after?: string, beforeName?: string, afterName?: string, mode?: string, preset?: string | null, lang?: string, only?: string | string[], skip?: string | string[], now?: Date }} input
+ * @returns {Record<string, any>}
+ */
 export function repro({ before, after, beforeName = "before", afterName = "after", mode, preset = null, lang, only, skip, now = new Date() }) {
   const started = performance.now(), fixedMode = mode ?? (preset ? PRESETS[preset]?.mode : undefined);
   const fileMode = (name) => fixedMode ?? (CODE_FILES.has(extname(name).toLowerCase()) ? "code" : "general");

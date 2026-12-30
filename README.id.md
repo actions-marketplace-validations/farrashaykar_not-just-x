@@ -46,13 +46,13 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 264 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 271 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku pada run 61 kasus yang tercatat lulus di kedua model |
-| Peer dan detektor | Rata-rata peringkat 3.5/7 di Inggris (pertama dari 7) dan 4.3/9 di Indonesia (ketiga dari 9); teks desklib di atas ambang turun dari 41.7% ke 8.3% (12 pasang) |
+| Peer dan detektor | Rata-rata peringkat 3.5/7 di Inggris (pertama dari 7) dan 4.3/9 di Indonesia (ketiga dari 9); pada set 96 teks 30 Desember, teks di atas ambang turun dari 50.0% ke 8.3% di desklib dan dari 91.7% ke 58.3% di tropa-mini (masing-masing 12 pasang) |
 
-Perbandingan peer adalah run held-out 30 Desember 2026 (snapshot 0.23.0); rerun detektor masih parsial dan model lebih besar butuh GPU. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
+Perbandingan peer adalah run held-out 30 Desember 2026 (snapshot 0.23.0); desklib dan tropa-mini dijalankan ulang di set itu, sedangkan greyscope dan vanguard masih butuh GPU untuk set tersebut. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
 
 **Mulai sekarang:** pasang plugin Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, lalu `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agent lain, atau pakai [GitHub Action](docs/ACTION.md).
 
@@ -210,11 +210,11 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 264 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 271 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kasus behaviour | 65 kasus (31 Inggris, 31 Indonesia, 3 Mandarin beta); run tercatat memakai versi 61 kasus sebelumnya | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Kasus behaviour | 67 kasus (31 Inggris, 31 Indonesia, 5 Mandarin beta); run tercatat memakai versi 61 kasus sebelumnya | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 3.5/7 Inggris (pertama dari 7) dan 4.3/9 Indonesia (ketiga dari 9); fakta terdaftar 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan ulang di set baru: 41.7% ke 8.3% sebelum/sesudah (12 pasang); detektor lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
+| Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); rerun 96 teks 30 Des: desklib 50.0% ke 8.3% dan tropa-mini 91.7% ke 58.3% sebelum/sesudah (masing-masing 12 pasang); greyscope dan vanguard perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | hasil trigger dan behaviour per model | [docs/MODELS.md](docs/MODELS.md) |
 | Eksperimen routing dan classifier | router BM25, classifier TF-IDF | router diterapkan sebagai helper opsional; classifier ditolak setelah audit confound | [experiments/README.md](experiments/README.md) |
 
@@ -248,12 +248,12 @@ Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Porsi teks di ata
 
 | Detektor | Set teks | Sebelum | Sesudah not-just-x | Prompt polos |
 |---|---|---|---|---|
-| desklib | set 28 Des, 96 teks | 41.7% | 8.3% | 25.0% |
-| tropa-mini | 84 teks sebelumnya | 50.0% | 41.7% | 33.3% |
+| desklib | set 30 Des, 96 teks | 50.0% | 8.3% | 18.2% |
+| tropa-mini | set 30 Des, 96 teks | 91.7% | 58.3% | 63.6% |
 | greyscope | 84 teks sebelumnya | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 84 teks sebelumnya | 83.3% | 83.3% | 75.0% |
 
-Desklib dijalankan ulang di CPU pada 96 teks bahasa Inggris dari perbandingan held-out 28 Desember: empat dari 12 pasang turun melewati ambang dan tidak ada yang naik (McNemar eksak p=0.125), perubahan skor median -4.14 (interval 95% -5.57 sampai -2.83). Detektor Inggris yang lebih besar berjalan pada perbandingan 84 teks sebelumnya dan masih memerlukan GPU untuk set 96 teks ini. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%; indobert-platina menemukan 39.5% dan saksara 27.0% pada 5% false alarm. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
+Desklib dan tropa-mini dijalankan ulang di CPU pada 96 teks bahasa Inggris dari perbandingan held-out 30 Desember: untuk not-just-x, porsi desklib di atas ambang turun dari 50.0% ke 8.3% (lima dari 12 pasang turun melewati ambang, tidak ada yang naik; McNemar eksak p=0.063) dan tropa-mini dari 91.7% ke 58.3% (empat turun, tidak ada yang naik; p=0.125). Prompt polos turun dari 54.5% ke 18.2% di desklib dan dari 90.9% ke 63.6% di tropa-mini (masing-masing 11 pasang). Arm skill lain berakhir lebih rendah di tropa-mini (no-ai-slop dan stop-slop 33.3%) dan di desklib (no-ai-slop 0.0%). Greyscope dan vanguard (held out) berjalan pada perbandingan 84 teks sebelumnya dan masih memerlukan GPU untuk set 96 teks ini. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%; indobert-platina menemukan 39.5% dan saksara 27.0% pada 5% false alarm. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
 
 ### Model dan harness yang sudah diuji
 
@@ -263,7 +263,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 264 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 271 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 ## Rencana pengembangan
 

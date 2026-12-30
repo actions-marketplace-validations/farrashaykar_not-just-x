@@ -138,6 +138,49 @@ test("Chinese dates, Latin-script names and negation are tracked", () => {
   clean("这家店不错。", "这家店很好。");
 });
 
+test("ranges compare by value, catch endpoint changes and report a reversed order", () => {
+  clean("The range is 10-20.", "The range is 10 to 20.");
+  clean("The range is 10–20.", "The range is 10 to 20.");
+  clean("It covers 10 - 20 kg.", "It covers 10 to 20 kg.");
+  clean("The price is $10–$20.", "The price is $10 to $20.");
+  flags("The range is 10-20.", "The range is 10-25.", "changed:number");
+  flags("The price is $10–$20.", "The price is $10–$25.", "changed:number");
+  const reversed = compare("The range is 10-20.", "The range is 20-10.");
+  assert.ok(reversed.items.some((x) => x.level === "check" && x.kind === "number" && /reversed/.test(x.message)), JSON.stringify(reversed.items));
+});
+
+test("defined acronyms keep the entity, while translated or swapped entities are reported", () => {
+  clean("The report came from the World Health Organization (WHO).", "The report came from WHO.");
+  clean("世界卫生组织（WHO）发布报告。", "WHO 发布报告。");
+  clean("WHO 发布报告。", "世界卫生组织（WHO）发布报告。");
+  flags("The report came from the World Health Organization (WHO).", "The report came from the World Trade Organization (WTO).", "changed:name");
+  flags("The report came from the Ministry of Health.", "The report came from Kementerian Kesehatan.", "changed:name");
+});
+
+test("Han-character personal names framed by person cues are tracked", () => {
+  flags("由王小明负责。", "由李大明负责。", "changed:name");
+  flags("王小明说项目已完成。", "李大明说项目已完成。", "changed:name");
+  flags("张三和李四参加了会议。", "张三和王五参加了会议。", "changed:name");
+  flags("记者王小明报道了此事。", "记者李大明报道了此事。", "changed:name");
+  flags("会议由王小明主持。", "会议由李大明主持。", "changed:name");
+  clean("许多人参加了活动。", "很多人参加了活动。");
+  clean("程序运行正常。", "程序运行得很正常。");
+  clean("他高兴地笑了。", "他开心地笑了。");
+  clean("周报已经发了。", "周报上周就发了。");
+});
+
+test("month-less days and numeric months stay distinct in English, Indonesian and Chinese", () => {
+  flags("The meeting is on the 12th.", "The meeting is in December.", "changed:date");
+  flags("The 12th was rainy.", "December was rainy.", "changed:date");
+  flags("Rapat tanggal 12.", "Rapat bulan 12.", "changed:date");
+  flags("会议定在 12 日。", "会议定在 12 月。", "changed:date");
+  flags("会议定在 12 号。", "会议定在 13 号。", "changed:date");
+  clean("会议定在 12 日。", "会议定在 12 号。");
+  clean("会议定在 12 月。", "会议定在 12 月。");
+  clean("Rapat tanggal 12.", "Rapat 12.");
+  flags("The meeting is on the 12th.", "The meeting is on the 12th of May.", "changed:date");
+});
+
 test("the fact guard checks fidelity to the draft, not whether the draft is true", () => {
   const r = compare("The study reports a 42% saving in 2025.", "The study reports a 42% saving in 2025.");
   assert.deepEqual(r.items, []);

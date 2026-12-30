@@ -46,13 +46,13 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 264 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
+| 测试与规模 | 271 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
 | 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；已记录的 61 用例运行中，行为检查在两个模型上的通过率为 96% 到 100% |
-| 同行与检测工具 | 英文平均排名 3.5/7（7 个中第 1），印尼文 4.3/9（9 个中第 3）；desklib 超过阈值的文本从 41.7% 降到 8.3%（12 对） |
+| 同行与检测工具 | 英文平均排名 3.5/7（7 个中第 1），印尼文 4.3/9（9 个中第 3）；在 12 月 30 日的 96 篇文本集上，超过阈值的文本在 desklib 从 50.0% 降到 8.3%，在 tropa-mini 从 91.7% 降到 58.3%（各 12 对） |
 
-同行对比是 2026 年 12 月 30 日的留出运行（0.23.0 快照）；检测工具重跑仍不完整，较大模型需要 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
+同行对比是 2026 年 12 月 30 日的留出运行（0.23.0 快照）；desklib 和 tropa-mini 已在该集合上重跑，greyscope 和 vanguard 仍需 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
 
 **立即开始：** 安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），或把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，也可以使用 [GitHub Action](docs/ACTION.md)。
 
@@ -210,11 +210,11 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 264 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 271 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 65 个用例（英文 31，印尼文 31，中文 beta 3）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 67 个用例（英文 31，印尼文 31，中文 beta 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；desklib 在新集合重跑：修改前 41.7% 到修改后 8.3%（12 对）；较大检测工具需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
+| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到修改后 8.3%，tropa-mini 91.7% 到 58.3%（各 12 对）；greyscope 和 vanguard 需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
 | 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
 
@@ -248,12 +248,12 @@ humanize these three prompts without making them vague
 
 | 检测工具 | 文本集 | 修改前 | not-just-x 后 | 纯提示词 |
 |---|---|---|---|---|
-| desklib | 12 月 28 日集，96 篇 | 41.7% | 8.3% | 25.0% |
-| tropa-mini | 早期 84 篇 | 50.0% | 41.7% | 33.3% |
+| desklib | 12 月 30 日集，96 篇 | 50.0% | 8.3% | 18.2% |
+| tropa-mini | 12 月 30 日集，96 篇 | 91.7% | 58.3% | 63.6% |
 | greyscope | 早期 84 篇 | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 早期 84 篇 | 83.3% | 83.3% | 75.0% |
 
-Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：12 对中有 4 对降到阈值以下，没有一对升上去（精确 McNemar p=0.125），分数中位变化 -4.14（95% 区间 -5.57 到 -2.83）。较大的英文检测工具跑的是早期 84 篇对比，这一 96 篇文本集仍需 GPU。英文校准使用 200 篇人类和 200 篇机器文本，5% 误报时 greyscope 96.0%（AUC 0.991），tropa-mini 80.0%（0.945），vanguard 69.5%（0.896，held out），desklib 56.5%（0.870），fast-detectgpt 12.0%（0.533，未进入前后对比）。印尼文检测工具都没有达到 50% 的门槛；indobert-platina 为 39.5%，saksara 为 27.0%（5% 误报）。完整表格和局限见 [evals/detectors/README.md](evals/detectors/README.md)。
+Desklib 和 tropa-mini 在 12 月 30 日留出对比的 96 篇英文文本上用 CPU 重跑：对 not-just-x，desklib 超过阈值的比例从 50.0% 降到 8.3%（12 对中 5 对下降，没有上升；精确 McNemar p=0.063），tropa-mini 从 91.7% 降到 58.3%（4 对下降，没有上升；p=0.125）。纯提示词在 desklib 从 54.5% 降到 18.2%，在 tropa-mini 从 90.9% 降到 63.6%（各 11 对）。其他技能分支中，tropa-mini 的 no-ai-slop 和 stop-slop 为 33.3%，desklib 的 no-ai-slop 为 0.0%，低于 not-just-x。greyscope 和 vanguard（held out）跑的是早期 84 篇对比，这一 96 篇文本集仍需 GPU。英文校准使用 200 篇人类和 200 篇机器文本，5% 误报时 greyscope 96.0%（AUC 0.991），tropa-mini 80.0%（0.945），vanguard 69.5%（0.896，held out），desklib 56.5%（0.870），fast-detectgpt 12.0%（0.533，未进入前后对比）。印尼文检测工具都没有达到 50% 的门槛；indobert-platina 为 39.5%，saksara 为 27.0%（5% 误报）。完整表格和局限见 [evals/detectors/README.md](evals/detectors/README.md)。
 
 ### 已测试的模型和运行环境
 
@@ -263,7 +263,7 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 264 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 271 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
 
 ## 路线图
 

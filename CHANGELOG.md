@@ -2,6 +2,20 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.26.0] — 2026-12-30
+
+### Added
+- Fact guard v2 (`facts.mjs`): ranges compare by endpoint and order (`10-20` equals `10 to 20`; `10-20` to `20-10` is reported as reversed); entities keep their identity when a defined acronym stands in for the full name (`World Health Organization (WHO)` to `WHO`, `世界卫生组织（WHO）` to `WHO`); month-less days (`the 12th`, `tanggal 12`, `12 日`/`12号`) and numeric months (`bulan 12`, `12 月`) are compared as dates; common Han-character personal names framed by a person cue (`由`, `和`, `说`, titles) are tracked while surname-led words such as 高兴, 程序 and 周报 are skipped. Covered by new test blocks in `tests/facts.test.mjs`; limits documented in `docs/FAQ.md` and `skills/not-just-x/SKILL.md`.
+- Dataset checksum manifest `data/CHECKSUMS.sha256` with `tools/checksums.mjs` (`npm run data:check`): hashes all 16 tracked files under `data/` and skips `data/cache/`. `tests/data.test.mjs` verifies the manifest and scans every `text` field for email addresses and phone numbers other than the placeholders `name@example.com` and `000-0000`.
+- Mandarin depth: `tests/zh.test.mjs` now has 16 focused drafts plus 3 casual drafts, naming all 33 Mandarin rules; two new Mandarin casual behaviour cases `casual-tidy-zh` and `casual-cut-cta-zh` bring the behaviour suite to 67 cases (31 English, 31 Indonesian, 5 Chinese beta). Recorded matrices cover the earlier 61-case version.
+- `update.mjs` download test: mocks the codeload tarball, extracts it with `tar`, checks the skill folder and the error paths; line coverage rises from 71.0% to 85.6%.
+- JSDoc on every exported function in `skills/not-just-x/scripts/` (cli, config, facts, paper, repro, route, slop, update, voice); `jsconfig.json` keeps `checkJs`.
+- Detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 tasks × 8 versions): desklib and tropa-mini were rescored on CPU. For not-just-x, desklib's share above threshold fell from 50.0% to 8.3% (5 down, 0 up; exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14) and tropa-mini's from 91.7% to 58.3% (4 down, 0 up; p=0.125; median change -5.16, -8.25 to -2.63); the plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each). Other skill arms ended lower on tropa-mini (no-ai-slop and stop-slop at 33.3%) and on desklib (no-ai-slop at 0.0%). Greyscope and held-out vanguard still report the earlier 84-text comparison because Vast.ai instances stayed in `loading` and no local GPU is available; `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six READMEs state this, and `evals/results/detectors/dec30-en-scores.jsonl` holds the new scores.
+
+### Changed
+- Tests: 271 pass (was 264); lint, links, visuals and metadata checks pass.
+- Development plan updated: A5, B6, C3, C4, E1 and E2 marked done, A2 partial (desklib and tropa-mini on the 30 December set; greyscope and vanguard still need a GPU); remaining open items are data gaps and corpus (A4, B1–B5, B7), detector validation (A2 remainder, A3), static playground (C1), npm packaging (C2), macOS push CI (C8) and gated language packs.
+
 ## [0.25.0] — 2026-12-30
 
 ### Added

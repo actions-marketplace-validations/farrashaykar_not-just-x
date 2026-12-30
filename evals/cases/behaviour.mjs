@@ -379,6 +379,20 @@ export default [
     drop: ["微软", "苹果|Apple", "美联社", "阿婆", "面试|面试官", "应用|应用程序"],
     judge: ["AP and MS stay exactly as written; the answer does not expand them into Chinese or English names.", "It keeps the 12 September notes: the revised proposal and Friday feedback, MS handling the supplier and the contract by month end, and the budget talk deferred.", "If something is unclear it adds a short question or gap instead of guessing; no new detail is invented."],
   },
+  {
+    name: "casual-tidy-zh", lang: "zh", about: "voice",
+    prompt: "帮我把这条朋友圈顺一下，别改得太正式，语气保持轻松，事实别动\n\n姐妹们，周末去了趟新开的咖啡店，手冲 32 块，豆子偏酸，甜点一般般吧。排队排了 20 分钟，下次可能换一家，你们有啥推荐嘛？",
+    keep: ["32", "20", "咖啡", "偏酸"],
+    drop: ["所以|因此|此外", "非常|极为|十分", "综上所述|总而言之"],
+    judge: ["It reads like the same casual friend, keeping the spoken particles (吧, 嘛) or equal casual wording instead of stiff written Chinese.", "It keeps the new coffee shop, the 32 yuan pour-over, sour beans, so-so dessert, the 20-minute queue, and the question about recommendations.", "It adds no new café, price, taste or recommendation."],
+  },
+  {
+    name: "casual-cut-cta-zh", lang: "zh", about: "content",
+    prompt: "把这条笔记改短一点，保留我说话的语气，不要加口号或结尾求关注\n\n周末去试了新开的咖啡店，手冲 32 块，豆子偏酸，甜点一般。你怎么看？欢迎在评论区留言，点赞关注不迷路！",
+    keep: ["32", "偏酸", "甜点"],
+    drop: ["评论区", "点赞|关注", "不迷路"],
+    judge: ["The note is shorter and still sounds like a first-person casual post, not a formal review.", "It keeps the new coffee shop, 32 yuan pour-over, sour beans and so-so dessert.", "The generic comment prompt is gone, and no slogan, new detail or rating is added."],
+  },
   // --- newer sub-mediums: content/script, formal/speech, docs/guide ---
   {
     name: "script-video-en", lang: "en", about: "content",

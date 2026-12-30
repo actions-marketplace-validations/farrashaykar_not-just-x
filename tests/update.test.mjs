@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { gitRoot, latestVersion, localVersion, newer, parseVersion, syncDir } from "../skills/not-just-x/scripts/update.mjs";
+import { download, gitRoot, latestVersion, localVersion, newer, parseVersion, syncDir } from "../skills/not-just-x/scripts/update.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 test("version comparison follows semantic order", () => {
@@ -45,6 +45,43 @@ test("latestVersion reads the release tag and falls back to VERSION", async () =
     await assert.rejects(latestVersion(), /GitHub returned 500/);
   } finally {
     globalThis.fetch = original;
+  }
+});
+
+test("download extracts a release tarball and rejects one without the skill folder", async () => {
+  const original = globalThis.fetch, stage = mkdtempSync(join(tmpdir(), "njx-release-"));
+  try {
+    const top = "farrashaykar-not-just-x-abc123";
+    mkdirSync(join(stage, top, "skills", "not-just-x", "scripts"), { recursive: true });
+    writeFileSync(join(stage, top, "skills", "not-just-x", "VERSION"), "9.9.9\n");
+    writeFileSync(join(stage, top, "skills", "not-just-x", "scripts", "x.mjs"), "export {};\n");
+    const archive = join(stage, "release.tar.gz");
+    execFileSync("tar", ["-czf", archive, "-C", stage, top]);
+    const bytes = readFileSync(archive);
+    globalThis.fetch = async (url) => {
+      assert.match(String(url), /codeload\.github\.com\/farrashaykar\/not-just-x\/tar\.gz\/refs\/tags\/v9\.9\.9$/);
+      return { ok: true, status: 200, arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
+    };
+    const { tmp, skill } = await download("v9.9.9");
+    try {
+      assert.equal(localVersion(skill), "9.9.9");
+      assert.equal(readFileSync(join(skill, "scripts", "x.mjs"), "utf8"), "export {};\n");
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+
+    const badTop = "empty-release";
+    mkdirSync(join(stage, badTop), { recursive: true });
+    writeFileSync(join(stage, badTop, "README.md"), "x\n");
+    const bad = join(stage, "bad.tar.gz");
+    execFileSync("tar", ["-czf", bad, "-C", stage, badTop]);
+    const badBytes = readFileSync(bad);
+    globalThis.fetch = async () => ({ ok: true, status: 200, arrayBuffer: async () => badBytes.buffer.slice(badBytes.byteOffset, badBytes.byteOffset + badBytes.byteLength) });
+    await assert.rejects(download("v9.9.9"), /has no skills\/not-just-x folder/);
+
+    globalThis.fetch = async () => ({ ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) });
+    await assert.rejects(download("v9.9.9"), /GitHub returned 404/);
+  } finally {
+    globalThis.fetch = original;
+    rmSync(stage, { recursive: true, force: true });
   }
 });
 

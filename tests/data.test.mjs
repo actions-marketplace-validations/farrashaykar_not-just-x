@@ -2,10 +2,32 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { checkManifest, manifest } from "../tools/checksums.mjs";
 
 const ROOT = join(import.meta.dirname, ".."), DIR = join(ROOT, "data/texts");
 const files = readdirSync(DIR).filter((f) => f.endsWith(".jsonl")).sort();
 const readRows = (f) => readFileSync(join(DIR, f), "utf8").split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l));
+
+test("data files match the checksum manifest", () => {
+  const result = checkManifest(ROOT);
+  assert.deepEqual(result, { ok: true, changed: [], missing: [], extra: [] });
+  const listed = manifest(ROOT).trim().split("\n").map((line) => line.split("  ").slice(1).join("  "));
+  for (const name of files) assert.ok(listed.includes(`data/texts/${name}`), `not hashed: data/texts/${name}`);
+  for (const name of ["data/README.md", "data/prompts-casual.json", "data/prompts-id.json"]) assert.ok(listed.includes(name), `not hashed: ${name}`);
+  assert.ok(!listed.some((path) => path.includes("/cache/")), "cache files must not be hashed");
+});
+
+test("no real email addresses or phone numbers are passed on in texts", () => {
+  // Same contact pattern as tools/fetch-data.mjs, with the two placeholders that masking writes.
+  const CONTACT = /[\w.+-]+@[\w-]+\.\w[\w.]*\w|(?<![\d.\-/])(?:\+\d{1,3}[ -]?)?(?:\(\d{2,4}\)[ -]?)?\d{3,4}[ -]\d{3,4}[ -]?\d{3,4}(?![\d-])|(?<!\d)08\d{8,11}(?!\d)/g;
+  const ALLOW = new Set(["name@example.com", "000-0000"]);
+  for (const f of files) {
+    for (const r of readRows(f)) {
+      const hits = (r.text.match(CONTACT) ?? []).filter((hit) => !ALLOW.has(hit));
+      assert.deepEqual(hits, [], `${f}: contact in ${r.id}`);
+    }
+  }
+});
 
 test("data files follow the JSONL schema and do not reuse ids", () => {
   const ids = new Set();
