@@ -1,6 +1,6 @@
 # Development plan
 
-Updated 30 December 2026. The released baseline is v0.28.0; the 0.29.0 candidate batch is recorded below and in the working tree. The backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 30 December 2026. The released baseline is v0.28.0; the 0.29.0 candidate batches are recorded below. The backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta and beta packs for Japanese, Korean and French. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, units, time windows, names, dates, quotes, citations, qualifiers, duties, layout and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
@@ -21,16 +21,17 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 | Practice tasks | 40 English and 40 Indonesian retired/tuning drafts; official tasks are frozen at 12 per language |
 | Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`, `format`), npm bin dispatcher, rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, unit/time-window/gap checks, `--redact` report masking, offline static playground, data checksum manifest and PII scan test, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
 
-## Next slice: 0.29.0 beta language depth (candidate, in working tree)
+## Next slice: 0.29.0 candidate work
 
-The first 0.29.0 batch deepens the Japanese, Korean and French beta packs without changing their labels:
+Two complementary batches deepen the beta languages without changing their labels. Batch 1 is committed; batch 2 is in the working tree:
 
-| Area | State in the working tree |
+| Area | State |
 |---|---|
-| Beta rules | 17 rules each (up from 13): new meta-opening, popularity-claim, thanks-closer and pseudo-insight rules alongside the existing 13 habits; 185 rules in total (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 each beta) |
-| References | `references/language/{japanese,korean,french}.md` each carry 17 habit rows, one per rule, including the previously unlisted buzzword row, plus before/after examples for meta openings and stock closers |
-| Drafts and tests | Four before/after drafts per language in `tests/languages.test.mjs` (was two), one rule test per new rule, and a contract test that each beta reference keeps its beta label and one habit row per rule; 342 tests pass |
-| Behaviour suite | 79 cases: four per beta language, adding a facts case and a restraint case; recorded matrices still cover the earlier 61-case version and no model run has been done on the beta cases yet |
+| Beta rules (batch 1) | 17 rules each (up from 13): new meta-opening, popularity-claim, thanks-closer and pseudo-insight rules alongside the existing 13 habits; 185 rules in total (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 each beta) |
+| References (batch 1) | `references/language/{japanese,korean,french}.md` each carry 17 habit rows, one per rule, including the previously unlisted buzzword row, plus before/after examples for meta openings and stock closers |
+| Drafts and tests (batch 1) | Four before/after drafts per language in `tests/languages.test.mjs` (was two), one rule test per new rule, and a contract test that each beta reference keeps its beta label and one habit row per rule |
+| Behaviour suite (batch 1) | 79 cases: four per beta language, adding a facts case and a restraint case; recorded matrices still cover the earlier 61-case version and no model run has been done on the beta cases yet |
+| Beta fact guard (batch 2, in working tree) | Japanese, Korean and French dates and weekdays (`4月15日`, `4월 15일`, `15 avril`, `lundi`), units attached to numbers (`15分`, `15분`) and common precision markers (`約`, `最大`, `40%以上`, `약`, `최대`, `5명 이상`, `environ`, `au moins`, `40 % maximum`) are compared; numbers can follow kanji, kana or Hangul directly. Covered by `tests/facts.test.mjs` and playground parity cases; 343 tests pass |
 | Still gated | No corpus, no measured weights and no native review for Japanese, Korean or French, so all three stay beta; Brazilian Portuguese (D3) and wave 3 mediums (C9) remain deferred |
 
 ## Working rules
@@ -150,11 +151,11 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | C8 | macOS CI on push | P3 | Blocked | Hosted macOS capacity cancellations (`actions/runner#4833`) | Monitor; Phase 3.5 |
 | C9 | Wave 3 mediums: slides, alt text, marketing/SEO, localisation | P3 | Deferred | Kept behind data and coverage gates | Phase 4; prototype alt text first |
 | C10 | `content-agent-kit` QA gate bridge | P2 | Recipe done in 0.24.0; downstream change open | Kit lives in another repository | Phase 3.3; apply and record commit |
-| D1 | Korean (ko) beta pack | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Gate: fresh comparison, documented data position, no open P0 gap | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests in the working tree; no corpus or native review yet, so it stays beta |
-| D2 | French (fr) pack, issue #1 | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Same gate; seed examples preserved in issue | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests in the working tree; no corpus or native review yet, so it stays beta |
+| D1 | Korean (ko) beta pack | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Gate: fresh comparison, documented data position, no open P0 gap | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed for the 0.29.0 candidate; no corpus or native review yet, so it stays beta |
+| D2 | French (fr) pack, issue #1 | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Same gate; seed examples preserved in issue | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed for the 0.29.0 candidate; no corpus or native review yet, so it stays beta |
 | D3 | Brazilian Portuguese (pt-BR) pack, issue #2 | P3 | Deferred | Same gate; seed rows need native review | Phase 4; full pack only after gate |
 | D4 | Rule-proposal template language options | P3 | Done in 0.24.0 | French and pt-BR options were missing | None |
-| D5 | Japanese (ja) beta pack | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Opened with the 0.28.0 language set | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests in the working tree; no corpus or native review yet, so it stays beta |
+| D5 | Japanese (ja) beta pack | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Opened with the 0.28.0 language set | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed for the 0.29.0 candidate; no corpus or native review yet, so it stays beta |
 | E1 | Mandarin rule and eval depth | P2 | Done in 0.26.0; 0.28.0 adds corpus | Was 33 rules and 12 focused drafts, no corpus | 36 rules, 17 focused and 3 casual drafts; `hc3-zh` adds 220 human and 220 machine texts and fits weights (AUC 0.562); beta limit stays until a wider corpus and native review exist |
 | E2 | Mandarin casual/particle voice coverage | P2 | Done in 0.26.0 | Was guidance and a two-draft regression test | Third casual draft added to `tests/zh.test.mjs` and two Mandarin casual behaviour cases (`casual-tidy-zh`, `casual-cut-cta-zh`) added to the 67-case suite; recorded matrices cover the earlier 61-case version |
 
@@ -169,7 +170,7 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 | 0.27.0 | Playground, compute and detector rerun (delivered) | C1, A2 (partial), C2, C10 | Offline playground built from the CLI sources and tested against them; vanguard updated on the 30 December 96-text set with compute specifications recorded in the READMEs; npm packaging and the kit bridge stay with their owners |
 | 0.27.1 | Complete English detector matrix (delivered) | A2 | greyscope rescored on the 30 December 96-text set; all four headline English detectors on the same set |
 | 0.28.0 | Data, languages, typography and community (delivered) | A4, D1, D2, fact guard units, formatting guard, npm CLI, community follow-up | Licence-clear gap texts and Mandarin HC3 corpus measured; zh 36 rules; ja/ko/fr beta packs; format.mjs and formatting.md; npm package; community feedback plan and sponsor config |
-| 0.29.0 | Beta language depth (candidate in working tree) | D1, D2, D5 deepening | ja/ko/fr at 17 rules, 17 reference habit rows, four drafts and four behaviour cases each; 185 rules, 342 tests and 79 behaviour cases; labels stay beta until corpus and native review |
+| 0.29.0 | Beta language depth and fact guard (candidate) | D1, D2, D5 deepening; beta fact guard | ja/ko/fr at 17 rules, 17 reference habit rows, four drafts and four behaviour cases each; fact guard compares dates, weekdays, attached units and precision markers for all three; 185 rules, 343 tests and 79 behaviour cases; labels stay beta until corpus and native review |
 | 0.30.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.

@@ -37,7 +37,7 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 342 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 185 aturan untuk Inggris, Indonesia, Mandarin, serta beta Jepang, Korea, dan Prancis |
+| Tes dan ukuran | 343 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 185 aturan untuk Inggris, Indonesia, Mandarin, serta beta Jepang, Korea, dan Prancis |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa; satuan, jendela waktu, dan celah `[isi: ...]` yang tersisa juga diperiksa |
 | Skor aturan | AUC held-out 0.917 di Indonesia, 0.798 di Inggris, dan 0.562 di Mandarin (korpus HC3 sempit, beta) |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku pada run 61 kasus yang tercatat lulus di kedua model |
@@ -231,7 +231,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 342 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 343 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 79 kasus (31 Inggris, 31 Indonesia, 5 Mandarin beta, masing-masing 4 beta Jepang, Korea, dan Prancis); run tercatat memakai versi 61 kasus sebelumnya | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 3.5/7 Inggris (pertama dari 7) dan 4.3/9 Indonesia (ketiga dari 9); fakta terdaftar 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -289,7 +289,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,394 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, 2,177 teks manusia dan 232 teks mesin dalam bahasa Indonesia, serta 220 teks manusia dan 220 teks mesin dalam bahasa Mandarin: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, 40 narasi lisan Jakarta Lisan, 108 abstrak akademik Indonesia, 278 dokumen teknis Indonesia, 157 dokumen Kubernetes Inggris, 180 prompt Dolly, 440 jawaban Mandarin HC3, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 185: 19 shared, 44 Inggris, 35 Indonesia, 36 Mandarin, dan 17 masing-masing untuk beta Jepang, Korea, dan Prancis. Mandarin masih beta: aturannya diuji pada 17 draf terfokus dan 3 draf kasual serta diukur pada `hc3-zh` (220 jawaban manusia dan 220 jawaban mesin dari tanya-jawab terbuka dan keuangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, panduan tipografi, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.798 di Inggris dan 0.917 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 342 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 185: 19 shared, 44 Inggris, 35 Indonesia, 36 Mandarin, dan 17 masing-masing untuk beta Jepang, Korea, dan Prancis. Mandarin masih beta: aturannya diuji pada 17 draf terfokus dan 3 draf kasual serta diukur pada `hc3-zh` (220 jawaban manusia dan 220 jawaban mesin dari tanya-jawab terbuka dan keuangan, ChatGPT 2023), dengan AUC held-out kecil 0.562; daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, panduan tipografi, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.798 di Inggris dan 0.917 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 343 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 </details>
 
@@ -323,7 +323,7 @@ Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 | Aturannya heuristik yang dikurasi | 185 aturan (19 bersama, 44 Inggris, 35 Indonesia, 36 Mandarin beta, masing-masing 17 beta Jepang, Korea, dan Prancis) menangkap kebiasaan yang dikenal; setiap bahasa bisa melewatkan satu kebiasaan atau menandai kalimat yang wajar. Mandarin hanya punya korpus HC3 yang sempit; Jepang, Korea, dan Prancis punya contoh aturan dan empat draf masing-masing tetapi belum ada korpus. |
 | Memeriksa kesetiaan, bukan kebenaran | Fact guard melaporkan apa yang berubah antara draf dan suntingannya, atau antara dua teks yang kamu berikan. Ia tidak bisa tahu apakah sumber aslinya benar. Periksa sumbernya sendiri dan pakai `paper.mjs` untuk sitasi dan lookup. |
 
-Yang paling kuat: ketepatan. Fact guard melacak angka, satuan, jendela waktu, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, hedge, dan celah placeholder yang tersisa, lalu melaporkan perubahannya di ketiga bahasa terukur, dengan cakupan contoh untuk beta Jepang, Korea, dan Prancis. Inggris dan Indonesia punya bukti korpus dan run behaviour 61 kasus di dua harness; Indonesia juga punya aturan untuk kebiasaan lokal yang tidak dicakup skill berbahasa Inggris. Mandarin masih beta dengan korpus sempit.
+Yang paling kuat: ketepatan. Fact guard melacak angka, satuan, jendela waktu, tanggal, nama, kutipan, tautan, sitasi, qualifier, batas, kewajiban, hedge, dan celah placeholder yang tersisa, lalu melaporkan perubahannya di ketiga bahasa terukur, dengan tanggal, hari, satuan yang menempel, dan penanda presisi yang juga dilacak untuk beta Jepang, Korea, dan Prancis. Inggris dan Indonesia punya bukti korpus dan run behaviour 61 kasus di dua harness; Indonesia juga punya aturan untuk kebiasaan lokal yang tidak dicakup skill berbahasa Inggris. Mandarin masih beta dengan korpus sempit.
 
 Kalau kampus atau jurnalmu meminta kamu menyatakan penggunaan AI, katakan saja. Skill ini tidak pernah menghapus catatan seperti itu.
 
@@ -380,6 +380,10 @@ Ya, lisensi MIT. Kamu bisa memakainya, melakukan fork, atau mengirim proposal at
 Pengelola membaca kritik dan saran di berbagai platform, terutama X dan Threads, lalu mengubah yang berguna menjadi tes, aturan, dan dokumentasi. Ringkasan masukan dan rencana tindak lanjut 30 Desember 2026 ada di [docs/COMMUNITY.md](docs/COMMUNITY.md). Laporan false alarm, ide aturan, dan data berlisensi jelas diterima di [issues](https://github.com/farrashaykar/not-just-x/issues).
 
 **Sponsor:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) mendukung pengumpulan data berlisensi jelas, run detektor GPU, dan review bahasa oleh penutur asli. Tombol sponsor juga muncul di bagian atas repositori.
+
+## Pemberitahuan token tidak resmi
+
+not-just-x tidak memiliki token resmi. Token meme Solana pihak ketiga yang memakai nama proyek dan link GitHub ini diluncurkan tanpa izin dan tidak berafiliasi dengan maupun didukung proyek ini. Baca [pemberitahuan token tidak resmi](docs/TOKEN-DISCLAIMER.md) sebelum berinteraksi dengannya. Jangan membelinya sebagai donasi; gunakan [GitHub Sponsors](https://github.com/sponsors/farrashaykar) saja.
 
 ## Berkontribusi
 

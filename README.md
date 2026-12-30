@@ -37,7 +37,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 342 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 185 rules across English, Indonesian, Mandarin and beta Japanese, Korean and French |
+| Tests and size | 343 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 185 rules across English, Indonesian, Mandarin and beta Japanese, Korean and French |
 | Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages; units, time windows and leftover `[fill in: ...]` gaps are now checked too |
 | Rule score | Held-out AUC 0.917 in Indonesian, 0.798 in English and 0.562 in Mandarin (narrow HC3 corpus, beta) |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of behaviour checks in the recorded 61-case runs passed across both models |
@@ -231,7 +231,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 342 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 343 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 79 cases (31 English, 31 Indonesian, 5 Chinese beta, 4 each Japanese, Korean and French beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -289,7 +289,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,394 human and 1,592 machine texts in English, 2,177 human and 232 machine texts in Indonesian, and 220 human and 220 machine texts in Mandarin: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts, 40 Jakarta Lisan spoken narratives, 108 Indonesian academic abstracts, 278 Indonesian technical docs, 157 English Kubernetes docs, 180 Dolly prompts, 440 HC3 Mandarin answers and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 185: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese and 17 each for beta Japanese, Korean and French. Mandarin is still beta: its rules are tested against 17 focused and 3 casual drafts and measured on `hc3-zh` (220 human and 220 machine answers from open QA and finance, 2023 ChatGPT), which gives a small held-out AUC of 0.562; the list is still evolving. The references are a universal core, language files, formatting guidance and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.798 in English and 0.917 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 342 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 185: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese and 17 each for beta Japanese, Korean and French. Mandarin is still beta: its rules are tested against 17 focused and 3 casual drafts and measured on `hc3-zh` (220 human and 220 machine answers from open QA and finance, 2023 ChatGPT), which gives a small held-out AUC of 0.562; the list is still evolving. The references are a universal core, language files, formatting guidance and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.798 in English and 0.917 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 343 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 </details>
 
@@ -323,7 +323,7 @@ Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 | Its rules are curated heuristics | The 185 rules (19 shared, 44 English, 35 Indonesian, 36 Mandarin beta, 17 each Japanese, Korean and French beta) catch known habits; every language can miss one or flag a plain sentence. Mandarin has only a narrow HC3 corpus; Japanese, Korean and French have rule examples and four drafts each but no corpus yet. |
 | It checks fidelity, not truth | The fact guard reports what changed between a draft and its edit, or between two texts you pass to it. It cannot tell whether the original source is right. Verify sources yourself and use `paper.mjs` for citations and lookups. |
 
-Where it is strongest: exactness. The fact guard tracks numbers, units, time windows, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and leftover placeholder gaps, and reports changes in all three measured languages, with example coverage for beta Japanese, Korean and French. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin is beta with a narrow corpus.
+Where it is strongest: exactness. The fact guard tracks numbers, units, time windows, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and leftover placeholder gaps, and reports changes in all three measured languages, with dates, weekdays, attached units and precision markers also tracked for beta Japanese, Korean and French. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin is beta with a narrow corpus.
 
 If your school or journal asks you to say that you used AI, say so. The skill never removes such a note.
 
@@ -380,6 +380,10 @@ Yes, MIT licence. You can use it, fork it, or send a rule or data proposal; more
 The maintainer reads criticism and suggestions across platforms, especially X and Threads, and turns useful ones into tests, rules and docs. The 30 December 2026 feedback summary and follow-up plan are in [docs/COMMUNITY.md](docs/COMMUNITY.md). False alarms, rule ideas and licensed data are welcome in [issues](https://github.com/farrashaykar/not-just-x/issues).
 
 **Sponsor:** [GitHub Sponsors](https://github.com/sponsors/farrashaykar) funds licence-clear data collection, GPU detector runs and native language review. The sponsor button also appears at the top of the repository.
+
+## Unofficial token notice
+
+not-just-x has no official token. A third-party Solana meme token using the project name and GitHub link was launched without permission and is not affiliated with or endorsed by this project. Read the [unofficial token notice](docs/TOKEN-DISCLAIMER.md) before interacting with it. Do not buy it as a donation; use [GitHub Sponsors](https://github.com/sponsors/farrashaykar) instead.
 
 ## Contributing
 

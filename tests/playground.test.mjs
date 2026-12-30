@@ -61,6 +61,12 @@ test("playground fact guard matches the CLI on ranges, names, dates and qualifie
     ["Rapat tanggal 12.", "Rapat bulan 12."],
     ["You can save up to 30% on every order.", "You can save 30% on every order."],
     ["We cut weekly meetings from 5 to 2.", "We cut weekly meetings from 2 to 5."],
+    ["毎日15分で練習します。", "毎日15時間で練習します。"],
+    ["最大で約40%削減されます。", "40%削減されます。"],
+    ["무료 체험은 4월 15일까지입니다.", "무료 체험은 4월 16일까지입니다."],
+    ["작업 시간을 최대 약 40% 줄입니다.", "작업 시간을 40% 줄입니다."],
+    ["La réduction est d'environ 40 %.", "La réduction est de 40 %."],
+    ["La réunion est lundi.", "La réunion est mardi."],
   ];
   for (const [before, after] of cases) assert.deepEqual(plain(engine.compare(before, after)), plain(compare(before, after)), before);
 });

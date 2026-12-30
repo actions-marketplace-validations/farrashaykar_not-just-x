@@ -199,6 +199,44 @@ test("units, vague quantities, time windows and leftover placeholders are guarde
   clean("We will notify you [fill in: date] by Friday.", "We will notify you by Friday.");
 });
 
+test("Japanese, Korean and French dates, units and precision markers are tracked", () => {
+  flags("毎日15分で練習します。", "毎日15時間で練習します。", "changed:number");
+  flags("作業は15分です。", "作業は15時間です。", "changed:number");
+  clean("毎日15分で練習します。", "毎日15 minで練習します。");
+  flags("最大で約40%削減されます。", "40%削減されます。", "check:qualifier");
+  flags("40%以上の人が賛成しています。", "40%の人が賛成しています。", "check:qualifier");
+  flags("4月15日まで無料です。", "4月16日まで無料です。", "changed:date");
+  flags("4月15日以降に申し込めます。", "4月15日までに申し込めます。", "check:window");
+  clean("この店は予約3件です。", "この店は3件です。");
+  flags("第3章の売上は12%増です。", "第3章の売上は13%増です。", "changed:number");
+
+  flags("작업 시간을 최대 약 40% 줄입니다.", "작업 시간을 40% 줄입니다.", "check:qualifier");
+  flags("무료 체험은 4월 15일까지입니다.", "무료 체험은 4월 16일까지입니다.", "changed:date");
+  flags("2026년 4월 15일 개강합니다.", "2026년 4월 16일 개강합니다.", "changed:date");
+  assert.deepEqual(extract("무료 체험은 4월 15일까지입니다.").date, ["month 4 day 15"]);
+  flags("15분 걸립니다.", "15시간 걸립니다.", "changed:number");
+  flags("참가자는 5명 이상입니다.", "참가자는 5명입니다.", "check:number");
+  clean("참가자는 5명 이상입니다.", "참가자는 최소 5명입니다.");
+
+  flags("Le délai est de 15 minutes.", "Le délai est de 15 heures.", "changed:number");
+  clean("Le délai est de 15 minutes.", "Le délai est de 15 min.");
+  flags("La réduction est d'environ 40 %.", "La réduction est de 40 %.", "check:qualifier");
+  clean("La réduction est d'environ 40 %.", "La réduction est d'à peu près 40 %.");
+  flags("L'essai est ouvert jusqu'au 15 avril.", "L'essai est ouvert jusqu'au 16 avril.", "changed:date");
+  flags("L'essai est ouvert jusqu'au 15 avril 2026.", "L'essai est ouvert jusqu'au 15 avril 2027.", "changed:date");
+  flags("La réunion est lundi.", "La réunion est mardi.", "changed:date");
+  flags("En mai 2026, nous ouvrons.", "En juin 2026, nous ouvrons.", "changed:date");
+  flags("En mai, nous ouvrons.", "En juin, nous ouvrons.", "changed:date");
+  clean("En mai, nous ouvrons.", "Nous ouvrons en mai.");
+  assert.deepEqual(extract("Mars is the fourth planet.").date, []);
+  flags("Les inscriptions sont ouvertes à partir du 15 avril.", "Les inscriptions sont ouvertes jusqu'au 15 avril.", "check:window");
+  assert.deepEqual(extract("L'essai est ouvert jusqu'au 15 avril 2026.").date, ["2026 year month 4 day 15"]);
+  flags("Il faut au moins 3 jours.", "Il faut 3 jours.", "check:qualifier");
+  flags("Le traitement prend 40 % maximum.", "Le traitement prend 40 %.", "check:qualifier");
+  clean("L'essai est ouvert jusqu'au 15 avril.", "L'essai court jusqu'au 15 avril.");
+  clean("La réunion est lundi.", "La réunion aura lieu lundi.");
+});
+
 test("the fact guard checks fidelity to the draft, not whether the draft is true", () => {
   const r = compare("The study reports a 42% saving in 2025.", "The study reports a 42% saving in 2025.");
   assert.deepEqual(r.items, []);

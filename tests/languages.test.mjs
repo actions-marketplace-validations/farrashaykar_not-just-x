@@ -80,7 +80,7 @@ const drafts = {
       id: "fr-article",
       rules: ["fr-meta-opening", "fr-pseudo-insight", "fr-thanks-closer"],
       before: "Dans cet article, nous allons voir comment réduire vos notes de frais. Cette méthode n'est rien d'autre qu'une révolution pour l'équipe. Merci de votre lecture.",
-      after: "En mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours.",
+      after: "Les notes de frais passent par l'application et le délai est passé de cinq à deux jours.",
     },
     {
       id: "fr-popularity",

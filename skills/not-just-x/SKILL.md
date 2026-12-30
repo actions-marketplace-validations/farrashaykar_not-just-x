@@ -234,5 +234,6 @@ The fact guard compares a draft with its edit, or two texts you pass to it. It d
 ranges by endpoint and order, keeps an entity when a defined acronym stands in for its full name, and keeps month-less days separate from
 numeric months. For Mandarin it tracks numbers, degree bounds such as 最高, 最多 and 至多, month and day dates, negation, Latin-script
 names and common Han-character names framed by a person cue; unusual names, names with no cue and free-form details still need a human
-read. Scores on short texts (under about 80 words, or 80 characters in Mandarin) are flagged as unreliable, so read the findings instead
+read. For Japanese, Korean and French it tracks dates and weekdays, units attached to numbers and common precision markers; unusual
+counters, paraphrased bounds and idioms still need a human read. Scores on short texts (under about 80 words, or 80 characters in Mandarin) are flagged as unreliable, so read the findings instead
 of trusting the number.
