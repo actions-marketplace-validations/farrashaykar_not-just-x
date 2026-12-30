@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -57,7 +57,7 @@ test("gitRoot only accepts a clone whose origin is this repository", () => {
     git("remote", "add", "origin", "https://github.com/other/not-just-x.git");
     assert.equal(gitRoot(dir), null);
     git("remote", "set-url", "origin", "https://github.com/farrashaykar/not-just-x.git");
-    assert.equal(gitRoot(dir).replaceAll("\\", "/").toLowerCase(), dir.replaceAll("\\", "/").toLowerCase());
+    assert.equal(realpathSync(gitRoot(dir)).replaceAll("\\", "/").toLowerCase(), realpathSync(dir).replaceAll("\\", "/").toLowerCase());
     assert.equal(gitRoot(join(dir, "missing-folder")), null);
   } finally {
     rmSync(dir, { recursive: true, force: true });
