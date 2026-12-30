@@ -2,6 +2,18 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.27.0] — 2026-12-30
+
+### Added
+- Offline static playground in `playground/`: `index.html` and `app.js` show findings, rule hits, fact diff and the short-text score warning for a draft and an optional edited version, across modes and languages, with English, Indonesian and Mandarin examples. No install, no network and no external assets.
+- `tools/build-playground.mjs` generates `playground/engine.js` from the same rule files, `slop.mjs`, `facts.mjs`, `voice.mjs`, `config.mjs`, `redact.mjs` and `weights.json` that the CLI runs (`npm run playground:build`, `npm run playground:check`). `tests/playground.test.mjs` fails when the generated engine is stale and checks inspect, score, rule hits and fact diffs against the CLI for English, Indonesian, Mandarin, code mode and rule selections.
+- Held-out vanguard detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 pairs per arm) on an NVIDIA RTX 3090 (24 GB): for not-just-x the share above threshold fell from 100.0% to 41.7% (7 down, 0 up; exact McNemar p=0.016; median change -18.56, 95% interval -20.49 to -11.85), the plain prompt went from 100.0% to 63.6% (11 pairs), and other skill arms ended between 50.0% and 66.7%, so not-just-x ended lowest. Greyscope still reports the earlier 84-text comparison (91.7% to 83.3%) because its 8.4 GB model download did not finish; the READMEs, `docs/BENCHMARKS.md` and `evals/detectors/README.md` state this.
+- Test compute specifications recorded in the six READMEs without naming compute providers: CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM), NVIDIA T4 16 GB for the 27 December detector calibration, and NVIDIA RTX 3090 24 GB on a 96-vCPU, 110 GB RAM host for the 30 December vanguard rerun (torch 2.9.1+cu126, transformers 5.24.1).
+
+### Changed
+- Tests: 276 pass (was 271); lint, links, visuals and metadata checks pass.
+- `docs/ARCHITECTURE.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md` and the six READMEs describe the playground and the compute specifications.
+
 ## [0.26.0] — 2026-12-30
 
 ### Added
@@ -10,7 +22,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 - Mandarin depth: `tests/zh.test.mjs` now has 16 focused drafts plus 3 casual drafts, naming all 33 Mandarin rules; two new Mandarin casual behaviour cases `casual-tidy-zh` and `casual-cut-cta-zh` bring the behaviour suite to 67 cases (31 English, 31 Indonesian, 5 Chinese beta). Recorded matrices cover the earlier 61-case version.
 - `update.mjs` download test: mocks the codeload tarball, extracts it with `tar`, checks the skill folder and the error paths; line coverage rises from 71.0% to 85.6%.
 - JSDoc on every exported function in `skills/not-just-x/scripts/` (cli, config, facts, paper, repro, route, slop, update, voice); `jsconfig.json` keeps `checkJs`.
-- Detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 tasks × 8 versions): desklib and tropa-mini were rescored on CPU. For not-just-x, desklib's share above threshold fell from 50.0% to 8.3% (5 down, 0 up; exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14) and tropa-mini's from 91.7% to 58.3% (4 down, 0 up; p=0.125; median change -5.16, -8.25 to -2.63); the plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each). Other skill arms ended lower on tropa-mini (no-ai-slop and stop-slop at 33.3%) and on desklib (no-ai-slop at 0.0%). Greyscope and held-out vanguard still report the earlier 84-text comparison because Vast.ai instances stayed in `loading` and no local GPU is available; `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six READMEs state this, and `evals/results/detectors/dec30-en-scores.jsonl` holds the new scores.
+- Detector rerun on the 30 December 2026 held-out comparison (96 English texts, 12 tasks × 8 versions): desklib and tropa-mini were rescored on CPU. For not-just-x, desklib's share above threshold fell from 50.0% to 8.3% (5 down, 0 up; exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14) and tropa-mini's from 91.7% to 58.3% (4 down, 0 up; p=0.125; median change -5.16, -8.25 to -2.63); the plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each). Other skill arms ended lower on tropa-mini (no-ai-slop and stop-slop at 33.3%) and on desklib (no-ai-slop at 0.0%). Greyscope and held-out vanguard still report the earlier 84-text comparison because no GPU runner was available at that release; `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six READMEs state this, and `evals/results/detectors/dec30-en-scores.jsonl` holds the new scores. Vanguard was rerun on the 30 December set in 0.27.0.
 
 ### Changed
 - Tests: 271 pass (was 264); lint, links, visuals and metadata checks pass.

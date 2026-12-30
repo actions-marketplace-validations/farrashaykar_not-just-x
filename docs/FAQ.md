@@ -69,7 +69,7 @@ Below about 80 words, or 80 Chinese characters, `slop.mjs` prints a short-text w
 
 ### How can I try it without any model at all?
 
-Run the script-only demo in [examples/script-only-demo.md](../examples/script-only-demo.md). It uses `slop.mjs`, `check.mjs`, `repro.mjs` and two local files with no model, no API key and no network, and shows the score drop, the fact diff and the hard fact gate.
+Run the script-only demo in [examples/script-only-demo.md](../examples/script-only-demo.md). It uses `slop.mjs`, `check.mjs`, `repro.mjs` and two local files with no model, no API key and no network, and shows the score drop, the fact diff and the hard fact gate. For a zero-install try, open [playground/index.html](../playground/index.html) in a browser: it runs the same rule engine and fact guard locally, offline, and shows findings, rule hits, the fact diff and the short-text warning.
 
 ### How do I keep it updated?
 

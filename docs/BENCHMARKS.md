@@ -41,22 +41,23 @@ published as final results.
 - English calibration: greyscope 96.0% found (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), fast-detectgpt 12.0%
   (0.533, excluded from before/after).
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% at 5% false alarms, neither reached the 50% bar, so no Indonesian before/after table.
+- Test compute: CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM); detector calibration on an NVIDIA T4 16 GB; 30 December vanguard rerun on an NVIDIA RTX 3090 24 GB with a 96-vCPU, 110 GB RAM host.
 
-On 30 December 2026, desklib and tropa-mini were rescored on CPU on the 96 English texts of the 30 December 2026 held-out comparison (12 pairs per arm):
+On 30 December 2026, desklib and tropa-mini were rescored on CPU and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 pairs per arm):
 
 | Detector | Before above threshold | After not-just-x | Plain prompt |
 |---|---|---|---|
 | desklib | 50.0% | 8.3% | 18.2% (11 pairs) |
 | tropa-mini | 91.7% | 58.3% | 63.6% (11 pairs) |
+| vanguard (held out) | 100.0% | 41.7% | 63.6% (11 pairs) |
 
-For not-just-x, desklib had five texts cross down and none cross up (exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14) and tropa-mini had four down and none up (p=0.125; median change -5.16, -8.25 to -2.63). One plain-prompt version was under 50 words, so the plain column has 11 pairs. Other skill arms ended between 0.0% and 16.7% on desklib and between 33.3% and 66.7% on tropa-mini; on tropa-mini no-ai-slop and stop-slop ended lower than not-just-x (33.3%), and on desklib no-ai-slop ended at 0.0%. Full arm tables are in [evals/detectors/README.md](../evals/detectors/README.md). Greyscope and held-out vanguard still need a GPU for this set.
+For not-just-x, desklib had five texts cross down and none cross up (exact McNemar p=0.063; median change -5.06, 95% interval -6.68 to -1.14), tropa-mini had four down and none up (p=0.125; median change -5.16, -8.25 to -2.63) and vanguard had seven down and none up (p=0.016; median change -18.56, -20.49 to -11.85). One plain-prompt version was under 50 words, so the plain column has 11 pairs. Other skill arms ended between 0.0% and 16.7% on desklib, between 33.3% and 66.7% on tropa-mini and between 50.0% and 66.7% on vanguard; on tropa-mini no-ai-slop and stop-slop ended lower than not-just-x (33.3%), on desklib no-ai-slop ended at 0.0%, and on vanguard not-just-x ended lowest. Full arm tables are in [evals/detectors/README.md](../evals/detectors/README.md). Greyscope still needs a GPU for this set.
 
-The earlier comparison on an older draft set (84 English texts, 12 pairs per arm) remains the latest available result for greyscope and vanguard:
+The earlier comparison on an older draft set (84 English texts, 12 pairs per arm) remains the latest available result for greyscope:
 
 | Detector | Before above threshold | After not-just-x | Plain prompt |
 |---|---|---|---|
 | greyscope | 91.7% | 83.3% | 83.3% |
-| vanguard (held out) | 83.3% | 83.3% | 75.0% |
 
 Every arm lowered scores a little and the plain prompt did about as much. Detector scores show how text looks to these tools at this
 date; they do not prove who wrote it, and the skill does not promise a pass rate.

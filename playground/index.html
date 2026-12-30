@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>not-just-x playground</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f7f4; --panel: #fff; --ink: #1c1c1a; --muted: #5c5c57; --line: #dcdcd5; --accent: #1f6f5c; --warn: #8a5a00; --bad: #9b2c2c; --chip: #eef2ef; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141513; --panel: #1d1f1c; --ink: #eceee8; --muted: #a4a79e; --line: #343831; --accent: #6fc7b0; --warn: #e2b25c; --bad: #f08a8a; --chip: #262b26; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 18px 48px; }
+  header h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -0.01em; }
+  header p { margin: 0 0 20px; color: var(--muted); max-width: 70ch; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.93rem; }
+  textarea { width: 100%; min-height: 190px; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+  select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-top: 14px; }
+  .controls .spacer { flex: 1 1 12px; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  @media (prefers-color-scheme: dark) { button.primary { color: #10201b; } }
+  button:hover { filter: brightness(0.96); }
+  .samples { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; color: var(--muted); font-size: 0.9rem; }
+  .samples button { padding: 4px 10px; font-size: 0.88rem; }
+  h2 { font-size: 1.12rem; margin: 0 0 10px; }
+  h3 { font-size: 0.98rem; margin: 16px 0 8px; }
+  .score { display: flex; flex-wrap: wrap; gap: 18px; align-items: baseline; }
+  .score .num { font-size: 2.4rem; font-weight: 700; line-height: 1; }
+  .score .meta { color: var(--muted); }
+  .note { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--chip); color: var(--muted); font-size: 0.92rem; }
+  .note.warn { color: var(--warn); }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: var(--chip); border: 1px solid var(--line); }
+  .badge.changed { color: var(--bad); border-color: var(--bad); }
+  .badge.check { color: var(--warn); border-color: var(--warn); }
+  .finding { border-top: 1px solid var(--line); padding: 11px 0; }
+  .finding:first-of-type { border-top: 0; padding-top: 0; }
+  .finding .head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .finding code, .facts code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.88em; }
+  .finding blockquote { margin: 6px 0 4px; padding: 6px 10px; border-left: 3px solid var(--line); color: var(--muted); font-size: 0.93rem; overflow-wrap: anywhere; }
+  .finding p { margin: 3px 0; font-size: 0.93rem; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .facts li { margin-bottom: 7px; }
+  details pre { overflow: auto; max-height: 420px; padding: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 0.82rem; }
+  .hidden { display: none; }
+  footer { color: var(--muted); font-size: 0.86rem; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>not-just-x playground</h1>
+    <p>Runs the same rule engine and fact guard as the command line tool, entirely in this browser tab. Nothing is uploaded and no network request is made.</p>
+  </header>
+
+  <section class="panel" aria-label="Input">
+    <div class="samples" id="samples">
+      <span>Load an example:</span>
+      <button type="button" data-sample="en">English</button>
+      <button type="button" data-sample="id">Indonesian</button>
+      <button type="button" data-sample="zh">中文</button>
+    </div>
+    <div class="grid">
+      <div>
+        <label for="draft">Draft</label>
+        <textarea id="draft" placeholder="Paste a draft to check for machine-made habits..."></textarea>
+      </div>
+      <div>
+        <label for="edited">Edited version <span class="muted">(optional, for the fact guard)</span></label>
+        <textarea id="edited" placeholder="Paste the edited version to compare facts: numbers, names, dates, links, qualifiers and duties."></textarea>
+      </div>
+    </div>
+    <div class="controls">
+      <fieldset>
+        <label for="mode">Mode</label>
+        <select id="mode"></select>
+      </fieldset>
+      <fieldset>
+        <label for="lang">Language</label>
+        <select id="lang"></select>
+      </fieldset>
+      <span class="spacer"></span>
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="check" class="primary">Check</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="result" aria-live="polite">
+    <h2>Report</h2>
+    <div id="summary"></div>
+    <div id="facts"></div>
+    <div id="findings"></div>
+    <div id="hits"></div>
+    <details id="jsonBox">
+      <summary>JSON</summary>
+      <p class="muted"><button type="button" id="copy">Copy JSON</button> <span id="copied"></span></p>
+      <pre id="json"></pre>
+    </details>
+  </section>
+
+  <footer>
+    A low score means none of the known patterns were found, not that the text is good. A high score is not proof a machine wrote it. Short texts are flagged as unreliable. Rules run locally; generated from the CLI sources so the two stay in step.
+  </footer>
+</main>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

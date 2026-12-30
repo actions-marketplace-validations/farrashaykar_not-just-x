@@ -46,13 +46,14 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 271 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
+| テストと規模 | 276 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
 | 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。記録済み 61 ケース実行の振る舞いチェックは両モデルで 96%〜100% 合格 |
-| ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。12 月 30 日セット 96 テキストで、しきい値を超えたテキストは desklib が 50.0% から 8.3%、tropa-mini が 91.7% から 58.3% に減少（各 12 ペア） |
+| ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。12 月 30 日セット 96 テキストで、しきい値を超えたテキストは desklib が 50.0% から 8.3%、tropa-mini が 91.7% から 58.3%、vanguard が 100.0% から 41.7% に減少（各 12 ペア） |
+| テスト計算環境 | CPU のみの再実行は 2 コア（Intel Core i3-7020U、RAM 8 GB）。GPU 実行は NVIDIA T4 16 GB と NVIDIA RTX 3090 24 GB（96 vCPU・110 GB RAM のホスト） |
 
-ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。desklib と tropa-mini はそのセットで再実行し、greyscope と vanguard はまだ GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
+ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。desklib、tropa-mini、vanguard はそのセットで再実行し、greyscope はまだ GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
 
 **すぐに始める:** Claude Code プラグインをインストールし（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピーするか、[GitHub Action](docs/ACTION.md) を使ってください。
 
@@ -185,6 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | 依頼からドメイン core とサブメディアを提案 |
 | [MCP サーバー](tools/mcp-server.mjs) | MCP クライアント向けに stdio で 6 つのツール。詳しくは [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 変更されたドキュメントと UI テキストを検査。詳しくは [ACTION.md](docs/ACTION.md) |
+| [静的プレイグラウンド](playground/index.html) | オフラインで動くブラウザーページ：同じルール、指摘、rule hit、fact guard、短いテキストの警告を、インストールもネットワークもなしで確認 |
 
 `slop.mjs`、`check.mjs`、`repro.mjs` は `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` ほか 6 種）、`--only <ids>`（別名 `--rules`）、`--skip <ids>` でルールパックを絞り込め、`--lang <en|id|zh>` と `--stdin` も使えます。`slop.mjs --list-rules` はモードと言語に合うルールを表示し、`--json` はルール id と件数を持つ `ruleHits` と有効な `selection` を含みます。`slop.mjs` と `check.mjs` は `--fail-on <スコア>` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして扱い、1 ファイルごとに 1 レポートを出し、スコア対象のファイルがしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode` または `preset`、`lang`、`failOn`、`only`、`skip` を設定できます。プリセット表、モード別のルール数、推奨設定は [ルールガイド](docs/RULES.md) にあります。事実のハードゲートには `check.mjs original.md edited.md --fail-on-facts` を使います。`--allow-facts` の外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を書いて固定できます。モデルを使わないスクリプトのみのデモは [examples/script-only-demo.md](examples/script-only-demo.md) にあります。`facts.mjs`、`check.mjs`、`slop.mjs`、`repro.mjs` の `--redact` は、テキストと JSON レポート内のメール、リンク、電話番号、一般的なトークン形式を伏せます。
 
@@ -210,11 +212,11 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 271 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 276 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 67 ケース（英語 31、インドネシア語 31、中国語ベータ 5）。記録済みの実行は以前の 61 ケース版 | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。12 月 30 日の 96 テキスト再実行: desklib 編集前 50.0% → 編集後 8.3%、tropa-mini 91.7% → 58.3%（各 12 ペア）。greyscope と vanguard は GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
+| 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。12 月 30 日の 96 テキスト再実行: desklib 編集前 50.0% → 編集後 8.3%、tropa-mini 91.7% → 58.3%、vanguard 100.0% → 41.7%（各 12 ペア）。greyscope は GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
 | ルーティングと分類器の実験 | BM25 ルーター、TF-IDF 分類器 | ルーターは任意ヘルパーとして採用、分類器は交絡監査の後で不採用 | [experiments/README.md](experiments/README.md) |
 
@@ -251,9 +253,9 @@ humanize these three prompts without making them vague
 | desklib | 12 月 30 日セット 96 テキスト | 50.0% | 8.3% | 18.2% |
 | tropa-mini | 12 月 30 日セット 96 テキスト | 91.7% | 58.3% | 63.6% |
 | greyscope | 以前の 84 テキスト | 91.7% | 83.3% | 83.3% |
-| vanguard (held out) | 以前の 84 テキスト | 83.3% | 83.3% | 75.0% |
+| vanguard (held out) | 12 月 30 日セット 96 テキスト | 100.0% | 41.7% | 63.6% |
 
-Desklib と tropa-mini は 12 月 30 日の保持比較にある英語 96 テキストで CPU 再実行しました。not-just-x では、しきい値を超えた割合が desklib で 50.0% から 8.3%（12 ペアのうち 5 ペアが下降、上昇なし。厳密 McNemar p=0.063）、tropa-mini で 91.7% から 58.3%（4 ペア下降、上昇なし。p=0.125）になりました。素のプロンプトは desklib で 54.5% から 18.2%、tropa-mini で 90.9% から 63.6% でした（各 11 ペア）。ほかのスキルの比較では、tropa-mini で no-ai-slop と stop-slop が 33.3%、desklib で no-ai-slop が 0.0% と not-just-x より低く終わりました。greyscope と vanguard（held out）は以前の 84 テキスト比較で実行しており、この 96 テキストのセットにはまだ GPU が必要です。英語の較正は人間 200・機械 200 テキストで、偽陽性 5% のとき greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、vanguard 69.5%（0.896、held out）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届かず、indobert-platina は 39.5%、saksara は 27.0% でした（偽陽性 5%）。詳細な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
+Desklib と tropa-mini は CPU で、vanguard（held out）は NVIDIA RTX 3090（24 GB）で、12 月 30 日の保持比較にある英語 96 テキストを再実行しました。not-just-x では、しきい値を超えた割合が desklib で 50.0% から 8.3%（12 ペアのうち 5 ペアが下降、上昇なし。厳密 McNemar p=0.063）、tropa-mini で 91.7% から 58.3%（4 ペア下降、上昇なし。p=0.125）、vanguard で 100.0% から 41.7%（7 ペア下降、上昇なし。p=0.016）になりました。素のプロンプトは desklib で 54.5% から 18.2%、tropa-mini で 90.9% から 63.6%、vanguard で 100.0% から 63.6% でした（各 11 ペア）。ほかのスキルの比較では、tropa-mini で no-ai-slop と stop-slop が 33.3%、desklib で no-ai-slop が 0.0% と not-just-x より低く終わりましたが、vanguard では not-just-x が最も低く終わりました（ほかのスキルは 50.0% から 66.7%）。greyscope は以前の 84 テキスト比較で実行しており、この 96 テキストのセットにはまだ GPU が必要です。英語の較正は人間 200・機械 200 テキストで、偽陽性 5% のとき greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、vanguard 69.5%（0.896、held out）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届かず、indobert-platina は 39.5%、saksara は 27.0% でした（偽陽性 5%）。詳細な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
 
 ### テストしたモデルとハーネス
 
@@ -263,7 +265,7 @@ Desklib と tropa-mini は 12 月 30 日の保持比較にある英語 96 テキ
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,751 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 271 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
+ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 276 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
 
 ## ロードマップ
 

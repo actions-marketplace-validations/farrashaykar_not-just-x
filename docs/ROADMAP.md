@@ -1,25 +1,25 @@
 # Development plan
 
-Updated 30 December 2026 after release v0.26.0 and the backlog audit in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 30 December 2026 after release v0.27.0 and the backlog audit in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, names, dates, quotes, citations, qualifiers, duties and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
 This page replaces the earlier phase notes with a current plan. It includes the work that was skipped, deferred or blocked, so nothing drops out of view. Completed release history lives in [CHANGELOG.md](../CHANGELOG.md); the evidence snapshot is in [AUDIT.md](AUDIT.md) and [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
-## Baseline at v0.26.0
+## Baseline at v0.27.0
 
 | Area | Current state |
 |---|---|
 | Skill surface | 11 domains, 39 sub-mediums, 12 modes and 13 job presets; universal core, language files, register, voice and hardening checklist |
 | Rules | 131 rules: 19 shared, 44 English, 35 Indonesian, 33 Mandarin (beta) |
-| Tests and CI | 271 tests pass; lint, links, visuals and metadata checks pass; Linux Node 20/22/26 and Windows Node 24 on push; macOS on manual workflow |
+| Tests and CI | 276 tests pass; lint, links, visuals and metadata checks pass; Linux Node 20/22/26 and Windows Node 24 on push; macOS on manual workflow |
 | Official comparison | 30 December 2026 held-out run, 0.23.0 snapshot `a2f4ec8e7e8c`: `not-just-x` mean rank 3.5/7 English (first of seven) and 4.3/9 Indonesian (third of nine); listed facts kept 100% in both languages; clarity 4.9/5 and meaning 4.4/5 |
 | Behaviour matrices | 67 cases today (31 English, 31 Indonesian, 5 Chinese beta); recorded matrices cover the earlier 61-case version: OpenCode default model on 0.21.0 files 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; Claude Code on 0.19.0 files 22/29, 22/29, 3/3 |
 | Trigger suite | 20/20 on Claude Code and the default OpenCode model |
-| Detectors | Calibration on 200 human and 200 machine texts per language; on the 30 December 96-text set, desklib went from 50.0% to 8.3% above threshold and tropa-mini from 91.7% to 58.3% (12 pairs each); greyscope and vanguard still need a GPU rerun; no validated open Indonesian detector |
+| Detectors | Calibration on 200 human and 200 machine texts per language; on the 30 December 96-text set, desklib went from 50.0% to 8.3%, tropa-mini from 91.7% to 58.3% and vanguard from 100.0% to 41.7% above threshold (12 pairs each); greyscope still needs a GPU rerun; no validated open Indonesian detector |
 | Data | 1,057 human and 1,592 machine English texts; 1,751 human and 232 machine Indonesian texts; no Mandarin corpus |
 | Practice tasks | 40 English and 40 Indonesian retired/tuning drafts; official tasks are frozen at 12 per language |
-| Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`), rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, `--redact` report masking, data checksum manifest and PII scan test, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
+| Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`), rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, `--redact` report masking, offline static playground, data checksum manifest and PII scan test, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
 
 ## Working rules
 
@@ -38,13 +38,13 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 |---|---|---|---|
 | P0 | Fresh held-out comparison and proof refresh | Done in 0.24.0 | `RESULTS.md`, six READMEs, benchmarks, FAQ, roadmap and audit updated |
 | P0 | Audit fixes: IDE badge, Action fact gate, QA gate bridge, Mandarin casual test, template options, docs drift | Done in 0.24.0 | Tests and docs merged; resolution log in BACKLOG-AUDIT |
-| P1 | GPU rerun of larger English detectors on the 96-text set | Partial in 0.26.0 | desklib and tropa-mini are rescored on the 30 December 96-text set; greyscope and vanguard still need a working GPU runner |
+| P1 | GPU rerun of larger English detectors on the 96-text set | Partial in 0.27.0 | desklib, tropa-mini and vanguard are rescored on the 30 December 96-text set; greyscope still needs a GPU run |
 | P1 | Validated Indonesian detector | Blocked | An open detector clears the 50% bar at 5% false alarms, or a documented hand check is published |
 | P1 | Data for real gaps: Indonesian casual, Indonesian academic/career/code, English docs/UI/prompts, Mandarin corpus | Open | Licence-clear data added, measured and reflected in evidence and false-alarm notes |
 | P2 | Fact guard v2: range and entity normalisation, Han names, month-less dates | Done in 0.26.0 | Range order, defined-acronym aliases, Han names with person cues, month-less days and numeric months are compared and tested; limits documented |
 | P2 | Prompt-injection breadth across code comments, UI strings, notes and tool output | Done in 0.25.0 | Six injection cases (EN/ID) cover draft notes, code comments, UI strings, product notes and tool output; recorded matrices cover the earlier 61-case version |
 | P2 | `update.mjs` coverage, JSDoc/jsconfig, PII/secret redaction, docs drift check | Done in 0.26.0 | `--redact` tested on four CLIs; all exported script functions have JSDoc and `jsconfig.json` is present; `update.mjs` download/tar tests added (85.6% lines); config keys and backlog IDs covered by `tests/docs-drift.test.mjs` |
-| P2 | Static playground | Open | Zero-dependency page runs `slop`/`check` logic locally and passes checks |
+| P2 | Static playground | Done in 0.27.0 | Zero-dependency offline page runs the generated rule engine and fact guard locally, shows findings, rule hits, fact diff and score warning; generated engine compared with the CLI in tests |
 | P3 | npm package, one-command install, retrieval rerun, macOS CI restore | Partial | Retrieval rerun on 39 subs done in 0.25.0; npm package or npx path open; macOS back on push when capacity allows |
 | P3 | Wave 3 mediums and language packs (Korean, French, Brazilian Portuguese) | Deferred | Triggered only after the data and coverage gates below |
 
@@ -52,9 +52,9 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 
 ### 1.1 GPU rerun for the larger English detectors
 
-Progress in 0.26.0: desklib and tropa-mini were rescored on CPU on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm), superseding their 28 December and earlier 84-text rows; for not-just-x, desklib fell from 50.0% to 8.3% above threshold and tropa-mini from 91.7% to 58.3%. Vast.ai instances stayed in `loading` and the local machine has no GPU, so the 1.6 GB vanguard model was not fetched and greyscope (a 4B model) cannot fit the 8 GB CPU machine; both still report the earlier 84-text comparison.
+Progress: desklib and tropa-mini were rescored on CPU and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm), superseding their earlier rows; for not-just-x, desklib fell from 50.0% to 8.3% above threshold, tropa-mini from 91.7% to 58.3% and vanguard from 100.0% to 41.7%. Greyscope (a 4B model, 8.4 GB) still reports the earlier 84-text comparison because its model download did not finish on the GPU runner.
 
-Steps left: on a working GPU runner (Colab T4 or Vast) score `evals/results/detectors/new-dec30-texts.jsonl` with `python score.py ... --only greyscope,vanguard`, merge the rows into `evals/results/detectors/dec30-en-scores.jsonl`, run `report.mjs pairs ... --final`, then update `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six README detector tables. Keep one newest row per detector.
+Steps left: on a GPU runner score `evals/results/detectors/new-dec30-texts.jsonl` with `python score.py ... --only greyscope`, merge the rows into `evals/results/detectors/dec30-en-scores.jsonl`, run `report.mjs pairs ... --final`, then update `evals/detectors/README.md`, `docs/BENCHMARKS.md` and the six README detector tables. Keep one newest row per detector.
 
 Exit condition: every English detector row names the same 30 December 96-text set, or explicitly states why it could not be run.
 
@@ -120,7 +120,7 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | ID | Item | Priority | Status | Why it was skipped or blocked | Next action and release slice |
 |---|---|---|---|---|---|
 | A1 | Fresh held-out comparison and proof refresh | P0 | Done in 0.24.0 | Was frozen on the 0.5.2 snapshot | Keep 30 December tasks frozen; future tuning uses `practice/` |
-| A2 | GPU rerun of tropa-mini, greyscope, vanguard on 96 texts | P1 | Partial in 0.26.0 | Vast.ai instances stayed in `loading` and the local machine has no GPU; desklib and tropa-mini were rescored on CPU on the 30 December 96-text set (desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3% above threshold); the 1.6 GB vanguard model was too slow to fetch; greyscope needs a GPU | Run greyscope and vanguard on the 30 December texts on a working GPU runner (Colab T4 or Vast), then update the tables and keep one newest row per detector |
+| A2 | GPU rerun of tropa-mini, greyscope, vanguard on 96 texts | P1 | Partial in 0.27.0 | No GPU locally at first; cloud GPU instances and large downloads were slow. desklib, tropa-mini and vanguard are now rescored on the 30 December 96-text set (desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3%, vanguard 100.0% to 41.7% above threshold); the 8.4 GB greyscope model download did not finish | Finish greyscope on the 30 December texts, update its table row and keep one newest row per detector |
 | A3 | Validated Indonesian detector | P1 | Blocked | No open model clears 50% at 5% false alarms | Phase 1.2; 0.25.0 or documented hand check |
 | A4 | Mandarin corpus | P2 | Open | No licence-clear human and machine set yet | Phase 1.3; evidence release |
 | A5 | Fact guard v2: ranges, entities, Han names, month-less dates | P2 | Done in 0.26.0 | Heuristics need care to avoid false alarms | Range order, acronym aliases, Han names with person cues, month-less days and numeric months covered by tests in `tests/facts.test.mjs`; common surname-led words are skipped and the heuristic limit is documented |
@@ -133,7 +133,7 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | B5 | Candidate data leads (Mozilla podcast, Tatoeba, id.wiktionary, Ubuntu IRC) | P2 | Open | Leads only; licences need rechecking | Triage cheapest source in Phase 1.3 |
 | B6 | Dataset checksum manifest and automated PII scan | P2 | Done in 0.26.0 | Fetch scripts hash some ids and mask contacts; no repo-wide manifest or scan | `data/CHECKSUMS.sha256` hashes all 16 tracked data files via `tools/checksums.mjs`; `tests/data.test.mjs` checks hashes and scans every `text` field for contacts beyond `name@example.com` and `000-0000` |
 | B7 | Spoken Indonesian supplement and newer machine texts | P3 | Ongoing | Spoken sample is small and not typed casual | Add newer machine samples periodically |
-| C1 | Static playground and docs site | P2 | Open | Repeatedly deferred behind evaluation work | Phase 3.1; 0.27.0 |
+| C1 | Static playground and docs site | P2 | Done in 0.27.0 | Repeatedly deferred behind evaluation work | `playground/index.html`, `playground/app.js` and generated `playground/engine.js`; `tools/build-playground.mjs` (also `--check`) rebuilds from CLI sources; `tests/playground.test.mjs` checks freshness and CLI parity across EN/ID/ZH/code/selections; works offline from `file://` |
 | C2 | npm package, one-command install, CLI cleanup | P3 | Open | Packaging deferred; `private: true`, no `bin` | Phase 3.2; decide publish or npx |
 | C3 | `update.mjs` coverage 53.4% | P2 | Done in 0.26.0 | Earlier tests covered version fetch, gitRoot and sync only | Mocked release download and tar extraction test added; line coverage is 85.6% and only the CLI apply wrapper in `main` stays outside unit tests |
 | C4 | JSDoc and jsconfig | P2 | Done in 0.26.0 | JSDoc was missing on many exports | Every exported function in `skills/not-just-x/scripts/` has JSDoc; `jsconfig.json` has `checkJs`; no automated type checker is bundled because the repo stays zero-dependency |
@@ -158,7 +158,7 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 |---|---|---|---|
 | 0.25.0 | Engineering hardening (delivered) | A6, A7, C3, C4, C5, C7 | Six injection cases, retrieval rerun, `--redact`, jsconfig/JSDoc, docs-drift test, update.mjs coverage at 71.0% |
 | 0.26.0 | Evidence, engineering and Mandarin (delivered) | A2 (partial), A5, B6, C3, C4, E1, E2 | Fact guard v2, checksums and PII scan, Mandarin drafts and cases, `update.mjs` 85.6% lines, JSDoc on all script exports; desklib and tropa-mini rescored on the 30 December 96-text set; greyscope and vanguard still need a GPU |
-| 0.27.0 | Evidence, data and distribution | A2 (remainder), A3, A4, B1, B2, B3, C1, C2, C10 | greyscope and vanguard on the 30 December set; at least one data gap closed with licences and measurement; playground live, install path documented, kit bridge applied |
+| 0.27.0 | Playground, compute and detector rerun (delivered) | C1, A2 (partial), C2, C10 | Offline playground built from the CLI sources and tested against them; vanguard updated on the 30 December 96-text set with compute specifications recorded in the READMEs; greyscope still needs a GPU run; npm packaging and the kit bridge stay with their owners |
 | 0.28.0+ | Medium and language expansion | C9, D1, D2, D3 | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.

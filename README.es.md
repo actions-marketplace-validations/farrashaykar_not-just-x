@@ -46,13 +46,14 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 271 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 276 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 100% en indonesio en la comparación oficial; 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento en las ejecuciones registradas de 61 casos superadas en ambos modelos |
-| Pares y detectores | Rango medio 3.5/7 en inglés (primero de 7) y 4.3/9 en indonesio (tercero de 9); en el conjunto de 96 textos del 30 de diciembre, los textos sobre el umbral bajaron de 50.0% a 8.3% en desklib y de 91.7% a 58.3% en tropa-mini (12 pares cada uno) |
+| Pares y detectores | Rango medio 3.5/7 en inglés (primero de 7) y 4.3/9 en indonesio (tercero de 9); en el conjunto de 96 textos del 30 de diciembre, los textos sobre el umbral bajaron de 50.0% a 8.3% en desklib, de 91.7% a 58.3% en tropa-mini y de 100.0% a 41.7% en vanguard (12 pares cada uno) |
+| Cómputo de prueba | Repeticiones solo con CPU en 2 núcleos (Intel Core i3-7020U, 8 GB de RAM); ejecuciones con GPU en NVIDIA T4 de 16 GB y NVIDIA RTX 3090 de 24 GB con un host de 96 vCPU y 110 GB de RAM |
 
-La comparación con pares es la ejecución reservada del 30 de diciembre de 2026 (instantánea 0.23.0); desklib y tropa-mini se repitieron en ese conjunto, mientras que greyscope y vanguard aún necesitan una GPU para él. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
+La comparación con pares es la ejecución reservada del 30 de diciembre de 2026 (instantánea 0.23.0); desklib, tropa-mini y vanguard se repitieron en ese conjunto, mientras que greyscope aún necesita una GPU para él. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
 
 **Empieza ahora:** instala el plugin de Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, luego `claude plugin install not-just-x@not-just-x`), copia [`skills/not-just-x`](skills/not-just-x) para otro agente o usa la [GitHub Action](docs/ACTION.md).
 
@@ -185,6 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Sugiere un core de dominio y un submedio a partir de la petición |
 | [Servidor MCP](tools/mcp-server.mjs) | Seis herramientas por stdio para clientes MCP; ver [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Revisa documentos y textos de UI modificados; ver [ACTION.md](docs/ACTION.md) |
+| [Playground estático](playground/index.html) | Página de navegador sin conexión: mismas reglas, hallazgos, rule hits, fact guard y aviso de texto corto, sin instalación ni red |
 
 `slop.mjs`, `check.mjs` y `repro.mjs` aceptan `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` y seis más), `--only <ids>` (alias `--rules`) y `--skip <ids>` para reducir el paquete de reglas, además de `--lang <en|id|zh>` y `--stdin`. `slop.mjs --list-rules` muestra lo que aplica a tu modo e idioma, y `--json` incluye `ruleHits` con el id y el recuento de cada regla más la `selection` activa. `slop.mjs` y `check.mjs` también aceptan `--fail-on <puntuación>`; `check.mjs` acepta tres o más archivos como lote con un informe por archivo y termina con código 2 si algún archivo puntuado alcanza el umbral. Un archivo `.notjustx.json` en el directorio de trabajo o uno superior puede fijar `mode` o `preset`, `lang`, `failOn`, `only` y `skip`. La [guía de reglas](docs/RULES.md) tiene la tabla de presets, los recuentos de reglas por modo y los valores predeterminados recomendados. Para una puerta estricta de hechos, `check.mjs original.md edited.md --fail-on-facts` termina con código 3 cuando un hecho `changed` queda fuera de `--allow-facts`; fija `failOnFacts` y `allowFacts` en `.notjustx.json` para conservarlo. Hay una demo solo con scripts y sin modelo en [examples/script-only-demo.md](examples/script-only-demo.md).
 
@@ -210,11 +212,11 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 271 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 276 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 67 casos (31 inglés, 31 indonesio, 5 chino beta); las ejecuciones registradas cubren la versión anterior de 61 casos | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 3.5/7 inglés (primero de 7) y 4.3/9 indonesio (tercero de 9); hechos listados conservados 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); repetición en 96 textos del 30 dic: desklib 50.0% a 8.3% y tropa-mini 91.7% a 58.3% antes/después (12 pares cada uno); greyscope y vanguard necesitan GPU | [evals/detectors/README.md](evals/detectors/README.md) |
+| Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); repetición en 96 textos del 30 dic: desklib 50.0% a 8.3%, tropa-mini 91.7% a 58.3% y vanguard 100.0% a 41.7% antes/después (12 pares cada uno); greyscope necesita GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
 | Experimentos de routing y clasificador | router BM25, clasificador TF-IDF | router aplicado como ayuda opcional; clasificador rechazado tras la auditoría de confusión | [experiments/README.md](experiments/README.md) |
 
@@ -251,9 +253,9 @@ Los detectores son una medida secundaria, no una prueba de quién escribió el t
 | desklib | conjunto del 30 dic, 96 textos | 50.0% | 8.3% | 18.2% |
 | tropa-mini | conjunto del 30 dic, 96 textos | 91.7% | 58.3% | 63.6% |
 | greyscope | 84 textos anteriores | 91.7% | 83.3% | 83.3% |
-| vanguard (held out) | 84 textos anteriores | 83.3% | 83.3% | 75.0% |
+| vanguard (held out) | conjunto del 30 dic, 96 textos | 100.0% | 41.7% | 63.6% |
 
-Desklib y tropa-mini se volvieron a ejecutar en CPU sobre los 96 textos en inglés de la comparación reservada del 30 de diciembre: para not-just-x, la proporción de desklib sobre el umbral bajó de 50.0% a 8.3% (cinco de 12 pares bajaron y ninguno subió; McNemar exacto p=0.063) y la de tropa-mini de 91.7% a 58.3% (cuatro bajaron, ninguno subió; p=0.125). El prompt simple pasó de 54.5% a 18.2% en desklib y de 90.9% a 63.6% en tropa-mini (11 pares cada uno). Otras variantes acabaron más bajas en tropa-mini (no-ai-slop y stop-slop con 33.3%) y en desklib (no-ai-slop con 0.0%). Greyscope y vanguard (held out) se ejecutaron sobre la comparación anterior de 84 textos y aún necesitan una GPU para este conjunto de 96 textos. La calibración inglesa sobre 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsas alarmas (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector indonesio alcanzó el listón del 50%; indobert-platina encontró 39.5% y saksara 27.0% con 5% de falsas alarmas. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
+Desklib y tropa-mini se volvieron a ejecutar en CPU y vanguard (held out) en una NVIDIA RTX 3090 (24 GB) sobre los 96 textos en inglés de la comparación reservada del 30 de diciembre: para not-just-x, la proporción de desklib sobre el umbral bajó de 50.0% a 8.3% (cinco de 12 pares bajaron y ninguno subió; McNemar exacto p=0.063), la de tropa-mini de 91.7% a 58.3% (cuatro bajaron, ninguno subió; p=0.125) y la de vanguard de 100.0% a 41.7% (siete bajaron, ninguno subió; p=0.016). El prompt simple pasó de 54.5% a 18.2% en desklib, de 90.9% a 63.6% en tropa-mini y de 100.0% a 63.6% en vanguard (11 pares cada uno). Otras variantes acabaron más bajas en tropa-mini (no-ai-slop y stop-slop con 33.3%) y en desklib (no-ai-slop con 0.0%), mientras que en vanguard not-just-x acabó más bajo (otras variantes 50.0% a 66.7%). Greyscope se ejecutó sobre la comparación anterior de 84 textos y aún necesita una GPU para este conjunto de 96 textos. La calibración inglesa sobre 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsas alarmas (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector indonesio alcanzó el listón del 50%; indobert-platina encontró 39.5% y saksara 27.0% con 5% de falsas alarmas. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
 
 ### Modelos y harness probados
 
@@ -263,7 +265,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 271 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 276 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 ## Hoja de ruta
 

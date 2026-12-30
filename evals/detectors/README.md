@@ -24,9 +24,9 @@ Calibration on 27 December 2026, on 200 human and 200 machine texts per language
 For Indonesian neither detector reaches the 50% bar, so no validated open detector is used there and no before/after table is shown for it.
 For English, fast-detectgpt finds less than half of the machine texts and is left out of the before/after tables.
 
-On 30 December 2026, desklib and tropa-mini were rescored on CPU on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm; texts in `evals/results/detectors/new-dec30-texts.jsonl`). For not-just-x the share above the threshold fell from 50.0% to 8.3% on desklib (5 texts crossed down, 0 up; exact McNemar p=0.063) and from 91.7% to 58.3% on tropa-mini (4 down, 0 up; p=0.125). The plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each; one plain version was under 50 words). Other skill arms ended between 0.0% and 16.7% on desklib and between 33.3% and 66.7% on tropa-mini; on tropa-mini no-ai-slop and stop-slop ended lower than not-just-x (33.3%), and on desklib no-ai-slop ended at 0.0%. The median score change for not-just-x was -5.06 (95% interval -6.68 to -1.14) on desklib, moving the median text from the 95.8th to the 76.5th percentile of human texts, and -5.16 (-8.25 to -2.63) on tropa-mini (100.0th to 97.2nd). `node evals/detectors/report.mjs pairs evals/results/detectors/dec30-en-scores.jsonl --final` prints all arms. Greyscope and held-out vanguard still need a GPU for this set, so the earlier run below remains their reference.
+On 30 December 2026, desklib and tropa-mini were rescored on CPU on the 96 English texts of the 30 December 2026 held-out comparison (12 tasks, 8 versions each; 12 pairs per arm; texts in `evals/results/detectors/new-dec30-texts.jsonl`). For not-just-x the share above the threshold fell from 50.0% to 8.3% on desklib (5 texts crossed down, 0 up; exact McNemar p=0.063) and from 91.7% to 58.3% on tropa-mini (4 down, 0 up; p=0.125). The plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each; one plain version was under 50 words). Other skill arms ended between 0.0% and 16.7% on desklib and between 33.3% and 66.7% on tropa-mini; on tropa-mini no-ai-slop and stop-slop ended lower than not-just-x (33.3%), and on desklib no-ai-slop ended at 0.0%. The median score change for not-just-x was -5.06 (95% interval -6.68 to -1.14) on desklib, moving the median text from the 95.8th to the 76.5th percentile of human texts, and -5.16 (-8.25 to -2.63) on tropa-mini (100.0th to 97.2nd). Held-out vanguard was rescored on an NVIDIA RTX 3090 (24 GB) on the same 96 texts: its share above threshold fell from 100.0% to 41.7% for not-just-x (7 texts crossed down, 0 up; exact McNemar p=0.016; median change -18.56, 95% interval -20.49 to -11.85; median place 100.0th to 95.0th). The plain prompt went from 100.0% to 63.6% on vanguard (11 pairs; 4 down, 0 up; p=0.125), and the other skill arms ended between 50.0% and 66.7%, so not-just-x ended lowest on vanguard. `node evals/detectors/report.mjs pairs evals/results/detectors/dec30-en-scores.jsonl --final` prints all arms. Greyscope still needs a GPU for this set, so the earlier run below remains its reference.
 
-Greyscope and vanguard have not been rerun on the 96-text set yet. Their latest available results come from the earlier comparison on 84 English texts of the [comparison with other skills](../compare/README.md) (12 tasks, 7 versions each; 12 pairs per arm): for not-just-x the share above the threshold went from 91.7% to 83.3% on greyscope, and with vanguard added (`--final`) it was 83.3% before and after. The earlier tropa-mini and desklib rows are superseded by the 30 December results above and are not repeated. `node evals/detectors/report.mjs pairs evals/results/detectors/compare-scores.jsonl --final` prints the earlier tables. With 12 pairs per arm the intervals are wide.
+Greyscope has not been rerun on the 96-text set yet. Its latest available result comes from the earlier comparison on 84 English texts of the [comparison with other skills](../compare/README.md) (12 tasks, 7 versions each; 12 pairs per arm): for not-just-x the share above the threshold went from 91.7% to 83.3% on greyscope. The earlier tropa-mini, desklib and vanguard rows are superseded by the 30 December results above and are not repeated. `node evals/detectors/report.mjs pairs evals/results/detectors/compare-scores.jsonl --final` prints the earlier table. With 12 pairs per arm the intervals are wide.
 
 ## The detectors
 
@@ -40,7 +40,7 @@ Greyscope and vanguard have not been rerun on the 96-text set yet. Their latest 
 | indobert-platina | [PlatinaSB/indobert-ai-text-classification](https://huggingface.co/PlatinaSB/indobert-ai-text-classification) `d296ab63` | MIT | Indonesian | yes, CPU |
 | saksara | [saksara/ai-text-detector-onnx](https://huggingface.co/saksara/ai-text-detector-onnx) `5d957203` | Apache-2.0 | Indonesian, English | yes, CPU |
 
-The run used free Google Colab machines, with torch 2.14.1 and transformers 5.24.1. A 2-core CPU machine scored vanguard, indobert-platina, saksara and the first 357 desklib texts. A T4 GPU finished desklib and scored tropa-mini, greyscope and fast-detectgpt.
+The calibration run used rented cloud machines, with torch 2.14.1 and transformers 5.24.1. A 2-core CPU machine scored vanguard, indobert-platina, saksara and the first 357 desklib texts. An NVIDIA T4 GPU (16 GB) finished desklib and scored tropa-mini, greyscope and fast-detectgpt. The 30 December CPU reruns of desklib and tropa-mini ran on an Intel Core i3-7020U (2 cores, 8 GB RAM) at 2.7 and 2.6 seconds per text; the vanguard rerun used an NVIDIA RTX 3090 (24 GB) on a 96-vCPU, 110 GB RAM host with torch 2.9.1+cu126 and transformers 5.24.1.
 fast-detectgpt ran in float16, the precision its authors use for gpt-neo-2.7B (`float16_models` in their `model.py`).
 
 tropa-mini is a further training of Desklib. Their results are related and do not count as two opinions. Vanguard has another base model and other training data, so it is the detector held out (see below).
@@ -58,7 +58,7 @@ We then count how many machine texts lie above it. A detector that finds less th
 
 ## Run it
 
-On a Colab machine, with a T4 GPU for the large models:
+On a GPU machine, with a T4-class GPU for the large models:
 
 ```
 node evals/detectors/report.mjs set texts.jsonl
@@ -67,7 +67,7 @@ python score.py texts.jsonl scores.jsonl
 node evals/detectors/report.mjs calibrate scores.jsonl
 ```
 
-The first and last lines run on your own machine. Copy `texts.jsonl` and `score.py` to Colab and bring `scores.jsonl` back. Then delete the texts there and stop the machine.
+The first and last lines run on your own machine. Copy `texts.jsonl` and `score.py` to the GPU machine and bring `scores.jsonl` back. Then delete the texts there and stop the machine.
 On 2 cores the small detectors take about 3 to 5 seconds per text. On a T4 GPU, desklib, tropa-mini and fast-detectgpt take about 0.1 to 0.2 seconds per text, and greyscope a few seconds. A stopped run continues where it ended.
 
 The 30 December 2026 comparison texts are already exported at `evals/results/detectors/new-dec30-texts.jsonl` (216 rows: 96 English and 120 Indonesian; English detectors skip the Indonesian rows). To finish the missing English rows on a GPU, run `python score.py evals/results/detectors/new-dec30-texts.jsonl evals/results/detectors/dec30-en-scores.jsonl --only greyscope,vanguard` from the repository root and bring the extra score lines back. Then run `node evals/detectors/report.mjs pairs evals/results/detectors/dec30-en-scores.jsonl --final`.

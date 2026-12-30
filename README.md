@@ -46,13 +46,14 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 271 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 276 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of behaviour checks in the recorded 61-case runs passed across both models |
-| Peer and detector | Mean rank 3.5/7 in English (first of 7) and 4.3/9 in Indonesian (third of 9); on the 30 December 96-text set, texts above threshold fell from 50.0% to 8.3% on desklib and from 91.7% to 58.3% on tropa-mini (12 pairs each) |
+| Peer and detector | Mean rank 3.5/7 in English (first of 7) and 4.3/9 in Indonesian (third of 9); on the 30 December 96-text set, texts above threshold fell from 50.0% to 8.3% on desklib, from 91.7% to 58.3% on tropa-mini and from 100.0% to 41.7% on vanguard (12 pairs each) |
+| Test compute | CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM); GPU runs on NVIDIA T4 16 GB and NVIDIA RTX 3090 24 GB with a 96-vCPU host and 110 GB RAM |
 
-The peer comparison is the 30 December 2026 held-out run (0.23.0 snapshot); desklib and tropa-mini were rerun on that set, while greyscope and vanguard still need a GPU for it. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
+The peer comparison is the 30 December 2026 held-out run (0.23.0 snapshot); desklib, tropa-mini and vanguard were rerun on that set, while greyscope still needs a GPU for it. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
 
 **Start now:** install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, or use the [GitHub Action](docs/ACTION.md).
 
@@ -185,6 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [`route.mjs`](skills/not-just-x/scripts/route.mjs) | Suggests a domain core and sub-medium from the request |
 | [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
+| [Static playground](playground/index.html) | Offline browser page: same rules, findings, rule hits, fact guard and short-text warning, no install or network |
 
 `slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs` masks emails, links, phone numbers and common token shapes in text and JSON reports.
 
@@ -210,11 +212,11 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 271 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 276 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 67 cases (31 English, 31 Indonesian, 5 Chinese beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); 30 Dec 96-text rerun: desklib 50.0% to 8.3% and tropa-mini 91.7% to 58.3% before/after (12 pairs each); greyscope and vanguard need a GPU | [evals/detectors/README.md](evals/detectors/README.md) |
+| Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); 30 Dec 96-text rerun: desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3% and vanguard 100.0% to 41.7% before/after (12 pairs each); greyscope needs a GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
 | Routing and classifier experiments | BM25 router, TF-IDF classifier | router applied as an optional helper; classifier rejected after the confound audit | [experiments/README.md](experiments/README.md) |
 
@@ -251,9 +253,9 @@ Detectors are a secondary measure, not proof of authorship. Share of texts above
 | desklib | 30 Dec set, 96 texts | 50.0% | 8.3% | 18.2% |
 | tropa-mini | 30 Dec set, 96 texts | 91.7% | 58.3% | 63.6% |
 | greyscope | earlier 84 texts | 91.7% | 83.3% | 83.3% |
-| vanguard (held out) | earlier 84 texts | 83.3% | 83.3% | 75.0% |
+| vanguard (held out) | 30 Dec set, 96 texts | 100.0% | 41.7% | 63.6% |
 
-Desklib and tropa-mini were rerun on CPU on the 96 English texts of the 30 December held-out comparison: for not-just-x, desklib's share above threshold fell from 50.0% to 8.3% (five of 12 pairs crossed down, none crossed up; exact McNemar p=0.063) and tropa-mini's from 91.7% to 58.3% (four down, none up; p=0.125). The plain prompt went from 54.5% to 18.2% on desklib and from 90.9% to 63.6% on tropa-mini (11 pairs each). Other skill arms ended lower on tropa-mini (no-ai-slop and stop-slop at 33.3%) and on desklib (no-ai-slop at 0.0%). Greyscope and held-out vanguard ran on the earlier 84-text comparison and still need a GPU for this 96-text set. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar; indobert-platina found 39.5% and saksara 27.0% at 5% false alarms. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
+Desklib and tropa-mini were rerun on CPU and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December held-out comparison: for not-just-x, desklib's share above threshold fell from 50.0% to 8.3% (five of 12 pairs crossed down, none crossed up; exact McNemar p=0.063), tropa-mini's from 91.7% to 58.3% (four down, none up; p=0.125) and vanguard's from 100.0% to 41.7% (seven down, none up; p=0.016). The plain prompt went from 54.5% to 18.2% on desklib, from 90.9% to 63.6% on tropa-mini and from 100.0% to 63.6% on vanguard (11 pairs each). Other skill arms ended lower on tropa-mini (no-ai-slop and stop-slop at 33.3%) and on desklib (no-ai-slop at 0.0%), while on vanguard not-just-x ended lowest (other arms 50.0% to 66.7%). Greyscope ran on the earlier 84-text comparison and still needs a GPU for this 96-text set. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar; indobert-platina found 39.5% and saksara 27.0% at 5% false alarms. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
 
 ### Tested models and harnesses
 
@@ -263,7 +265,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 271 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 276 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 

@@ -110,6 +110,14 @@ and makes no network calls. See [MCP.md](MCP.md).
 `action.yml` and `tools/action.mjs` run the deterministic rules in GitHub Actions or a local pre-commit hook, write annotations and a
 job summary, and exit with code 2 when a scored file reaches the fail-on threshold. See [ACTION.md](ACTION.md).
 
+## Static playground
+
+`playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline.
+`tools/build-playground.mjs` generates `playground/engine.js` from `rules/*.mjs`, `scripts/slop.mjs`, `scripts/facts.mjs`,
+`scripts/voice.mjs`, `scripts/config.mjs`, `scripts/redact.mjs` and `rules/weights.json`; `playground/app.js` only renders the
+results. `tests/playground.test.mjs` fails when the generated file is stale and compares its findings, rule hits, scores and fact
+diffs with the CLI on fixtures across English, Indonesian, Mandarin, code mode and rule selections.
+
 ## Zero-dependency rule
 
 Runtime scripts use only Node built-ins (`fs`, `path`, `url`, `crypto`, `child_process` in eval only). This keeps installation to
