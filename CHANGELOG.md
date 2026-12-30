@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.30.0] — 2026-12-31
 
 ### Added
 - Human UI strings for English and Indonesian: `hoppscotch-en`, `hoppscotch-id` (MIT, pinned commit `807421e`) and `jitsi-en`, `jitsi-id` (Apache-2.0, pinned commit `4e71bbc`) add 100 short UI strings each, 200 per language from two products. Rows are spread across keys with markup, placeholders, URLs and contacts filtered, and Indonesian rows are kept only when translated and matching Indonesian cues. `data/README.md`, `tools/fetch-data.mjs`, `tests/data.test.mjs`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; shareable texts now hold 1,594 English and 2,377 Indonesian human rows, and measured held-out AUC is 0.802 English and 0.919 Indonesian. The classifier experiment README notes its earlier 4,260-row snapshot.
@@ -12,7 +12,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 
 ### Changed
 - English and Indonesian corpus counts, held-out AUCs and UI sources synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/BENCHMARKS.md`, `docs/AUDIT.md`, `docs/ROADMAP.md`, `docs/DATASETS.md`, weights and the regenerated playground engine.
-- CI coverage floor: `npm run coverage` now requires 85% lines, 70% branches and 80% functions, and a dedicated Ubuntu Node 24 job in `.github/workflows/test.yml` runs it on every push and pull request; the suite is at 92.2% lines, 82.2% branches and 89.8% functions. `docs/ROADMAP.md` records the change.
+- CI coverage floor: `npm run coverage` now requires 85% lines, 70% branches and 80% functions, and a dedicated Ubuntu Node 24 job in `.github/workflows/test.yml` runs it on every push and pull request; the suite is at 92.2% lines, 82.1% branches and 89.8% functions. `docs/ROADMAP.md` records the change.
 - Mandarin corpus counts, AUC and beta limits synced across six READMEs, `data/README.md`, `docs/evidence.md`, `docs/RULES.md`, `docs/FAQ.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `docs/BENCHMARKS.md`, `docs/DATASETS.md` and `docs/CASE-STUDIES.md`. Roadmap C2 and Phase 3 npm entries also record the live 0.29.0 OIDC release.
 - Behaviour-suite counts synced to 90 cases across six READMEs, `evals/README.md`, `docs/MODELS.md`, `docs/ROADMAP.md`, `docs/AUDIT.md`, `experiments/retrieval/README.md` and `SECURITY.md`; recorded matrix runs still cover the earlier 61-case version.
 
