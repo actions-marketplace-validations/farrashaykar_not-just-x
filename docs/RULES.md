@@ -15,7 +15,7 @@ Use the default `general` mode when you do not know the text type. Pick a preset
 | `cv` | `career` | CVs, profiles and cover letters |
 | `paper` | `academic` | papers, theses and abstracts |
 | `code-comment` | `code` | code comments, commits and READMEs |
-| `ux` | `ux` | UI microcopy and error messages |
+| `ux` | `ux` | UI microcopy, errors and alt text |
 | `docs` | `docs` | technical docs, guides and changelogs |
 | `prompt` | `prompt` | prompts, tool descriptions and RAG answers |
 | `data` | `data` | dashboards, charts and metrics |

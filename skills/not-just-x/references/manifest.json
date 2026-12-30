@@ -411,17 +411,34 @@
         },
         "notifications-a11y": {
           "file": "mediums/ux/notifications-a11y.md",
-          "when": "notifications, permissions, accessibility text",
+          "when": "notifications, permissions, accessibility labels and screen-reader text",
           "aliases": [
             "notification",
             "notifikasi",
             "permission",
             "accessibility",
             "aksesibilitas",
-            "alt text",
             "aria",
             "dialog",
             "tooltip"
+          ]
+        },
+        "alt-text": {
+          "file": "mediums/ux/alt-text.md",
+          "when": "image alt text, decorative images, product photos, portraits, screenshots and functional image labels",
+          "aliases": [
+            "alt text",
+            "alt-text",
+            "alt attribute",
+            "image description",
+            "image alt",
+            "decorative image",
+            "product photo description",
+            "screenshot description",
+            "teks alternatif",
+            "deskripsi gambar",
+            "teks gambar",
+            "gambar dekoratif"
           ]
         }
       }
@@ -564,14 +581,14 @@
         },
         "charts": {
           "file": "mediums/data/charts.md",
-          "when": "chart captions, alt text, chart titles",
+          "when": "chart captions, chart alt text, chart titles",
           "aliases": [
             "chart",
             "grafik",
             "diagram",
             "chart caption",
             "chart title",
-            "alt text",
+            "chart alt text",
             "axis",
             "caption grafik"
           ]

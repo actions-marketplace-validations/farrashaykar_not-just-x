@@ -2086,7 +2086,7 @@ const PRESETS = {
   cv: { mode: "career", label: "CVs, profiles and cover letters" },
   paper: { mode: "academic", label: "papers, theses and abstracts" },
   "code-comment": { mode: "code", label: "code comments, commits and READMEs" },
-  ux: { mode: "ux", label: "UI microcopy and error messages" },
+  ux: { mode: "ux", label: "UI microcopy, errors and alt text" },
   docs: { mode: "docs", label: "technical docs, guides and changelogs" },
   prompt: { mode: "prompt", label: "prompts, tool descriptions and RAG answers" },
   data: { mode: "data", label: "dashboards, charts and metrics" },

@@ -25,7 +25,7 @@ skills/not-just-x/
 │       ├── career/              core.md + cv, cover-letter, profile, reviews
 │       ├── academic/            core.md + abstract, paper, citations-stats
 │       ├── code/                core.md + comments, commits-pr, readme-docs, errors-logs
-│       ├── ux/                  core.md + errors, microcopy, notifications-a11y
+│       ├── ux/                  core.md + errors, microcopy, notifications-a11y, alt-text
 │       ├── docs/                core.md + readme-api, runbook-adr, changelog-release, guide
 │       ├── prompt/              core.md + system, tools, rag-structured
 │       ├── data/                core.md + dashboard, charts, metrics-dictionary

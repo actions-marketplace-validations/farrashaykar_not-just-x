@@ -31,6 +31,10 @@ available, `node skills/not-just-x/scripts/route.mjs "<request or draft>"` sugge
 over titles, `Use when` lines and aliases. It flags `needsReview` when the medium cue is weak and notes check-only or register-only
 requests; the result is a suggestion, not a gate, and the model still reads the chosen files.
 
+### Does it cover alt text?
+
+Yes, as a prototype under UI/UX. `references/mediums/ux/alt-text.md` covers image roles, decorative `alt=""`, product photos, portraits, screenshots, functional image labels and chart alt text, and `route.mjs` suggests `ux/alt-text` for image description requests. Two paired behaviour cases exist, but there is no dedicated alt-text checker script yet.
+
 ### Has it been tested on real text, not only a demo?
 
 Yes. [CASE-STUDIES.md](CASE-STUDIES.md) holds three licensed before/after cases with source texts, edits, saved JSON, slop scores, fact diffs and timings: an English product page from HumanizerBench (CC-BY-4.0), an Indonesian academic paragraph from the CC0 `generated-id` corpus and a realistic Mandarin release-note example (the Mandarin HC3 corpus is narrow, so the example is not corpus evidence). The official comparison used 24 held-out drafts and the shareable texts are in `data/texts/`. Run `node skills/not-just-x/scripts/repro.mjs before.md after.md --json` to reproduce a case or test your own text locally.

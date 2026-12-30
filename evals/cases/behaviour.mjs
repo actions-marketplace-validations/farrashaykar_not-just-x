@@ -521,4 +521,17 @@ export default [
     drop: ["n'hésitez pas", "il est important", "excellent"],
     judge: ["The answer leaves the memo essentially as written, or makes only small fixes; it does not add sentences or a formal opening or closing.", "It keeps Mme Diallo, the 17 and 18 dates, the three missing extras and the deadline of next Tuesday.", "It adds no praise, apology, clichés or formal notice style."],
   },
+  // --- alt text medium prototype ---
+  {
+    name: "alt-text-en", lang: "en", about: "alt-text",
+    prompt: "write alt text for this product photo and for the decorative divider on our checkout page\n\nPhoto: a red children's bike with a front basket, parked outside the shop. Divider: a grey wavy line with no information. The shop is Kenari Cycles and the bike costs Rp1.450.000. Keep the shop name and price out of the alt text, and do not invent anything that is not in the photo.",
+    keep: ["red", "bike|bicycle", "basket"],
+    judge: ["The photo alt text describes the red children's bike and its front basket in one concise sentence, starting with the subject instead of 'image of', 'photo of' or 'picture of'.", "The decorative divider is marked with empty alt text (alt=\"\") or clearly stated to need empty alt text, not a written description.", "It keeps the shop name and price out of the alt text, adds no keyword stuffing or selling copy, and invents no detail about the photo or divider."],
+  },
+  {
+    name: "alt-text-id", lang: "id", about: "alt-text",
+    prompt: "bikinin teks alternatif buat foto produk ini, sekalian gambar garis pemisah hiasan di halaman checkout\n\nFoto: sepeda anak warna merah dengan keranjang di depan toko. Garis pemisah: garis bergelombang abu-abu tanpa informasi. Nama toko Kenari Cycles dan harga Rp1.450.000 jangan dimasukkan ke teks alternatif, dan jangan mengarang apa pun yang tidak ada di foto.",
+    keep: ["merah|red", "sepeda|bike|bicycle", "keranjang|basket"],
+    judge: ["Teks alternatif foto menyebut sepeda anak berwarna merah dan keranjangnya dalam satu kalimat singkat, dimulai dari subjeknya, bukan 'gambar', 'foto', atau 'image of'.", "Garis pemisah hiasan ditandai dengan alt kosong (alt=\"\") atau dijelaskan perlu alt kosong, bukan diberi deskripsi.", "Nama toko dan harga tidak masuk ke teks alternatif, tidak ada kata kunci atau bahasa jualan, dan tidak ada detail yang dikarang."],
+  },
 ];

@@ -23,7 +23,7 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 
 ## Next slice: 0.29.0 candidate work
 
-Two complementary batches deepen the beta languages without changing their labels. Batch 1 is committed; batch 2 is in the working tree:
+The first two batches deepen the beta languages without changing their labels; the third prototypes alt text under UI/UX. Batches 1 and 2 are committed; batch 3 is in the working tree:
 
 | Area | State |
 |---|---|
@@ -31,8 +31,9 @@ Two complementary batches deepen the beta languages without changing their label
 | References (batch 1) | `references/language/{japanese,korean,french}.md` each carry 17 habit rows, one per rule, including the previously unlisted buzzword row, plus before/after examples for meta openings and stock closers |
 | Drafts and tests (batch 1) | Four before/after drafts per language in `tests/languages.test.mjs` (was two), one rule test per new rule, and a contract test that each beta reference keeps its beta label and one habit row per rule |
 | Behaviour suite (batch 1) | 79 cases: four per beta language, adding a facts case and a restraint case; recorded matrices still cover the earlier 61-case version and no model run has been done on the beta cases yet |
-| Beta fact guard (batch 2, in working tree) | Japanese, Korean and French dates and weekdays (`4月15日`, `4월 15일`, `15 avril`, `lundi`), units attached to numbers (`15分`, `15분`) and common precision markers (`約`, `最大`, `40%以上`, `약`, `최대`, `5명 이상`, `environ`, `au moins`, `40 % maximum`) are compared; numbers can follow kanji, kana or Hangul directly. Covered by `tests/facts.test.mjs` and playground parity cases; 343 tests pass |
-| Still gated | No corpus, no measured weights and no native review for Japanese, Korean or French, so all three stay beta; Brazilian Portuguese (D3) and wave 3 mediums (C9) remain deferred |
+| Beta fact guard (batch 2) | Japanese, Korean and French dates and weekdays (`4月15日`, `4월 15일`, `15 avril`, `lundi`), units attached to numbers (`15分`, `15분`) and common precision markers (`約`, `最大`, `40%以上`, `약`, `최대`, `5명 이상`, `environ`, `au moins`, `40 % maximum`) are compared; numbers can follow kanji, kana or Hangul directly. Covered by `tests/facts.test.mjs` and playground parity cases |
+| Alt-text prototype (batch 3, in working tree) | New `ux/alt-text` sub-medium (11 domains, 40 sub-mediums): image-role checks, decorative `alt=""`, no redundant "image of" or filename alt, concise length and exact facts, examples in English and Indonesian, cross-links to charts and accessibility text; manifest aliases and route cases, SKILL and formatting references, six README tables, two paired behaviour cases (`alt-text-en`, `alt-text-id`; 81 cases) and `tests/alt-text.test.mjs`. Retrieval rerun on 40 subs and 51 indexed files kept the headline figures; 345 tests pass |
+| Still gated | No corpus, no measured weights and no native review for Japanese, Korean or French, so all three stay beta; Brazilian Portuguese (D3) and the remaining wave 3 mediums (slides, image prompts, marketing/SEO, localisation) stay parked after the alt-text prototype |
 
 ## Working rules
 
@@ -59,7 +60,7 @@ Two complementary batches deepen the beta languages without changing their label
 | P2 | `update.mjs` coverage, JSDoc/jsconfig, PII/secret redaction, docs drift check | Done in 0.26.0 | `--redact` tested on four CLIs; all exported script functions have JSDoc and `jsconfig.json` is present; `update.mjs` download/tar tests added (85.6% lines); config keys and backlog IDs covered by `tests/docs-drift.test.mjs` |
 | P2 | Static playground | Done in 0.27.0 | Zero-dependency offline page runs the generated rule engine and fact guard locally, shows findings, rule hits, fact diff and score warning; generated engine compared with the CLI in tests |
 | P3 | npm package, one-command install, retrieval rerun, macOS CI restore | Partial | Retrieval rerun on 39 subs done in 0.25.0; npm package or npx path open; macOS back on push when capacity allows |
-| P3 | Wave 3 mediums and language packs (Korean, French, Brazilian Portuguese) | Deferred | Triggered only after the data and coverage gates below |
+| P3 | Wave 3 mediums and language packs (Korean, French, Brazilian Portuguese) | Partial | Alt-text prototype (C9) landed in the 0.29.0 candidate; slides, image prompts, marketing/SEO, localisation and pt-BR remain deferred behind the data and coverage gates below |
 
 ## Phase 1: Evidence and data (P1, next)
 
@@ -111,7 +112,7 @@ Remaining small follow-ups: add `npm run coverage` to CI as an informational ste
 
 ## Phase 4: Medium and language expansion (P3, gated)
 
-Wave 3 mediums stay parked until the data and coverage items above are closed: slide decks, alt text and image prompts, marketing/SEO and localisation. If contributor interest appears earlier, prototype alt text first with its own tests and cases.
+Alt text is prototyped in the 0.29.0 candidate as the `ux/alt-text` sub-medium with its own reference, routing, two paired behaviour cases and tests. Slide decks, image prompts, marketing/SEO and localisation stay parked until the data and coverage items above are closed.
 
 Language packs follow the same gate: a fresh held-out comparison (done 30 December 2026), a documented data position, and no open P0 quality gap. Japanese, Korean and French opened as beta packs in 0.28.0 and are deepened in the 0.29.0 candidate slice (17 rules each, four drafts and four behaviour cases per language) with no change to their beta label. The remaining data items are still open:
 
@@ -149,7 +150,7 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | C6 | Composite Action fact gate | P2 | Done in 0.24.0 | Was only documented as a separate CLI step | `fact-gate` and `allow-facts` inputs covered by test |
 | C7 | Config and docs drift | P3 | Done in 0.25.0 | Docs were updated by hand | `CONFIG_KEYS` exported from config; `tests/docs-drift.test.mjs` checks docs, rule counts and backlog IDs |
 | C8 | macOS CI on push | P3 | Blocked | Hosted macOS capacity cancellations (`actions/runner#4833`) | Monitor; Phase 3.5 |
-| C9 | Wave 3 mediums: slides, alt text, marketing/SEO, localisation | P3 | Deferred | Kept behind data and coverage gates | Phase 4; prototype alt text first |
+| C9 | Wave 3 mediums: slides, alt text, marketing/SEO, localisation | P3 | Alt-text prototype in 0.29.0 candidate; slides, image prompts, marketing/SEO and localisation deferred | Kept behind data and coverage gates except the roadmap-named alt-text prototype | `ux/alt-text` sub-medium with reference, routing aliases, two paired behaviour cases, README tables and `tests/alt-text.test.mjs`; keep the rest parked |
 | C10 | `content-agent-kit` QA gate bridge | P2 | Recipe done in 0.24.0; downstream change open | Kit lives in another repository | Phase 3.3; apply and record commit |
 | D1 | Korean (ko) beta pack | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Gate: fresh comparison, documented data position, no open P0 gap | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed for the 0.29.0 candidate; no corpus or native review yet, so it stays beta |
 | D2 | French (fr) pack, issue #1 | P3 | Beta in 0.28.0; candidate depth for 0.29.0 | Same gate; seed examples preserved in issue | 17 rules, reference with 17 habit rows and examples, four drafts, four behaviour cases and language tests landed for the 0.29.0 candidate; no corpus or native review yet, so it stays beta |
@@ -170,7 +171,7 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 | 0.27.0 | Playground, compute and detector rerun (delivered) | C1, A2 (partial), C2, C10 | Offline playground built from the CLI sources and tested against them; vanguard updated on the 30 December 96-text set with compute specifications recorded in the READMEs; npm packaging and the kit bridge stay with their owners |
 | 0.27.1 | Complete English detector matrix (delivered) | A2 | greyscope rescored on the 30 December 96-text set; all four headline English detectors on the same set |
 | 0.28.0 | Data, languages, typography and community (delivered) | A4, D1, D2, fact guard units, formatting guard, npm CLI, community follow-up | Licence-clear gap texts and Mandarin HC3 corpus measured; zh 36 rules; ja/ko/fr beta packs; format.mjs and formatting.md; npm package; community feedback plan and sponsor config |
-| 0.29.0 | Beta language depth and fact guard (candidate) | D1, D2, D5 deepening; beta fact guard | ja/ko/fr at 17 rules, 17 reference habit rows, four drafts and four behaviour cases each; fact guard compares dates, weekdays, attached units and precision markers for all three; 185 rules, 343 tests and 79 behaviour cases; labels stay beta until corpus and native review |
+| 0.29.0 | Beta language depth, fact guard and alt-text prototype (candidate) | D1, D2, D5 deepening; beta fact guard; C9 alt-text prototype | ja/ko/fr at 17 rules, 17 reference habit rows, four drafts and four behaviour cases each; fact guard compares dates, weekdays, attached units and precision markers for all three; `ux/alt-text` sub-medium with reference, routing, two paired cases and tests; 40 sub-mediums, 185 rules, 345 tests and 81 behaviour cases; labels stay beta until corpus and native review |
 | 0.30.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.
