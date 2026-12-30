@@ -7,7 +7,9 @@
   <a href="https://github.com/farrashaykar/not-just-x/releases/latest"><img src="https://img.shields.io/github/v/release/farrashaykar/not-just-x?label=version&color=0f172a" alt="最新リリース"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="ライセンス: MIT"></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-%E2%89%A520-339933.svg" alt="Node.js 20 以上"></a>
-  <a href="#install"><img src="https://img.shields.io/badge/npm-not--just--x-CB3837.svg" alt="npm package"></a>
+  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3837&logo=npm" alt="npm バージョン"></a>
+  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm ダウンロード"></a>
+  <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="GitHub リリースダウンロード"></a>
   <img src="https://img.shields.io/badge/dependencies-0-blue.svg" alt="依存なし">
   <a href="#what-it-handles"><img src="https://img.shields.io/badge/languages-EN%20%7C%20ID%20%7C%20ZH%20%7C%20JA%20%7C%20KO%20%7C%20FR%20beta-7c3aed.svg" alt="English, Indonesian, Chinese, Japanese, Korean and French"></a>
   <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>

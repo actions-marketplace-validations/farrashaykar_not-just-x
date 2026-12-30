@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -27,7 +27,7 @@ test("the npm bin dispatches commands, checks typography and prints its version"
   writeFileSync(page, "<div style=\"font-family: Poppins, Inter, Roboto; font-size: 9px; line-height: 1.05; margin: 2px; width: 1600px\">Tiny</div>");
   const version = spawnSync(process.execPath, [bin, "--version"], { encoding: "utf8" });
   assert.equal(version.status, 0, version.stderr);
-  assert.equal(version.stdout.trim(), "0.28.0");
+  assert.equal(version.stdout.trim(), readFileSync(join(ROOT, "skills/not-just-x/VERSION"), "utf8").trim());
   const help = spawnSync(process.execPath, [bin, "--help"], { encoding: "utf8" });
   assert.match(help.stdout, /not-just-x slop draft\.md --mode general/);
   const slop = spawnSync(process.execPath, [bin, "slop", draft, "--json"], { encoding: "utf8" });
