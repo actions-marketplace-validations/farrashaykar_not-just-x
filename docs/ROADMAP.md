@@ -1,6 +1,6 @@
 # Development plan
 
-Updated 31 December 2026. The released baseline is v0.30.0; the 0.30.0 and 0.29.0 batches are recorded below. The backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 31 December 2026. The released baseline is v0.31.0; the 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta and beta packs for Japanese, Korean and French. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, units, time windows, names, dates, quotes, citations, qualifiers, duties, layout and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
@@ -56,6 +56,17 @@ Five batches broaden the evidence and community foundations without changing any
 | CI coverage floor | `npm run coverage` enforces 85% lines, 70% branches and 80% functions; a dedicated Ubuntu Node 24 job in `.github/workflows/test.yml` runs it; suite is at about 92% lines, 82% branches and 90% functions |
 | Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
 | Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
+
+## 0.31.0 release work
+
+Three batches extend distribution, UI evidence and updater confidence:
+
+| Area | State |
+|---|---|
+| Live playground | `.github/workflows/pages.yml` publishes `playground/` to https://farrashaykar.github.io/not-just-x/ on playground or workflow changes; six READMEs link the live page and note the offline copy; GitHub Pages is enabled with workflow builds |
+| Third UI source | `zulip-en` and `zulip-id` (Apache-2.0, pinned commit `1476eb0`) add 100 English and 100 Indonesian UI strings each; UI evidence now covers Hoppscotch, Jitsi Meet and Zulip, 300 strings per language, shareable texts 1,794 English and 2,577 Indonesian human rows, held-out AUC 0.804 English and 0.919 Indonesian |
+| Updater tests | `update.mjs` exports a dependency-injectable `main`; `tests/update.test.mjs` covers check failures, JSON, availability messages, git pull success/failure and download apply/version mismatch cleanup; unit suite is 372 tests |
+| Still gated | Mandarin, Japanese, Korean and French remain beta without native review; UI evidence covers three products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
 ## Working rules
 
@@ -195,7 +206,8 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 | 0.28.0 | Data, languages, typography and community (delivered) | A4, D1, D2, fact guard units, formatting guard, npm CLI, community follow-up | Licence-clear gap texts and Mandarin HC3 corpus measured; zh 36 rules; ja/ko/fr beta packs; format.mjs and formatting.md; npm package; community feedback plan and sponsor config |
 | 0.29.0 | Beta language depth, fact guard, beta corpora, alt-text prototype and guard, image-prompts prototype, register guard, slide-deck prototype and guard, SEO-copy prototype and guard, localisation reference (delivered) | D1, D2, D5 deepening; beta fact guard; beta corpora; C9 alt-text prototype and guard, image-prompts prototype, slide-deck prototype and guard, SEO-copy prototype and guard, localisation reference; register protection | ja/ko/fr at 17 rules, 17 reference habit rows, four drafts and four behaviour cases each; first measured corpora of 100 human Wikipedia articles and 68 generated texts per language (held-out AUC 0.570, 0.662, 0.574); fact guard compares dates, weekdays, attached units and precision markers for all three; `ux/alt-text` sub-medium with reference, routing, two paired cases and tests; `alt.mjs` checks HTML/SVG/Markdown alt text with `--json`, `--redact` and `--fail`; `prompt/image-prompts` sub-medium with reference, routing, two paired cases and tests; `register.mjs` checks lost casual register or added officialese in English and Indonesian with `--json` and `--fail`; `formal/slides` sub-medium with reference, routing, two paired cases and tests plus `slides.mjs` Markdown deck checks with `--json`, `--redact` and `--fail`; `product/seo` sub-medium with reference, routing, two paired cases and tests plus `seo.mjs` HTML title, description and H1 checks with `--json`, `--redact` and `--fail`; shared `localisation.md` reference with two paired cases and tests; 43 sub-mediums, 185 rules, 371 tests and 89 behaviour cases; beta labels stay until wider corpus and native review |
 | 0.30.0 | Mandarin and UI evidence, Chinese injection case, coverage floor, Code of Conduct (delivered) | A4, A6, B2, B3, C3, community | Broader Mandarin corpus (320 human, 288 machine, AUC 0.599); Hoppscotch and Jitsi UI strings (200 per language, AUC 0.802 English and 0.919 Indonesian); `injection-zh` brings behaviour suite to 90 cases; CI coverage floors at 85/70/80; `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0; beta labels stay until wider corpus and native review |
-| 0.31.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
+| 0.31.0 | Live playground, third UI source, updater CLI tests (delivered) | C1, B2, B3, C3 | `playground/` live on GitHub Pages at https://farrashaykar.github.io/not-just-x/; `zulip-en` and `zulip-id` bring UI evidence to three products and 300 strings per language, shareable texts 1,794 English and 2,577 Indonesian human rows with held-out AUC 0.804 English and 0.919 Indonesian; `update.mjs` main branches covered, 372 tests |
+| 0.32.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.
 

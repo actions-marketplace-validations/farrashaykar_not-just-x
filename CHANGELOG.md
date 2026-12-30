@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.31.0] — 2026-12-31
 
 ### Added
 - Update-script CLI hardening: `update.mjs` now exports a dependency-injectable `main`, and `tests/update.test.mjs` covers version, check failure, JSON, up-to-date and ahead messages, git pull success/failure and release download success/version-mismatch cleanup. Unit suite is 372 tests; six READMEs, `docs/AUDIT.md` and `docs/ROADMAP.md` updated.
