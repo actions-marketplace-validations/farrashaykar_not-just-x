@@ -23,7 +23,6 @@
 
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="支持：GitHub Issue"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/issues/new/choose"><img src="https://img.shields.io/badge/ideas-welcome-brightgreen.svg" alt="欢迎提议"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository：扫描 A"></a>
   <a href="#已测试的模型和运行环境"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="运行环境：Claude Code、OpenCode 或任意智能体"></a>
   <a href="#工具箱"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="接口：CLI、MCP 服务器和 GitHub Action"></a>
