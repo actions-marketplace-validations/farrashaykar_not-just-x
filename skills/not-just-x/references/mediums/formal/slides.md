@@ -15,6 +15,7 @@ A slide is read from across a room or on a small screen while someone talks. Put
 - Titles and lines stay in sentence case. Cut all-caps paragraphs, an emoji on every bullet and stacked buzzwords ("synergy", "best-in-class", "game-changing", "leveraging"). A decimal or a currency does not become a flourish.
 - End on the decision, the next step or a real contact. "Thank you!" or "Any questions?" alone is not a closing slide; if the deck needs a contact slide, put a person and a working address or number from the notes.
 - For spoken delivery, cadence and stage cues, see [speech.md](speech.md); for on-slide type sizes and spacing, see [formatting.md](../../formatting.md).
+- With Node, `node scripts/slides.mjs deck.md` checks a Markdown deck separated by `---` lines: a first heading is the slide title, a `Notes:` or `Catatan:` paragraph is ignored as speaker notes, and a fenced code block counts as one line. It flags slides over five lines, titles over about 80 characters, lines over about 20 words, stacked buzzwords, all-caps lines, emoji on every bullet, stock closers such as "Thank you!" and placeholder or unsourced claims, with `--json`, `--redact` and `--fail`. It checks slide text from the Markdown alone; it does not render slides or judge whether the facts are true.
 
 ## Avoid
 - A paragraph pasted onto a slide, 20-word bullets, or six bullets that each hide a second sentence.

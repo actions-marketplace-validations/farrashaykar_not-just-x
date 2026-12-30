@@ -52,6 +52,11 @@ test("the npm bin dispatches commands, checks typography and prints its version"
   const seo = spawnSync(process.execPath, [bin, "seo", seoPage, "--json"], { encoding: "utf8" });
   assert.equal(seo.status, 0, seo.stderr);
   assert.ok(JSON.parse(seo.stdout).findings.some((f) => f.rule === "seo-ranking-claim"));
+  const slideDeck = join(dir, "deck.md");
+  writeFileSync(slideDeck, "# Roadmap\n- Leveraging synergy in every team\n");
+  const slides = spawnSync(process.execPath, [bin, "slides", slideDeck, "--json"], { encoding: "utf8" });
+  assert.equal(slides.status, 0, slides.stderr);
+  assert.ok(JSON.parse(slides.stdout).findings.some((f) => f.rule === "slides-buzzword"));
   const unknown = spawnSync(process.execPath, [bin, "nope"], { encoding: "utf8" });
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /Unknown command: nope/);

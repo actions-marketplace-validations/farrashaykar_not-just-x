@@ -52,6 +52,7 @@ skills/not-just-x/
     ├── alt.mjs                  alt text guard for HTML/SVG/Markdown: missing, generic, filename, redundant, keyword-list and long alt
     ├── register.mjs             register guard: dropped casual terms, added officialese, pronoun shifts and collapsed line breaks in EN/ID
     ├── seo.mjs                  SEO metadata guard for HTML: title and meta description length, stuffing, claims, stock phrases and H1
+    ├── slides.mjs               slide-deck guard for Markdown: density, titles, long lines, buzzwords, all caps, emoji bullets and closers
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
