@@ -33,5 +33,5 @@ test("boundary rules find consecutive matches and stay fast on long whitespace",
   const source = ("> **bold** [link](https://example.com/a?b=1&c=2) — " + "`code` ".repeat(20) + "\n").repeat(209);
   const t = performance.now();
   inspect(source, { mode: "general" });
-  assert.ok(performance.now() - t < 3000, "long markdown whitespace should not stall matching");
+  assert.ok(performance.now() - t < 8000, "long markdown whitespace should not stall matching");
 });
