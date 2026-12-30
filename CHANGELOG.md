@@ -5,6 +5,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ## [Unreleased]
 
 ### Added
+- Update-script CLI hardening: `update.mjs` now exports a dependency-injectable `main`, and `tests/update.test.mjs` covers version, check failure, JSON, up-to-date and ahead messages, git pull success/failure and release download success/version-mismatch cleanup. Unit suite is 372 tests; six READMEs, `docs/AUDIT.md` and `docs/ROADMAP.md` updated.
 - Third UI data source: `zulip-en` and `zulip-id` add 100 short English and 100 Indonesian UI strings each from Zulip's Indonesian translation catalogue (Apache-2.0, pinned commit `1476eb0`), pairing English keys with non-empty Indonesian values under the same filtering and spread rules as Hoppscotch and Jitsi. `data/README.md`, `tools/fetch-data.mjs`, `tests/data.test.mjs`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; UI evidence now covers three products and shareable texts hold 1,794 English and 2,577 Indonesian human rows, with held-out AUC 0.804 English and 0.919 Indonesian. The classifier experiment README notes its earlier 4,260-row snapshot.
 - Live playground on GitHub Pages: `.github/workflows/pages.yml` publishes `playground/` to https://farrashaykar.github.io/not-just-x/ on changes to `playground/**` or the workflow; six READMEs link the live page and note the offline copy, and `docs/ROADMAP.md` and `docs/ARCHITECTURE.md` record the deployment. Pages uses workflow builds and the first deployment is live.
 

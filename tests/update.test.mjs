@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync,
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { download, gitRoot, latestVersion, localVersion, newer, parseVersion, syncDir } from "../skills/not-just-x/scripts/update.mjs";
+import { download, gitRoot, latestVersion, localVersion, main, newer, parseVersion, REPO, syncDir } from "../skills/not-just-x/scripts/update.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 test("version comparison follows semantic order", () => {
@@ -99,6 +99,68 @@ test("gitRoot only accepts a clone whose origin is this repository", () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("update script main handles check, JSON, availability, git pull and download modes", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-main-"));
+  const skill = join(dir, "skill"), target = join(dir, "target");
+  mkdirSync(skill, { recursive: true }); mkdirSync(target, { recursive: true });
+  writeFileSync(join(skill, "VERSION"), "1.0.0\n"); writeFileSync(join(target, "VERSION"), "1.0.0\n");
+  const lines = [], log = (line) => lines.push(String(line)), error = (line) => lines.push(String(line));
+  try {
+    assert.equal(await main(["--version"], { root: skill, log, error }), 0);
+    assert.deepEqual(lines.splice(0), ["1.0.0"]);
+    assert.equal(await main([], { root: skill, log, error, check: async () => { throw new Error("offline"); } }), 1);
+    assert.match(lines.splice(0)[0], /Could not check GitHub: offline/);
+
+    const latest = async () => ({ version: "1.1.0", tag: "v1.1.0" });
+    assert.equal(await main(["--json"], { root: skill, log, error, check: latest }), 0);
+    assert.deepEqual(JSON.parse(lines.splice(0)[0]), { installed: "1.0.0", latest: "1.1.0", updateAvailable: true, localAhead: false, repo: REPO });
+    assert.equal(await main([], { root: skill, log, error, check: latest }), 0);
+    assert.match(lines.splice(0)[0], /1\.1\.0 is available \(installed 1\.0\.0\).*update\.mjs.*--apply/);
+
+    const same = async () => ({ version: "1.0.0", tag: "v1.0.0" });
+    assert.equal(await main([], { root: skill, log, error, check: same }), 0);
+    assert.match(lines.splice(0)[0], /up to date/);
+    assert.equal(await main([], { root: skill, log, error, check: async () => ({ version: "0.9.0", tag: "v0.9.0" }) }), 0);
+    assert.match(lines.splice(0)[0], /ahead of the latest release 0\.9\.0/);
+
+    assert.equal(await main(["--apply"], {
+      root: skill, log, error, check: latest,
+      findGit: () => "/tmp/fake-repo",
+      pull: () => { writeFileSync(join(skill, "VERSION"), "1.1.0\n"); return { status: 0, stdout: "", stderr: "" }; },
+    }), 0);
+    assert.match(lines.splice(0)[0], /Updated not-just-x 1\.0\.0 -> 1\.1\.0 in \/tmp\/fake-repo/);
+    writeFileSync(join(skill, "VERSION"), "1.0.0\n");
+    await assert.rejects(main(["--apply"], {
+      root: skill, log, error, check: latest,
+      findGit: () => "/tmp/fake-repo",
+      pull: () => ({ status: 1, stdout: "", stderr: "conflict" }),
+    }), /git pull failed: conflict/);
+
+    const tmp = join(dir, "release"); const release = join(tmp, "skills", "not-just-x");
+    mkdirSync(join(release, "scripts"), { recursive: true });
+    writeFileSync(join(release, "VERSION"), "1.1.0\n"); writeFileSync(join(release, "scripts", "x.mjs"), "new");
+    writeFileSync(join(target, "old.txt"), "stale");
+    assert.equal(await main(["--apply"], {
+      root: target, log, error, check: latest, findGit: () => null,
+      fetchRelease: async () => ({ tmp, skill: release }),
+    }), 0);
+    assert.match(lines.splice(0)[0], /Updated not-just-x 1\.0\.0 -> 1\.1\.0/);
+    assert.equal(readFileSync(join(target, "VERSION"), "utf8").trim(), "1.1.0");
+    assert.equal(readFileSync(join(target, "scripts", "x.mjs"), "utf8"), "new");
+    assert.equal(existsSync(join(target, "old.txt")), false);
+    assert.equal(existsSync(tmp), false);
+
+    writeFileSync(join(target, "VERSION"), "1.0.0\n");
+    const badTmp = join(dir, "bad-release"); mkdirSync(join(badTmp, "skills", "not-just-x"), { recursive: true });
+    writeFileSync(join(badTmp, "skills", "not-just-x", "VERSION"), "1.1.0\n");
+    await assert.rejects(main(["--apply"], {
+      root: target, log, error, check: async () => ({ version: "1.2.0", tag: "v1.2.0" }), findGit: () => null,
+      fetchRelease: async () => ({ tmp: badTmp, skill: join(badTmp, "skills", "not-just-x") }),
+    }), /does not contain version 1\.2\.0/);
+    assert.equal(existsSync(badTmp), false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("VERSION, package.json, plugin.json, citation and MCP server agree", () => {

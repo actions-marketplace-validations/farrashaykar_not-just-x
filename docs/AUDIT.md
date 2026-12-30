@@ -7,7 +7,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | Area | Current state |
 |---|---|
 | Skill | 11 domains, 43 sub-mediums, 185 rules (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 Japanese, 17 Korean, 17 French), universal core and language files |
-| Tests | 371 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
+| Tests | 372 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
 | Languages | English and Indonesian ready; Mandarin beta with 36 rules, references and a 608-text corpus (`hc3-zh`, `wiki-zh` and `generated-zh`: 320 human, 288 machine); Japanese, Korean and French beta packs with 17 rules each, references, four drafts, four behaviour cases each and a first small corpus (100 human Wikipedia articles and 68 generated texts each; held-out AUC 0.570, 0.662 and 0.574), without native review |
 | Data | 1,794 human and 1,592 machine English texts; 2,577 human and 232 machine Indonesian texts; 320 human and 288 machine Mandarin texts; 100 human and 68 machine texts each for Japanese, Korean and French in `data/texts/`; held-out AUC 0.804 English, 0.919 Indonesian, 0.599 Mandarin, 0.570 Japanese, 0.662 Korean and 0.574 French (the four beta corpora are small; the UI sets cover three products) |
 | Official peer comparison | 30 December 2026 run: 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings; 0.23.0 snapshot `a2f4ec8e7e8c`; `not-just-x` mean rank 3.5/7 English and 4.3/9 Indonesian, listed facts kept 100% in both (`evals/compare/RESULTS.md`) |
