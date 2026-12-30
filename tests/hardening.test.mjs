@@ -26,7 +26,7 @@ test("the seven hardening areas stay wired into manifest, skill, docs and tests"
   for (const f of readmes) {
     const text = read(f);
     assert.ok(text.includes("references/hardening.md"), `${f}: hardening link missing`);
-    for (const badge of ["support-GitHub", "ideas-welcome", "harness-Claude", "interfaces-CLI"]) assert.ok(text.includes(badge), `${f}: ${badge} badge missing`);
+    for (const badge of ["support-GitHub", "harness%20%26%20IDE-Claude", "interfaces-CLI"]) assert.ok(text.includes(badge), `${f}: ${badge} badge missing`);
   }
   assert.match(read("docs/ARCHITECTURE.md"), /hardening\.md/);
 });

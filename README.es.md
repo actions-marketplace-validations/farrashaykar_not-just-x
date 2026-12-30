@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Soporte: issues de GitHub"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: análisis A"></a>
-  <a href="#modelos-y-harness-probados"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode o cualquier agente"></a>
+  <a href="#modelos-y-harness-probados"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness e IDE: Claude Code, OpenCode o cualquier agente"></a>
   <a href="#caja-de-herramientas"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, servidor MCP y GitHub Action"></a>
 </p>
 
@@ -46,13 +46,13 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 257 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
-| Hechos y significado | 100% de los hechos listados conservados en inglés y 99% en indonesio en la comparación oficial; 0 afirmaciones añadidas por texto en ambos idiomas |
+| Pruebas y tamaño | 259 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Hechos y significado | 100% de los hechos listados conservados en inglés y 100% en indonesio en la comparación oficial; 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
 | Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento de 61 casos superadas en ambos modelos |
-| Pares y detectores | Rango medio 4.3/7 en inglés y 4.6/9 en indonesio; los textos de desklib sobre el umbral bajaron de 41.7% a 8.3% (12 pares) |
+| Pares y detectores | Rango medio 3.5/7 en inglés (primero de 7) y 4.3/9 en indonesio (tercero de 9); los textos de desklib sobre el umbral bajaron de 41.7% a 8.3% (12 pares) |
 
-La comparación con pares es la ejecución reservada del 28 de diciembre de 2026 (instantánea 0.5.2); la nueva ejecución de detectores es parcial y los modelos mayores necesitan GPU. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
+La comparación con pares es la ejecución reservada del 30 de diciembre de 2026 (instantánea 0.23.0); la nueva ejecución de detectores es parcial y los modelos mayores necesitan GPU. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
 
 **Empieza ahora:** instala el plugin de Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, luego `claude plugin install not-just-x@not-just-x`), copia [`skills/not-just-x`](skills/not-just-x) para otro agente o usa la [GitHub Action](docs/ACTION.md).
 
@@ -210,10 +210,10 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 257 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 259 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
-| Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 4.3/7 inglés y 4.6/9 indonesio; hechos conservados 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 3.5/7 inglés (primero de 7) y 4.3/9 indonesio (tercero de 9); hechos listados conservados 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); desklib se repitió en el conjunto nuevo: 41.7% a 8.3% antes/después (12 pares); los detectores mayores necesitan GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
 | Experimentos de routing y clasificador | router BM25, clasificador TF-IDF | router aplicado como ayuda opcional; clasificador rechazado tras la auditoría de confusión | [experiments/README.md](experiments/README.md) |
@@ -224,23 +224,23 @@ Tres casos con licencia antes/después están en [docs/CASE-STUDIES.md](docs/CAS
 
 ### Comparación con pares
 
-La comparación usó 24 borradores reservados, 12 en inglés y 12 en indonesio. Un prompt simple, not-just-x y las skills pares editaron cada borrador, y un juez que no sabía qué brazo había hecho cada versión las ordenó tres veces. Esta es la corrida del 28 de diciembre de 2026 con editor `deepseek/deepseek-v4.1-flash-1214` y juez `deepseek/deepseek-v4.1-flash-1214`.
+La comparación usó 24 borradores reservados, 12 en inglés y 12 en indonesio. Un prompt simple, not-just-x y las skills pares editaron cada borrador, y un juez que no sabía qué brazo había hecho cada versión las ordenó tres veces. Esta es la corrida del 30 de diciembre de 2026 sobre los archivos 0.23.0 (instantánea `a2f4ec8e7e8c`), con editor `deepseek/deepseek-v4.1-flash-1214` y juez `deepseek/deepseek-v4.1-flash-1214`.
 
 | Brazo en inglés | Puesto medio | Brazo en indonesio | Puesto medio |
 |---|---|---|---|
-| humanizer | 2.6 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
-| plain | 4.2 | humanizer | 4.4 |
-| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | plain | 4.7 |
-| **not-just-x** | **4.3** | anti-slop | 5.3 |
-| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
-| | | no-ai-slop | 6.0 |
-| | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | anti-slop | 4.4 |
+| stop-slop | 4.2 | plain | 4.7 |
+| plain | 4.2 | no-ai-slop | 5.4 |
+| humanizer | 4.4 | humanizer-id | 5.8 |
+| | | stop-slop | 5.8 |
+| | | humanizer | 6.4 |
 
-`not-just-x` conservó el 100% de los hechos listados en inglés y el 99% en indonesio, con 0.0 afirmaciones añadidas por texto y 0.2 afirmaciones cambiadas en inglés, 0.0 en indonesio. Sus mejores puntajes fueron claridad (4.5/5 en inglés, 4.9/5 en indonesio) y conservar el significado (4.5/5 en inglés, 4.3/5 en indonesio). El prompt simple quedó delante en inglés (4.2 frente a 4.3); en indonesio not-just-x fue cuarto de nueve brazos. Las tablas completas, intervalos y razones del juez están en [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Un resumen está en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`not-just-x` conservó el 100% de los hechos listados en inglés e indonesio, con 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas. Sus mejores puntajes fueron claridad (4.9/5 en ambos idiomas) y conservar el significado (4.4/5 en ambos). Quedó primero de siete brazos en inglés (media 3.5, intervalo del 95% 2.6 a 4.5) y tercero de nueve en indonesio (media 4.3, 3.2 a 5.4). Los intervalos son amplios y el juez fue el mismo modelo que el editor. Las tablas completas, intervalos y razones del juez están en [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Un resumen está en [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-La skill ha cambiado desde esa corrida mediante ajustes en un practice set separado, que nunca cuenta como resultado, y sus archivos de referencia se reorganizaron después.
+Estos son los archivos 0.23.0 en el momento de la corrida; los ajustes posteriores van en un practice set separado, que nunca cuenta como resultado.
 
 ### Detectores
 
@@ -248,12 +248,12 @@ Los detectores son una medida secundaria, no una prueba de quién escribió el t
 
 | Detector | Conjunto | Antes | Después de not-just-x | Prompt simple |
 |---|---|---|---|---|
-| desklib | 96 textos nuevos | 41.7% | 8.3% | 25.0% |
+| desklib | conjunto del 28 dic, 96 textos | 41.7% | 8.3% | 25.0% |
 | tropa-mini | 84 textos anteriores | 50.0% | 41.7% | 33.3% |
 | greyscope | 84 textos anteriores | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 84 textos anteriores | 83.3% | 83.3% | 75.0% |
 
-Desklib se volvió a ejecutar en CPU sobre los 96 textos en inglés de la comparación reservada del 28 de diciembre: cuatro de 12 pares bajaron del umbral y ninguno subió (McNemar exacto p=0.125), cambio mediano de puntuación -4.14 (intervalo 95% -5.57 a -2.83). Los detectores ingleses más grandes se ejecutaron sobre la comparación anterior de 84 textos y aún necesitan una GPU para el conjunto nuevo. La calibración inglesa sobre 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsas alarmas (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector indonesio alcanzó el listón del 50%; indobert-platina encontró 39.5% y saksara 27.0% con 5% de falsas alarmas. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
+Desklib se volvió a ejecutar en CPU sobre los 96 textos en inglés de la comparación reservada del 28 de diciembre: cuatro de 12 pares bajaron del umbral y ninguno subió (McNemar exacto p=0.125), cambio mediano de puntuación -4.14 (intervalo 95% -5.57 a -2.83). Los detectores ingleses más grandes se ejecutaron sobre la comparación anterior de 84 textos y aún necesitan una GPU para este conjunto de 96 textos. La calibración inglesa sobre 200 textos humanos y 200 de máquina encontró greyscope 96.0% con 5% de falsas alarmas (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) y fast-detectgpt 12.0% (0.533, fuera de antes/después). Ningún detector indonesio alcanzó el listón del 50%; indobert-platina encontró 39.5% y saksara 27.0% con 5% de falsas alarmas. Las tablas completas y los límites están en [evals/detectors/README.md](evals/detectors/README.md).
 
 ### Modelos y harness probados
 
@@ -263,7 +263,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 257 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 259 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 ## Hoja de ruta
 
@@ -286,7 +286,7 @@ El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
 | No conoce tu historia | Si falta un detalle, pregunta o deja un hueco. Notas escasas producen un texto corto. |
 | No reemplaza tu lectura | Compara los hechos tú mismo antes de publicar algo importante. |
 | Está menos probado en texto casual | Tenemos pocos textos casuales humanos con licencia que permita compartirlos. Mira [data/README.md](data/README.md). |
-| Está en media tabla en calidad de inglés | En la comparación oficial del 28 de diciembre de 2026 obtuvo un puesto medio de 4.3/7 en inglés y 4.6/9 en indonesio, con 12 borradores por idioma y tres lecturas del juez. En inglés queda detrás de las mejores skills pares. La muestra es pequeña y la ejecución usó una instantánea anterior de la skill. |
+| El ranking es una muestra pequeña | En la comparación oficial del 30 de diciembre de 2026 obtuvo un puesto medio de 3.5/7 en inglés (primero de siete) y 4.3/9 en indonesio (tercero de nueve), con 12 borradores por idioma y tres lecturas del juez. Los intervalos son amplios, el juez comparte la familia de modelo del editor y la ejecución usó la instantánea 0.23.0. |
 | Sus reglas son heurísticas curadas | Las 131 reglas (19 compartidas, 44 de inglés, 35 de indonesio, 33 de mandarín beta) detectan hábitos conocidos; cada idioma puede dejar pasar uno o marcar una oración normal. El mandarín aún no tiene corpus y se prueba con ejemplos de reglas y 12 borradores enfocados. |
 | Comprueba fidelidad, no veracidad | El guardián de hechos informa qué cambió entre un borrador y su edición, o entre dos textos que le pasas. No puede saber si la fuente original es correcta. Verifica las fuentes tú mismo y usa `paper.mjs` para citas y búsquedas. |
 
@@ -309,10 +309,10 @@ No. Cuenta hábitos, y las personas también escriben así. Nunca promete pasar 
 El inglés y el indonesio tienen evidencia de corpus, ejecuciones de comportamiento de 61 casos y referencias completas. El inglés tiene 44 reglas específicas del idioma y el indonesio 35, con 19 reglas compartidas que corren en ambos. El mandarín está en beta: 33 reglas probadas con ejemplos y 12 borradores enfocados, pero aún sin corpus. El guardián de hechos es la parte en la que más confiaríamos en los tres idiomas.
 
 **¿Qué tan buena es frente a otras skills?**
-En media tabla en la comparación oficial del 28 de diciembre de 2026: puesto medio 4.3/7 en inglés y 4.6/9 en indonesio, con 12 tareas por idioma y tres lecturas del juez. La conservación de hechos resistió mejor que el puesto de estilo (100% de los hechos listados en inglés, 99% en indonesio). Toma los números como una muestra pequeña de una instantánea anterior, no como una tabla de líderes. Las puntuaciones en textos cortos (menos de unas 80 palabras, u 80 caracteres en chino) se marcan como poco fiables.
+Primero de los 7 brazos en inglés y tercero de los 9 en indonesio en la comparación oficial del 30 de diciembre de 2026: puesto medio 3.5/7 en inglés y 4.3/9 en indonesio, con 12 tareas por idioma y tres lecturas del juez. Los hechos listados se conservaron al 100% en ambos idiomas, con 0.1 afirmaciones cambiadas por texto. Los intervalos son amplios y el juez fue el mismo modelo que el editor; toma los números como una muestra pequeña, no como una tabla de líderes. Las puntuaciones en textos cortos (menos de unas 80 palabras, u 80 caracteres en chino) se marcan como poco fiables.
 
 **¿Puedo bloquear una publicación cuando cambia un hecho?**
-Sí. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` termina con código 3 cuando un hecho `changed` queda fuera de la lista permitida. En `.notjustx.json`, fija `failOnFacts` y `allowFacts`. Los números, nombres, fechas, citas, enlaces y referencias cambiados activan la puerta; los avisos de nivel `check`, como un matiz eliminado, se informan sin hacerla fallar.
+Sí. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` termina con código 3 cuando un hecho `changed` queda fuera de la lista permitida. En `.notjustx.json`, fija `failOnFacts` y `allowFacts`. Los números, nombres, fechas, citas, enlaces y referencias cambiados activan la puerta; los avisos de nivel `check`, como un matiz eliminado, se informan sin hacerla fallar. La acción compuesta acepta las entradas `fact-gate` y `allow-facts`, y la receta de CI está en [docs/QA-GATE.md](docs/QA-GATE.md).
 
 **¿Puedo ejecutar solo unas pocas reglas?**
 Sí. Elige un preset como `caption`, `paper` o `code-comment`, luego usa `--only` o `--skip`, o fija `preset`, `only` y `skip` en `.notjustx.json`. `--list-rules` muestra lo que aplica y `--json` devuelve `ruleHits` con recuentos. [docs/RULES.md](docs/RULES.md) explica los paquetes.

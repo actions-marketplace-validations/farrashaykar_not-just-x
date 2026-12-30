@@ -57,7 +57,7 @@ The same number 30 stays in place, but the lost 最高, the shifted date and the
 
 ### Can I block a CI run or pre-commit hook when a fact changes?
 
-Yes. `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a `changed` fact is outside the allowlist. The allowlist is a comma-separated list of case-insensitive substrings matched against the fact kind, message, old value and new value. Items at level `check` (a removed hedge, a softened duty) are still reported but do not trip the gate. Put `"failOnFacts": true` and `"allowFacts": [...]` in `.notjustx.json` to keep the setting. The gate needs two versions to compare; it works in CI or a hook that keeps the original and the edit.
+Yes. `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a `changed` fact is outside the allowlist. The allowlist is a comma-separated list of case-insensitive substrings matched against the fact kind, message, old value and new value. Items at level `check` (a removed hedge, a softened duty) are still reported but do not trip the gate. Put `"failOnFacts": true` and `"allowFacts": [...]` in `.notjustx.json` to keep the setting. The gate needs two versions to compare; it works in CI or a hook that keeps the original and the edit. A copy-paste CI step and the `content-agent-kit` QA recipe are in [QA-GATE.md](QA-GATE.md).
 
 ### Does the score work on short texts?
 
@@ -102,7 +102,7 @@ valuable contribution.
 
 ### Where do the benchmark numbers come from?
 
-From [evals/compare/RESULTS.md](../evals/compare/RESULTS.md) (24 held-out drafts, blind judge) and
+From [evals/compare/RESULTS.md](../evals/compare/RESULTS.md) (24 held-out drafts from the 30 December 2026 set, blind judge, 0.23.0 snapshot `a2f4ec8e7e8c`; `not-just-x` mean rank 3.5/7 in English and 4.3/9 in Indonesian) and
 [evals/detectors/README.md](../evals/detectors/README.md) (7 open detectors). They appear as tables in README and
 [docs/BENCHMARKS.md](BENCHMARKS.md). `tools/visuals.mjs` generates only the banner and social preview; the terminal demo is a real capture.
 

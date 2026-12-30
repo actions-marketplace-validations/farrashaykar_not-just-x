@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="支持：GitHub Issue"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository：扫描 A"></a>
-  <a href="#已测试的模型和运行环境"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="运行环境：Claude Code、OpenCode 或任意智能体"></a>
+  <a href="#已测试的模型和运行环境"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="运行环境和 IDE：Claude Code、OpenCode 或任意智能体"></a>
   <a href="#工具箱"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="接口：CLI、MCP 服务器和 GitHub Action"></a>
 </p>
 
@@ -46,13 +46,13 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 257 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
-| 事实与含义 | 官方对比中英文保留 100% 列出事实，印尼文保留 99%；两种语言每篇文本平均新增陈述 0 条 |
+| 测试与规模 | 259 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖英文、印尼文和中文的 11 个领域、39 个子媒介、131 条规则 |
+| 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.920、英文 0.795 |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；61 个用例的行为检查在两个模型上的通过率为 96% 到 100% |
-| 同行与检测工具 | 英文平均排名 4.3/7，印尼文 4.6/9；desklib 超过阈值的文本从 41.7% 降到 8.3%（12 对） |
+| 同行与检测工具 | 英文平均排名 3.5/7（7 个中第 1），印尼文 4.3/9（9 个中第 3）；desklib 超过阈值的文本从 41.7% 降到 8.3%（12 对） |
 
-同行对比是 2026 年 12 月 28 日的留出运行（0.5.2 快照）；检测工具重跑仍不完整，较大模型需要 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
+同行对比是 2026 年 12 月 30 日的留出运行（0.23.0 快照）；检测工具重跑仍不完整，较大模型需要 GPU。详见 [RESULTS.md](evals/compare/RESULTS.md) 和 [evals/detectors/README.md](evals/detectors/README.md)。
 
 **立即开始：** 安装 Claude Code 插件（`claude plugin marketplace add farrashaykar/not-just-x`，然后 `claude plugin install not-just-x@not-just-x`），或把 [`skills/not-just-x`](skills/not-just-x) 复制给其他 agent，也可以使用 [GitHub Action](docs/ACTION.md)。
 
@@ -210,10 +210,10 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 257 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 259 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 61 个用例（英文 29，印尼文 29，中文 beta 3） | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
-| 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 4.3/7、印尼文 4.6/9；事实保留 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；desklib 在新集合重跑：修改前 41.7% 到修改后 8.3%（12 对）；较大检测工具需要 GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
 | 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
@@ -224,23 +224,23 @@ humanize these three prompts without making them vague
 
 ### 同行对比
 
-对比使用 24 份保留草稿，英文 12 份、印尼文 12 份。一个普通提示词、not-just-x 以及其他同行技能分别修改同一份草稿，再由不知道每个版本来自哪个技能的评审对每个版本进行三轮排序。以下是 2026 年 12 月 28 日的运行结果，编辑模型为 `deepseek/deepseek-v4.1-flash-1214`，评审模型为 `deepseek/deepseek-v4.1-flash-1214`。
+对比使用 24 份保留草稿，英文 12 份、印尼文 12 份。一个普通提示词、not-just-x 以及其他同行技能分别修改同一份草稿，再由不知道每个版本来自哪个技能的评审对每个版本进行三轮排序。以下是 2026 年 12 月 30 日使用 0.23.0 文件（快照 `a2f4ec8e7e8c`）的运行结果，编辑模型为 `deepseek/deepseek-v4.1-flash-1214`，评审模型为 `deepseek/deepseek-v4.1-flash-1214`。
 
 | 英文技能 | 平均排名 | 印尼文技能 | 平均排名 |
 |---|---|---|---|
-| humanizer | 2.6 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
-| plain | 4.2 | humanizer | 4.4 |
-| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | plain | 4.7 |
-| **not-just-x** | **4.3** | anti-slop | 5.3 |
-| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
-| | | no-ai-slop | 6.0 |
-| | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | anti-slop | 4.4 |
+| stop-slop | 4.2 | plain | 4.7 |
+| plain | 4.2 | no-ai-slop | 5.4 |
+| humanizer | 4.4 | humanizer-id | 5.8 |
+| | | stop-slop | 5.8 |
+| | | humanizer | 6.4 |
 
-`not-just-x` 在英文中保留了 100% 列出的事实，印尼文为 99%，平均每篇新增 0.0 条，英文平均改动 0.2 条，印尼文 0.0 条。最强项是清晰度（英文 4.5/5，印尼文 4.9/5）和含义保留（英文 4.5/5，印尼文 4.3/5）。普通提示词在英文中排名更靠前（4.2 对 4.3）；在印尼文中 not-just-x 在九个技能中排第四。完整表格、区间和评审理由见 [evals/compare/RESULTS.md](evals/compare/RESULTS.md)，摘要见 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。
+`not-just-x` 在英文和印尼文中均保留了 100% 列出的事实，平均每篇新增 0.0 条、改动 0.1 条。最强项是清晰度（两种语言均为 4.9/5）和含义保留（两种语言均为 4.4/5）。它在英文中排 7 个技能中的第 1（平均 3.5，95% 区间 2.6 到 4.5），在印尼文中排 9 个技能中的第 3（平均 4.3，3.2 到 5.4）。区间较宽，评审与编辑使用同一模型。完整表格、区间和评审理由见 [evals/compare/RESULTS.md](evals/compare/RESULTS.md)，摘要见 [docs/BENCHMARKS.md](docs/BENCHMARKS.md)。
 
-该次运行之后，技能在单独的练习集上继续调整，练习集数字从不作为正式结果；参考文件随后也重新组织。
+这是运行时的 0.23.0 文件；之后的调整在单独的练习集上进行，练习集数字从不作为正式结果。
 
 ### 检测工具
 
@@ -248,12 +248,12 @@ humanize these three prompts without making them vague
 
 | 检测工具 | 文本集 | 修改前 | not-just-x 后 | 纯提示词 |
 |---|---|---|---|---|
-| desklib | 新 96 篇 | 41.7% | 8.3% | 25.0% |
+| desklib | 12 月 28 日集，96 篇 | 41.7% | 8.3% | 25.0% |
 | tropa-mini | 早期 84 篇 | 50.0% | 41.7% | 33.3% |
 | greyscope | 早期 84 篇 | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 早期 84 篇 | 83.3% | 83.3% | 75.0% |
 
-Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：12 对中有 4 对降到阈值以下，没有一对升上去（精确 McNemar p=0.125），分数中位变化 -4.14（95% 区间 -5.57 到 -2.83）。较大的英文检测工具跑的是早期 84 篇对比，新文本集仍需 GPU。英文校准使用 200 篇人类和 200 篇机器文本，5% 误报时 greyscope 96.0%（AUC 0.991），tropa-mini 80.0%（0.945），vanguard 69.5%（0.896，held out），desklib 56.5%（0.870），fast-detectgpt 12.0%（0.533，未进入前后对比）。印尼文检测工具都没有达到 50% 的门槛；indobert-platina 为 39.5%，saksara 为 27.0%（5% 误报）。完整表格和局限见 [evals/detectors/README.md](evals/detectors/README.md)。
+Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：12 对中有 4 对降到阈值以下，没有一对升上去（精确 McNemar p=0.125），分数中位变化 -4.14（95% 区间 -5.57 到 -2.83）。较大的英文检测工具跑的是早期 84 篇对比，这一 96 篇文本集仍需 GPU。英文校准使用 200 篇人类和 200 篇机器文本，5% 误报时 greyscope 96.0%（AUC 0.991），tropa-mini 80.0%（0.945），vanguard 69.5%（0.896，held out），desklib 56.5%（0.870），fast-detectgpt 12.0%（0.533，未进入前后对比）。印尼文检测工具都没有达到 50% 的门槛；indobert-platina 为 39.5%，saksara 为 27.0%（5% 误报）。完整表格和局限见 [evals/detectors/README.md](evals/detectors/README.md)。
 
 ### 已测试的模型和运行环境
 
@@ -263,7 +263,7 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 
 `data/texts/` 中可共享的文本包括英文 1,057 篇人类文本和 1,592 篇机器文本，印尼文 1,751 篇人类文本和 232 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 257 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 131 条：19 条共享，44 条英文，35 条印尼文，33 条中文。中文仍在 beta：规则用 12 篇聚焦草稿和各自的例子测试，但还没有中文语料库，规则列表仍在演化。参考文件包括通用 core、语言文件以及 11 个领域和 39 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.795，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 259 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
 
 ## 路线图
 
@@ -286,7 +286,7 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 | 不知道你的故事 | 缺少细节时，它会提问或留下空白。笔记太少只会得到短文本。 |
 | 不能代替你自己核对 | 重要内容发布前，请自己核对事实。 |
 | 在随意文体上证据较少 | 可共享许可证的人类随意文本还很少，见 [data/README.md](data/README.md)。 |
-| 英文质量处于中游 | 在 2026 年 12 月 28 日的官方对比中，英文平均排名 4.3/7，印尼文 4.6/9，基于每种语言 12 篇草稿和三轮评审。英文仍落后于最好的同行技能。样本较小，而且那次运行使用的是较旧的技能快照。 |
+| 排名只是小样本 | 在 2026 年 12 月 30 日的官方对比中，英文平均排名 3.5/7（7 个中第 1），印尼文 4.3/9（9 个中第 3），基于每种语言 12 篇草稿和三轮评审。区间较宽，评审与编辑使用同一模型系列，而且那次运行使用的是 0.23.0 快照。 |
 | 规则是人工筛选的启发式规则 | 131 条规则（共享 19，英文 44，印尼文 35，中文 beta 33）能抓住已知习惯；每种语言都可能漏掉某种习惯，也可能误标普通句子。中文还没有语料库，目前用规则示例和 12 篇聚焦草稿测试。 |
 | 检查忠实度，不检查真实性 | 事实守卫报告的是草稿与修改版之间，或你传入的两段文本之间改变了什么。它无法判断原始来源是否正确。请自己核实来源，引用与查询用 `paper.mjs`。 |
 
@@ -309,10 +309,10 @@ Desklib 在 12 月 28 日留出对比的 96 篇英文文本上用 CPU 重跑：1
 英文和印尼文有语料证据、61 用例行为测试和完整参考文件。英文有 44 条语言专属规则，印尼文有 35 条，另有 19 条共享规则同时运行。中文仍是 beta：33 条规则用示例和 12 篇聚焦草稿测试，但还没有语料库。三种语言里我们最依赖的是事实守卫。
 
 **和其他技能相比怎么样？**
-在 2026 年 12 月 28 日的官方对比中处于中游：英文平均排名 4.3/7，印尼文 4.6/9，每种语言 12 个任务、三轮评审。事实保留比风格排名更稳（英文保留 100% 列出事实，印尼文 99%）。请把这些数字看作旧快照的小样本，而不是排行榜。短文本（英文约 80 词以下，中文约 80 字以下）的分数会标记为不可靠。
+在 2026 年 12 月 30 日的官方对比中排在英文 7 个技能之首、印尼文 9 个技能中的第 3：英文平均排名 3.5/7，印尼文 4.3/9，每种语言 12 个任务、三轮评审。两种语言均保留 100% 列出事实，每篇平均改动 0.1 条陈述。区间较宽，评审与编辑使用同一模型；请把这些数字看作小样本，而不是排行榜。短文本（英文约 80 词以下，中文约 80 字以下）的分数会标记为不可靠。
 
 **事实变化时能阻止发布吗？**
-可以。`check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` 在允许列表之外出现 `changed` 级事实时以代码 3 退出。在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。改变的数字、姓名、日期、引语、链接和引用会触发门禁；`check` 级提示（如限定词消失）仍会报告，但不会使门禁失败。
+可以。`check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` 在允许列表之外出现 `changed` 级事实时以代码 3 退出。在 `.notjustx.json` 中设置 `failOnFacts` 和 `allowFacts`。改变的数字、姓名、日期、引语、链接和引用会触发门禁；`check` 级提示（如限定词消失）仍会报告，但不会使门禁失败。复合 Action 接受 `fact-gate` 和 `allow-facts` 输入，CI 配方见 [docs/QA-GATE.md](docs/QA-GATE.md)。
 
 **可以只运行部分规则吗？**
 可以。选择 `caption`、`paper` 或 `code-comment` 等预设，再用 `--only` 或 `--skip`，或在 `.notjustx.json` 中设置 `preset`、`only` 和 `skip`。`--list-rules` 显示适用规则，`--json` 返回带次数的 `ruleHits`。[docs/RULES.md](docs/RULES.md) 说明了这些规则包。

@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="サポート: GitHub Issues"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: スキャン A"></a>
-  <a href="#テストしたモデルとハーネス"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="ハーネス: Claude Code、OpenCode、任意のエージェント"></a>
+  <a href="#テストしたモデルとハーネス"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="ハーネスと IDE: Claude Code、OpenCode、任意のエージェント"></a>
   <a href="#ツールボックス"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="インターフェース: CLI、MCP サーバー、GitHub Action"></a>
 </p>
 
@@ -46,13 +46,13 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 257 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
-| 事実と意味 | 公式比較で、英語は記載事実の 100%、インドネシア語は 99% を保持。両言語とも 1 テキストあたり追加文は 0 |
+| テストと規模 | 259 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
+| 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
 | トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。61 ケースの振る舞いチェックは両モデルで 96%〜100% 合格 |
-| ピアと検出ツール | 平均順位は英語 4.3/7、インドネシア語 4.6/9。desklib でしきい値を超えたテキストは 41.7% から 8.3% に減少（12 ペア） |
+| ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。desklib でしきい値を超えたテキストは 41.7% から 8.3% に減少（12 ペア） |
 
-ピア比較は 2026 年 12 月 28 日の保持テスト実行（0.5.2 スナップショット）です。検出ツールの再実行は一部のみで、大きいモデルは GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
+ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。検出ツールの再実行は一部のみで、大きいモデルは GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
 
 **すぐに始める:** Claude Code プラグインをインストールし（`claude plugin marketplace add farrashaykar/not-just-x`、続けて `claude plugin install not-just-x@not-just-x`）、別のエージェントには [`skills/not-just-x`](skills/not-just-x) をコピーするか、[GitHub Action](docs/ACTION.md) を使ってください。
 
@@ -210,10 +210,10 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 257 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 259 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 振る舞いケース | 61 ケース（英語 29、インドネシア語 29、中国語ベータ 3） | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
-| ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 4.3/7・インドネシア語 4.6/9、事実保持 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。新しいセットで desklib を再実行: 編集前 41.7% → 編集後 8.3%（12 ペア）。大きい検出ツールは GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
 | ルーティングと分類器の実験 | BM25 ルーター、TF-IDF 分類器 | ルーターは任意ヘルパーとして採用、分類器は交絡監査の後で不採用 | [experiments/README.md](experiments/README.md) |
@@ -224,23 +224,23 @@ humanize these three prompts without making them vague
 
 ### ピアとの比較
 
-比較には保持された 24 本の下書きを使いました。英語 12 本、インドネシア語 12 本です。素のプロンプト、not-just-x、ほかのライティングスキルがそれぞれ同じ下書きを編集し、どの arm が作ったか知らない審査役が各版を 3 回順位付けしました。これは 2026 年 12 月 28 日の実行で、編集者は `deepseek/deepseek-v4.1-flash-1214`、審査役は `deepseek/deepseek-v4.1-flash-1214` です。
+比較には保持された 24 本の下書きを使いました。英語 12 本、インドネシア語 12 本です。素のプロンプト、not-just-x、ほかのライティングスキルがそれぞれ同じ下書きを編集し、どの arm が作ったか知らない審査役が各版を 3 回順位付けしました。これは 2026 年 12 月 30 日の実行で、0.23.0 ファイル（スナップショット `a2f4ec8e7e8c`）を使い、編集者は `deepseek/deepseek-v4.1-flash-1214`、審査役は `deepseek/deepseek-v4.1-flash-1214` です。
 
 | 英語 arm | 平均順位 | インドネシア語 arm | 平均順位 |
 |---|---|---|---|
-| humanizer | 2.6 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
-| plain | 4.2 | humanizer | 4.4 |
-| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | plain | 4.7 |
-| **not-just-x** | **4.3** | anti-slop | 5.3 |
-| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
-| | | no-ai-slop | 6.0 |
-| | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | anti-slop | 4.4 |
+| stop-slop | 4.2 | plain | 4.7 |
+| plain | 4.2 | no-ai-slop | 5.4 |
+| humanizer | 4.4 | humanizer-id | 5.8 |
+| | | stop-slop | 5.8 |
+| | | humanizer | 6.4 |
 
-`not-just-x` は英語で記載された事実の 100%、インドネシア語で 99% を残し、テキストあたり 0.0 件の追加、変更は英語で 0.2 件、インドネシア語で 0.0 件でした。もっとも強かったのは明瞭さ（英語 4.5/5、インドネシア語 4.9/5）と意味の保持（英語 4.5/5、インドネシア語 4.3/5）です。素のプロンプトは英語で上回り（4.2 対 4.3）、インドネシア語では not-just-x は 9 arm 中 4 位でした。完全な表、区間、審査役の理由は [evals/compare/RESULTS.md](evals/compare/RESULTS.md)、要約は [docs/BENCHMARKS.md](docs/BENCHMARKS.md) にあります。
+`not-just-x` は英語とインドネシア語で記載された事実の 100% を残し、テキストあたり 0.0 件の追加、0.1 件の変更でした。もっとも強かったのは明瞭さ（両言語 4.9/5）と意味の保持（両言語 4.4/5）です。英語では 7 arm 中 1 位（平均 3.5、95% 区間 2.6〜4.5）、インドネシア語では 9 arm 中 3 位（平均 4.3、3.2〜5.4）でした。区間は広く、審査役は編集者と同じモデルです。完全な表、区間、審査役の理由は [evals/compare/RESULTS.md](evals/compare/RESULTS.md)、要約は [docs/BENCHMARKS.md](docs/BENCHMARKS.md) にあります。
 
-その実行のあと、別の practice set で調整しながらスキルは変わり、その後リファレンスファイルも再構成されました。practice の数字は結果として公表しません。
+これは実行時点の 0.23.0 ファイルです。その後の調整は別の practice set で行い、結果としては公表しません。
 
 ### 検出ツール
 
@@ -248,12 +248,12 @@ humanize these three prompts without making them vague
 
 | 検出ツール | テキストセット | 変更前 | not-just-x 後 | 素のプロンプト |
 |---|---|---|---|---|
-| desklib | 新しい 96 テキスト | 41.7% | 8.3% | 25.0% |
+| desklib | 12 月 28 日セット 96 テキスト | 41.7% | 8.3% | 25.0% |
 | tropa-mini | 以前の 84 テキスト | 50.0% | 41.7% | 33.3% |
 | greyscope | 以前の 84 テキスト | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 以前の 84 テキスト | 83.3% | 83.3% | 75.0% |
 
-Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU 再実行しました。12 ペアのうち 4 ペアがしきい値を下回り、上回ったものはありません（厳密 McNemar p=0.125）。中央値の変化は -4.14（95% 区間 -5.57 から -2.83）です。大きい英語検出ツールは以前の 84 テキスト比較で実行しており、新しいセットにはまだ GPU が必要です。英語の較正は人間 200・機械 200 テキストで、偽陽性 5% のとき greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、vanguard 69.5%（0.896、held out）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届かず、indobert-platina は 39.5%、saksara は 27.0% でした（偽陽性 5%）。詳細な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
+Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU 再実行しました。12 ペアのうち 4 ペアがしきい値を下回り、上回ったものはありません（厳密 McNemar p=0.125）。中央値の変化は -4.14（95% 区間 -5.57 から -2.83）です。大きい英語検出ツールは以前の 84 テキスト比較で実行しており、この 96 テキストのセットにはまだ GPU が必要です。英語の較正は人間 200・機械 200 テキストで、偽陽性 5% のとき greyscope 96.0%（AUC 0.991）、tropa-mini 80.0%（0.945）、vanguard 69.5%（0.896、held out）、desklib 56.5%（0.870）、fast-detectgpt 12.0%（0.533、前後比較から除外）でした。インドネシア語の検出ツールは 50% の基準に届かず、indobert-platina は 39.5%、saksara は 27.0% でした（偽陽性 5%）。詳細な表と限界は [evals/detectors/README.md](evals/detectors/README.md) にあります。
 
 ### テストしたモデルとハーネス
 
@@ -263,7 +263,7 @@ Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU �
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,751 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 257 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
+ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 259 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
 
 ## ロードマップ
 
@@ -286,7 +286,7 @@ Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU �
 | あなたの話は知らない | 詳細がなければ質問するか空欄を残します。メモが薄ければ短いテキストになります。 |
 | あなたの読解の代わりにはならない | 大事なものを出す前に、事実を自分で比べてください。 |
 | カジュアルな文章では証拠が少ない | 共有できるライセンスの人間のカジュアル文がまだ少ないためです。[data/README.md](data/README.md) を参照してください。 |
-| 英語の品質では中位 | 2026 年 12 月 28 日の公式比較では、英語で平均順位 4.3/7、インドネシア語で 4.6/9 でした。各言語 12 ドラフト、審査 3 回による結果です。英語では最上位のピアスキルより後ろにいます。サンプルは小さく、実行には古いスキルのスナップショットを使いました。 |
+| 順位は小さなサンプル | 2026 年 12 月 30 日の公式比較では、英語で平均順位 3.5/7（7 中 1 位）、インドネシア語で 4.3/9（9 中 3 位）でした。各言語 12 ドラフト、審査 3 回による結果です。区間は広く、審査役は編集者と同じモデル系列で、実行には 0.23.0 スナップショットを使いました。 |
 | ルールは精選したヒューリスティック | 131 ルール（共有 19、英語 44、インドネシア語 35、中国語ベータ 33）は既知の癖を拾いますが、言語ごとに癖を見逃したり普通の文に反応したりします。中国語にはまだコーパスがなく、ルール例と 12 本の集中的な下書きでテストしています。 |
 | 忠実さは見るが、真実は見ない | ファクトガードが報告するのは、下書きと編集版の間、または渡された 2 つのテキストの間で変わった点です。元の資料が正しいかは分かりません。出典は自分で確認し、引用と検索には `paper.mjs` を使ってください。 |
 
@@ -309,10 +309,10 @@ Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU �
 英語とインドネシア語にはコーパス証拠、61 ケースの振る舞い実行、完全な参照ファイルがあります。英語は言語固有のルールが 44、インドネシア語が 35 で、19 の共有ルールが両方で動きます。中国語はベータで、33 ルールを例と 12 本の集中的な下書きでテストしていますが、コーパスはまだありません。3 言語で最も信頼しているのはファクトガードです。
 
 **他のスキルと比べてどうですか。**
-2026 年 12 月 28 日の公式比較では中位で、英語の平均順位は 4.3/7、インドネシア語は 4.6/9 でした。各言語 12 タスク、審査 3 回です。スタイルの順位より事実の保持が安定しており、記載事実の保持は英語 100%、インドネシア語 99% でした。この数字は古いスナップショットの小さなサンプルであり、順位表ではありません。短いテキスト（約 80 語未満、中国語では約 80 文字未満）のスコアは不安定として警告されます。
+2026 年 12 月 30 日の公式比較では英語 7 arm 中 1 位、インドネシア語 9 arm 中 3 位でした。平均順位は英語 3.5/7、インドネシア語 4.3/9 で、各言語 12 タスク、審査 3 回です。記載事実の保持は両言語とも 100%、テキストあたり変更は 0.1 件でした。区間は広く、審査役は編集者と同じモデルです。この数字は小さなサンプルであり、順位表ではありません。短いテキスト（約 80 語未満、中国語では約 80 文字未満）のスコアは不安定として警告されます。
 
 **事実が変わったときに公開を止められますか。**
-はい。`check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` は、許可リストの外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を設定します。変わった数値、名前、日付、引用、リンク、参考文献がゲートを発動し、限定表現の消失のような `check` レベルの警告は報告されますが失敗にはしません。
+はい。`check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` は、許可リストの外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を設定します。変わった数値、名前、日付、引用、リンク、参考文献がゲートを発動し、限定表現の消失のような `check` レベルの警告は報告されますが失敗にはしません。複合アクションは `fact-gate` と `allow-facts` 入力に対応し、CI のレシピは [docs/QA-GATE.md](docs/QA-GATE.md) にあります。
 
 **一部のルールだけ実行できますか。**
 はい。`caption`、`paper`、`code-comment` などのプリセットを選び、`--only` や `--skip` を使うか、`.notjustx.json` に `preset`、`only`、`skip` を設定します。`--list-rules` が対象ルールを表示し、`--json` は件数付きの `ruleHits` を返します。[docs/RULES.md](docs/RULES.md) にパックの説明があります。

@@ -26,7 +26,7 @@ tasks exist.
 
 The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next releases:
 
-- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill. (Behaviour cases and practice tasks are in place as of 0.19.0; both 61-case matrix reruns are recorded by 0.22.0; the fresh official comparison remains open.)
+- **P0**: finish the slang and abbreviation capability with behaviour and practice cases; add evaluation coverage for `content/script`, `formal/speech` and `docs/guide`; run a fresh held-out official comparison for the current skill. (Behaviour cases and practice tasks are in place as of 0.19.0; both 61-case matrix reruns are recorded by 0.22.0; the fresh held-out official comparison was published on 30 December 2026, `not-just-x` mean rank 3.5/7 English and 4.3/9 Indonesian; data gaps and detector reruns remain open.)
 - **P1**: close the data gaps that change decisions: everyday Indonesian casual writing, human Indonesian academic/career/code texts, English docs/UI samples and a Mandarin corpus; finish the English detector matrix on a GPU and recalibrate Indonesian.
 - **P1**: CLI and distribution: `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`, static playground.
 - **P2**: engineering hardening (JSDoc/jsconfig, lint, golden tests, performance/ReDoS audit, prompt-injection cases, PII redaction), then medium expansion and community templates.
@@ -54,8 +54,9 @@ The full audit is in [AUDIT.md](AUDIT.md). Its top findings shape the next relea
 - [x] CI runs tests plus visual consistency check.
 - [x] Release tags `v0.2.0` and `v0.3.0` and GitHub releases.
 
-**Definition of done:** a new visitor understands the category in 10 seconds, installs in one command, sees honest evidence in
-Markdown tables, and knows what is ready vs planned.
+**Definition of done:** a new visitor understands the category in 10 seconds, can install from copy-paste commands (plugin install or
+copying the skill folder), sees honest evidence in Markdown tables, and knows what is ready vs planned. A true one-command npm install
+remains open in the packaging backlog.
 
 ---
 
@@ -97,7 +98,7 @@ Markdown tables, and knows what is ready vs planned.
   - [x] Add accepted fact wording (`::`) to every practice task so a word search can verify facts before the judge is asked.
   - [x] Judge protocol: three readings (an order, its reverse and a mixed order), record judge model, report agreement in `report.mjs`.
   - [x] OpenCode default-model runner for the trigger and behaviour suites, without Claude Code quota, with resumable results and `--model`/`--judge` overrides for model comparisons.
-  - [x] Freeze a **new held-out test set** not used for tuning (12 EN + 12 ID in `evals/compare/tasks/`); the old official tasks moved to `practice/`. Official comparison published in `evals/compare/RESULTS.md` (7 English and 9 Indonesian arms, 3 readings).
+  - [x] Freeze a **new held-out test set** not used for tuning (12 EN + 12 ID in `evals/compare/tasks/`, written 30 December 2026); the 28 December official tasks moved to `practice/`. Official comparison published in `evals/compare/RESULTS.md` (30 December 2026, 0.23.0 snapshot `a2f4ec8e7e8c`, 7 English and 9 Indonesian arms, 3 readings): mean rank 3.5/7 English, 4.3/9 Indonesian, listed facts kept 100% in both languages.
   - [x] Keep practice results out of README and `RESULTS.md`.
 
 **Definition of done:** every existing medium has its own examples, rules where mechanical, behaviour tests and at least two practice
@@ -215,7 +216,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 - README prose avoids dash-bullet lists and em dashes; use short paragraphs and tables instead.
 - [x] README presentation pass in 0.14.0: proof table and start CTA above the demo, three-pillar capability table, toolbox table for scripts, MCP and Action, all six languages synced with existing evidence.
 - [x] 0.19.0 README additions: no-Node copy-paste onboarding, three structural before/after examples with facts and qualifiers noted, `examples/brand-voice-template.md`, and a content-agent-kit workflow kit link in all six READMEs.
-- [ ] Refresh README proof numbers after the fresh official comparison and GPU detector run.
+- [x] Refresh README proof numbers after the fresh official comparison (30 December 2026); the GPU detector rerun for the three larger English detectors is still open.
 
 ---
 
@@ -227,7 +228,7 @@ Every dataset change runs `node tools/measure.mjs --write`; results go into `doc
 | P0 | Add accepted fact wording to all practice tasks; rerun report | Done |
 | P1 | Harden Content/Product/Career/Academic/Code references + tests | Done |
 | P1 | Add `ux.md`, `docs.md`, `prompt.md` + rules/scripts/tests | Done |
-| P1 | New held-out test set + official comparison + detector rerun | Partial: held-out set, official comparison and RESULTS.md done; desklib rerun on the new set done (41.7% to 8.3%); larger English detectors and Indonesian calibration still need a GPU or a validated open detector |
+| P1 | New held-out test set + official comparison + detector rerun | Partial: 30 December 2026 held-out set, official comparison and RESULTS.md done (mean rank 3.5/7 English, 4.3/9 Indonesian; facts 100% / 100%); desklib rerun on the 28 December 96-text set done (41.7% to 8.3%); larger English detectors and Indonesian calibration still need a GPU or a validated open detector |
 | P1 | Core + sub-medium references, `manifest.json`, `route.mjs` retrieval helper, classifier experiment | Done: 0.4.0 refactor, 0.5.0 routing helper; classifier stays in `experiments/` |
 | P1 | Update script + README/FAQ auto-update guidance + repo metadata sync | Done: `VERSION`, `scripts/update.mjs`, `tools/repo-meta.mjs` |
 | P1 | Multi-model trigger and behaviour matrix across Claude Code and OpenCode with several models | Done for first matrix: [MODELS.md](MODELS.md) |

@@ -46,7 +46,7 @@ skills/not-just-x/
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
-    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, only, skip) and defines presets
+    ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, only, skip) and defines presets
     └── update.mjs               checks GitHub for a newer release and updates a copied skill folder
 ```
 

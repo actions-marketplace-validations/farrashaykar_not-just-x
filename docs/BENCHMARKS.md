@@ -6,32 +6,33 @@ This page summarises the published measurements. Details and method live next to
 
 - Source: [evals/compare/RESULTS.md](../evals/compare/RESULTS.md)
 - Method: [evals/compare/README.md](../evals/compare/README.md)
-- Date: 28 December 2026
+- Date: 30 December 2026
+- Snapshot: not-just-x 0.23.0 files, hash `a2f4ec8e7e8c`
 - Editor: `deepseek/deepseek-v4.1-flash-1214`; judge: `deepseek/deepseek-v4.1-flash-1214` (same model, three readings)
-- Tasks: 24 held-out drafts (12 English, 12 Indonesian) from the new set; the previous draft set moved to `practice/`
+- Tasks: 24 held-out drafts (12 English, 12 Indonesian) from the set written on 30 December 2026; the 28 December set moved to `practice/`
 - Arms: plain prompt, not-just-x and seven peer skills, including `petergyang/no-ai-slop`
 
 ### Mean rank (rank 1 is best)
 
 | English (7 arms) | Mean rank | | Indonesian (9 arms) | Mean rank |
 |---|---|---|---|---|
-| humanizer | 2.6 | | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | | humanizer-id | 4.4 |
-| plain | 4.2 | | humanizer | 4.4 |
-| no-ai-slop | 4.2 | | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | | plain | 4.7 |
-| **not-just-x** | **4.3** | | anti-slop | 5.3 |
-| stop-slop | 4.7 | | humanizer-indonesia | 5.9 |
-| | | | no-ai-slop | 6.0 |
-| | | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | | anti-slop | 4.4 |
+| stop-slop | 4.2 | | plain | 4.7 |
+| plain | 4.2 | | no-ai-slop | 5.4 |
+| humanizer | 4.4 | | humanizer-id | 5.8 |
+| | | | stop-slop | 5.8 |
+| | | | humanizer | 6.4 |
 
-`not-just-x` kept **100%** of listed facts in English and **99%** in Indonesian, with 0.0 statements added per text and 0.2 changed
-statements in English, 0.0 in Indonesian. Its strongest scores were clarity (English 4.5/5, Indonesian 4.9/5) and keeping the meaning
-(English 4.5/5, Indonesian 4.3/5). The plain prompt was ahead in English (4.2 against 4.3); in Indonesian not-just-x was fourth of
-nine arms. Full intervals and per-task reasons are in `RESULTS.md`.
+`not-just-x` kept **100%** of listed facts in English and Indonesian, with 0.0 statements added per text and 0.1 changed statements
+per text in both languages. Its strongest scores were clarity (4.9/5 in both languages) and keeping the meaning (4.4/5 in both). It
+ranked first of seven arms in English (mean 3.5, 95% interval 2.6 to 4.5) and third of nine in Indonesian (mean 4.3, 3.2 to 5.4).
+The intervals are wide and the judge was the same model as the editor. Full intervals and per-task reasons are in `RESULTS.md`.
 
-The skill changed after that run through tuning on a separate practice set and a reference reorganisation. Practice numbers are
-never published as final results.
+These are the 0.23.0 files at the time of the run. Later tuning happens on a separate practice set; practice numbers are never
+published as final results.
 
 ## Detector benchmark
 
@@ -41,7 +42,7 @@ never published as final results.
   (0.533, excluded from before/after).
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% at 5% false alarms, neither reached the 50% bar, so no Indonesian before/after table.
 
-On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new held-out comparison (12 pairs per arm):
+On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the 28 December 2026 held-out comparison (12 pairs per arm):
 
 | Detector | Before above threshold | After not-just-x |
 |---|---|---|
@@ -50,7 +51,7 @@ On 29 December 2026, desklib was rerun on CPU on the 96 English texts of the new
 
 Four texts crossed down and none crossed up (exact McNemar p=0.125); the median score change was -4.14 (95% interval -5.57 to -2.83). The larger English detectors still need a GPU for this set.
 
-The earlier comparison on the previous draft set (84 English texts, 12 pairs per arm) remains the latest available result for the larger detectors that still need a GPU for the new set:
+The earlier comparison on an older draft set (84 English texts, 12 pairs per arm) remains the latest available result for the larger detectors that still need a GPU for the 96-text set:
 
 | Detector | Before above threshold | After not-just-x | Plain prompt |
 |---|---|---|---|

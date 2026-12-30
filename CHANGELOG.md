@@ -2,6 +2,22 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.24.0] — 2026-12-30
+
+### Added
+- Fresh official held-out comparison, published on 30 December 2026: 24 new tasks (12 English, 12 Indonesian), 7 English and 9 Indonesian arms, 3 judge readings, editor and judge `deepseek/deepseek-v4.1-flash-1214`, snapshot of the 0.23.0 files `a2f4ec8e7e8c`. `not-just-x` mean rank 3.5/7 in English (first of seven; 95% interval 2.6 to 4.5) and 4.3/9 in Indonesian (third of nine; 3.2 to 5.4); listed facts kept 100% in both languages, 0.0 added and 0.1 changed statements per text; clarity 4.9/5 and meaning 4.4/5 in both languages. The 28 December tasks moved to `practice/` (40 per language). `evals/compare/RESULTS.md`, six READMEs, `docs/BENCHMARKS.md`, `docs/FAQ.md`, `docs/ROADMAP.md` and `docs/AUDIT.md` are refreshed.
+- `docs/BACKLOG-AUDIT.md`: independent subagent audit of skipped/deferred/blocked backlog items and all chat instructions, with evidence, priority table, contradictions and a resolution log for the fixes landed in this release.
+- `docs/QA-GATE.md`: content QA gate recipe for CI/pre-commit and five steps for bridging the gate into `content-agent-kit`; linked from `docs/ACTION.md`, `docs/FAQ.md` and the README FAQs.
+- Composite Action fact gate: `action.yml` and `tools/action.mjs` accept `fact-gate` and `allow-facts`; each checked file is compared with its `BASE_SHA` (or `HEAD~1`) version and exit code 3 blocks changed facts outside the allowlist. Covered by a git-repo test.
+- Mandarin casual/particle regression test in `tests/zh.test.mjs`: two drafts remove template habits while keeping particles, slang (`xswl`, `绝了`, `家人们谁懂啊`) and facts.
+- Rule-proposal template options for French (planned) and Brazilian Portuguese (planned).
+
+### Changed
+- README badge row now says "harness & IDE" in all six READMEs with localized alt text.
+- Detector labels now say "28 Dec set, 96 texts" instead of "new", and larger-detector wording refers to the 96-text set; no old desklib row is repeated.
+- Documentation drift fixed: `docs/RULES.md` and `docs/ARCHITECTURE.md` list `failOnFacts` and `allowFacts`; `SECURITY.md` names the two existing prompt-injection cases and open surfaces; `docs/AUDIT.md` stale CLI/hardening/distribution findings and test counts are reconciled; `docs/ROADMAP.md` corrects the one-command install claim and records the new comparison; `experiments/retrieval/README.md` explains its 36-sub tables are historical while the manifest now has 39 subs.
+- Tests: 259 pass (new Action fact-gate and Mandarin casual tests); lint, links, visuals and metadata checks pass.
+
 ## [0.23.0] — 2026-12-30
 
 ### Added

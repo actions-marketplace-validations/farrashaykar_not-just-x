@@ -13,7 +13,7 @@ body:
     id: language
     attributes:
       label: Language
-      options: ["English", "Indonesian", "Mandarin Chinese (beta)", "Korean (planned)", "both", "other or new language (name it in the examples)"]
+      options: ["English", "Indonesian", "Mandarin Chinese (beta)", "Korean (planned)", "French (planned)", "Brazilian Portuguese (planned)", "both", "other or new language (name it in the examples)"]
   - type: input
     id: medium
     attributes:

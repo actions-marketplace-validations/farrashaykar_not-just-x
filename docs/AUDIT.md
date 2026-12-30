@@ -7,11 +7,11 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | Area | Current state |
 |---|---|
 | Skill | 11 domains, 39 sub-mediums, 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin), universal core and language files |
-| Tests | 257 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
+| Tests | 259 tests pass in CI on Linux and Windows (macOS manual workflow), plus local links, visuals and repository metadata checks (`npm test`) |
 | Languages | English and Indonesian ready; Mandarin beta with rules, references and README but no corpus |
 | Data | 1,057 human and 1,592 machine English texts; 1,751 human and 232 machine Indonesian texts in `data/texts/`; held-out AUC 0.795 English, 0.920 Indonesian |
-| Official peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings; frozen for the skill files of the 0.5.2 snapshot (`evals/compare/RESULTS.md`) |
-| Detector benchmark | Calibration on 200 human and 200 machine texts per language; desklib rerun on the new 96-text English comparison (41.7% to 8.3% above the 5% threshold); larger English detectors still need a GPU |
+| Official peer comparison | 30 December 2026 run: 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings; 0.23.0 snapshot `a2f4ec8e7e8c`; `not-just-x` mean rank 3.5/7 English and 4.3/9 Indonesian, listed facts kept 100% in both (`evals/compare/RESULTS.md`) |
+| Detector benchmark | Calibration on 200 human and 200 machine texts per language; desklib rerun on the 28 December 96-text English comparison (41.7% to 8.3% above the 5% threshold); larger English detectors still need a GPU |
 | Tools | `slop`, `check`, `facts`, `voice`, `paper`, `route`, `update`, MCP server with 6 tools, GitHub Action and pre-commit helper |
 | Docs | Six synchronized READMEs, architecture, roadmap, benchmarks, evidence, datasets, models, FAQ, MCP, brand, release checklist, action guide and changelog |
 
@@ -27,17 +27,17 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 
 | Severity | Finding | Evidence | Action |
 |---|---|---|---|
-| High | Official peer comparison tests an older snapshot | `RESULTS.md` belongs to the 0.5.2 files (`8d4f5348e1f9`); quality pass, new sub-mediums and router changes came after | Run a fresh held-out official comparison for the current skill before claiming gains in README or release notes |
+| High | Official peer comparison tests an older snapshot | Resolved by the 30 December 2026 run on the 0.23.0 files (`a2f4ec8e7e8c`): mean rank 3.5/7 English, 4.3/9 Indonesian, facts kept 100% / 100%; the earlier 0.5.2 snapshot result is superseded | Keep the 30 December tasks frozen; future skill changes move tasks to `practice/` and require a fresh set before claiming new gains |
 | High | Everyday Indonesian casual writing is still thin | Only 16 shareable blog posts, plus 343 recent Wikipedia discussion comments; the 820-page casual cache is not shareable | Curate 300 to 500 licence-clear recent casual texts (social posts with consent, forum or chat exports, community writing) and measure false alarms |
 | High | Gap in language guidance for slang and abbreviations | `register.md` names slang and chat spelling, but there was no central rule for keeping slang, expanding chat shorthand, defining acronyms, or handling ambiguous abbreviations across English, Indonesian and Mandarin | Add `references/language/slang-abbreviations.md` and wire it into `SKILL.md`, the manifest, READMEs and tests; add behaviour and practice cases next |
-| Medium | New sub-mediums lack dedicated evaluation coverage | `content/script`, `formal/speech` and `docs/guide` have reference files and routing tests, but no behaviour cases or practice tasks yet | Add EN and ID behaviour cases and at least two practice tasks per medium; rerun the behaviour matrix |
+| Medium | New sub-mediums lack dedicated evaluation coverage | Since 0.19.0, `content/script`, `formal/speech` and `docs/guide` have EN/ID behaviour cases and practice tasks; more real-world cases are still thin | Add more real-world cases when data arrives |
 | Medium | Detector rerun is partial | Only desklib scored on the new comparison; tropa-mini, greyscope, fast-detectgpt and vanguard need GPU; no validated open Indonesian detector | Finish the English matrix on a GPU; re-check Indonesian calibration after any new ID data |
 | Medium | Human Indonesian academic, career and code texts are missing | Machine-side genres exist in `generated-id`; human side has none beyond product reviews, journalism, encyclopedia, discussion and spoken transcripts | Curate 100 to 200 per genre from open theses, open journals and code docs with clear licences |
 | Medium | Human English UI/UX, docs and prompt texts are missing | English human data is mostly academic and social; rules for docs and prompts are not calibrated against human examples | Add public MIT/CC-licensed docs and attributed StackExchange/UI data; measure false alarms by genre |
 | Medium | Mandarin has no corpus | Chinese rules use default weights; `docs/evidence.md` says so | Find a licence-clear Mandarin human and machine set; until then keep Mandarin labelled beta |
-| Low | CLI and packaging polish is incomplete | `--fail-on` exists on `check.mjs` and `slop.mjs`; `--stdin`, `--lang`, multi-file `check.mjs` and `.notjustx.json` are still missing | Add the flags and config file with tests; document one CLI contract |
-| Low | Engineering hardening is below the roadmap target | No JSDoc/jsconfig, lint, coverage target, golden outputs, ReDoS/performance benchmark or PII redaction in reports | Add a lightweight lint/type check, golden tests for main scripts, a 100k-word benchmark and prompt-injection cases |
-| Low | Distribution is thin | No documentation site or playground, no community rule/data templates, no npm package | Generate a static playground from `check.mjs`/`slop.mjs`; add templates and labels before considering packaging |
+| Low | CLI and packaging polish is incomplete | Since 0.16.0 to 0.23.0: `--stdin`, `--lang`, multi-file `check.mjs`, `.notjustx.json`, presets, `--only`/`--skip`, `repro.mjs` and the fact gate exist. Static playground, npm package and one-command install are still open | Build the static playground and decide packaging; keep one CLI contract documented |
+| Low | Engineering hardening is below the roadmap target | Lint, golden outputs, 100k-word benchmark, built-in coverage baseline, seven-area hardening checklist and script-only demo exist. `update.mjs` coverage, JSDoc/jsconfig, PII redaction and a broader prompt-injection suite are still open | Raise `update.mjs` coverage, add types and PII redaction, and extend prompt-injection cases to code comments, UI strings and tool output |
+| Low | Distribution is thin | Rule/data templates and labels exist; there is no documentation site or playground and no npm package | Generate a static playground from `check.mjs`/`slop.mjs`; decide packaging after it |
 
 ## What the audit changes
 
@@ -53,7 +53,7 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 | P0 | Slang and abbreviation capability | Shared reference in the manifest, routing in `SKILL.md`, README links, tests pass; release 0.13.0 |
 | P0 | README positioning and proof layering | Proof table, start CTA, capability and toolbox tables in all six READMEs; links and README tests pass |
 | P0 | Evaluation coverage for new language and medium guidance | Practice tasks added in 0.15.0; EN/ID/ZH slang and new-medium behaviour cases added in 0.19.0; 61-case Claude Code matrix rerun in 0.20.0 (EN/ID 96% checks, 22/29 clean each, ZH beta 28/28); 61-case OpenCode default-model rerun recorded in 0.22.0 (EN 25/29 clean, 97% checks; ID 22/29, 96%; ZH beta 2/3, 96%) |
-| P0 | Fresh official held-out comparison | New held-out tasks and three-reading comparison for the current skill; `RESULTS.md` updated with its frozen snapshot |
+| P0 | Fresh official held-out comparison | Done: 30 December 2026 held-out tasks and three-reading comparison on the 0.23.0 snapshot `a2f4ec8e7e8c`; `RESULTS.md`, six READMEs, `docs/BENCHMARKS.md`, `docs/FAQ.md` and roadmap refreshed (mean rank 3.5/7 English, 4.3/9 Indonesian; facts 100% / 100%) |
 | P1 | Data for the real gaps | 300 to 500 everyday Indonesian casual texts, 100 to 200 human Indonesian academic/career/code texts, English docs/UI sample, Mandarin corpus plan |
 | P1 | Full detector run | English detector matrix on GPU; Indonesian calibration rerun; published limitations updated |
 | P1 | CLI and docs distribution | `--stdin`, `--lang` and `.notjustx.json` added in 0.16.0; multi-file batch `check.mjs` added in 0.19.0; 0.22.0 adds presets, `--only`/`--rules`/`--skip`, `--list-rules`, `ruleHits`, `repro.mjs`, `docs/RULES.md`, `docs/CASE-STUDIES.md`, README FAQ and real-world tests; 0.23.0 adds the `check.mjs --fail-on-facts` hard gate with `--allow-facts`, a script-only demo, Mandarin degree-bound/date/negation fact coverage and detector result deduplication; static playground and one-command install examples still open |
@@ -63,6 +63,6 @@ Audit date: 29 December 2026. Baseline: `v0.12.0`, commit `1dacb2a`. Scope: skil
 
 ## Verification for this audit
 
-- `npm test` (203 tests), `npm run links`, `npm run visuals:check`, `npm run meta:check`
+- `npm test` (203 tests at the 29 December audit baseline; 257 tests at v0.23.0), `npm run links`, `npm run visuals:check`, `npm run meta:check`
 - Manual review of six READMEs against `manifest.json`, `docs/evidence.md`, `docs/ROADMAP.md`, `evals/compare/RESULTS.md` and `evals/detectors/README.md`
 - No public provider or gateway names in READMEs, docs or release notes

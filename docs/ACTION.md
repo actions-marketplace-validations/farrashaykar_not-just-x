@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: farrashaykar/not-just-x@v0.23.0
+      - uses: farrashaykar/not-just-x@v0.24.0
         with:
           fail-on: 60
 ```
@@ -23,7 +23,7 @@ jobs:
 `fetch-depth: 0` lets the action diff the pull request or push against its base. If the history is shallow or you want a fixed scope, pass files instead:
 
 ```yaml
-      - uses: farrashaykar/not-just-x@v0.23.0
+      - uses: farrashaykar/not-just-x@v0.24.0
         with:
           files: |
             docs/**/*.md
@@ -43,6 +43,8 @@ jobs:
 | `lang` | detected | Force `en`, `id` or `zh`; empty detects the language automatically |
 | `only` | empty | Comma-separated rule ids or trailing `*` prefixes to run exclusively. See [RULES.md](RULES.md) |
 | `skip` | empty | Comma-separated rule ids or trailing `*` prefixes to leave out |
+| `fact-gate` | empty | Set to `true` to compare each file with its version at `BASE_SHA` (or `HEAD~1`) and exit 3 when a `changed` fact is outside `allow-facts` |
+| `allow-facts` | empty | Comma-separated values or phrases allowed through the fact gate |
 | `fail-on` | `60` | Exit with code 2 when a scored file reaches this score (0 to 100). Set empty to report without failing |
 
 Code files get findings and no score, as in `check.mjs`; only scored text triggers `fail-on`. Files over 2 MB and binary files are skipped. The action prints at most 20 findings per file in annotations; the full list stays in the step log.
@@ -58,9 +60,9 @@ node tools/action.mjs --fail-on 60 docs/README.md src/ui/copy.tsx
 node tools/action.mjs --preset docs --only en-connectors,en-inflated-words --fail-on 60 "docs/**/*.md"
 ```
 
-The helper uses these environment variables when flags are not given: `INPUT_FILES` (one path or glob per line), `INPUT_MODE`, `INPUT_PRESET`, `INPUT_LANG`, `INPUT_ONLY`, `INPUT_SKIP`, `INPUT_FAIL_ON`, `BASE_SHA`, `HEAD_SHA`, `GITHUB_STEP_SUMMARY`.
+The helper uses these environment variables when flags are not given: `INPUT_FILES` (one path or glob per line), `INPUT_MODE`, `INPUT_PRESET`, `INPUT_LANG`, `INPUT_ONLY`, `INPUT_SKIP`, `INPUT_FACT_GATE`, `INPUT_ALLOW_FACTS`, `INPUT_FAIL_ON`, `BASE_SHA`, `HEAD_SHA`, `GITHUB_STEP_SUMMARY`.
 
-Exit codes: `0` clean or below the threshold, `1` usage or missing file, `2` a scored file reached the threshold.
+Exit codes: `0` clean or below the threshold, `1` usage or missing file, `2` a scored file reached the threshold, `3` the fact gate blocked a changed fact outside `allow-facts`.
 
 ## Pre-commit hook example
 
@@ -80,4 +82,4 @@ The path to `tools/action.mjs` depends on where the repository is cloned. For a 
 
 The action runs the deterministic rules only. It does not call a model, edit files, check facts across an edit or upload your text anywhere. A score is not proof of authorship, and a clean run is not a guarantee of good writing. See [evals/detectors/README.md](../evals/detectors/README.md) for what the scores can and cannot say.
 
-For a hard fact gate between two versions, call `check.mjs` in a separate workflow step after checking out both files: `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "approved value"` exits with code 3 when a `changed` fact is outside the allowlist. It does not rely on a model and fits a content QA gate.
+For a hard fact gate between two versions, set `fact-gate: true` and `allow-facts` on the action (it compares each checked file with its version at `BASE_SHA` or `HEAD~1`), or call `check.mjs` in a separate step: `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "approved value"` exits with code 3 when a `changed` fact is outside the allowlist. Neither relies on a model. A full CI recipe and the `content-agent-kit` bridge are in [QA-GATE.md](QA-GATE.md).

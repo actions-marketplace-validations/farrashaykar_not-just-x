@@ -112,3 +112,32 @@ test("12 realistic Mandarin drafts flag the new habits, stay quiet on the edit a
     for (const p of d.keep) assert.match(d.after, new RegExp(p), `${d.id}: kept fact missing: ${p}`);
   }
 });
+
+test("casual Mandarin edits keep particles and slang while removing template habits", () => {
+  const casual = [
+    {
+      id: "food-caption",
+      rule: "zh-video-bait",
+      before: "姐妹们！楼下新开的牛肉面真的绝了，汤底熬了 8 小时，一碗 18 块，加面免费，还送卤蛋。老板人超好，xswl！看到最后记得点赞关注，一键三连哦！",
+      after: "姐妹们！楼下新开的牛肉面真的绝了，汤底熬了 8 小时，一碗 18 块，加面免费，还送卤蛋。老板人超好，xswl！",
+      keep: ["姐妹们", "绝了", "xswl", "8 小时", "18 块", "免费", "卤蛋"],
+    },
+    {
+      id: "hiking-chat",
+      rule: "zh-hope-ending",
+      before: "家人们谁懂啊！周末去爬山忘带充电宝，真的会谢，手机只剩 12%，缆车还要 20 分钟。总之，这次经历让我明白了出门前一定要检查必备物品。希望这篇分享能帮到你们！",
+      after: "家人们谁懂啊！周末去爬山忘带充电宝，真的会谢，手机只剩 12%，缆车还要 20 分钟。",
+      keep: ["家人们谁懂啊", "会谢", "12%", "20 分钟"],
+    },
+  ];
+  for (const d of casual) {
+    const before = inspect(d.before, { lang: "zh", mode: "content" }), after = inspect(d.after, { lang: "zh", mode: "content" });
+    assert.ok(before.findings.some((f) => f.rule === d.rule), `${d.id}: ${d.rule} should fire, got ${before.findings.map((f) => f.rule).join(", ")}`);
+    assert.ok(!after.findings.some((f) => f.rule === d.rule), `${d.id}: ${d.rule} still fires`);
+    assert.ok(after.score < before.score, `${d.id}: score did not drop (${before.score} -> ${after.score})`);
+    for (const p of d.keep) assert.ok(d.after.includes(p), `${d.id}: kept voice marker missing: ${p}`);
+    const facts = compare(d.before, d.after);
+    assert.equal(facts.changed, 0, `${d.id}: ${JSON.stringify(facts.items)}`);
+    for (const kind of ["qualifier", "date", "modality"]) assert.ok(!facts.items.some((x) => x.kind === kind), `${d.id}: ${kind} changed: ${JSON.stringify(facts.items)}`);
+  }
+});

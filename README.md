@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Support: GitHub issues"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: scan A"></a>
-  <a href="#tested-models-and-harnesses"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode or any agent"></a>
+  <a href="#tested-models-and-harnesses"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness and IDE: Claude Code, OpenCode or any agent"></a>
   <a href="#toolbox"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Interfaces: CLI, MCP server and GitHub Action"></a>
 </p>
 
@@ -46,13 +46,13 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 257 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
-| Facts and meaning | Kept 100% of listed facts in English and 99% in Indonesian in the official comparison; 0 added statements per text in both languages |
+| Tests and size | 259 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of 61-case behaviour checks passed across both models |
-| Peer and detector | Mean rank 4.3/7 in English and 4.6/9 in Indonesian; desklib texts above threshold fell from 41.7% to 8.3% (12 pairs) |
+| Peer and detector | Mean rank 3.5/7 in English (first of 7) and 4.3/9 in Indonesian (third of 9); desklib texts above threshold fell from 41.7% to 8.3% (12 pairs) |
 
-The peer comparison is the 28 December 2026 held-out run (0.5.2 snapshot); detector reruns are partial and larger models need a GPU. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
+The peer comparison is the 30 December 2026 held-out run (0.23.0 snapshot); detector reruns are partial and larger models need a GPU. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
 
 **Start now:** install the Claude Code plugin (`claude plugin marketplace add farrashaykar/not-just-x`, then `claude plugin install not-just-x@not-just-x`), copy [`skills/not-just-x`](skills/not-just-x) for another agent, or use the [GitHub Action](docs/ACTION.md).
 
@@ -210,10 +210,10 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 257 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 259 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
-| Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 4.3/7 English and 4.6/9 Indonesian; facts kept 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); desklib rerun on the new set: 41.7% to 8.3% before/after (12 pairs); larger detectors need GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
 | Routing and classifier experiments | BM25 router, TF-IDF classifier | router applied as an optional helper; classifier rejected after the confound audit | [experiments/README.md](experiments/README.md) |
@@ -224,23 +224,23 @@ Three licensed before/after cases are in [docs/CASE-STUDIES.md](docs/CASE-STUDIE
 
 ### Peer comparison
 
-The comparison had 24 held-out drafts, 12 English and 12 Indonesian. A plain prompt, not-just-x and the peer skills edited each draft, and a judge who did not know which arm made which version ranked every version three times. This is the 28 December 2026 run with editor `deepseek/deepseek-v4.1-flash-1214` and judge `deepseek/deepseek-v4.1-flash-1214`.
+The comparison had 24 held-out drafts, 12 English and 12 Indonesian. A plain prompt, not-just-x and the peer skills edited each draft, and a judge who did not know which arm made which version ranked every version three times. This is the 30 December 2026 run on the 0.23.0 files (snapshot `a2f4ec8e7e8c`), with editor `deepseek/deepseek-v4.1-flash-1214` and judge `deepseek/deepseek-v4.1-flash-1214`.
 
 | English arm | Mean rank | Indonesian arm | Mean rank |
 |---|---|---|---|
-| humanizer | 2.6 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
-| plain | 4.2 | humanizer | 4.4 |
-| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | plain | 4.7 |
-| **not-just-x** | **4.3** | anti-slop | 5.3 |
-| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
-| | | no-ai-slop | 6.0 |
-| | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | anti-slop | 4.4 |
+| stop-slop | 4.2 | plain | 4.7 |
+| plain | 4.2 | no-ai-slop | 5.4 |
+| humanizer | 4.4 | humanizer-id | 5.8 |
+| | | stop-slop | 5.8 |
+| | | humanizer | 6.4 |
 
-`not-just-x` kept 100% of listed facts in English and 99% in Indonesian, with 0.0 statements added per text and 0.2 changed statements in English, 0.0 in Indonesian. Its strongest scores were clarity (4.5/5 English, 4.9/5 Indonesian) and keeping the meaning (4.5/5 English, 4.3/5 Indonesian). The plain prompt was ahead in English (4.2 against 4.3); in Indonesian not-just-x was fourth of nine arms. Full tables, intervals and judge reasons are in [evals/compare/RESULTS.md](evals/compare/RESULTS.md). A summary is in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`not-just-x` kept 100% of listed facts in English and Indonesian, with 0.0 statements added per text and 0.1 changed statements per text in both languages. Its strongest scores were clarity (4.9/5 in both languages) and keeping the meaning (4.4/5 in both). It ranked first of seven arms in English (mean 3.5, 95% interval 2.6 to 4.5) and third of nine in Indonesian (mean 4.3, 3.2 to 5.4). The intervals are wide, and the judge was the same model as the editor. Full tables, intervals and judge reasons are in [evals/compare/RESULTS.md](evals/compare/RESULTS.md). A summary is in [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-The skill has changed since that run through tuning on a separate practice set, which never counts as a result, and its reference files were reorganised after it.
+These are the 0.23.0 files at the time of the run; later tuning happens on a separate practice set, which never counts as a result.
 
 ### Detectors
 
@@ -248,12 +248,12 @@ Detectors are a secondary measure, not proof of authorship. Share of texts above
 
 | Detector | Text set | Before | After not-just-x | Plain prompt |
 |---|---|---|---|---|
-| desklib | new 96 texts | 41.7% | 8.3% | 25.0% |
+| desklib | 28 Dec set, 96 texts | 41.7% | 8.3% | 25.0% |
 | tropa-mini | earlier 84 texts | 50.0% | 41.7% | 33.3% |
 | greyscope | earlier 84 texts | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | earlier 84 texts | 83.3% | 83.3% | 75.0% |
 
-Desklib was rerun on CPU on the 96 English texts of the 28 December held-out comparison: four of 12 pairs crossed down and none crossed up (exact McNemar p=0.125), median score change -4.14 (95% interval -5.57 to -2.83). The larger English detectors ran on the earlier 84-text comparison and still need a GPU for the new set. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar; indobert-platina found 39.5% and saksara 27.0% at 5% false alarms. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
+Desklib was rerun on CPU on the 96 English texts of the 28 December held-out comparison: four of 12 pairs crossed down and none crossed up (exact McNemar p=0.125), median score change -4.14 (95% interval -5.57 to -2.83). The larger English detectors ran on the earlier 84-text comparison and still need a GPU for this 96-text set. English calibration on 200 human and 200 machine texts found greyscope 96.0% at 5% false alarms (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870) and fast-detectgpt 12.0% (0.533, left out of before/after). No Indonesian detector reached the 50% bar; indobert-platina found 39.5% and saksara 27.0% at 5% false alarms. Full tables and limits are in [evals/detectors/README.md](evals/detectors/README.md).
 
 ### Tested models and harnesses
 
@@ -263,7 +263,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 257 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 259 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 
@@ -286,7 +286,7 @@ Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 | It does not know your story | Where a detail is missing, it asks or leaves a gap. Thin notes give a short text. |
 | It does not replace your reading | Compare the facts yourself before something important goes out. |
 | It is less proven in casual text | We have few human-written casual texts with a licence that lets us share them. See [data/README.md](data/README.md). |
-| It is mid-pack on English quality | In the 28 December 2026 official comparison it ranked mean 4.3/7 in English and 4.6/9 in Indonesian, on 12 drafts per language and three judge readings. That is behind the best peer skills in English. The sample is small and the run used an older skill snapshot. |
+| The ranking is a small sample | In the 30 December 2026 official comparison it ranked mean 3.5/7 in English (first of seven) and 4.3/9 in Indonesian (third of nine), on 12 drafts per language and three judge readings. The intervals are wide, the judge shares the editor's model family, and the run used the 0.23.0 snapshot. |
 | Its rules are curated heuristics | The 131 rules (19 shared, 44 English, 35 Indonesian, 33 Mandarin beta) catch known habits; every language can miss one or flag a plain sentence. Mandarin has no corpus yet and is tested on rule examples and 12 focused drafts. |
 | It checks fidelity, not truth | The fact guard reports what changed between a draft and its edit, or between two texts you pass to it. It cannot tell whether the original source is right. Verify sources yourself and use `paper.mjs` for citations and lookups. |
 
@@ -309,10 +309,10 @@ No. It counts habits, and people write like this too. It never promises a detect
 English and Indonesian have corpus evidence, 61-case behaviour runs and complete references. English has 44 language-specific rules and Indonesian 35, with 19 shared rules running on both. Mandarin is beta: 33 rules tested on examples and 12 focused drafts, but no corpus yet. The fact guard is the part we would rely on most in all three languages.
 
 **How good is it compared with other skills?**
-Mid-pack in the 28 December 2026 official comparison: mean rank 4.3/7 in English and 4.6/9 in Indonesian, with 12 tasks per language and three judge readings. Fact keeping held up better than style rank (100% of listed facts in English, 99% in Indonesian). Treat the numbers as a small sample from an older snapshot, not a leaderboard. Scores on short texts (under about 80 words, or 80 characters in Chinese) are flagged as unreliable.
+Top of the 7 English arms and third of 9 Indonesian arms in the 30 December 2026 official comparison: mean rank 3.5/7 in English and 4.3/9 in Indonesian, with 12 tasks per language and three judge readings. Listed facts were kept 100% in both languages, with 0.1 changed statements per text. Intervals are wide and the judge was the same model as the editor; treat the numbers as a small sample, not a leaderboard. Scores on short texts (under about 80 words, or 80 characters in Chinese) are flagged as unreliable.
 
 **Can I block a publish when a fact changes?**
-Yes. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a changed fact falls outside the allowlist. In `.notjustx.json`, set `failOnFacts` and `allowFacts`. Changed numbers, names, dates, quotes, links and citations trigger the gate; check-level warnings such as a removed hedge are reported without failing it.
+Yes. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a changed fact falls outside the allowlist. In `.notjustx.json`, set `failOnFacts` and `allowFacts`. Changed numbers, names, dates, quotes, links and citations trigger the gate; check-level warnings such as a removed hedge are reported without failing it. The composite Action takes `fact-gate` and `allow-facts` inputs, and the CI recipe is in [docs/QA-GATE.md](docs/QA-GATE.md).
 
 **Can I run only a few rules?**
 Yes. Pick a preset such as `caption`, `paper` or `code-comment`, then use `--only` or `--skip`, or set `preset`, `only` and `skip` in `.notjustx.json`. `--list-rules` shows what applies and `--json` returns `ruleHits` with counts. [docs/RULES.md](docs/RULES.md) explains the packs.

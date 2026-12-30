@@ -24,7 +24,7 @@
 <p align="center">
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="Dukungan: GitHub issues"></a>
   <a href="https://skillsdepository.com/skills/gh-farrashaykar-not-just-x/"><img src="https://skillsdepository.com/badges/scan-a.svg" alt="Skills Depository: pemindaian A"></a>
-  <a href="#model-dan-harness-yang-sudah-diuji"><img src="https://img.shields.io/badge/harness-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness: Claude Code, OpenCode, atau agen apa pun"></a>
+  <a href="#model-dan-harness-yang-sudah-diuji"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="Harness dan IDE: Claude Code, OpenCode, atau agen apa pun"></a>
   <a href="#kotak-alat"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="Antarmuka: CLI, server MCP, dan GitHub Action"></a>
 </p>
 
@@ -46,13 +46,13 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 257 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
-| Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 99% di Indonesia pada perbandingan resmi; 0 pernyataan tambahan per teks di kedua bahasa |
+| Tes dan ukuran | 259 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku 61 kasus lulus di kedua model |
-| Peer dan detektor | Rata-rata peringkat 4.3/7 di Inggris dan 4.6/9 di Indonesia; teks desklib di atas ambang turun dari 41.7% ke 8.3% (12 pasang) |
+| Peer dan detektor | Rata-rata peringkat 3.5/7 di Inggris (pertama dari 7) dan 4.3/9 di Indonesia (ketiga dari 9); teks desklib di atas ambang turun dari 41.7% ke 8.3% (12 pasang) |
 
-Perbandingan peer adalah run held-out 28 Desember 2026 (snapshot 0.5.2); rerun detektor masih parsial dan model lebih besar butuh GPU. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
+Perbandingan peer adalah run held-out 30 Desember 2026 (snapshot 0.23.0); rerun detektor masih parsial dan model lebih besar butuh GPU. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
 
 **Mulai sekarang:** pasang plugin Claude Code (`claude plugin marketplace add farrashaykar/not-just-x`, lalu `claude plugin install not-just-x@not-just-x`), salin [`skills/not-just-x`](skills/not-just-x) untuk agent lain, atau pakai [GitHub Action](docs/ACTION.md).
 
@@ -210,10 +210,10 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 257 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 259 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
-| Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 4.3/7 Inggris dan 4.6/9 Indonesia; fakta 100% / 99% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
+| Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 3.5/7 Inggris (pertama dari 7) dan 4.3/9 Indonesia (ketiga dari 9); fakta terdaftar 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan ulang di set baru: 41.7% ke 8.3% sebelum/sesudah (12 pasang); detektor lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | hasil trigger dan behaviour per model | [docs/MODELS.md](docs/MODELS.md) |
 | Eksperimen routing dan classifier | router BM25, classifier TF-IDF | router diterapkan sebagai helper opsional; classifier ditolak setelah audit confound | [experiments/README.md](experiments/README.md) |
@@ -224,23 +224,23 @@ Tiga kasus sebelum/sesudah berlisensi ada di [docs/CASE-STUDIES.md](docs/CASE-ST
 
 ### Perbandingan peer
 
-Perbandingan memakai 24 draf held-out, 12 bahasa Inggris dan 12 bahasa Indonesia. Prompt polos, not-just-x, dan skill peer lain menyunting tiap draf, lalu hakim yang tidak tahu versi mana buatan arm mana memberi peringkat tiga kali untuk setiap versi. Ini hasil 28 Desember 2026 dengan editor `deepseek/deepseek-v4.1-flash-1214` dan judge `deepseek/deepseek-v4.1-flash-1214`.
+Perbandingan memakai 24 draf held-out, 12 bahasa Inggris dan 12 bahasa Indonesia. Prompt polos, not-just-x, dan skill peer lain menyunting tiap draf, lalu hakim yang tidak tahu versi mana buatan arm mana memberi peringkat tiga kali untuk setiap versi. Ini hasil 30 Desember 2026 pada file 0.23.0 (snapshot `a2f4ec8e7e8c`), dengan editor `deepseek/deepseek-v4.1-flash-1214` dan judge `deepseek/deepseek-v4.1-flash-1214`.
 
 | Arm Inggris | Rata-rata peringkat | Arm Indonesia | Rata-rata peringkat |
 |---|---|---|---|
-| humanizer | 2.6 | avoid-ai-writing | 3.7 |
-| avoid-ai-writing | 3.8 | humanizer-id | 4.4 |
-| plain | 4.2 | humanizer | 4.4 |
-| no-ai-slop | 4.2 | **not-just-x** | **4.6** |
-| anti-slop | 4.2 | plain | 4.7 |
-| **not-just-x** | **4.3** | anti-slop | 5.3 |
-| stop-slop | 4.7 | humanizer-indonesia | 5.9 |
-| | | no-ai-slop | 6.0 |
-| | | stop-slop | 6.1 |
+| **not-just-x** | **3.5** | avoid-ai-writing | 4.0 |
+| no-ai-slop | 3.7 | humanizer-indonesia | 4.2 |
+| anti-slop | 4.0 | **not-just-x** | **4.3** |
+| avoid-ai-writing | 4.1 | anti-slop | 4.4 |
+| stop-slop | 4.2 | plain | 4.7 |
+| plain | 4.2 | no-ai-slop | 5.4 |
+| humanizer | 4.4 | humanizer-id | 5.8 |
+| | | stop-slop | 5.8 |
+| | | humanizer | 6.4 |
 
-`not-just-x` mempertahankan 100% fakta terdaftar dalam bahasa Inggris dan 99% dalam bahasa Indonesia, dengan 0.0 pernyataan tambahan per teks dan 0.2 pernyataan berubah di Inggris, 0.0 di Indonesia. Skor terkuatnya ada di kejelasan (4.5/5 Inggris, 4.9/5 Indonesia) dan mempertahankan makna (4.5/5 Inggris, 4.3/5 Indonesia). Prompt polos lebih unggul di Inggris (4.2 berbanding 4.3); di Indonesia not-just-x berada di posisi keempat dari sembilan arm. Tabel lengkap, interval, dan alasan judge ada di [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Ringkasannya ada di [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+`not-just-x` mempertahankan 100% fakta terdaftar dalam bahasa Inggris dan Indonesia, dengan 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa. Skor terkuatnya ada di kejelasan (4.9/5 di kedua bahasa) dan mempertahankan makna (4.4/5 di kedua bahasa). Ia berada di peringkat pertama dari tujuh arm di Inggris (rata-rata 3.5, interval 95% 2.6 sampai 4.5) dan ketiga dari sembilan arm di Indonesia (rata-rata 4.3, 3.2 sampai 5.4). Intervalnya lebar, dan judge memakai model yang sama dengan editor. Tabel lengkap, interval, dan alasan judge ada di [evals/compare/RESULTS.md](evals/compare/RESULTS.md). Ringkasannya ada di [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-Skill ini sudah berubah sejak run tersebut lewat tuning di practice set terpisah, yang tidak pernah dihitung sebagai hasil resmi, dan file referensinya ditata ulang setelahnya.
+Ini adalah file 0.23.0 pada saat run; tuning berikutnya dilakukan di practice set terpisah, yang tidak pernah dihitung sebagai hasil resmi.
 
 ### Detektor
 
@@ -248,12 +248,12 @@ Detektor adalah ukuran sekunder, bukan bukti siapa penulisnya. Porsi teks di ata
 
 | Detektor | Set teks | Sebelum | Sesudah not-just-x | Prompt polos |
 |---|---|---|---|---|
-| desklib | 96 teks baru | 41.7% | 8.3% | 25.0% |
+| desklib | set 28 Des, 96 teks | 41.7% | 8.3% | 25.0% |
 | tropa-mini | 84 teks sebelumnya | 50.0% | 41.7% | 33.3% |
 | greyscope | 84 teks sebelumnya | 91.7% | 83.3% | 83.3% |
 | vanguard (held out) | 84 teks sebelumnya | 83.3% | 83.3% | 75.0% |
 
-Desklib dijalankan ulang di CPU pada 96 teks bahasa Inggris dari perbandingan held-out 28 Desember: empat dari 12 pasang turun melewati ambang dan tidak ada yang naik (McNemar eksak p=0.125), perubahan skor median -4.14 (interval 95% -5.57 sampai -2.83). Detektor Inggris yang lebih besar berjalan pada perbandingan 84 teks sebelumnya dan masih memerlukan GPU untuk set baru. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%; indobert-platina menemukan 39.5% dan saksara 27.0% pada 5% false alarm. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
+Desklib dijalankan ulang di CPU pada 96 teks bahasa Inggris dari perbandingan held-out 28 Desember: empat dari 12 pasang turun melewati ambang dan tidak ada yang naik (McNemar eksak p=0.125), perubahan skor median -4.14 (interval 95% -5.57 sampai -2.83). Detektor Inggris yang lebih besar berjalan pada perbandingan 84 teks sebelumnya dan masih memerlukan GPU untuk set 96 teks ini. Kalibrasi bahasa Inggris pada 200 teks manusia dan 200 teks mesin menemukan greyscope 96.0% pada 5% false alarm (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), dan fast-detectgpt 12.0% (0.533, tidak dipakai di sebelum/sesudah). Tidak ada detektor Indonesia yang mencapai ambang 50%; indobert-platina menemukan 39.5% dan saksara 27.0% pada 5% false alarm. Tabel lengkap dan batasannya ada di [evals/detectors/README.md](evals/detectors/README.md).
 
 ### Model dan harness yang sudah diuji
 
@@ -263,7 +263,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 257 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 259 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 ## Rencana pengembangan
 
@@ -286,7 +286,7 @@ Rencana terperinci ada di [docs/ROADMAP.md](docs/ROADMAP.md).
 | Tidak tahu cerita kamu | Kalau detailnya tidak ada, ia bertanya atau meninggalkan celah. Catatan tipis menghasilkan teks pendek. |
 | Tidak menggantikan bacaanmu | Bandingkan faktanya sendiri sebelum sesuatu yang penting terbit. |
 | Belum terbukti di teks kasual | Teks kasual manusia yang lisensinya bisa dibagikan masih sedikit. Lihat [data/README.md](data/README.md). |
-| Posisinya di tengah untuk kualitas bahasa Inggris | Dalam perbandingan resmi 28 Desember 2026, mean rank-nya 4.3/7 di Inggris dan 4.6/9 di Indonesia, dari 12 draf per bahasa dan tiga reading judge. Di Inggris itu masih di belakang skill peer terbaik. Sampelnya kecil dan run memakai snapshot skill yang lebih lama. |
+| Peringkatnya sampel kecil | Dalam perbandingan resmi 30 Desember 2026, mean rank-nya 3.5/7 di Inggris (pertama dari tujuh) dan 4.3/9 di Indonesia (ketiga dari sembilan), dari 12 draf per bahasa dan tiga reading judge. Intervalnya lebar, judge memakai keluarga model yang sama dengan editor, dan run memakai snapshot 0.23.0. |
 | Aturannya heuristik yang dikurasi | 131 aturan (19 bersama, 44 Inggris, 35 Indonesia, 33 Mandarin beta) menangkap kebiasaan yang dikenal; setiap bahasa bisa melewatkan satu kebiasaan atau menandai kalimat yang wajar. Mandarin belum punya korpus dan diuji lewat contoh aturan serta 12 draf terfokus. |
 | Memeriksa kesetiaan, bukan kebenaran | Fact guard melaporkan apa yang berubah antara draf dan suntingannya, atau antara dua teks yang kamu berikan. Ia tidak bisa tahu apakah sumber aslinya benar. Periksa sumbernya sendiri dan pakai `paper.mjs` untuk sitasi dan lookup. |
 
@@ -309,10 +309,10 @@ Tidak. Ini menghitung kebiasaan, dan orang juga menulis seperti ini. Skill tidak
 Inggris dan Indonesia punya bukti korpus, run behaviour 61 kasus, dan referensi lengkap. Inggris punya 44 aturan khusus bahasa dan Indonesia 35, dengan 19 aturan bersama yang berjalan di keduanya. Mandarin masih beta: 33 aturan diuji pada contoh dan 12 draf terfokus, tetapi belum ada korpus. Fact guard adalah bagian yang paling kami andalkan di ketiga bahasa.
 
 **Seberapa bagus dibanding skill lain?**
-Di tengah pada perbandingan resmi 28 Desember 2026: mean rank 4.3/7 di Inggris dan 4.6/9 di Indonesia, dengan 12 tugas per bahasa dan tiga reading judge. Penjagaan fakta lebih kuat daripada peringkat gaya (100% fakta terdaftar di Inggris, 99% di Indonesia). Anggap angka ini sampel kecil dari snapshot lama, bukan papan peringkat. Skor pada teks pendek (di bawah sekitar 80 kata, atau 80 karakter Mandarin) ditandai tidak stabil.
+Teratas dari 7 arm Inggris dan ketiga dari 9 arm Indonesia pada perbandingan resmi 30 Desember 2026: mean rank 3.5/7 di Inggris dan 4.3/9 di Indonesia, dengan 12 tugas per bahasa dan tiga reading judge. Fakta terdaftar dipertahankan 100% di kedua bahasa, dengan 0.1 pernyataan berubah per teks. Intervalnya lebar dan judge memakai model yang sama dengan editor; anggap angka ini sampel kecil, bukan papan peringkat. Skor pada teks pendek (di bawah sekitar 80 kata, atau 80 karakter Mandarin) ditandai tidak stabil.
 
 **Bisakah saya memblokir publikasi kalau ada fakta yang berubah?**
-Bisa. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` keluar dengan kode 3 kalau fakta `changed` di luar daftar izin. Di `.notjustx.json`, atur `failOnFacts` dan `allowFacts`. Angka, nama, tanggal, kutipan, tautan, dan sitasi yang berubah memicu gerbang; peringatan level `check` seperti hedge yang hilang dilaporkan tanpa menggagalkannya.
+Bisa. `check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` keluar dengan kode 3 kalau fakta `changed` di luar daftar izin. Di `.notjustx.json`, atur `failOnFacts` dan `allowFacts`. Angka, nama, tanggal, kutipan, tautan, dan sitasi yang berubah memicu gerbang; peringatan level `check` seperti hedge yang hilang dilaporkan tanpa menggagalkannya. Composite Action menerima input `fact-gate` dan `allow-facts`, dan resep CI ada di [docs/QA-GATE.md](docs/QA-GATE.md).
 
 **Bisakah saya menjalankan sebagian aturan saja?**
 Bisa. Pilih preset seperti `caption`, `paper`, atau `code-comment`, lalu pakai `--only` atau `--skip`, atau atur `preset`, `only`, dan `skip` di `.notjustx.json`. `--list-rules` menunjukkan aturan yang berlaku dan `--json` mengembalikan `ruleHits` dengan jumlahnya. [docs/RULES.md](docs/RULES.md) menjelaskan paketnya.

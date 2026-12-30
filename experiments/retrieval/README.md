@@ -50,7 +50,7 @@ Other flags: `--out <file>`, `--json-only`, `--k1`, `--b`, `--title-weight`, `--
 
 ### Reference layout and index
 
-The staged directory uses `manifest.json` + 11 domains + 36 sub files = 47 indexed files (152,366 characters) and is the source of the committed results. At the time of writing, `skills/not-just-x/references` has the same manifest layout (with slightly updated education/formal files) and reproduced the same accuracy table in a separate check. Later changes add three sub files (`content/script`, `formal/speech`, `docs/guide`) and restrict router suggestions to the top domain's own subs; the committed experiment above was not re-run on those changes. `core.md`, `language/*.md` and shared files are not domain or sub targets, so they are not indexed.
+At the time of the committed experiment the staged directory used `manifest.json` + 11 domains + 36 sub files = 47 indexed files (152,366 characters), and that 36-sub layout is the source of the committed results and every `36 subs` number below. The current `skills/not-just-x/references` manifest has 39 sub files: three were added later (`content/script`, `formal/speech`, `docs/guide`) and router suggestions were restricted to the top domain's own subs. The committed experiment was not re-run on those changes, so treat the accuracy tables below as the earlier 36-sub result, not a current measurement. `core.md`, `language/*.md` and shared files are not domain or sub targets, so they are not indexed.
 
 For each reference document, text fields are tokenised, field weights are multiplied into term frequencies, and standard BM25 scoring is applied (`k1 = 1.2`, `b = 0.75`, `idf = ln(1 + (N - df + 0.5)/(df + 0.5))`; unique query terms).
 
