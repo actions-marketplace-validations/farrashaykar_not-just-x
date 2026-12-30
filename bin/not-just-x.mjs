@@ -18,6 +18,7 @@ const COMMANDS = {
   repro: "repro.mjs",
   update: "update.mjs",
   format: "format.mjs",
+  alt: "alt.mjs",
 };
 
 const version = readFileSync(join(ROOT, "skills", "not-just-x", "VERSION"), "utf8").trim();
@@ -31,6 +32,7 @@ Commands:
   check     compare a draft and an edit, including facts and rule selection
   facts     compare two texts for changed numbers, names, dates and claims
   format    check CSS/HTML typography: font families, font sizes, spacing and margins
+  alt       check image alt text in HTML, SVG and Markdown: missing, generic, filename, redundant, keyword and long alt
   voice     voice profile from samples and differences in a draft
   paper     citation, statistics and percentage checks for research drafts
   route     suggest a domain core and sub-medium from a request
@@ -45,6 +47,7 @@ Examples:
   not-just-x slop draft.md --mode general
   not-just-x check before.md after.md --fail-on-facts
   not-just-x format styles.css
+  not-just-x alt page.html
 
 All commands run locally. Only paper --lookup and update use the network.
 `;

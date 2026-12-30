@@ -33,7 +33,7 @@ requests; the result is a suggestion, not a gate, and the model still reads the 
 
 ### Does it cover alt text?
 
-Yes, as a prototype under UI/UX. `references/mediums/ux/alt-text.md` covers image roles, decorative `alt=""`, product photos, portraits, screenshots, functional image labels and chart alt text, and `route.mjs` suggests `ux/alt-text` for image description requests. Two paired behaviour cases exist, but there is no dedicated alt-text checker script yet.
+Yes, as a prototype under UI/UX. `references/mediums/ux/alt-text.md` covers image roles, decorative `alt=""`, product photos, portraits, screenshots, functional image labels and chart alt text, and `route.mjs` suggests `ux/alt-text` for image description requests. Two paired behaviour cases exist, and `alt.mjs page.html` (also `.svg` and `.md`, through the CLI as `not-just-x alt page.html`) flags missing, generic, filename, redundant, keyword-list and long alt text with `--json`, `--redact` and `--fail`. It reports suggestions from the file alone and cannot know whether an image is decorative, so `alt=""` is never flagged.
 
 ### Has it been tested on real text, not only a demo?
 

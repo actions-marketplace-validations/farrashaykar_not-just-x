@@ -36,6 +36,11 @@ test("the npm bin dispatches commands, checks typography and prints its version"
   const format = spawnSync(process.execPath, [bin, "format", page, "--json"], { encoding: "utf8" });
   assert.equal(format.status, 0, format.stderr);
   assert.ok(JSON.parse(format.stdout).findings.some((f) => f.rule === "format-tiny-text"));
+  const altPage = join(dir, "alt.html");
+  writeFileSync(altPage, "<img src=\"bike.jpg\">");
+  const alt = spawnSync(process.execPath, [bin, "alt", altPage, "--json"], { encoding: "utf8" });
+  assert.equal(alt.status, 0, alt.stderr);
+  assert.ok(JSON.parse(alt.stdout).findings.some((f) => f.rule === "alt-missing"));
   const unknown = spawnSync(process.execPath, [bin, "nope"], { encoding: "utf8" });
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /Unknown command: nope/);

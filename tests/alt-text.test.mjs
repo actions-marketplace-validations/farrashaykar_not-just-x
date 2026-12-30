@@ -29,7 +29,7 @@ test("alt-text is a routed UI/UX sub-medium with its own aliases", () => {
 test("alt-text reference covers image roles, decorative alt, exact facts and paired behaviour cases", () => {
   assert.match(ref, /^# Alt text/m);
   assert.match(ref, /^Use when: .*alt text/im);
-  for (const part of ["alt=\"\"", "decorative", "image of", "IMG_", "125 characters", "[fill in:", "gambar", "foto", "## Second pass for this medium"]) {
+  for (const part of ["alt=\"\"", "decorative", "image of", "IMG_", "125 characters", "[fill in:", "gambar", "foto", "alt.mjs", "## Second pass for this medium"]) {
     assert.ok(ref.includes(part), `alt-text.md missing ${part}`);
   }
   assert.match(ref, /\[charts\.md\]\(\.\.\/data\/charts\.md\)/);

@@ -48,6 +48,7 @@ skills/not-just-x/
     ├── redact.mjs               masks emails, links, phone numbers and common token shapes in reports
     ├── facts.mjs                numbers, units, time windows, dates, names, quotes, qualifiers, duties, hedges and gaps changed
     ├── format.mjs               typography guard for CSS/HTML: font piles, tiny text, tight leading, wide measure, cramped margins
+    ├── alt.mjs                  alt text guard for HTML/SVG/Markdown: missing, generic, filename, redundant, keyword-list and long alt
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)

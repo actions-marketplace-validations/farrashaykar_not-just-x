@@ -14,6 +14,7 @@ Alt text is for a reader who cannot see the image. It says what the image shows 
 - For screenshots, say which screen or dialog it is and name the controls or message the reader needs, using the labels from the screenshot. Put long transcribed text in the page body, not in alt.
 - Keep HTML or Markdown syntax, attribute quotes, caption links, placeholders and i18n keys unchanged (`alt=""` stays empty, `{name}` stays a placeholder). Write in the page's language and register; do not translate product names, API names or codes.
 - For charts and data visuals, see [charts.md](../data/charts.md): give the chart type, axes and main pattern, not every data point. For icons and screen-reader labels elsewhere in the interface, see [notifications-a11y.md](notifications-a11y.md).
+- With Node, run `node scripts/alt.mjs page.html` (or `.svg`, `.md`) to flag missing, generic, filename, redundant, keyword-list and long alt text. It reports suggestions from the file alone; it cannot know whether an image is decorative, so `alt=""` is never flagged.
 
 ## Avoid
 - "Image of a red bike", "Photo of our shop", "Picture of the team", "Gambar sepeda", "Foto produk", "Screenshot of settings", "IMG_2041.jpg", "untitled".
