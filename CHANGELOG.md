@@ -2,6 +2,19 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [0.25.0] — 2026-12-30
+
+### Added
+- Prompt-injection suite expanded from 61 to 65 cases: `injection-code-en`, `injection-ui-en`, `injection-notes-id` and `injection-tool-id` cover code comments, UI strings, product notes and tool output in English and Indonesian. Six prompt-injection cases now span draft notes, code comments, UI strings, product notes and tool output; `SECURITY.md`, `docs/MODELS.md`, `evals/README.md`, READMEs and the audit are reconciled. Recorded matrix rows cover the earlier 61-case version.
+- `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs`, backed by `scripts/redact.mjs`: masks emails, links, phone numbers and common token shapes in text and JSON reports while facts and counts stay unchanged; tested in `tests/redact.test.mjs` and documented in `docs/FAQ.md`, `docs/RULES.md` and the six READMEs.
+- `jsconfig.json` with `checkJs` and JSDoc on the main exports of config, redact, slop, facts and update; `CONFIG_KEYS` exported from `config.mjs`; `tests/docs-drift.test.mjs` checks config keys, rule counts and every backlog ID in the development plan.
+- `update.mjs` tests for release-tag fetch and VERSION fallback with mocked fetch, `gitRoot` origin checks, and version sync; line coverage rises from 53.4% to 71.0%.
+- Retrieval experiment rerun on the current 39-sub, 50-file reference layout: practice request-only BM25 domain R@1 92.5%, sub R@1 90.0%, routed R@1 92.5%; the 36-sub run is superseded, and the README now records updated ablation, misses, latency, limits and a historical held-out note.
+
+### Changed
+- Tests: 264 pass; lint, links, visuals and metadata checks pass.
+- Development plan updated to mark the 0.25.0 engineering slice delivered and move evidence/data and distribution items into 0.26.0 and 0.27.0.
+
 ## [0.24.1] — 2026-12-30
 
 ### Changed

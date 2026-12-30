@@ -59,6 +59,10 @@ The same number 30 stays in place, but the lost 最高, the shifted date and the
 
 Yes. `node skills/not-just-x/scripts/check.mjs before.md after.md --fail-on-facts --allow-facts "40 loaves,18 April"` exits with code 3 when a `changed` fact is outside the allowlist. The allowlist is a comma-separated list of case-insensitive substrings matched against the fact kind, message, old value and new value. Items at level `check` (a removed hedge, a softened duty) are still reported but do not trip the gate. Put `"failOnFacts": true` and `"allowFacts": [...]` in `.notjustx.json` to keep the setting. The gate needs two versions to compare; it works in CI or a hook that keeps the original and the edit. A copy-paste CI step and the `content-agent-kit` QA recipe are in [QA-GATE.md](QA-GATE.md).
 
+### Can I share a report without leaking emails, links or secrets?
+
+Yes. Add `--redact` to `facts.mjs`, `check.mjs`, `slop.mjs` or `repro.mjs`. Emails, URLs, phone numbers and common token shapes are replaced with `[email]`, `[link]`, `[phone]` and `[secret]` in human and JSON output, while facts and counts stay unchanged. It is a pattern mask, not a full anonymiser: check names and free-form details before sharing.
+
 ### Does the score work on short texts?
 
 Below about 80 words, or 80 Chinese characters, `slop.mjs` prints a short-text warning and asks you to inspect the findings instead of trusting the score. The score is a heuristic and short captions or headings are often unstable. Longer text gives a more stable number.

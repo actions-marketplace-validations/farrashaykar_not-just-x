@@ -46,10 +46,10 @@
 
 | 指標 | 結果 |
 |---|---|
-| テストと規模 | 259 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
+| テストと規模 | 264 テスト、依存ゼロ、Linux・Windows の CI（macOS は手動ワークフロー）。英語・インドネシア語・中国語で 11 ドメイン、39 サブメディア、131 ルール |
 | 事実と意味 | 公式比較で、英語とインドネシア語の記載事実を 100% 保持。両言語とも 1 テキストあたり追加文は 0.0、変更文は 0.1 |
 | ルールスコア | 保持テキストの AUC はインドネシア語 0.920、英語 0.795 |
-| トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。61 ケースの振る舞いチェックは両モデルで 96%〜100% 合格 |
+| トリガーと振る舞い | Claude Code と OpenCode の既定モデルでトリガープロンプト 20/20。記録済み 61 ケース実行の振る舞いチェックは両モデルで 96%〜100% 合格 |
 | ピアと検出ツール | 平均順位は英語 3.5/7（7 中 1 位）、インドネシア語 4.3/9（9 中 3 位）。desklib でしきい値を超えたテキストは 41.7% から 8.3% に減少（12 ペア） |
 
 ピア比較は 2026 年 12 月 30 日の保持テスト実行（0.23.0 スナップショット）です。検出ツールの再実行は一部のみで、大きいモデルは GPU が必要です。[RESULTS.md](evals/compare/RESULTS.md) と [evals/detectors/README.md](evals/detectors/README.md) を参照してください。
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [MCP サーバー](tools/mcp-server.mjs) | MCP クライアント向けに stdio で 6 つのツール。詳しくは [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | 変更されたドキュメントと UI テキストを検査。詳しくは [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`、`check.mjs`、`repro.mjs` は `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` ほか 6 種）、`--only <ids>`（別名 `--rules`）、`--skip <ids>` でルールパックを絞り込め、`--lang <en|id|zh>` と `--stdin` も使えます。`slop.mjs --list-rules` はモードと言語に合うルールを表示し、`--json` はルール id と件数を持つ `ruleHits` と有効な `selection` を含みます。`slop.mjs` と `check.mjs` は `--fail-on <スコア>` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして扱い、1 ファイルごとに 1 レポートを出し、スコア対象のファイルがしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode` または `preset`、`lang`、`failOn`、`only`、`skip` を設定できます。プリセット表、モード別のルール数、推奨設定は [ルールガイド](docs/RULES.md) にあります。事実のハードゲートには `check.mjs original.md edited.md --fail-on-facts` を使います。`--allow-facts` の外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を書いて固定できます。モデルを使わないスクリプトのみのデモは [examples/script-only-demo.md](examples/script-only-demo.md) にあります。
+`slop.mjs`、`check.mjs`、`repro.mjs` は `--preset`（`caption`、`email`、`listing`、`landing`、`cv`、`paper`、`code-comment` ほか 6 種）、`--only <ids>`（別名 `--rules`）、`--skip <ids>` でルールパックを絞り込め、`--lang <en|id|zh>` と `--stdin` も使えます。`slop.mjs --list-rules` はモードと言語に合うルールを表示し、`--json` はルール id と件数を持つ `ruleHits` と有効な `selection` を含みます。`slop.mjs` と `check.mjs` は `--fail-on <スコア>` も受け付けます。`check.mjs` は 3 つ以上のファイルをバッチとして扱い、1 ファイルごとに 1 レポートを出し、スコア対象のファイルがしきい値に達すると終了コード 2 で終了します。作業ディレクトリか親ディレクトリの `.notjustx.json` で `mode` または `preset`、`lang`、`failOn`、`only`、`skip` を設定できます。プリセット表、モード別のルール数、推奨設定は [ルールガイド](docs/RULES.md) にあります。事実のハードゲートには `check.mjs original.md edited.md --fail-on-facts` を使います。`--allow-facts` の外で `changed` の事実が変わると終了コード 3 で終了します。`.notjustx.json` に `failOnFacts` と `allowFacts` を書いて固定できます。モデルを使わないスクリプトのみのデモは [examples/script-only-demo.md](examples/script-only-demo.md) にあります。`facts.mjs`、`check.mjs`、`slop.mjs`、`repro.mjs` の `--redact` は、テキストと JSON レポート内のメール、リンク、電話番号、一般的なトークン形式を伏せます。
 
 GitHub Actions では [docs/ACTION.md](docs/ACTION.md) の複合アクションが変更されたドキュメントと UI テキストを検査し、指定したスコアで失敗します。同じヘルパーはローカルの pre-commit チェックにも使えます。
 
@@ -210,9 +210,9 @@ humanize these three prompts without making them vague
 
 | 評価 | 範囲 | 最新結果 | 詳細 |
 |---|---|---|---|
-| 単体・ルールテスト | `tests/`、モデルなし | 259 テスト合格 | `npm test` |
+| 単体・ルールテスト | `tests/`、モデルなし | 264 テスト合格 | `npm test` |
 | トリガーケース | 20 プロンプト（10 起動、10 沈黙） | Claude Code 20/20、OpenCode デフォルト 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 振る舞いケース | 61 ケース（英語 29、インドネシア語 29、中国語ベータ 3） | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| 振る舞いケース | 65 ケース（英語 31、インドネシア語 31、中国語ベータ 3）。記録済みの実行は以前の 61 ケース版 | OpenCode 既定（0.21.0 ファイル）：英語 25/29・インドネシア語 22/29・中国語ベータ 2/3 のクリーン実行、チェック合格 97% / 96% / 96%。Claude Code（0.19.0 ファイル）：22/29・22/29・3/3、96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | ピア比較 | 保持タスク 24、英語 7 arm・インドネシア語 9 arm、審査 3 回 | `not-just-x` の平均順位 英語 3.5/7（7 中 1 位）・インドネシア語 4.3/9（9 中 3 位）、記載事実の保持 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 検出ツールのベンチマーク | オープン検出ツール 7、誤検出 5% しきい値 | greyscope は 5% FPR で 96.0%（AUC 0.991）。新しいセットで desklib を再実行: 編集前 41.7% → 編集後 8.3%（12 ペア）。大きい検出ツールは GPU が必要 | [evals/detectors/README.md](evals/detectors/README.md) |
 | モデルとハーネスのマトリクス | Claude Code、OpenCode、7 モデル | モデル別のトリガーと振る舞いの結果 | [docs/MODELS.md](docs/MODELS.md) |
@@ -263,7 +263,7 @@ Desklib は 12 月 28 日の保持比較にある英語 96 テキストで CPU �
 
 `data/texts/` で共有できるテキストは、英語が人間 1,057 本と機械 1,592 本、インドネシア語が人間 1,751 本と機械 232 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
-ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 259 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
+ルールは 131 個で、共有 19、英語 44、インドネシア語 35、中国語 33 です。中国語はまだベータで、12 本の集中的な下書きと各ルールの例でテストしていますが、中国語コーパスはまだなく、ルール一覧も成長中です。リファレンスは共通 core、言語ファイル、11 ドメインと 39 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.795、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 264 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
 
 ## ロードマップ
 

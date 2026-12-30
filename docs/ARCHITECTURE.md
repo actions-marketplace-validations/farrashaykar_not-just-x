@@ -42,6 +42,7 @@ skills/not-just-x/
     ├── slop.mjs                 findings + score + rule selection (--preset, --only, --skip, --list-rules)
     ├── check.mjs                before/after comparison + fact diff + rule selection
     ├── repro.mjs                one-command JSON reproducer: score, rule frequencies, facts and timing
+    ├── redact.mjs               masks emails, links, phone numbers and common token shapes in reports
     ├── facts.mjs                numbers, dates, names, quotes, qualifiers, duties, hedges changed
     ├── voice.mjs                voice profile from samples
     ├── paper.mjs                citation, p-value and percentage checks

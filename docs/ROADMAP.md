@@ -12,14 +12,14 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 |---|---|
 | Skill surface | 11 domains, 39 sub-mediums, 12 modes and 13 job presets; universal core, language files, register, voice and hardening checklist |
 | Rules | 131 rules: 19 shared, 44 English, 35 Indonesian, 33 Mandarin (beta) |
-| Tests and CI | 259 tests pass; lint, links, visuals and metadata checks pass; Linux Node 20/22/26 and Windows Node 24 on push; macOS on manual workflow |
+| Tests and CI | 264 tests pass; lint, links, visuals and metadata checks pass; Linux Node 20/22/26 and Windows Node 24 on push; macOS on manual workflow |
 | Official comparison | 30 December 2026 held-out run, 0.23.0 snapshot `a2f4ec8e7e8c`: `not-just-x` mean rank 3.5/7 English (first of seven) and 4.3/9 Indonesian (third of nine); listed facts kept 100% in both languages; clarity 4.9/5 and meaning 4.4/5 |
-| Behaviour matrices | 61 cases: OpenCode default model on 0.21.0 files 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; Claude Code on 0.19.0 files 22/29, 22/29, 3/3 |
+| Behaviour matrices | 65 cases today (31 English, 31 Indonesian, 3 Chinese beta); recorded matrices cover the earlier 61-case version: OpenCode default model on 0.21.0 files 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; Claude Code on 0.19.0 files 22/29, 22/29, 3/3 |
 | Trigger suite | 20/20 on Claude Code and the default OpenCode model |
 | Detectors | Calibration on 200 human and 200 machine texts per language; desklib on the 28 December 96-text set went from 41.7% to 8.3% above threshold; the three larger English detectors still need a GPU rerun; no validated open Indonesian detector |
 | Data | 1,057 human and 1,592 machine English texts; 1,751 human and 232 machine Indonesian texts; no Mandarin corpus |
 | Practice tasks | 40 English and 40 Indonesian retired/tuning drafts; official tasks are frozen at 12 per language |
-| Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`), rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
+| Tooling | CLI (`slop`, `check`, `facts`, `voice`, `paper`, `route`, `repro`), rule presets and subsets, JSON `ruleHits`, fact gate with exit 3, `--redact` report masking, MCP server, composite GitHub Action with fact-gate inputs, static docs, case studies and script-only demo |
 
 ## Working rules
 
@@ -42,10 +42,10 @@ This page replaces the earlier phase notes with a current plan. It includes the 
 | P1 | Validated Indonesian detector | Blocked | An open detector clears the 50% bar at 5% false alarms, or a documented hand check is published |
 | P1 | Data for real gaps: Indonesian casual, Indonesian academic/career/code, English docs/UI/prompts, Mandarin corpus | Open | Licence-clear data added, measured and reflected in evidence and false-alarm notes |
 | P2 | Fact guard v2: range and entity normalisation, Han names, month-less dates | Open | Tests or explicit warnings for each gap |
-| P2 | Prompt-injection breadth across code comments, UI strings, notes and tool output | Partial | 3 to 5 reviewed cases plus reconciled SECURITY, AUDIT and ROADMAP |
-| P2 | `update.mjs` coverage, JSDoc/jsconfig, PII/secret redaction, docs drift check | Open | Coverage target met, types checked, `--redact` documented and tested, config keys checked by test |
+| P2 | Prompt-injection breadth across code comments, UI strings, notes and tool output | Done in 0.25.0 | Six injection cases (EN/ID) cover draft notes, code comments, UI strings, product notes and tool output; recorded matrices cover the earlier 61-case version |
+| P2 | `update.mjs` coverage, JSDoc/jsconfig, PII/secret redaction, docs drift check | Partial in 0.25.0 | `--redact` tested on four CLIs; `jsconfig.json` and JSDoc added to main exports; config keys and backlog IDs covered by `tests/docs-drift.test.mjs`; `update.mjs` coverage 71.0% lines; `download`/`main` paths and remaining JSDoc still open |
 | P2 | Static playground | Open | Zero-dependency page runs `slop`/`check` logic locally and passes checks |
-| P3 | npm package, one-command install, retrieval rerun, macOS CI restore | Open / blocked | Published package or npx path, retrieval numbers refreshed, macOS back on push when capacity allows |
+| P3 | npm package, one-command install, retrieval rerun, macOS CI restore | Partial | Retrieval rerun on 39 subs done in 0.25.0; npm package or npx path open; macOS back on push when capacity allows |
 | P3 | Wave 3 mediums and language packs (Korean, French, Brazilian Portuguese) | Deferred | Triggered only after the data and coverage gates below |
 
 ## Phase 1: Evidence and data (P1, next)
@@ -124,8 +124,8 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | A3 | Validated Indonesian detector | P1 | Blocked | No open model clears 50% at 5% false alarms | Phase 1.2; 0.25.0 or documented hand check |
 | A4 | Mandarin corpus | P2 | Open | No licence-clear human and machine set yet | Phase 1.3; evidence release |
 | A5 | Fact guard v2: ranges, entities, Han names, month-less dates | P2 | Open | Heuristics need care to avoid false alarms | Phase 1.4; 0.25.0 |
-| A6 | Prompt-injection breadth | P2 | Partial | Only two draft-note cases exist | Phase 2.1; 0.26.0 |
-| A7 | Retrieval experiment rerun on 39 subs | P3 | Open | Earlier 36-sub run was not repeated after manifest changes | Phase 3.4; 0.27.0 |
+| A6 | Prompt-injection breadth | P2 | Done in 0.25.0 | Was limited to two draft-note cases | Four more cases added: code comment, UI string, product notes, tool output; SECURITY, MODELS, AUDIT, READMEs and plan reconciled |
+| A7 | Retrieval experiment rerun on 39 subs | P3 | Done in 0.25.0 | Earlier 36-sub run was not repeated after manifest changes | Rerun on 39 subs and 50 indexed files; README, results and limits updated |
 | B1 | Everyday Indonesian casual data | P1 | Open | Licence-clear casual writing is hard to find | Phase 1.3; data release |
 | B2 | Human Indonesian academic, career, code data | P1 | Open | Availability and licence work not started | Phase 1.3; data release |
 | B3 | Human English docs, UI, prompt data | P1 | Open | English data is mostly academic and social | Phase 1.3; data release |
@@ -135,11 +135,11 @@ Every skipped, deferred, blocked or partial item is listed here so the plan incl
 | B7 | Spoken Indonesian supplement and newer machine texts | P3 | Ongoing | Spoken sample is small and not typed casual | Add newer machine samples periodically |
 | C1 | Static playground and docs site | P2 | Open | Repeatedly deferred behind evaluation work | Phase 3.1; 0.27.0 |
 | C2 | npm package, one-command install, CLI cleanup | P3 | Open | Packaging deferred; `private: true`, no `bin` | Phase 3.2; decide publish or npx |
-| C3 | `update.mjs` coverage 53.4% | P2 | Open | Called the next coverage gap but not done | Phase 2.2; 0.26.0 |
-| C4 | JSDoc and jsconfig | P2 | Open | Repeatedly deferred | Phase 2.3; 0.26.0 |
-| C5 | PII and secret redaction in reports | P2 | Open | Not started; reports can leak names, quotes and links | Phase 2.4; 0.26.0 |
+| C3 | `update.mjs` coverage 53.4% | P2 | Partial in 0.25.0 | Tests added for version parse, fetch fallback, gitRoot, localVersion and syncDir; coverage is 71.0% lines; `download` and `main` apply paths still untested | Add mocked download/tar tests or split main into testable steps |
+| C4 | JSDoc and jsconfig | P2 | Partial in 0.25.0 | `jsconfig.json` added; JSDoc added to config, redact, slop, facts and update exports; remaining script exports and an automated type check are open | Finish JSDoc on voice, paper, route, repro and update helpers |
+| C5 | PII and secret redaction in reports | P2 | Done in 0.25.0 | Was open; reports could leak emails, links, phone numbers and tokens | `--redact` on facts, check, slop and repro with tests and docs; names and free-form details still need a human check |
 | C6 | Composite Action fact gate | P2 | Done in 0.24.0 | Was only documented as a separate CLI step | `fact-gate` and `allow-facts` inputs covered by test |
-| C7 | Config and docs drift | P3 | Guarded in 0.24.0, test still open | Docs were updated by hand | Phase 2.5 docs drift test |
+| C7 | Config and docs drift | P3 | Done in 0.25.0 | Docs were updated by hand | `CONFIG_KEYS` exported from config; `tests/docs-drift.test.mjs` checks docs, rule counts and backlog IDs |
 | C8 | macOS CI on push | P3 | Blocked | Hosted macOS capacity cancellations (`actions/runner#4833`) | Monitor; Phase 3.5 |
 | C9 | Wave 3 mediums: slides, alt text, marketing/SEO, localisation | P3 | Deferred | Kept behind data and coverage gates | Phase 4; prototype alt text first |
 | C10 | `content-agent-kit` QA gate bridge | P2 | Recipe done in 0.24.0; downstream change open | Kit lives in another repository | Phase 3.3; apply and record commit |
@@ -156,9 +156,9 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 
 | Slice | Theme | Main items | Done when |
 |---|---|---|---|
-| 0.25.0 | Evidence and data | A2, A3, A4, A5, B1, B2, B3, B6 | Detector tables align on the newest set; at least one data gap is closed with licences and measurement; fact guard gaps covered or warned |
-| 0.26.0 | Engineering hardening | A6, C3, C4, C5, C7, E1, E2 | Injection cases, coverage floor, types, redaction, drift test and Mandarin review cases pass |
-| 0.27.0 | Distribution | C1, C2, C10, A7 | Playground live, install path documented, kit bridge applied, retrieval rerun |
+| 0.25.0 | Engineering hardening (delivered) | A6, A7, C3, C4, C5, C7 | Six injection cases, retrieval rerun, `--redact`, jsconfig/JSDoc, docs-drift test, update.mjs coverage at 71.0% |
+| 0.26.0 | Evidence, data and Mandarin | A2, A3, A4, A5, B1, B2, B3, B6, E1, E2 | Detector tables align on the newest set; at least one data gap closed with licences and measurement; fact guard gaps covered or warned; Mandarin review cases expanded |
+| 0.27.0 | Distribution and remaining hardening | C1, C2, C10, C3 remainder, C4 remainder | Playground live, install path documented, kit bridge applied, download/main tests and remaining JSDoc |
 | 0.28.0+ | Medium and language expansion | C9, D1, D2, D3 | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.

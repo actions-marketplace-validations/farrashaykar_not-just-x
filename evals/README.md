@@ -9,7 +9,7 @@ have full paired coverage and beta Chinese has three slang and abbreviation case
 | Does each rule fire where it should, and stay silent where it should? | `tests/`, runs on every push | code |
 | How often does a rule fire on people, and how often on machines? | `tools/measure.mjs`, results in [docs/evidence.md](../docs/evidence.md) | code |
 | Does the skill start when it should, and stay out when it should not? 10 prompts each | `cases/trigger.mjs` | code |
-| Does it follow the task, keep facts and hedges, match a voice, leave good text alone, cope with hard input? 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | `cases/behaviour.mjs` | code and a model |
+| Does it follow the task, keep facts and hedges, match a voice, leave good text alone, cope with hard input? 65 cases (31 English, 31 Indonesian, 3 Chinese beta); recorded matrix runs cover the earlier 61-case version | `cases/behaviour.mjs` | code and a model |
 | Do the scripts run on real files in Claude Code? | `scripts.mjs` | code |
 | Is the result better than no skill, and than seven other skills? | [compare/](compare/README.md) | a model that does not know who wrote what |
 | How do texts score on AI detectors, before and after? | [detectors/](detectors/README.md) | seven open detectors |

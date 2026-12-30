@@ -46,10 +46,10 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 259 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
+| Tests and size | 264 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 39 sub-mediums and 131 rules across English, Indonesian and Mandarin |
 | Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages |
 | Rule score | Held-out AUC 0.920 in Indonesian and 0.795 in English |
-| Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of 61-case behaviour checks passed across both models |
+| Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of behaviour checks in the recorded 61-case runs passed across both models |
 | Peer and detector | Mean rank 3.5/7 in English (first of 7) and 4.3/9 in Indonesian (third of 9); desklib texts above threshold fell from 41.7% to 8.3% (12 pairs) |
 
 The peer comparison is the 30 December 2026 held-out run (0.23.0 snapshot); detector reruns are partial and larger models need a GPU. See [RESULTS.md](evals/compare/RESULTS.md) and [evals/detectors/README.md](evals/detectors/README.md).
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [MCP server](tools/mcp-server.mjs) | Six tools over stdio for MCP clients; see [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Checks changed docs and UI strings; see [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md).
+`slop.mjs`, `check.mjs` and `repro.mjs` accept `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment` and six more), `--only <ids>` (alias `--rules`) and `--skip <ids>` to narrow the rule pack, plus `--lang <en|id|zh>` and `--stdin`. `slop.mjs --list-rules` shows what applies to your mode and language, and `--json` includes `ruleHits` with each rule id and count plus the active `selection`. `slop.mjs` and `check.mjs` also accept `--fail-on <score>`; `check.mjs` takes three or more files as a batch with one report per file and exits with code 2 if any scored file reaches the threshold. A `.notjustx.json` file in the working directory or a parent can set `mode` or `preset`, `lang`, `failOn`, `only` and `skip`. The [rule guide](docs/RULES.md) has the preset table, rule counts per mode and recommended defaults. For a hard fact gate, `check.mjs original.md edited.md --fail-on-facts` exits with code 3 when a `changed` fact is outside `--allow-facts`; set `failOnFacts` and `allowFacts` in `.notjustx.json` to keep it. A script-only demo with no model is in [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` on `facts.mjs`, `check.mjs`, `slop.mjs` and `repro.mjs` masks emails, links, phone numbers and common token shapes in text and JSON reports.
 
 For GitHub Actions, the composite action in [docs/ACTION.md](docs/ACTION.md) checks changed docs and UI strings and fails at a chosen score; the same helper works as a local pre-commit check.
 
@@ -210,9 +210,9 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 259 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 264 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Behaviour cases | 61 cases (29 English, 29 Indonesian, 3 Chinese beta) | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
+| Behaviour cases | 65 cases (31 English, 31 Indonesian, 3 Chinese beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); desklib rerun on the new set: 41.7% to 8.3% before/after (12 pairs); larger detectors need GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
@@ -263,7 +263,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,057 human and 1,592 machine texts in English, and 1,751 human and 232 machine texts in Indonesian: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 259 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 131, split into 19 shared, 44 English, 35 Indonesian and 33 Mandarin Chinese. Mandarin is still beta: its rules are tested against 12 focused drafts and their own examples, but there is no Mandarin corpus yet and the list is still evolving. The references are a universal core, language files and 11 domains with 39 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.795 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 264 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
 
 ## Roadmap
 

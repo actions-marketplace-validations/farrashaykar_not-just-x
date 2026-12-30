@@ -46,10 +46,10 @@ El nombre viene de la frase que todo modelo adora: "It's not just X, it's Y."
 
 | Señal | Resultado |
 |---|---|
-| Pruebas y tamaño | 259 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
+| Pruebas y tamaño | 264 pruebas, cero dependencias, CI en Linux y Windows (flujo manual para macOS); 11 dominios, 39 submedios y 131 reglas para inglés, indonesio y mandarín |
 | Hechos y significado | 100% de los hechos listados conservados en inglés y 100% en indonesio en la comparación oficial; 0.0 afirmaciones añadidas por texto y 0.1 afirmaciones cambiadas por texto en ambos idiomas |
 | Puntuación de reglas | AUC reservada 0.920 en indonesio y 0.795 en inglés |
-| Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento de 61 casos superadas en ambos modelos |
+| Activación y comportamiento | 20/20 prompts de activación en Claude Code y el modelo predeterminado de OpenCode; 96% a 100% de comprobaciones de comportamiento en las ejecuciones registradas de 61 casos superadas en ambos modelos |
 | Pares y detectores | Rango medio 3.5/7 en inglés (primero de 7) y 4.3/9 en indonesio (tercero de 9); los textos de desklib sobre el umbral bajaron de 41.7% a 8.3% (12 pares) |
 
 La comparación con pares es la ejecución reservada del 30 de diciembre de 2026 (instantánea 0.23.0); la nueva ejecución de detectores es parcial y los modelos mayores necesitan GPU. Ver [RESULTS.md](evals/compare/RESULTS.md) y [evals/detectors/README.md](evals/detectors/README.md).
@@ -210,9 +210,9 @@ La skill primero decide si quieres una revisión, una edición, un texto nuevo a
 
 | Evaluación | Alcance | Último resultado | Detalles |
 |---|---|---|---|
-| Pruebas unitarias y de reglas | `tests/`, sin modelo | 259 pruebas pasan | `npm test` |
+| Pruebas unitarias y de reglas | `tests/`, sin modelo | 264 pruebas pasan | `npm test` |
 | Casos de activación | 20 prompts (10 deben activar, 10 deben callar) | Claude Code 20/20, OpenCode predeterminado 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Casos de comportamiento | 61 casos (29 inglés, 29 indonesio, 3 chino beta) | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Casos de comportamiento | 65 casos (31 inglés, 31 indonesio, 3 chino beta); las ejecuciones registradas cubren la versión anterior de 61 casos | OpenCode predeterminado (archivos 0.21.0): 25/29 limpios en inglés, 22/29 en indonesio, 2/3 en chino beta; 97% / 96% / 96% de comprobaciones. Claude Code (archivos 0.19.0): 22/29, 22/29, 3/3; 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Comparación con pares | 24 tareas reservadas, 7 brazos en inglés y 9 en indonesio, 3 lecturas del juez | puesto medio de `not-just-x` 3.5/7 inglés (primero de 7) y 4.3/9 indonesio (tercero de 9); hechos listados conservados 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark de detectores | 7 detectores abiertos, umbral de 5% de falsos positivos | greyscope 96.0% con 5% FPR (AUC 0.991); desklib se repitió en el conjunto nuevo: 41.7% a 8.3% antes/después (12 pares); los detectores mayores necesitan GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriz de modelos y harness | Claude Code, OpenCode, 7 modelos | resultados de activación y comportamiento por modelo | [docs/MODELS.md](docs/MODELS.md) |
@@ -263,7 +263,7 @@ La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deep
 
 Los textos compartibles en `data/texts/` reúnen 1,057 textos humanos y 1,592 de máquina en inglés, y 1,751 humanos y 232 de máquina en indonesio: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
-Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 259 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
+Las reglas son 131: 19 compartidas, 44 de inglés, 35 de indonesio y 33 de chino mandarín. El mandarín sigue en beta: sus reglas se prueban en 12 borradores enfocados y sus propios ejemplos, pero aún no hay corpus de mandarín y la lista sigue evolucionando. Las referencias son un core universal, archivos de idioma y 11 dominios con 39 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.795 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 264 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
 
 ## Hoja de ruta
 
@@ -300,7 +300,7 @@ Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca
 Sí. [docs/CASE-STUDIES.md](docs/CASE-STUDIES.md) muestra tres ediciones con licencia antes/después con puntuaciones de slop, hechos cambiados y tiempos, incluida una página de producto en inglés CC-BY-4.0 y un párrafo académico en indonesio CC0. La comparación oficial usó 24 borradores reservados, y los textos compartibles de `data/texts/` son públicos. Puedes repetir cualquier caso o probar tu propio texto con `node skills/not-just-x/scripts/repro.mjs before.md after.md --json`.
 
 **¿Necesito Claude Code o Node?**
-No. La skill es Markdown plano y funciona sin Node. Los scripts necesitan Node 20 o más nuevo y cero paquetes. Se ha probado en Claude Code y OpenCode y funciona en cualquier agente que lea `SKILL.md`. Hay una demo solo con scripts que no usa modelo en [examples/script-only-demo.md](examples/script-only-demo.md).
+No. La skill es Markdown plano y funciona sin Node. Los scripts necesitan Node 20 o más nuevo y cero paquetes. Se ha probado en Claude Code y OpenCode y funciona en cualquier agente que lea `SKILL.md`. Hay una demo solo con scripts que no usa modelo en [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` en `facts.mjs`, `check.mjs`, `slop.mjs` y `repro.mjs` enmascara correos, enlaces, teléfonos y formas comunes de tokens en informes de texto y JSON.
 
 **¿Prueba quién escribió un texto o ayuda a pasar un detector de IA?**
 No. Cuenta hábitos, y las personas también escriben así. Nunca promete pasar un detector y rechaza las peticiones para ocultar el uso de IA; en su lugar ofrece una edición honesta y una declaración. El guardián de hechos comprueba la fidelidad a tu borrador, no si los hechos que contiene son verdaderos.

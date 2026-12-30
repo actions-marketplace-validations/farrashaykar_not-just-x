@@ -96,7 +96,7 @@ Allowed keys are `mode`, `preset`, `lang`, `failOn`, `failOnFacts`, `allowFacts`
 }
 ```
 
-`features` is kept as the older map from rule id to count. `findings` still has every quote, line and fix. When a selection is active, JSON includes `selection` with the resolved selectors; human reports print a `Rules limited` line.
+`features` is kept as the older map from rule id to count. `findings` still has every quote, line and fix. When a selection is active, JSON includes `selection` with the resolved selectors; human reports print a `Rules limited` line. Add `--redact` to `slop.mjs`, `check.mjs`, `facts.mjs` or `repro.mjs` to mask emails, links, phone numbers and common token shapes in reports.
 
 ## Recommended defaults
 

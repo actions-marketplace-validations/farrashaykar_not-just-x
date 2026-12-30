@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { localVersion, newer, parseVersion, syncDir } from "../skills/not-just-x/scripts/update.mjs";
+import { gitRoot, latestVersion, localVersion, newer, parseVersion, syncDir } from "../skills/not-just-x/scripts/update.mjs";
 
 const ROOT = join(import.meta.dirname, "..");
 test("version comparison follows semantic order", () => {
@@ -27,6 +27,43 @@ test("the update script copies new files and removes stale ones", () => {
     assert.equal(existsSync(join(b, "old")), false);
   } finally { rmSync(a, { recursive: true, force: true }); rmSync(b, { recursive: true, force: true }); }
 });
+test("latestVersion reads the release tag and falls back to VERSION", async () => {
+  const original = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      assert.match(String(url), /api\.github\.com\/repos\/farrashaykar\/not-just-x\/releases\/latest/);
+      return { ok: true, status: 200, text: async () => JSON.stringify({ tag_name: "v9.9.9" }) };
+    };
+    assert.deepEqual(await latestVersion(), { version: "9.9.9", tag: "v9.9.9" });
+
+    globalThis.fetch = async (url) => String(url).includes("api.github.com")
+      ? { ok: false, status: 403, text: async () => "rate limited" }
+      : { ok: true, status: 200, text: async () => "v8.7.6\n" };
+    assert.deepEqual(await latestVersion(), { version: "8.7.6", tag: "v8.7.6" });
+
+    globalThis.fetch = async () => ({ ok: false, status: 500, text: async () => "down" });
+    await assert.rejects(latestVersion(), /GitHub returned 500/);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("gitRoot only accepts a clone whose origin is this repository", () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-update-git-"));
+  try {
+    const git = (...args) => execFileSync("git", args, { cwd: dir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    git("init");
+    assert.equal(gitRoot(dir), null);
+    git("remote", "add", "origin", "https://github.com/other/not-just-x.git");
+    assert.equal(gitRoot(dir), null);
+    git("remote", "set-url", "origin", "https://github.com/farrashaykar/not-just-x.git");
+    assert.equal(gitRoot(dir).replaceAll("\\", "/").toLowerCase(), dir.replaceAll("\\", "/").toLowerCase());
+    assert.equal(gitRoot(join(dir, "missing-folder")), null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("VERSION, package.json, plugin.json, citation and MCP server agree", () => {
   const version = localVersion();
   assert.match(version, /^\d+\.\d+\.\d+$/);

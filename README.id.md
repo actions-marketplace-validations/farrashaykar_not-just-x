@@ -46,10 +46,10 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 259 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
+| Tes dan ukuran | 264 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 39 sub-medium, dan 131 aturan untuk Inggris, Indonesia, dan Mandarin |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa |
 | Skor aturan | AUC held-out 0.920 di Indonesia dan 0.795 di Inggris |
-| Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku 61 kasus lulus di kedua model |
+| Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku pada run 61 kasus yang tercatat lulus di kedua model |
 | Peer dan detektor | Rata-rata peringkat 3.5/7 di Inggris (pertama dari 7) dan 4.3/9 di Indonesia (ketiga dari 9); teks desklib di atas ambang turun dari 41.7% ke 8.3% (12 pasang) |
 
 Perbandingan peer adalah run held-out 30 Desember 2026 (snapshot 0.23.0); rerun detektor masih parsial dan model lebih besar butuh GPU. Lihat [RESULTS.md](evals/compare/RESULTS.md) dan [evals/detectors/README.md](evals/detectors/README.md).
@@ -186,7 +186,7 @@ node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 | [Server MCP](tools/mcp-server.mjs) | Enam alat lewat stdio untuk klien MCP; lihat [MCP.md](docs/MCP.md) |
 | [GitHub Action](action.yml) | Memeriksa dokumen dan teks UI yang berubah; lihat [ACTION.md](docs/ACTION.md) |
 
-`slop.mjs`, `check.mjs`, dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mempersempit paket aturan, plus `--lang <en|id|zh>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan aturan yang berlaku untuk mode dan bahasamu, dan `--json` menyertakan `ruleHits` berisi id dan jumlah aturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga file atau lebih sebagai batch dengan satu laporan per file dan keluar dengan kode 2 kalau ada file berskor yang mencapai ambang. File `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode` atau `preset`, `lang`, `failOn`, `only`, dan `skip`. [Panduan aturan](docs/RULES.md) memuat tabel preset, jumlah aturan per mode, dan rekomendasi default. Untuk gerbang fakta yang keras, `check.mjs original.md edited.md --fail-on-facts` keluar dengan kode 3 kalau ada fakta `changed` di luar `--allow-facts`; atur `failOnFacts` dan `allowFacts` di `.notjustx.json` untuk menyimpannya. Demo khusus skrip tanpa model ada di [examples/script-only-demo.md](examples/script-only-demo.md).
+`slop.mjs`, `check.mjs`, dan `repro.mjs` menerima `--preset` (`caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, dan enam lagi), `--only <id>` (alias `--rules`) dan `--skip <id>` untuk mempersempit paket aturan, plus `--lang <en|id|zh>` dan `--stdin`. `slop.mjs --list-rules` menunjukkan aturan yang berlaku untuk mode dan bahasamu, dan `--json` menyertakan `ruleHits` berisi id dan jumlah aturan serta `selection` yang aktif. `slop.mjs` dan `check.mjs` juga menerima `--fail-on <skor>`; `check.mjs` menerima tiga file atau lebih sebagai batch dengan satu laporan per file dan keluar dengan kode 2 kalau ada file berskor yang mencapai ambang. File `.notjustx.json` di direktori kerja atau induknya bisa mengatur `mode` atau `preset`, `lang`, `failOn`, `only`, dan `skip`. [Panduan aturan](docs/RULES.md) memuat tabel preset, jumlah aturan per mode, dan rekomendasi default. Untuk gerbang fakta yang keras, `check.mjs original.md edited.md --fail-on-facts` keluar dengan kode 3 kalau ada fakta `changed` di luar `--allow-facts`; atur `failOnFacts` dan `allowFacts` di `.notjustx.json` untuk menyimpannya. Demo khusus skrip tanpa model ada di [examples/script-only-demo.md](examples/script-only-demo.md). `--redact` pada `facts.mjs`, `check.mjs`, `slop.mjs`, dan `repro.mjs` menyamarkan email, tautan, nomor telepon, dan bentuk token umum di laporan teks dan JSON.
 
 Untuk GitHub Actions, composite action di [docs/ACTION.md](docs/ACTION.md) memeriksa dokumen dan teks UI yang berubah serta gagal pada skor yang dipilih; helper yang sama bisa dipakai sebagai cek pre-commit lokal.
 
@@ -210,9 +210,9 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 259 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 264 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Kasus behaviour | 61 kasus (29 Inggris, 29 Indonesia, 3 Mandarin beta) | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| Kasus behaviour | 65 kasus (31 Inggris, 31 Indonesia, 3 Mandarin beta); run tercatat memakai versi 61 kasus sebelumnya | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 3.5/7 Inggris (pertama dari 7) dan 4.3/9 Indonesia (ketiga dari 9); fakta terdaftar 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Benchmark detektor | 7 detektor terbuka, ambang false alarm 5% | greyscope 96.0% pada 5% FPR (AUC 0.991); desklib dijalankan ulang di set baru: 41.7% ke 8.3% sebelum/sesudah (12 pasang); detektor lebih besar perlu GPU | [evals/detectors/README.md](evals/detectors/README.md) |
 | Matriks model dan harness | Claude Code, OpenCode, 7 model | hasil trigger dan behaviour per model | [docs/MODELS.md](docs/MODELS.md) |
@@ -263,7 +263,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,057 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, serta 1,751 teks manusia dan 232 teks mesin dalam bahasa Indonesia: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 259 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 131, terdiri dari 19 shared, 44 Inggris, 35 Indonesia, dan 33 Mandarin. Mandarin masih beta: aturannya diuji pada 12 draf terfokus dan contoh masing-masing, tetapi belum ada korpus Mandarin dan daftarnya masih berkembang. Referensinya terdiri dari core universal, file bahasa, dan 11 domain dengan 39 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.795 di Inggris dan 0.920 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 264 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
 
 ## Rencana pengembangan
 

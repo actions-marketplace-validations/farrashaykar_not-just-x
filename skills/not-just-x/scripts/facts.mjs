@@ -9,6 +9,7 @@
 // "must" became "should", "12%" became "about 12%"), or a number now counts something else.
 import { readFileSync } from "node:fs";
 import { isMain } from "./cli.mjs";
+import { redactText, redactValue } from "./redact.mjs";
 
 const words = (s) => s.split("|");
 const anyOf = (list) => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${list})(?![\\p{L}\\p{N}-])`, "giu");
@@ -157,6 +158,13 @@ export function extract(source) {
 
 const flat = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ");
 
+/**
+ * Compare two texts for changed numbers, units, dates, names, quotes, links, citations, qualifiers, duties and hedges.
+ * Levels: changed means a value was altered or invented; check means a wording signal needs a person to confirm it.
+ * @param {string} before
+ * @param {string} after
+ * @returns {{ changed: number, check: number, items: Array<{ level: string, kind: string, message: string, from?: string, to?: string }> }}
+ */
 export function compare(before, after) {
   const a = extract(before), b = extract(after), textA = flat(before), textB = flat(after), items = [];
   const add = (level, kind, message, from, to) => items.push({ level, kind, message, ...(from !== undefined && { from }), ...(to !== undefined && { to }) });
@@ -222,13 +230,14 @@ export function compare(before, after) {
 }
 
 if (isMain(import.meta.url)) {
-  const args = process.argv.slice(2), json = args.includes("--json"), files = args.filter((x) => !x.startsWith("--"));
-  if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json]"); process.exit(1); }
+  const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact"), files = args.filter((x) => !x.startsWith("--"));
+  if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json] [--redact]"); process.exit(1); }
   const r = compare(...files.map((f) => readFileSync(f, "utf8")));
-  if (json) console.log(JSON.stringify(r, null, 2));
+  const view = (s) => redactOn ? redactText(s) : s;
+  if (json) console.log(JSON.stringify(redactOn ? redactValue(r) : r, null, 2));
   else {
-    console.log(r.items.length ? `${r.changed} changed, ${r.check} to check` : "No fact changed.");
-    for (const x of r.items) console.log(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`);
+    console.log(view(r.items.length ? `${r.changed} changed, ${r.check} to check` : "No fact changed."));
+    for (const x of r.items) console.log(view(`  [${x.level}] ${x.message}: ${[x.from, x.to].filter((v) => v !== undefined).map((v) => JSON.stringify(v.length > 90 ? `${v.slice(0, 87)}...` : v)).join(" -> ")}`));
   }
   process.exitCode = r.items.length ? 2 : 0;
 }

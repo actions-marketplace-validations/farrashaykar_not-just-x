@@ -15,16 +15,32 @@ import { isMain } from "./cli.mjs";
 export const REPO = "farrashaykar/not-just-x";
 export const SKILL_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
+/**
+ * Parse a leading semver from a tag or version string.
+ * @param {unknown} value
+ * @returns {number[] | null}
+ */
 export function parseVersion(value) {
   const m = String(value ?? "").trim().match(/^v?(\d+)\.(\d+)\.(\d+)/);
   return m ? m.slice(1).map(Number) : null;
 }
+/**
+ * True when semantic version a is newer than b.
+ * @param {unknown} a
+ * @param {unknown} b
+ * @returns {boolean}
+ */
 export function newer(a, b) {
   const [x, y] = [parseVersion(a), parseVersion(b)];
   if (!x || !y) return false;
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
   return false;
 }
+/**
+ * Read the installed VERSION file for a skill folder.
+ * @param {string} [root]
+ * @returns {string}
+ */
 export function localVersion(root = SKILL_ROOT) {
   return readFileSync(join(root, "VERSION"), "utf8").trim();
 }
