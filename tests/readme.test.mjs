@@ -16,6 +16,7 @@ test("every README medium table lists every core and sub-medium from the manifes
       for (const [sub, s] of Object.entries(d.subs)) assert.ok(text.includes(`skills/not-just-x/references/${s.file}`), `${f}: ${id}/${sub} missing`);
     }
     assert.ok(!/\| (?:Medium|Medio|媒介|メディア) \|[^\n]*\| Core \|/.test(text), `${f}: separate Core column should stay merged into Medium`);
+    assert.ok(!text.includes("<details"), `${f}: <details> hides important sections; keep them visible`);
   }
 });
 test("every README keeps the evaluation overview with current test count and links", () => {

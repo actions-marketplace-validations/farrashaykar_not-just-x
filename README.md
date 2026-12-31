@@ -90,9 +90,6 @@ For a reusable setup, fill [`examples/brand-voice-template.md`](examples/brand-v
 
 The gap at the end is on purpose. The draft does not say what the audience told them, so the skill asks instead of making it up.
 
-<details>
-<summary>Structure, not just word swaps: three longer edits</summary>
-
 ## Structure, not just word swaps
 
 Three edits where the order and flow change, not only the banned words. Each one keeps the original facts and qualifiers.
@@ -133,8 +130,6 @@ After:
 
 Note: press-release passives and "will be held" become people and dates. Facts kept: 3 May, 1,200 pounds, town council, volunteers, 14 June, 4 pm. No name, quote or extra fact appears.
 
-</details>
-
 ## What it does
 
 | Job | What it does | What you get |
@@ -143,9 +138,6 @@ Note: press-release passives and "will be held" become people and dates. Facts k
 | Transform | Checks, edits, writes from notes or retells machine-shaped sentences while keeping good lines, jokes, sign-offs, paragraph breaks and register | Text at the writer's own level, not generic slang |
 | Guard | Compares numbers, units, time windows, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and leftover `[fill in: ...]` gaps before and after | Facts stay exact; missing facts become `[fill in: ...]` gaps, not inventions |
 | Match and check | Profiles a voice from two or three samples, checks citations and p-values for papers, keeps English, Indonesian, Mandarin and beta Japanese, Korean and French separate, and checks fonts, sizes, line height and margins from CSS/HTML and alt text in HTML, SVG or Markdown | A reusable voice profile, paper, layout and alt text checks, and no cross-language translation |
-
-<details>
-<summary>What it handles: 11 media, 43 sub-mediums and all reference links</summary>
 
 ## What it handles
 
@@ -164,8 +156,6 @@ Every request starts from the universal contract [core.md](skills/not-just-x/ref
 | **[Data](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[Education](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
-
-</details>
 
 ## Install
 
@@ -201,9 +191,6 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
-<details>
-<summary>Toolbox: scripts, MCP server, Action and offline playground</summary>
-
 ### Toolbox
 
 | Tool | Use |
@@ -238,14 +225,9 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
-</details>
-
 ## How it works
 
 The skill first decides whether you want a check, an edit, a new text from notes or a voice match. It loads the matching language and medium reference, uses deterministic rules when Node is available, then does a second pass for what editing breaks: a lost fact or qualifier, a deleted joke or sign-off, merged paragraphs, flattened wording, a register shift or a run of choppy sentences. More detail is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-<details>
-<summary>How well it works: tests, peer comparison and detectors in detail</summary>
 
 ## How well it works
 
@@ -255,7 +237,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 |---|---|---|---|
 | Unit and rule tests | `tests/`, no model | 381 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| Behaviour cases | 93 cases (36 English, 36 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
+| Behaviour cases | 97 cases (38 English, 38 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | Detector benchmark | 7 open detectors, 5% false-alarm threshold | greyscope 96.0% at 5% FPR (AUC 0.991); 30 Dec 96-text rerun: desklib 50.0% to 8.3%, tropa-mini 91.7% to 58.3%, greyscope 91.7% to 91.7% and vanguard 100.0% to 41.7% before/after (12 pairs each) | [evals/detectors/README.md](evals/detectors/README.md) |
 | Model and harness matrix | Claude Code, OpenCode, 7 models | trigger and behaviour results per model | [docs/MODELS.md](docs/MODELS.md) |
@@ -302,21 +284,11 @@ Desklib and tropa-mini were rerun on CPU and greyscope and held-out vanguard on 
 
 The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). On the 20-prompt trigger suite, Claude Code and the default OpenCode model both passed 20/20. On the 61-case behaviour suite (29 English, 29 Indonesian, 3 Chinese beta), the Claude Code run on the 0.19.0 files had 22/29 clean English runs and 22/29 clean Indonesian runs, 96% of checks passed in both languages, and 3/3 clean Chinese beta runs (28/28 checks); four answers did not call the skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). The default OpenCode run on the 0.21.0 files had 25/29 clean English runs (97% of checks), 22/29 clean Indonesian runs (96%), and 2/3 clean Chinese beta runs (27/28 checks); two answers did not call the skill (detector-en, slang-ambiguous-zh). The runs used different files and cases, so compare checks within each run rather than across harnesses. Full numbers and failures are in [docs/MODELS.md](docs/MODELS.md).
 
-</details>
-
-<details>
-<summary>Data and evidence: shareable texts and sources</summary>
-
 ## Data and evidence
 
 Shareable texts in `data/texts/` hold 1,894 human and 1,592 machine texts in English, 2,677 human and 232 machine texts in Indonesian, 320 human and 288 machine texts in Mandarin, and 100 human and 108 machine texts each in beta Japanese, Korean and French: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts, 40 Jakarta Lisan spoken narratives, 108 Indonesian academic abstracts, 278 Indonesian technical docs, 100 Hoppscotch Indonesian UI strings, 100 Jitsi Meet Indonesian UI strings, 100 Zulip Indonesian UI strings, 100 Medusa Indonesian UI strings, 157 English Kubernetes docs, 100 Hoppscotch English UI strings, 100 Jitsi Meet English UI strings, 100 Zulip English UI strings, 100 Medusa English UI strings, 180 Dolly prompts, 440 HC3 Mandarin answers, 100 Wikipedia articles and 68 generated texts for Mandarin, 100 Wikipedia articles and 108 generated texts for each beta Japanese, Korean and French language, and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
 The rules number 185: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese and 17 each for beta Japanese, Korean and French. Mandarin is still beta: its rules are tested against 17 focused and 3 casual drafts and measured on 320 human and 288 machine texts (`hc3-zh`, `wiki-zh` and `generated-zh`: HC3 answers, 100 Wikipedia articles and 68 generated texts), which gives a held-out AUC of 0.599; the list is still evolving. Japanese, Korean and French are beta too: each is measured on 100 human Wikipedia articles and 108 generated texts, giving small held-out AUCs of 0.545, 0.628 and 0.583, with one model and two prompt sets and no native review yet. The references are a universal core, language files, formatting guidance and 11 domains with 43 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.805 in English and 0.920 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 381 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
-
-</details>
-
-<details>
-<summary>Roadmap and release phases</summary>
 
 ## Roadmap
 
@@ -329,8 +301,6 @@ The rules number 185: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese 
 | 4 | Language expansion: beta Japanese, Korean and French; Brazilian Portuguese | Beta packs live; pt-BR deferred behind gate |
 
 Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
-
-</details>
 
 ## What it cannot do
 
@@ -348,9 +318,6 @@ Read the itemised plan in [docs/ROADMAP.md](docs/ROADMAP.md).
 Where it is strongest: exactness. The fact guard tracks numbers, units, time windows, dates, names, quotes, links, citations, qualifiers, bounds, duties, hedges and leftover placeholder gaps, and reports changes in all three measured languages, with dates, weekdays, attached units and precision markers also tracked for beta Japanese, Korean and French. English and Indonesian have corpus evidence and 61-case behaviour runs on two harnesses; Indonesian also has rules for local habits that English-first skills do not cover. Mandarin, Japanese, Korean and French are beta with small corpora.
 
 If your school or journal asks you to say that you used AI, say so. The skill never removes such a note.
-
-<details>
-<summary>FAQ: languages, detectors, facts and cost</summary>
 
 ## FAQ
 
@@ -380,8 +347,6 @@ No. All scripts run locally and offline. Only `paper.mjs --lookup` (sends a DOI)
 
 **Is it free?**
 Yes, MIT licence. You can use it, fork it, or send a rule or data proposal; more questions are answered in [docs/FAQ.md](docs/FAQ.md).
-
-</details>
 
 ## In this repository
 
