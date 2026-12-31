@@ -70,3 +70,33 @@ test("route CLI returns JSON and reads a draft file", () => {
   assert.equal(j.domains.length, 2);
   assert.equal(j.chosen.core, "references/mediums/career/core.md");
 });
+test("route CLI without arguments prints usage and exits one", () => {
+  const r = spawnSync(process.execPath, [join(ROOT, "skills/not-just-x/scripts/route.mjs")], { encoding: "utf8" });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Usage: node scripts\/route\.mjs/);
+});
+test("route CLI rejects invalid --top and unreadable drafts", () => {
+  const script = join(ROOT, "skills/not-just-x/scripts/route.mjs");
+  for (const value of ["0", "abc"]) {
+    const r = spawnSync(process.execPath, [script, "caption", "--top", value], { encoding: "utf8" });
+    assert.equal(r.status, 1, value);
+    assert.match(r.stderr, /--top must be a positive number/);
+  }
+  const missing = spawnSync(process.execPath, [script, "caption", "--draft", join(ROOT, "no-such-file.md")], { encoding: "utf8" });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /cannot read/);
+});
+test("route CLI human output lists sub files, alternatives and review notes", () => {
+  const script = join(ROOT, "skills/not-just-x/scripts/route.mjs");
+  const r = spawnSync(process.execPath, [script, "rapihin cover letter ini"], { encoding: "utf8" });
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /domain: career/);
+  assert.match(r.stdout, /sub: career\/cover-letter/);
+  assert.match(r.stdout, /file: references\/mediums\/career\/cover-letter\.md/);
+  assert.match(r.stdout, /other subs:/);
+  assert.match(r.stdout, /other domains:/);
+  const check = spawnSync(process.execPath, [script, "ini kerasa AI ga? tandain aja, jangan diubah dulu"], { encoding: "utf8" });
+  assert.match(check.stdout, /check-only request; do not edit the text/);
+  const tone = spawnSync(process.execPath, [script, "bikin lebih santai"], { encoding: "utf8" });
+  assert.match(tone.stdout, /register or tone request/);
+});

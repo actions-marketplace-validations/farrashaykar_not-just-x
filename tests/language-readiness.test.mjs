@@ -45,6 +45,16 @@ test("beta language references state beta and readiness doc keeps the native-rev
   assert.equal((doc.match(/not yet recorded/g) ?? []).length >= 4, true, "native review table must not claim a review");
 });
 
+test("readiness criteria and native sign-off table cover every beta pack", () => {
+  for (const n of [1, 2, 3, 4, 5]) assert.match(doc, new RegExp(`^${n}\\. \\*\\*`, "m"), `criterion ${n}`);
+  for (const meta of Object.values(BETA)) {
+    const row = doc.split(/\r?\n/).find((line) => line.startsWith(`| ${meta.name} (\``) && line.includes("not yet recorded"));
+    assert.ok(row && row.includes("blocked pending native review"), `${meta.name} sign-off row`);
+  }
+  assert.ok(doc.includes("At least 300 human texts"), "human corpus criterion");
+  assert.ok(doc.includes("native review"), "native review criterion");
+});
+
 test("all six READMEs link the language readiness page", () => {
   for (const f of readmes) {
     const text = readFileSync(join(ROOT, f), "utf8");
