@@ -116,6 +116,43 @@ export function split(source, list) {
   return { free: free.length, rest: rest.length };
 }
 
+// Chinese Wikinews (CC-BY-4.0) technology/computer/game/transport/entertainment/film categories, revision pinned per line.
+// Fixed categories are sampled in order; sensitive topics, prose less than 80 CJK/word units, markup, URLs and contacts are skipped.
+const ZH_NEWS_BAD = /自杀|自殺|殺|死|傷|襲擊|袭击|炸彈|炸弹|槍|枪|強姦|强奸|性侵|虐待|家暴|毒品|販毒|贩毒|色情|裸|賭|赌|墮胎|懷孕|怀孕|癌症|癌|愛滋|艾滋|肺炎|流感|疫情|病毒|疫苗|死亡|罹難|罹难|空難|空难|車禍|车祸|火災|火灾|地震|海嘯|海啸|颱風|台风|颶風|飓风|洪水|命案|兇|凶|詐騙|诈骗|逮捕|判刑|入獄|入狱|監禁|监禁|綁架|绑架|猥褻|猥亵|恐怖|恐襲|恐袭|戰爭|战争|軍演|軍方|军方|導彈|导弹|示威|抗議|抗议|騷亂|骚乱|暴動|暴动|罷工|罢工|上訪|上访|維權|维权|法輪|法轮|六四|天安門|天安门|達賴|达赖|西藏|新疆|台獨|台独|藏獨|藏独|私人|私密|未成年|學生|学生|老師|老师|體罰|体罚|欺凌|性騷擾|性骚扰|性感|脫光|脱光/u;
+const zhNewsClean = (t) => {
+  let s = t.replace(/<!--[\s\S]*?-->/g, "").replace(/<ref[^>]*\/>/g, "").replace(/<ref[\s\S]*?<\/ref>/g, "").replace(/<(gallery|math|table|div)[\s\S]*?<\/\1>/g, "").replace(/\{\|[\s\S]*?\n\|\}/g, "");
+  for (let old; old !== s;) { old = s; s = s.replace(/\{\{[^{}]*\}\}/g, "").replace(/\[\[(?:Berkas|File|Gambar|Image|Kategori|Category|分類|分类|檔案|文件|圖片|图片):(?:[^[\]]|\[\[[^\]]*\]\])*\]\]/gi, ""); }
+  return s.replace(/\[\[(?:[^|\]]*\|)?([^\]]+)\]\]/g, "$1").replace(/\[https?:\S+ ?([^\]]*)\]/g, "$1").replace(/https?:\/\/\S+/g, "").replace(/'{2,}/g, "").replace(/<[^>]+>/g, "")
+    .split("\n").map((l) => l.trim()).filter((l) => l && !/^[=*#:;|!]/.test(l) && !/^[a-z]{2}:/i.test(l) && !/^(?:分类|分類|新聞|新闻|來源|来源|外部链接|外部連結|參見|参见|相关新闻|相關新聞)[:：]?/.test(l)).join("\n\n").replace(/\n{3,}/g, "\n\n").trim();
+};
+const zhNews = async () => {
+  const headers = { "User-Agent": "not-just-x-data-curation/1.0 (https://github.com/farrashaykar/not-just-x)" };
+  const titles = [], seenTitle = new Set(), out = [], seen = new Set();
+  for (const c of ["科技", "電腦", "遊戲", "交通", "娛樂", "電影"]) {
+    await wait(1500);
+    const q = new URLSearchParams({ action: "query", format: "json", formatversion: "2", list: "categorymembers", cmtitle: `Category:${c}`, cmnamespace: "0", cmlimit: "500" });
+    const j = await (await fetch(`https://zh.wikinews.org/w/api.php?${q}`, { headers, signal: AbortSignal.timeout(30000) })).json();
+    for (const m of j.query?.categorymembers ?? []) if (!seenTitle.has(m.title)) { seenTitle.add(m.title); titles.push(m.title); }
+  }
+  for (let i = 0; i < titles.length && out.length < 100; i += 25) {
+    await wait(1500);
+    const q = new URLSearchParams({ action: "query", format: "json", formatversion: "2", titles: titles.slice(i, i + 25).join("|"), prop: "revisions|info", rvprop: "content|ids|timestamp", rvslots: "main", inprop: "url" });
+    const j = await (await fetch(`https://zh.wikinews.org/w/api.php?${q}`, { headers, signal: AbortSignal.timeout(30000) })).json();
+    for (const p of j.query?.pages ?? []) {
+      const rev = p.revisions?.[0], raw = rev?.slots?.main?.content ?? "";
+      if (!raw || /報紙頭條|新闻头条|新聞頭條|维基新闻|維基新聞/.test(p.title)) continue;
+      let text = zhNewsClean(raw);
+      if (/https?:\/\/|www\.|@|\[\[|\]\]|\{\{|\}\}/i.test(text) || ZH_NEWS_BAD.test(p.title) || ZH_NEWS_BAD.test(text)) continue;
+      text = cutBeta(text, 450);
+      if (words(text) < 80 || text.length < 80) continue;
+      const key = text.slice(0, 80); if (seen.has(key)) continue; seen.add(key);
+      out.push({ id: `zhnews-${rev.revid}`, lang: "zh", label: "human", genre: "news", model: null, licence: "CC-BY-4.0", credit: "Chinese Wikinews contributors", ref: `https://zh.wikinews.org/w/index.php?oldid=${rev.revid}`, title: p.title, text });
+      if (out.length >= 100) break;
+    }
+  }
+  return out;
+};
+
 const SOURCES = {
   "wasit-en": async () => (await rows("wasitaigeneratedcom/ai-detector-benchmark-2026-09", "default", "train", "", 2600)).filter((r) => r.lang === "en" && r.text && ["human", "ai"].includes(r.label)).map((r) => ({ id: r.id, lang: "en", label: r.label, genre: r.group.split("/")[1] ?? r.group, model: r.generator, licence: r.text_license, text: r.text })),
   "humanizerbench-en": async () => (await rows("HumanizerBench/humanizerbench", "samples", "train", "", 300)).map((r) => ({ id: r.id, lang: "en", label: "ai", genre: r.category, model: r.source_model_slug, licence: "CC-BY-4.0", text: r.input_text })),
@@ -146,6 +183,7 @@ const SOURCES = {
   "wiki-ko": wikiBeta("ko", "20231101.ko", "Korean"),
   "wiki-fr": wikiBeta("fr", "20231101.fr", "French"),
   "wiki-zh": wikiBeta("zh", "20231101.zh", "Chinese"),
+  "news-zh": zhNews,
   "hoppscotch-en": uiSource("hoppscotch", "en"),
   "hoppscotch-id": uiSource("hoppscotch", "id"),
   "jitsi-en": uiSource("jitsi", "en"),

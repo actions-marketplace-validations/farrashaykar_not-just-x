@@ -80,7 +80,7 @@
   "even-rhythm": {
    "en": 0.856,
    "id": 1.796,
-   "zh": 2.133,
+   "zh": 1.599,
    "ja": 1.686,
    "ko": 1.931
   },
@@ -238,19 +238,19 @@
    "id": 0
   },
   "zh-filler": {
-   "zh": 1.85
+   "zh": 1.886
   },
   "zh-leftover-chat": {
-   "zh": 1.429
+   "zh": 1.442
   },
   "zh-vague-filler": {
-   "zh": 1.048
+   "zh": 1.192
   },
   "zh-list-announcement": {
-   "zh": 1.251
+   "zh": 1.329
   },
   "zh-translationese": {
-   "zh": 1.243
+   "zh": 1.041
   },
   "zh-hope-ending": {
    "zh": 0
@@ -265,7 +265,7 @@
  "bias": {
   "en": -0.828,
   "id": -1.542,
-  "zh": -0.243,
+  "zh": -0.239,
   "ja": -0.027,
   "ko": -0.08,
   "fr": -0.124
