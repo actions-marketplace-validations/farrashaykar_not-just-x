@@ -14,7 +14,7 @@ inputs:
     required: false
     default: ""
   lang:
-    description: "Force language: en, id or zh. Empty detects the language automatically."
+    description: "Force language: en, id, zh, ja, ko or fr (ja, ko and fr are beta). Empty detects the language automatically."
     required: false
     default: ""
   only:

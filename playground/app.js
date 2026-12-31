@@ -46,7 +46,7 @@
 
   function shortWarning(result) {
     if (result.score == null || result.words >= 80) return "";
-    return `Short text: the score is unreliable below about 80 ${result.language === "zh" ? "characters" : "words"}, so look at the findings instead.`;
+    return `Short text: the score is unreliable below about 80 ${["zh", "ja"].includes(result.language) ? "characters" : "words"}, so look at the findings instead.`;
   }
 
   function scoreCard(before, after) {

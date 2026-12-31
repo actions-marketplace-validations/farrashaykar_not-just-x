@@ -20,6 +20,7 @@ test("action.yml is a zero-dependency composite action", () => {
   assert.match(yml, /INPUT_ALLOW_FACTS: \$\{\{ inputs\.allow-facts \}\}/);
   assert.match(yml, /INPUT_FAIL_ON: \$\{\{ inputs\.fail-on \}\}/);
   assert.match(yml, /tools\/action\.mjs/);
+  assert.match(yml, /Force language: en, id, zh, ja, ko or fr/);
   assert.match(yml, /default: "60"/);
   assert.ok(existsSync(join(ROOT, "docs/ACTION.md")));
 });
@@ -73,6 +74,11 @@ test("the action helper checks files, writes a summary and fails on the threshol
     assert.equal(run("--preset", "poem", "clean.md").status, 1);
     assert.equal(run("--mode", "product", "--preset", "caption", "clean.md").status, 1);
     assert.equal(run("--only", "en-nope", "clean.md").status, 1);
+    for (const flag of ["--mode", "--preset", "--lang", "--only", "--skip", "--allow-facts", "--fail-on"]) {
+      const missing = run(flag);
+      assert.equal(missing.status, 1, flag);
+      assert.match(missing.stderr, new RegExp(`Missing value for ${flag}`), flag);
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -85,6 +91,9 @@ test("the action fact gate compares files with BASE_SHA and honours allow-facts"
     git("init");
     git("config", "user.email", "test@example.com");
     git("config", "user.name", "Test");
+    writeFileSync(join(dir, "draft.md"), "We sold 30 loaves on Monday.\n");
+    git("add", "draft.md");
+    git("commit", "-m", "initial");
     writeFileSync(join(dir, "draft.md"), "We sold 40 loaves on Monday.\n");
     git("add", "draft.md");
     git("commit", "-m", "base");
@@ -96,6 +105,9 @@ test("the action fact gate compares files with BASE_SHA and honours allow-facts"
     assert.equal(blocked.status, 3, blocked.stderr);
     assert.match(blocked.stdout, /fact gate blocked 2 changed facts/);
     assert.match(readFileSync(summary, "utf8"), /Fact gate: 1 compared/);
+    const zero = spawnSync(process.execPath, [ACTION, "draft.md"], { cwd: dir, env: { ...env, BASE_SHA: "0".repeat(40) }, encoding: "utf8" });
+    assert.equal(zero.status, 3, zero.stderr);
+    assert.match(zero.stdout, /fact gate blocked 2 changed facts/);
     const allowed = spawnSync(process.execPath, [ACTION, "--allow-facts", "40,50", "draft.md"], { cwd: dir, env, encoding: "utf8" });
     assert.equal(allowed.status, 0, allowed.stderr);
     assert.match(allowed.stdout, /fact gate passed with 2 allowed changes/);

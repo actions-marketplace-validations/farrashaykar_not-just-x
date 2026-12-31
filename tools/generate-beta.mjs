@@ -8,7 +8,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const DATA = join(import.meta.dirname, "../data"), LANGS = ["ja", "ko", "fr", "zh"];
-const args = process.argv.slice(3), promptsFile = args.includes("--prompts") ? args[args.indexOf("--prompts") + 1] : "prompts-beta.json";
+const rawArgs = process.argv.slice(2), promptsAt = rawArgs.indexOf("--prompts"), promptsFile = promptsAt < 0 ? "prompts-beta.json" : rawArgs[promptsAt + 1];
+if (!promptsFile) { console.error("Missing value for --prompts"); process.exit(1); }
+const args = rawArgs.filter((x, i) => !x.startsWith("--") && (promptsAt < 0 || i !== promptsAt + 1));
 const prompts = JSON.parse(readFileSync(join(DATA, promptsFile), "utf8"));
 const read = (f) => (existsSync(f) ? readFileSync(f, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
 const pick = (f, n, offset = 0) => {
@@ -30,8 +32,8 @@ export const ask = (prompt, model, system = "You are a helpful assistant.") => n
 });
 
 if (process.argv[1]?.endsWith("generate-beta.mjs")) {
-  const model = process.argv[2] || "claude-haiku-5-5";
-  const langs = args.filter((x) => LANGS.includes(x));
+  const model = args[0] || "claude-haiku-5-5";
+  const langs = args.slice(1).filter((x) => LANGS.includes(x));
   const queues = [];
   for (const lang of langs.length ? langs : LANGS) {
     const cfg = prompts[lang], outFile = join(DATA, "texts", `generated-${lang}.jsonl`);

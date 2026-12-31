@@ -40,7 +40,7 @@ jobs:
 | `files` | changed files | Files or globs to check, one per line. Supports `*`, `**` and `?`. Empty checks files changed in the pull request or push |
 | `mode` | inferred | One of `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`. Empty infers `code` from code extensions and `general` otherwise |
 | `preset` | empty | Job preset such as `caption`, `email`, `listing`, `cv`, `paper` or `code-comment`; picks a mode. Use instead of `mode` |
-| `lang` | detected | Force `en`, `id` or `zh`; empty detects the language automatically |
+| `lang` | detected | Force `en`, `id`, `zh`, `ja`, `ko` or `fr` (`ja`, `ko` and `fr` are beta); empty detects the language automatically |
 | `only` | empty | Comma-separated rule ids or trailing `*` prefixes to run exclusively. See [RULES.md](RULES.md) |
 | `skip` | empty | Comma-separated rule ids or trailing `*` prefixes to leave out |
 | `fact-gate` | empty | Set to `true` to compare each file with its version at `BASE_SHA` (or `HEAD~1`) and exit 3 when a `changed` fact is outside `allow-facts` |

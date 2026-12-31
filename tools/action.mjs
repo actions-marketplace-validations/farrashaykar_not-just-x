@@ -27,16 +27,18 @@ function usage(message) {
 
 let mode = "", preset = "", lang = "", failRaw = "", onlyRaw = "", skipRaw = "", allowRaw = "", cliFiles = [], sawFail = false, factGate = false;
 const argv = process.argv.slice(2);
-for (let i = 0; i < argv.length; i++) {
+let i = 0;
+const value = (flag) => { const v = argv[++i]; if (v === undefined) usage(`Missing value for ${flag}`); return v; };
+for (; i < argv.length; i++) {
   const a = argv[i];
-  if (a === "--mode") mode = argv[++i] ?? "";
-  else if (a === "--preset") preset = argv[++i] ?? "";
-  else if (a === "--lang") lang = argv[++i] ?? "";
-  else if (a === "--only" || a === "--rules") onlyRaw = argv[++i] ?? "";
-  else if (a === "--skip") skipRaw = argv[++i] ?? "";
-  else if (a === "--allow-facts") allowRaw = argv[++i] ?? "";
+  if (a === "--mode") mode = value("--mode");
+  else if (a === "--preset") preset = value("--preset");
+  else if (a === "--lang") lang = value("--lang");
+  else if (a === "--only" || a === "--rules") onlyRaw = value(a);
+  else if (a === "--skip") skipRaw = value("--skip");
+  else if (a === "--allow-facts") allowRaw = value("--allow-facts");
   else if (a === "--fact-gate") factGate = true;
-  else if (a === "--fail-on") { failRaw = argv[++i] ?? ""; sawFail = true; }
+  else if (a === "--fail-on") { failRaw = value("--fail-on"); sawFail = true; }
   else if (a === "--help" || a === "-h") usage();
   else if (a.startsWith("--")) usage(`Unknown flag: ${a}`);
   else cliFiles.push(a);
@@ -133,7 +135,7 @@ if (!files.length) {
 }
 
 let failed = false, factsFailed = false, gateChecked = 0, gateBlockedFiles = 0, checked = 0, skipped = 0;
-const baseRef = (process.env.BASE_SHA ?? "").trim() || "HEAD~1";
+const baseRefRaw = (process.env.BASE_SHA ?? "").trim(), baseRef = baseRefRaw && !/^0+$/.test(baseRefRaw) ? baseRefRaw : "HEAD~1";
 const summary = ["## not-just-x check", "", "| File | Mode | Score | Findings |", "|---|---|---|---|"];
 for (const file of files) {
   const rel = posix(relative(ROOT, file)) || file;

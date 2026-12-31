@@ -60,6 +60,18 @@ test("the npm bin dispatches commands, checks typography and prints its version"
   const unknown = spawnSync(process.execPath, [bin, "nope"], { encoding: "utf8" });
   assert.equal(unknown.status, 1);
   assert.match(unknown.stderr, /Unknown command: nope/);
+  const scripts = join(ROOT, "skills/not-just-x/scripts");
+  for (const script of ["slop.mjs", "check.mjs", "facts.mjs", "voice.mjs", "paper.mjs", "route.mjs", "repro.mjs", "format.mjs", "alt.mjs", "register.mjs", "seo.mjs", "slides.mjs", "update.mjs"]) {
+    const flagged = spawnSync(process.execPath, [join(scripts, script), "--bogus"], { encoding: "utf8" });
+    assert.equal(flagged.status, 1, `${script}: ${flagged.stderr}`);
+    assert.match(flagged.stderr, /Unknown flag: --bogus/, script);
+  }
+  const missing = join(dir, "missing-input.md");
+  for (const [script, args] of [["slop.mjs", [missing]], ["facts.mjs", [missing, missing]], ["voice.mjs", [missing]], ["paper.mjs", [missing]], ["route.mjs", ["caption", "--draft", missing]]]) {
+    const failed = spawnSync(process.execPath, [join(scripts, script), ...args], { encoding: "utf8" });
+    assert.equal(failed.status, 1, `${script}: ${failed.stderr}`);
+    assert.match(failed.stderr, /cannot read/, script);
+  }
 }));
 
 for (const [script, args, expected] of [

@@ -1428,6 +1428,7 @@ __define("skills/not-just-x/scripts/voice.mjs", function (exports, require) {
 // The numbers only describe habits. What the person cares about and how they argue has to be read, not counted.
 const { readFileSync } = require("node:fs");
 const { isMain } = require("skills/not-just-x/scripts/cli.mjs");
+const { assertFlags } = require("skills/not-just-x/scripts/config.mjs");
 const PRONOUNS = {
   id: ["gue", "gua", "gw", "lo", "lu", "aku", "kamu", "saya", "anda", "kami", "kita"],
   en: ["i", "we", "you", "one"],
@@ -1498,13 +1499,25 @@ const quantile = (a, q) => [...a].sort((x, y) => x - y)[Math.min(a.length - 1, M
  * @returns {Record<string, any>}
  */
 function profile(texts) {
-  const t = texts.map(prose).join("\n\n"), all = sentences(t), lengths = all.map((s) => s.split(/\s+/).length);
-  const words = t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [], per = (n, unit = 100) => Number(((n / (words.length || 1)) * unit).toFixed(2));
-  const lang = language(t), paragraphs = t.split(/\n\s*\n/).filter((p) => /\p{L}/u.test(p)), m = mean(lengths);
-  const pronouns = PRONOUNS[lang].map((p) => [p, words.filter((w) => w === p).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+  const t = texts.map(prose).join("\n\n"), all = sentences(t), lang = language(t), cjk = lang === "zh" || lang === "ja";
+  const cjkWords = (s) => (s.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu)?.length ?? 0) + (s.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu, " ").match(/[\p{L}\p{N}'’]+/gu) ?? []).length;
+  const lengths = all.map((s) => (cjk ? cjkWords(s) : s.split(/\s+/).length));
+  const tokens = t.toLowerCase().match(/[\p{L}\p{N}'’]+/gu) ?? [], wordTotal = cjk ? cjkWords(t) : tokens.length;
+  const per = (n, unit = 100) => Number(((n / (wordTotal || 1)) * unit).toFixed(2));
+  const paragraphs = t.split(/\n\s*\n/).filter((p) => /\p{L}/u.test(p)), m = mean(lengths);
+  const pronounCounts = new Map();
+  if (cjk) {
+    let rest = t;
+    for (const p of [...PRONOUNS[lang]].sort((a, b) => b.length - a.length)) {
+      const re = new RegExp(p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gu"), hits = rest.match(re)?.length ?? 0;
+      if (hits) pronounCounts.set(p, hits);
+      rest = rest.replace(re, " ");
+    }
+  } else for (const w of tokens) pronounCounts.set(w, (pronounCounts.get(w) ?? 0) + 1);
+  const pronouns = PRONOUNS[lang].map((p) => [p, pronounCounts.get(p) ?? 0]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
   const contractions = count(t, CONTRACTION), full = count(t, FULL_FORM);
   return {
-    language: lang, words: words.length, sentences: all.length,
+    language: lang, words: wordTotal, sentences: all.length,
     sentenceLength: Number(m.toFixed(1)), shortest: quantile(lengths, 0.1), longest: quantile(lengths, 0.9),
     variation: Number((Math.sqrt(mean(lengths.map((x) => (x - m) ** 2))) / (m || 1)).toFixed(2)),
     sentencesPerParagraph: Number((all.length / (paragraphs.length || 1)).toFixed(1)),
@@ -1548,11 +1561,13 @@ function differences(sample, draft) {
 
 if (isMain("browser:playground")) {
   const args = process.argv.slice(2), json = args.includes("--json"), at = args.indexOf("--draft"), draftFile = at < 0 ? null : args[at + 1];
+  try { assertFlags(args, { value: ["--draft"], flags: ["--json"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const files = args.filter((x, i) => !x.startsWith("--") && (at < 0 || i !== at + 1));
   if (!files.length || (at >= 0 && !draftFile)) { console.error("Usage: node voice.mjs sample.md [more samples] [--draft draft.md] [--json]"); process.exit(1); }
-  const read = (f) => readFileSync(f, "utf8"), sample = profile(files.map(read)), result = { sample };
+  const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+  const sample = profile(files.map(read)), result = { sample };
   if (draftFile) { result.draft = profile([read(draftFile)]); result.differences = differences(sample, result.draft); }
-  if (sample.words < 300) result.warning = `Only ${sample.words} words of samples. Below about 300 the numbers are unreliable, so trust your reading more.`;
+  if (sample.words < 300) result.warning = `Only ${sample.words} ${["zh", "ja"].includes(sample.language) ? "characters" : "words"} of samples. Below about 300 the numbers are unreliable, so trust your reading more.`;
   if (json) console.log(JSON.stringify(result, null, 2));
   else {
     if (result.warning) console.log(result.warning);
@@ -1576,6 +1591,7 @@ __define("skills/not-just-x/scripts/facts.mjs", function (exports, require) {
 // "must" became "should", "12%" became "about 12%"), or a number now counts something else.
 const { readFileSync } = require("node:fs");
 const { isMain } = require("skills/not-just-x/scripts/cli.mjs");
+const { assertFlags } = require("skills/not-just-x/scripts/config.mjs");
 const { redactText, redactValue } = require("skills/not-just-x/scripts/redact.mjs");
 const words = (s) => s.split("|");
 const anyOf = (list) => new RegExp(`(?<![\\p{L}\\p{N}-])(?:${list})(?![\\p{L}\\p{N}-])`, "giu");
@@ -2009,9 +2025,12 @@ function compare(before, after) {
 }
 
 if (isMain("browser:playground")) {
-  const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact"), files = args.filter((x) => !x.startsWith("--"));
+  const args = process.argv.slice(2), json = args.includes("--json"), redactOn = args.includes("--redact");
+  try { assertFlags(args, { flags: ["--json", "--redact"] }); } catch (e) { console.error(`not-just-x: ${e.message}`); console.error("Usage: node facts.mjs before.md after.md [--json] [--redact]"); process.exit(1); }
+  const files = args.filter((x) => !x.startsWith("--"));
   if (files.length !== 2) { console.error("Usage: node facts.mjs before.md after.md [--json] [--redact]"); process.exit(1); }
-  const r = compare(...files.map((f) => readFileSync(f, "utf8")));
+  const read = (f) => { try { return readFileSync(f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f}: ${e.code ?? e.message}`); process.exit(1); } };
+  const r = compare(...files.map(read));
   const view = (s) => redactOn ? redactText(s) : s;
   if (json) console.log(JSON.stringify(redactOn ? redactValue(r) : r, null, 2));
   else {
@@ -2128,6 +2147,25 @@ function positionals(args, valueFlags = VALUE_FLAGS) {
 }
 
 /**
+ * Throw on unknown --flags and on value flags that have no value after them.
+ * @param {string[]} args
+ * @param {{ value?: string[], flags?: string[] }} [spec]
+ * @returns {void}
+ */
+function assertFlags(args, { value = [], flags = [] } = {}) {
+  const values = new Set(value), known = new Set([...value, ...flags]);
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (!arg.startsWith("--")) continue;
+    if (!known.has(arg)) throw new Error(arg.includes("=") ? `Unknown flag ${arg}; pass the value as a separate argument` : `Unknown flag: ${arg}`);
+    if (values.has(arg)) {
+      if (i + 1 >= args.length) throw new Error(`Missing value for ${arg}`);
+      i++;
+    }
+  }
+}
+
+/**
  * Turn a comma-separated string or an array of strings into a clean selector list.
  * @param {string | string[] | undefined | null} value
  * @returns {string[]}
@@ -2206,7 +2244,7 @@ function loadConfig(start = process.cwd(), { modes = [] } = {}) {
   return out;
 }
 
-exports.flagValue = flagValue; exports.positionals = positionals; exports.parseSelectors = parseSelectors; exports.findConfig = findConfig; exports.loadConfig = loadConfig; exports.LANGUAGES = LANGUAGES; exports.CONFIG_KEYS = CONFIG_KEYS; exports.PRESETS = PRESETS; exports.VALUE_FLAGS = VALUE_FLAGS;
+exports.flagValue = flagValue; exports.positionals = positionals; exports.assertFlags = assertFlags; exports.parseSelectors = parseSelectors; exports.findConfig = findConfig; exports.loadConfig = loadConfig; exports.LANGUAGES = LANGUAGES; exports.CONFIG_KEYS = CONFIG_KEYS; exports.PRESETS = PRESETS; exports.VALUE_FLAGS = VALUE_FLAGS;
 });
 __define("skills/not-just-x/scripts/slop.mjs", function (exports, require) {
 "use strict";
@@ -2214,7 +2252,7 @@ __define("skills/not-just-x/scripts/slop.mjs", function (exports, require) {
 //   node slop.mjs draft.md                      report for a person
 //   node slop.mjs draft.md --mode academic      general (default), content, product, career, academic, code, ux, docs, prompt, data, education, formal
 //   node slop.mjs draft.md --json               the same as JSON
-//   node slop.mjs draft.md --lang id            force en, id or zh instead of auto-detecting
+//   node slop.mjs draft.md --lang id            force en, id, zh, ja, ko or fr instead of auto-detecting
 //   node slop.mjs draft.md --preset caption     pick a mode by job name; caption, email, listing, landing, cv, paper, code-comment and more
 //   node slop.mjs draft.md --only en-*,id-*     run only matching rule ids or trailing-* prefixes (--rules is an alias)
 //   node slop.mjs draft.md --skip en-triads     drop matching rules; both flags take a comma list
@@ -2227,7 +2265,7 @@ __define("skills/not-just-x/scripts/slop.mjs", function (exports, require) {
 const { existsSync, readFileSync } = require("node:fs");
 const { extname, join } = require("node:path");
 const { isMain } = require("skills/not-just-x/scripts/cli.mjs");
-const { LANGUAGES, PRESETS, flagValue, loadConfig, parseSelectors, positionals } = require("skills/not-just-x/scripts/config.mjs");
+const { LANGUAGES, PRESETS, assertFlags, flagValue, loadConfig, parseSelectors, positionals } = require("skills/not-just-x/scripts/config.mjs");
 const { languages, sentences } = require("skills/not-just-x/scripts/voice.mjs");
 const { redactText, redactValue } = require("skills/not-just-x/scripts/redact.mjs");
 const shared = require("skills/not-just-x/rules/shared.mjs").default;
@@ -2414,6 +2452,7 @@ if (isMain("browser:playground")) {
   let config = { file: null };
   try { config = loadConfig(process.cwd(), { modes: MODES }); } catch (e) { console.error(`not-just-x: ${e.message}`); process.exit(1); }
   const args = process.argv.slice(2), json = args.includes("--json"), stdin = args.includes("--stdin"), list = args.includes("--list-rules"), redactOn = args.includes("--redact");
+  try { assertFlags(args, { value: ["--mode", "--preset", "--lang", "--fail-on", "--only", "--rules", "--skip"], flags: ["--stdin", "--json", "--redact", "--list-rules"] }); } catch (e) { fail(e.message); }
   const cliMode = flagValue(args, "--mode"), cliPreset = flagValue(args, "--preset"), cliLang = flagValue(args, "--lang");
   const onlyFlag = flagValue(args, "--only", "--rules"), skipFlag = flagValue(args, "--skip"), failFlag = flagValue(args, "--fail-on");
   if (cliMode === null) fail("Missing value for --mode");
@@ -2446,7 +2485,8 @@ if (isMain("browser:playground")) {
   const files = positionals(args);
   if (stdin) { if (files.length) fail("--stdin cannot be combined with file paths"); files.push("-"); }
   if (!files.length) fail("No input file. Pass a file, - for stdin, or --list-rules.");
-  const results = files.map((f) => { const ext = extname(f).toLowerCase(); return { file: f, ...inspect(readFileSync(f === "-" ? 0 : f, "utf8"), { file: f, mode: mode ?? (SLASH.has(ext) || HASH.has(ext) ? "code" : "general"), lang, only, skip }) }; });
+  const read = (f) => { try { return readFileSync(f === "-" ? 0 : f, "utf8"); } catch (e) { console.error(`not-just-x: cannot read ${f === "-" ? "stdin" : f}: ${e.code ?? e.message}`); process.exit(1); } };
+  const results = files.map((f) => { const ext = extname(f).toLowerCase(); return { file: f, ...inspect(read(f), { file: f, mode: mode ?? (SLASH.has(ext) || HASH.has(ext) ? "code" : "general"), lang, only, skip }) }; });
   if (json) console.log(JSON.stringify(redactOn ? redactValue(results.length === 1 ? results[0] : results) : results.length === 1 ? results[0] : results, null, 2));
   else for (const r of results) { const line = `${results.length > 1 ? `${r.file}: ` : ""}${report(r)}`; console.log(redactOn ? redactText(line) : line); }
   if (failOn !== null && results.some((r) => r.score != null && r.score >= failOn)) process.exitCode = 2;

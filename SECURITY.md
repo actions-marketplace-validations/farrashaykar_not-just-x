@@ -2,8 +2,10 @@
 
 ## Scope
 
-not-just-x runs locally. Only `skills/not-just-x/scripts/paper.mjs --lookup` makes network requests, and it sends only DOIs to
-public registries. The evaluation runner can call configured model APIs with your own keys.
+not-just-x runs locally. `skills/not-just-x/scripts/paper.mjs --lookup` sends only DOI strings to public registries, and
+`skills/not-just-x/scripts/update.mjs` contacts GitHub to check for or download a release. The other scoring, fact, typography,
+alt-text, register, SEO, slide, routing and repro checks make no network requests. The evaluation runners and data generation or
+fetch tools contact model APIs or public dataset endpoints only when you run them, and you supply the credentials.
 
 ## Report a vulnerability
 
