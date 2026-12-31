@@ -48,21 +48,21 @@ La politesse (« vous », « nous vous prions », « cordialement »), les conne
 
 **Ouverture**
 
-> Original : À l'ère du numérique, la transformation digitale est devenue indispensable pour les entreprises. Cet article présente les enjeux.
+> Original : À l'ère du numérique, la transformation digitale est devenue indispensable pour les entreprises. Depuis mars, les notes de frais passent en ligne et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier. Cet article présente les enjeux.
 >
 > Réécrit : Depuis mars, les notes de frais passent en ligne et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
 
 **Style de rapport**
 
-> Original : Il est important de noter que le dispositif permet d'améliorer les délais. Nous vous prions de bien vouloir le consulter.
+> Original : Il est important de noter que le dispositif permet d'améliorer les délais. Le dispositif réduit le délai de remboursement de cinq à deux jours. Le formulaire est ouvert jusqu'au 30 juin. Nous vous prions de bien vouloir le consulter.
 >
 > Réécrit : Le dispositif réduit le délai de remboursement de cinq à deux jours. Le formulaire est ouvert jusqu'au 30 juin.
 
 **Annonce de sommaire**
 
-> Original : Dans cet article, nous allons voir comment réduire vos notes de frais en cinq étapes. Plongeons ensemble dans les étapes clés.
+> Original : Dans cet article, nous allons voir comment réduire vos notes de frais en cinq étapes. Depuis mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier. Plongeons ensemble dans les étapes clés.
 >
-> Réécrit : En mars, les notes de frais passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
+> Réécrit : Les notes de frais se font en cinq étapes : depuis mars, elles passent par l'application et le délai est passé de cinq à deux jours. Les reçus papier restent envoyés par courrier.
 
 **Remerciement de fin**
 
