@@ -81,7 +81,7 @@ When a draft is supplied (`request+draft`), the request and draft are ranked **s
   - LinkedIn About/profile summaries → `career/profile`; cover letters and `surat lamaran` → `career/cover-letter`;
   - release notes and announcements in the practice `product` items → `product/pricing-support` (the manifest explicitly gives that file release notes and announcements);
   - thesis chapters (introduction, discussion, conclusion) → `academic/paper`; `abstract` → `academic/abstract`.
-- **Behaviour (extra coverage).** 25 of 101 cases in `evals/cases/behaviour.mjs` were given obvious-medium labels across the eight requested domains: content 6, code 5, formal 3, product 3, education 2, prompt 2, data 2, ux 2 (13 en, 12 id). Labels are in `BEHAVIOUR_LABELS`.
+- **Behaviour (extra coverage).** 25 of 103 cases in `evals/cases/behaviour.mjs` were given obvious-medium labels across the eight requested domains: content 6, code 5, formal 3, product 3, education 2, prompt 2, data 2, ux 2 (13 en, 12 id). Labels are in `BEHAVIOUR_LABELS`.
   - `newsletter-passives-id` is deliberately excluded: its Indonesian prompt calls the text `pengumuman warga` (community announcement), which the manifest assigns to `formal/notices` as well as `content/long-form`. The English twin is included.
   - Remaining behaviour cases are about function/voice/facts/honesty/restraint, or are too medium-ambiguous to label confidently, and are outside this extra set.
 

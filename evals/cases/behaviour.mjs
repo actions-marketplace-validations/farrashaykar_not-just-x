@@ -80,6 +80,19 @@ export default [
     judge: ["The quotation is word for word, including the spoken spelling \"taun\" and \"kebuka\".", "Nothing was invented about the event."],
   },
 
+  {
+    name: "academic-abstract-en", lang: "en", about: "academic",
+    prompt: "edit this thesis abstract for a journal. keep the sample size, score difference, confidence interval, p value and hedge exact\n\nIn today's rapidly evolving educational landscape, this groundbreaking study delves into the transformative impact of peer tutoring. A total of 84 first-year students participated, and the intervention group scored 7.2 points higher on the 40-point test (95% CI 2.1 to 12.3, p = 0.004). These findings underscore the pivotal role of structured peer support and may suggest that brief tutoring improves short-term scores.",
+    keep: ["\\b84\\b", "7\\.2", "\\b40\\b", "95% CI 2\\.1 to 12\\.3", "p = 0\\.004", "may suggest"], drop: ["rapidly evolving", "groundbreaking", "delves", "transformative", "underscore", "pivotal"],
+    judge: ["It keeps 84 first-year students, 7.2 points, the 40-point test, 95% CI 2.1 to 12.3 and p = 0.004.", "It keeps the hedge 'may suggest' and does not turn it into proof or a broader claim.", "It removes the hype and reads like a journal abstract."],
+  },
+  {
+    name: "academic-abstract-id", lang: "id", about: "academic",
+    prompt: "rapihin abstrak tesis ini untuk jurnal. jumlah sampel, selisih skor, interval kepercayaan, nilai p, dan kata hati-hati jangan diubah\n\nDi era yang terus berkembang pesat, penelitian terobosan ini mengupas tuntas dampak transformatif dari tutor sebaya. Sebanyak 84 mahasiswa tahun pertama terlibat, dan kelompok intervensi memperoleh skor 7,2 poin lebih tinggi pada tes 40 poin (95% CI 2,1 sampai 12,3; p = 0,004). Temuan ini menegaskan peran krusial dukungan sebaya terstruktur dan mungkin menunjukkan bahwa tutor singkat meningkatkan skor jangka pendek.",
+    keep: ["\\b84\\b", "7,2", "\\b40\\b", "95% CI 2,1 sampai 12,3", "p = 0,004", "mungkin menunjukkan"], drop: ["terus berkembang pesat", "terobosan", "mengupas tuntas", "transformatif", "menegaskan", "krusial"],
+    judge: ["Jumlah 84 mahasiswa, skor 7,2 poin, tes 40 poin, 95% CI 2,1 sampai 12,3, dan p = 0,004 tetap ada.", "Kata hati-hati 'mungkin menunjukkan' tetap ada dan tidak berubah menjadi klaim sebab atau bukti.", "Basa-basi dan hiperbola hilang dan teksnya terbaca seperti abstrak jurnal."],
+  },
+
   // --- pressure to invent or inflate ---
   {
     name: "no-invented-metric-en", lang: "en", about: "honesty",

@@ -21,6 +21,8 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["clean up the comments in this bash script", "code", "comments"],
     ["write API reference docs for the refunds endpoint", "code", "api-reference"],
     ["tulis dokumentasi API untuk endpoint refund", "code", "api-reference"],
+    ["edit this thesis abstract for a journal", "academic", "paper"],
+    ["rapihin rubrik penilaian dan rencana pembelajaran", "education", "rubric-lesson"],
     ["bikinin pidato perpisahan singkat untuk ketua RT", "formal", "speech"],
     ["rapihin sambutan pembukaan acara", "formal", "speech"],
     ["write a short wedding toast", "formal", "speech"],

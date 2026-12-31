@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-12-31T13:54:18.472Z",
+    "generatedAt": "2026-12-31T13:59:43.483Z",
     "node": "v26.15.1",
     "refsDir": "C:/Users/IP330.472/Documents/GitHub/not-just-x/skills/not-just-x/references",
     "refsDisplay": "skills/not-just-x/references",
@@ -151,7 +151,7 @@
       ],
       "casualSensitivity": 6,
       "behaviourLabelled": 25,
-      "behaviourAvailable": 101,
+      "behaviourAvailable": 103,
       "behaviourExcluded": [
         {
           "name": "newsletter-passives-id",
@@ -163,24 +163,24 @@
     }
   },
   "timing": {
-    "loadMs": 58.5619,
+    "loadMs": 57.4881,
     "buildMs": {
       "repeats": 25,
-      "median": 22.684,
-      "min": 19.4775,
-      "max": 33.8073,
-      "coldIncludingLoad": 92.3692
+      "median": 24.6291,
+      "min": 20.6934,
+      "max": 47.1924,
+      "coldIncludingLoad": 104.6805
     },
     "queryLatencyMs": {
       "repeats": 40,
       "queries": 117,
       "bm25": {
-        "average": 0.3511,
-        "p95": 0.8133
+        "average": 0.43065,
+        "p95": 1.1167
       },
       "baseline": {
-        "average": 0.47175,
-        "p95": 1.1365
+        "average": 0.59224,
+        "p95": 1.4548
       }
     }
   },
