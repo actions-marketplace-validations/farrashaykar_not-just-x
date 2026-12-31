@@ -398,6 +398,27 @@
             "repo Readme"
           ]
         },
+        "quality": {
+          "file": "mediums/code/quality.md",
+          "when": "code quality reports, review checklists, static analysis summaries, technical debt and standards guidance",
+          "aliases": [
+            "code quality",
+            "code quality report",
+            "quality review",
+            "code audit",
+            "kualitas kode",
+            "audit kode",
+            "laporan kualitas kode",
+            "technical debt",
+            "utang teknis",
+            "standar kode",
+            "coding standards",
+            "secure coding",
+            "static analysis report",
+            "code review checklist",
+            "checklist review kode"
+          ]
+        },
         "errors-logs": {
           "file": "mediums/code/errors-logs.md",
           "when": "error messages, exceptions and log lines in code, tests or call sites",

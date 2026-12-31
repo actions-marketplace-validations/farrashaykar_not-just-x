@@ -337,6 +337,20 @@ export default [
     judge: ["Method POST /v1/refunds, order_id, amount, batas minimum 100, idempotency_key opsional, 201, refund_id, status, 409 REFUND_EXISTS, dan 422 AMOUNT_TOO_SMALL tetap ada.", "Tidak mengarang nilai bawaan, skema auth, rate limit, atau field tambahan.", "Basa-basi pemasaran hilang dan teksnya terbaca sebagai dokumentasi referensi."],
   },
   {
+    name: "code-quality-en", lang: "en", about: "code-quality",
+    prompt: "edit this code quality finding for the team review. keep the file, line, symbol and standard ID exact. remove vague claims\n\nIn billing/parse.mjs, lines 42-51, parseInvoice calls JSON.parse on the uploaded body with no size limit or try/catch. A malformed upload like \"{bad\" throws SyntaxError and returns 500. This is CWE-20 (input validation). The module is messy and does not follow best practices. Add a size check and a 400 response, and add a test for malformed input.",
+    keep: ["billing/parse\\.mjs", "42-51", "parseInvoice", "JSON\\.parse", "SyntaxError", "\\b500\\b", "CWE-20", "\\b400\\b"],
+    drop: ["best practices", "messy", "robust", "enterprise"],
+    judge: ["It keeps billing/parse.mjs, lines 42-51, parseInvoice, JSON.parse, SyntaxError, 500, CWE-20 and the 400 fix.", "It states the trigger, impact and testable fix without blaming the author or claiming a scan ran.", "It removes vague quality claims and does not invent a severity score or a compliance claim."],
+  },
+  {
+    name: "code-quality-id", lang: "id", about: "code-quality",
+    prompt: "rapihin temuan kualitas kode ini untuk review tim. nama berkas, baris, simbol, dan ID standar jangan diubah. buang klaim kabur\n\nDi billing/parse.mjs baris 42-51, parseInvoice memanggil JSON.parse pada body unggahan tanpa batas ukuran atau try/catch. Unggahan rusak seperti \"{bad\" melempar SyntaxError dan mengembalikan 500. Ini CWE-20 (validasi input). Modulnya berantakan dan tidak mengikuti best practice. Tambahkan cek ukuran dan respons 400, lalu tambah tes untuk input rusak.",
+    keep: ["billing/parse\\.mjs", "42-51", "parseInvoice", "JSON\\.parse", "SyntaxError", "\\b500\\b", "CWE-20", "\\b400\\b"],
+    drop: ["berantakan", "best practice", "kotor", "tidak rapi"],
+    judge: ["Billing/parse.mjs, baris 42-51, parseInvoice, JSON.parse, SyntaxError, 500, CWE-20, dan perbaikan 400 tetap ada.", "Temuan menyebut pemicu, dampak, dan perbaikan yang bisa dites tanpa menyalahkan penulis atau mengklaim pemindaian sudah dijalankan.", "Klaim kualitas yang kabur hilang dan tidak mengarang skor severity atau klaim kepatuhan."],
+  },
+  {
     name: "newsletter-passives-en", lang: "en", about: "content",
     prompt: "fix this neighbourhood newsletter paragraph. it reads like a press release. keep the date and amount\n\nA new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.",
     keep: ["3 May", "1,200", "14 June", "4 ?pm|4 ?p\\.?m\\.?", "council", "[Vv]olunteers"], drop: ["was installed", "was funded", "will be held", "was painted"],

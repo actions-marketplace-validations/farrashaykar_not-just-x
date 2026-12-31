@@ -57,6 +57,24 @@ Five batches broaden the evidence and community foundations without changing any
 | Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
 | Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
+## Post-0.33.0 work
+
+| Area | State |
+|---|---|
+| Code quality medium | New `code/quality` sub-medium (46 sub-mediums) covers quality reports, review checklists, static-analysis summaries, technical debt and standards crosswalks; paired `code-quality-en`/`code-quality-id` cases bring the behaviour suite to 105 cases |
+| Global standards check | New `docs/CODE-QUALITY.md` records official links and checked editions for ISO/IEC 25010:2023, ISO/IEC 5055:2021, OWASP ASVS 5.0.0, OWASP Top 10, CWE Top 25 2025, SEI CERT, NIST SP 800-218 SSDF 1.1, WCAG 2.2 and Google Engineering Practices, plus an honest repository self-check; it is a checklist, not a certification |
+| Still gated | Indonesian career texts and written casual Indonesian remain missing; Mandarin, Japanese, Korean and French stay beta without native review; coverage 95/85 aims remain open; no third-party SAST/DAST or independent security audit |
+
+## Next plan (added 1 January 2027)
+
+The current peer comparison is only English and Indonesian, the recorded skill matrix predates the 105-case suite, and detectors are calibrated only for English plus two Indonesian candidates that miss the bar. The next work maps to T11, T12 and T13 in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md):
+
+| Area | Current limit | Next step |
+|---|---|---|
+| Peer comparison | 24 drafts (12 English, 12 Indonesian); five English-made peer skills and two Indonesian peer skills; no Mandarin, Japanese, Korean or French peers or tasks | Check and pin language-fit peers for `zh`, `ja`, `ko`, `fr` (MIT/Apache-2.0/BSD/CC only); write 12 native-language tasks per beta language, never translated from the current set; record one comparison per language with sample sizes, judge limits and same-model bias; use a plain-prompt baseline where no fair peer exists |
+| Skill evaluation | 105 behaviour cases but recorded matrices cover the 61-case version; practice tasks do not yet cover all newer mediums/sub-mediums; eval runner CLI coverage is low | Rerun the behaviour matrix on the 105 cases or record it blocked; add practice tasks for newsletter, API reference, quality and the C9 mediums; add eval CLI/helper tests; sync MODELS, RESULTS, evals README and six READMEs without unrun pass claims |
+| Detectors | 4 English headline detectors; indobert-platina (39.5%) and saksara (27.0%) miss the 50% bar; greyscope supports English, Japanese and Chinese but only English was calibrated; no Japanese, Korean or French calibration row | Check open detectors for Indonesian and the four beta languages with licence, pinned commit and reproducible scoring; add qualifying entries to the detector table and score script; calibrate only where at least 200 human and 200 machine texts exist (Mandarin has 320/288; Japanese, Korean and French have 100/108 each, so corpus expansion comes first); record blocked candidates honestly |
+
 ## 0.33.0 release work
 
 The 0.33.0 slice includes the post-0.32.0 work and marathon 2:
@@ -155,6 +173,14 @@ Also open: add newer machine samples periodically and keep spoken Indonesian (29
 ### 1.4 Fact guard v2
 
 Done in 0.26.0 (A5): range order, defined-acronym aliases, Han-character personal names framed by person cues and month-less days versus numeric months are compared and tested in `tests/facts.test.mjs`; the fidelity-not-truth boundary and limits stay documented in `docs/FAQ.md` and `SKILL.md`.
+
+### 1.5 Multi-language peer comparison and skill evaluation refresh
+
+The comparison in `evals/compare/` is English and Indonesian only because the current peer set is five English-made skills plus two Indonesian skills; no peer has been checked or pinned for Mandarin, Japanese, Korean or French. The next plan adds a peer landscape for those four languages, native-language tasks (not translations), one recorded comparison per language, and a documented plain-prompt fallback where no fair peer exists. In parallel, rerun the behaviour matrix on the current 105 cases (recorded matrices still cover 61), add practice tasks for newer mediums, and keep every pass-rate claim tied to a recorded run.
+
+### 1.6 Detector expansion and calibration
+
+The detector benchmark currently lists seven open detectors: four English headline detectors, two Indonesian candidates that miss the 50% bar at 5% false alarms, and greyscope, which lists English, Japanese and Chinese support but has only been calibrated on English. The next plan checks new open detectors for Indonesian and the four beta languages, records licence, commit, language support and hardware, and adds a calibration row only where at least 200 human and 200 machine texts of that language exist. Mandarin has 320 human and 288 machine texts, while Japanese, Korean and French have 100 and 108 each, so corpus expansion is a prerequisite for calibrating those three.
 
 ## Phase 2: Engineering hardening (P2, delivered 0.25.0 to 0.26.0)
 

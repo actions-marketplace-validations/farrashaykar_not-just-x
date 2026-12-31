@@ -2,6 +2,14 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Changed
+- Development plan: added Marathon 3 targets T11 (multi-language peer comparison beyond the current English and Indonesian two-language set), T12 (skill evaluation refresh for the 105-case behaviour suite and practice tasks) and T13 (detector expansion and calibration for Indonesian and beta languages) with queue I-N in `docs/AUTONOMOUS-PLAN.md`; `docs/ROADMAP.md` and the compare/detector READMEs record the current two-language peer and detector limits plus the planned checks for Mandarin, Japanese, Korean and French.
+
+### Added
+- Code quality hardening: new `code/quality` sub-medium covers code quality reports, review checklists, static-analysis summaries, technical-debt notes and standards crosswalks with evidence-first findings, a plain severity scale, honest uncertainty and paired English/Indonesian examples. New `docs/CODE-QUALITY.md` records checked global standards (ISO/IEC 25010:2023, ISO/IEC 5055:2021, OWASP ASVS 5.0.0, OWASP Top 10, CWE Top 25 2025, SEI CERT, NIST SP 800-218 SSDF 1.1, WCAG 2.2, Google Engineering Practices) and an honest repository self-check with gaps. `tests/code-quality.test.mjs`, routing tests, paired `code-quality-en`/`code-quality-id` behaviour cases (105 cases, 403 tests), six README tables, docs counts and retrieval results updated; code sub-mediums are now 46.
+
 ## [0.33.0] — 2026-12-31
 
 ### Added

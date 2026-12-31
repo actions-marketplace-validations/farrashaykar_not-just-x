@@ -15,7 +15,7 @@ test("alt-text is a routed UI/UX sub-medium with its own aliases", () => {
   assert.equal(entry.file, "mediums/ux/alt-text.md");
   assert.match(entry.when, /image alt text/i);
   for (const alias of ["alt text", "image description", "teks alternatif", "deskripsi gambar"]) assert.ok(entry.aliases.includes(alias), `missing alias ${alias}`);
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 45);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 46);
   assert.ok(!manifest.domains.data.subs.charts.aliases.includes("alt text"), "generic alt text alias belongs to ux/alt-text");
   assert.ok(!manifest.domains.ux.subs["notifications-a11y"].aliases.includes("alt text"), "generic alt text alias belongs to ux/alt-text");
   for (const q of ["write alt text for a photo of a red bike outside the shop", "tulis deskripsi gambar untuk foto produk sepatu"]) {
