@@ -62,6 +62,9 @@ test("the opencode runner selects cases the same way the folders are named", () 
   const badRuns = spawnSync(process.execPath, [join(import.meta.dirname, "../evals/run.mjs"), "--runner", "opencode", "--runs", "0"], { encoding: "utf8" });
   assert.equal(badRuns.status, 1);
   assert.match(badRuns.stderr, /--runs must be a positive integer/);
+  const badRunner = spawnSync(process.execPath, [join(import.meta.dirname, "../evals/run.mjs"), "--runner", "bogus"], { encoding: "utf8" });
+  assert.equal(badRunner.status, 1);
+  assert.match(badRunner.stderr, /No such runner: bogus/);
 });
 test("skill calls are found and failed skill calls are told apart", () => {
   const call = { type: "assistant", message: { content: [{ type: "tool_use", id: "t1", name: "Skill", input: { skill: "not-just-x" } }, { type: "tool_use", id: "t2", name: "Read", input: { file_path: "x" } }] } };

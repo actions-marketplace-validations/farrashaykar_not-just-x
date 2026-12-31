@@ -5,6 +5,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ## [Unreleased]
 
 ### Added
+- Coverage hardening for eval branches: tests now cover the Mandarin prompt branch, CJK-aware `hasFact`, invalid eval runner selection, and unknown comparison arm errors; coverage is 93.90% lines / 84.31% branches / 93.07% functions (the 95/85 aims remain open, mostly in eval runner CLI paths).
 - Chinese dataset expansion from free models: `data/prompts-zh-2.json` adds 12 Chinese prompts (one Wikipedia title for article and encyclopedia entries plus 10 prompts across five existing genres) and `generated-zh` gains 23 machine texts: 12 from `opencode/deepseek-v4.1-flash-free` and 11 from `second free model` (one free provider request timed out and was skipped). `generated-zh` is now 91 rows, Mandarin machine corpus 311 rows, Mandarin held-out AUC 0.605; `tools/generate-beta.mjs` supports `opencode/` and `free provider/` model prefixes through `opencode run`; checksums, weights, evidence, six READMEs and docs counts synced; beta label stays.
 - C9 practice tasks: added paired English/Indonesian practice tasks for `prompt/image-prompts`, `formal/slides`, `product/seo` and shared localisation, bringing practice to 48 files per language; the retrieval experiment label set remains the earlier 40 labelled items and is noted as such.
 
