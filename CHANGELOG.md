@@ -2,10 +2,12 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [0.32.0] — 2026-12-31
+## [Unreleased]
 
 ### Fixed
 - CLI hardening: all `skills/not-just-x/scripts` CLIs reject unknown flags and missing flag values with usage errors, and missing input files report `cannot read` instead of a stack trace; `generate-beta.mjs` accepts `--prompts` before or after the model and language arguments. `tools/action.mjs` falls back to `HEAD~1` when `BASE_SHA` is all zeros so the fact gate still runs on first pushes, and rejects flag values that are missing. `update.mjs` only treats GitHub remotes as the official clone. Voice profiles for Mandarin and Japanese now count characters, sentence lengths and pronouns correctly; the eval judge escapes request/answer closing tags before embedding answers, and eval runners reject non-positive numeric options and unsafe model selectors. The generated visual assets derive the current rule count (185) instead of the stale 131, the playground uses the character warning for Japanese as well as Mandarin, and the MCP server and Action metadata list all six languages.
+
+## [0.32.0] — 2026-12-31
 
 ### Added
 - Docs and project links page: `playground/site/index.html` is published beside the playground at https://farrashaykar.github.io/not-just-x/site/index.html and links the live playground, six README languages, docs, npm package, releases, contributing, Code of Conduct and security policy. The playground footer links to it with a relative link, keeping the playground at its existing root URL and free of network code; `tools/links.mjs` now checks local and https links in both published HTML pages, two new tests bring the suite to 383, and six READMEs, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `docs/AUDIT.md` record the page.
