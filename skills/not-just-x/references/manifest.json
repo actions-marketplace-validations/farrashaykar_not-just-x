@@ -387,7 +387,6 @@
           "aliases": [
             "readme",
             "changelog",
-            "kode",
             "codebase readme",
             "repo readme",
             "repo Readme"
@@ -423,11 +422,6 @@
             "pesan kesalahan",
             "exception",
             "validation error",
-            "di kode",
-            "dalam kode",
-            "kode ini",
-            "in the code",
-            "this code",
             "test names"
           ]
         }
