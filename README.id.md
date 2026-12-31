@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3917&logo=npm" alt="Versi npm"></a>
+  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="Versi npm"></a>
   <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="Unduhan rilis GitHub"></a>
   <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="Bintang GitHub"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
@@ -55,7 +55,7 @@ Nama ini berasal dari kalimat yang disukai setiap model: "It's not just X, it's 
 
 | Sinyal | Hasil |
 |---|---|
-| Tes dan ukuran | 391 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 45 sub-medium, dan 185 aturan untuk Inggris, Indonesia, Mandarin, serta beta Jepang, Korea, dan Prancis |
+| Tes dan ukuran | 400 tes, nol dependensi, CI di Linux dan Windows (alur kerja manual macOS); 11 domain, 45 sub-medium, dan 185 aturan untuk Inggris, Indonesia, Mandarin, serta beta Jepang, Korea, dan Prancis |
 | Fakta dan makna | 100% fakta terdaftar dipertahankan di Inggris dan 100% di Indonesia pada perbandingan resmi; 0.0 pernyataan tambahan per teks dan 0.1 pernyataan berubah per teks di kedua bahasa; satuan, jendela waktu, dan celah `[isi: ...]` yang tersisa juga diperiksa |
 | Skor aturan | AUC held-out 0.921 di Indonesia, 0.807 di Inggris, dan 0.599 di Mandarin (korpus beta: HC3, Wikipedia, dan teks hasil generate) |
 | Trigger dan perilaku | 20/20 prompt trigger di Claude Code dan model default OpenCode; 96% sampai 100% cek perilaku pada run 61 kasus yang tercatat lulus di kedua model |
@@ -235,7 +235,7 @@ Skill ini pertama-tama menentukan apakah kamu minta cek, sunting, teks baru dari
 
 | Evaluasi | Cakupan | Hasil terbaru | Detail |
 |---|---|---|---|
-| Tes unit dan aturan | `tests/`, tanpa model | 391 tes lulus | `npm test` |
+| Tes unit dan aturan | `tests/`, tanpa model | 400 tes lulus | `npm test` |
 | Kasus trigger | 20 prompt (10 harus mulai, 10 harus diam) | Claude Code 20/20, OpenCode default 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Kasus behaviour | 103 kasus (41 Inggris, 41 Indonesia, 6 Mandarin beta, masing-masing 5 beta Jepang, Korea, dan Prancis); run tercatat memakai versi 61 kasus sebelumnya | OpenCode default (file 0.21.0): 25/29 bersih Inggris, 22/29 Indonesia, 2/3 Mandarin beta; check 97% / 96% / 96%. Claude Code (file 0.19.0): 22/29, 22/29, 3/3; check 96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | Perbandingan peer | 24 task held-out, 7 arm Inggris dan 9 arm Indonesia, 3 reading judge | mean rank `not-just-x` 3.5/7 Inggris (pertama dari 7) dan 4.3/9 Indonesia (ketiga dari 9); fakta terdaftar 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -288,7 +288,7 @@ Skill ini sudah diuji di Claude Code (`claude-sonnet-5-6`) dan di OpenCode (`dee
 
 Teks yang bisa dibagikan di `data/texts/` berisi 1,994 teks manusia dan 1,592 teks mesin dalam bahasa Inggris, 2,777 teks manusia dan 232 teks mesin dalam bahasa Indonesia, 320 teks manusia dan 288 teks mesin dalam bahasa Mandarin, serta 100 teks manusia dan 108 teks mesin untuk masing-masing beta Jepang, Korea, dan Prancis: jurnalisme manusia, Wikipedia, blog, diskusi Wikipedia 2022 sampai 2026, review IndoNLU yang dikurasi, 29 transkrip spoken Karya, 40 narasi lisan Jakarta Lisan, 108 abstrak akademik Indonesia, 278 dokumen teknis Indonesia, 100 string UI Hoppscotch Indonesia, 100 string UI Jitsi Meet Indonesia, 100 string UI Zulip Indonesia, 100 string UI Medusa Indonesia, 100 string UI Strapi Indonesia, 157 dokumen Kubernetes Inggris, 100 string UI Hoppscotch Inggris, 100 string UI Jitsi Meet Inggris, 100 string UI Zulip Inggris, 100 string UI Medusa Inggris, 100 string UI Strapi Inggris, 180 prompt Dolly, 440 jawaban Mandarin HC3, 100 artikel Wikipedia dan 68 teks hasil generate untuk Mandarin, 100 artikel Wikipedia dan 108 teks hasil generate untuk masing-masing beta Jepang, Korea, dan Prancis, dan teks mesin lintas genre. Setiap sumber dan lisensinya tercantum di [data/README.md](data/README.md).
 
-Jumlah aturannya 185: 19 shared, 44 Inggris, 35 Indonesia, 36 Mandarin, dan 17 masing-masing untuk beta Jepang, Korea, dan Prancis. Mandarin masih beta: aturannya diuji pada 17 draf terfokus dan 3 draf kasual serta diukur pada 320 teks manusia dan 288 teks mesin (`hc3-zh`, `wiki-zh`, dan `generated-zh`: jawaban HC3, 100 artikel Wikipedia, dan 68 teks hasil generate), dengan AUC held-out 0.599; daftarnya masih berkembang. Jepang, Korea, dan Prancis juga masih beta: masing-masing diukur pada 100 artikel Wikipedia manusia dan 108 teks hasil generate, dengan AUC held-out kecil 0.545, 0.628, dan 0.583; baru satu model dan dua set prompt, dan belum ada tinjauan penutur asli. Referensinya terdiri dari core universal, file bahasa, panduan tipografi, dan 11 domain dengan 45 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.807 di Inggris dan 0.921 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 391 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil.
+Jumlah aturannya 185: 19 shared, 44 Inggris, 35 Indonesia, 36 Mandarin, dan 17 masing-masing untuk beta Jepang, Korea, dan Prancis. Mandarin masih beta: aturannya diuji pada 17 draf terfokus dan 3 draf kasual serta diukur pada 320 teks manusia dan 288 teks mesin (`hc3-zh`, `wiki-zh`, dan `generated-zh`: jawaban HC3, 100 artikel Wikipedia, dan 68 teks hasil generate), dengan AUC held-out 0.599; daftarnya masih berkembang. Jepang, Korea, dan Prancis juga masih beta: masing-masing diukur pada 100 artikel Wikipedia manusia dan 108 teks hasil generate, dengan AUC held-out kecil 0.545, 0.628, dan 0.583; baru satu model dan dua set prompt, dan belum ada tinjauan penutur asli. Referensinya terdiri dari core universal, file bahasa, panduan tipografi, dan 11 domain dengan 45 sub-medium, semuanya terdaftar di `references/manifest.json`. Pada teks held-out, skor mencapai AUC 0.807 di Inggris dan 0.921 di Indonesia. Tabel per aturan ada di [docs/evidence.md](docs/evidence.md). Suite tesnya punya 400 tes dan berjalan di Linux dan Windows lewat CI; macOS berjalan di alur kerja manual selama kapasitas runner macOS GitHub stabil. Daftar kesiapan bahasa: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md).
 
 ## Rencana pengembangan
 

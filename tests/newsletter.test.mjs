@@ -25,6 +25,14 @@ test("newsletter is a routed Content sub-medium with its own aliases", () => {
   assert.equal(routeQuery("write a long article about local buses").chosen.sub, "content/long-form");
 });
 
+test("email and long-form references point newsletter requests to the newsletter file", () => {
+  const email = readFileSync(join(ROOT, "skills/not-just-x/references/mediums/content/email.md"), "utf8");
+  const longForm = readFileSync(join(ROOT, "skills/not-just-x/references/mediums/content/long-form.md"), "utf8");
+  assert.match(email, /newsletter\.md/);
+  assert.match(longForm, /newsletter\.md/);
+  assert.ok(!manifest.domains.content.subs["long-form"].aliases.includes("newsletter"));
+});
+
 test("newsletter reference covers subject lines, exact facts and paired behaviour cases", () => {
   assert.match(ref, /^# Newsletter/m);
   assert.match(ref, /^Use when: .*newsletter/im);

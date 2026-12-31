@@ -54,6 +54,16 @@ test("every medium domain has a core reference, sub references with aliases and 
   }
 });
 
+test("every sub-medium reference has a guidance section and a worked example", () => {
+  for (const [id, domain] of Object.entries(manifest.domains)) {
+    for (const [sub, entry] of Object.entries(domain.subs)) {
+      const ref = readFileSync(join(REF, entry.file), "utf8");
+      assert.match(ref, /^## \S/m, `${id}/${sub} needs a guidance section`);
+      assert.match(ref, /Example|Before:|Sebelum:/i, `${id}/${sub} needs a worked example`);
+    }
+  }
+});
+
 test("every medium domain has paired English and Indonesian behaviour cases", () => {
   for (const [id, abouts] of Object.entries(DOMAIN_ABOUT)) {
     for (const lang of ["en", "id"]) {
