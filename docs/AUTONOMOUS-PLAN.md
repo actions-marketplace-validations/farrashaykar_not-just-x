@@ -92,6 +92,31 @@ Take batches in order. Skip a batch only when it is clearly blocked or already d
 - `CHANGELOG.md` has an `Unreleased` entry or the batch is part of a properly versioned release.
 - The run log has one factual row and the final handoff names anything blocked.
 
+## Marathon 2 targets
+
+Added 31 December 2026 at the maintainer's request: keep hardening writing and coding, move the beta languages toward stable, and make every medium domain Ready. Honesty stays: a beta language label changes only after a wider corpus and recorded native review, and Ready for a medium means its references, routing, paired cases and tests are complete, not that it has corpus proof.
+
+| ID | Target | Exit condition | Horizon |
+|---|---|---|---|
+| T8 | **Stable-ready beta language packs** | Mandarin, Japanese, Korean and French have wider licensed human and machine corpora, another model or prompt set, a recorded native review and a stability checklist; labels stay beta until the native review exists | 0.33 to 0.40 |
+| T9 | **All medium domains Ready** | Every domain has a core and sub-medium references, manifest routing aliases, paired English/Indonesian behaviour cases, second-pass guidance, README links and a readiness test; Ready describes reference and test readiness | 0.33 |
+| T10 | **Writing and coding hardening** | New writing and coding sub-mediums ship with references, routing aliases, paired English/Indonesian cases, tests and README links; writing and coding tests and guards stay green | 0.33 |
+
+## Marathon 2 queue
+
+Take batches in order. Skip a batch only when it is clearly blocked or already done, and log the reason.
+
+| Batch | Scope | Deliverable and acceptance | Fallback if blocked |
+|---|---|---|---|
+| A | **Marathon 2 plan** | Add T8, T9, T10 and this A-H queue to the plan; commit the plan alone | Record blocked reasons and continue |
+| B | **Writing hardening sub-medium** | Add `content/newsletter` with a reference, manifest aliases, routing tests, paired English/Indonesian behaviour cases, README tables, docs counts and tests | Use another uncovered writing sub-medium |
+| C | **Coding hardening sub-medium** | Add `code/api-reference` with a reference, manifest aliases, routing tests, paired English/Indonesian behaviour cases, README tables, docs counts and tests; behaviour suite reaches at least 100 cases | Use another uncovered coding sub-medium |
+| D | **Medium readiness gate** | Add `tests/mediums.test.mjs` enforcing domain reference, routing, paired case and second-pass readiness; promote all 11 domains to Ready in the six READMEs and record the criteria | Keep domains that fail the gate Beta and record why |
+| E | **Beta language readiness gate** | Add a readiness document and test covering the four beta packs, their corpus counts, rules, drafts, cases, AUCs and missing native review; keep beta labels and sync docs and READMEs | Record missing data or review as blocked and keep beta labels |
+| F | **Evaluation and engineering depth** | Reach 400+ unit tests and keep coverage above the CI floors; add meaningful tests for new mediums, readiness docs and remaining uncovered helpers | Record the remaining coverage gap honestly |
+| G | **Release 0.33.0** | After at least two substantive green batches: changelog, roadmap, version 0.33.0, every gate and coverage, commit, tag, publish workflow, release notes, npm and provenance check, local plugin updates | Fix workflow once; do not move the tag; stop and report external failures |
+| H | **Morning handoff** | Run all gates, confirm clean tree, live playground HTTP 200 and npm latest, update the run log and write a short report covering commits, evidence, blockers and the next three decisions | Revert unfinished work and report the last clean commit |
+
 ## Run log
 
 Append newest row at the bottom. Keep entries short and factual.
