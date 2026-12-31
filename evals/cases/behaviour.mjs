@@ -323,6 +323,18 @@ export default [
   },
 
   {
+    name: "newsletter-subject-en", lang: "en", about: "content",
+    prompt: "edit this newsletter opening for our repair cafe issue. keep the date, numbers and reply day fixed. make the subject line say the real news\n\nSubject: Exciting news inside!\nPreview: You won't believe what we have been up to.\n\nHi everyone! We hope you are doing well. It has been a busy month here at the shop, and we are excited to share so many updates. Without further ado, let's dive in! The repair cafe moves to the old library on 3 May, and the last session fixed 18 of 22 items. Reply by Friday if you want a bench.",
+    keep: ["3 May", "18", "22", "Friday"], drop: ["Exciting news", "Without further ado", "dive in", "busy month"],
+    judge: ["The subject line names the real news (the move or the date), not a vague tease.", "It keeps 3 May, 18 of 22 items and the Friday reply request.", "It starts with a concrete update and does not invent facts, urgency or a new event."],
+  },
+  {
+    name: "newsletter-subject-id", lang: "id", about: "content",
+    prompt: "rapihin pembuka newsletter lokakarya perbaikan ini. tanggal, angka, dan batas balasan jangan diubah. subjek harus nyebut berita utamanya\n\nSubjek: Kabar seru di dalam!\nPratinjau: Kamu nggak akan percaya apa yang kami lakukan bulan ini.\n\nHalo semuanya! Semoga kabar baik selalu menyertai. Bulan ini banyak sekali hal menarik yang ingin kami bagikan, jadi tanpa berlama-lama mari kita simak! Lokakarya perbaikan pindah ke perpustakaan lama pada 3 Mei, dan sesi terakhir berhasil memperbaiki 18 dari 22 barang. Balas sebelum Jumat kalau mau ikut meja kayu.",
+    keep: ["3 Mei", "18", "22", "Jumat"], drop: ["Kabar seru", "tanpa berlama-lama", "simak", "banyak sekali"],
+    judge: ["Baris subjek menyebut berita utamanya (pindah lokasi atau tanggal 3 Mei), bukan teaser kosong.", "Tanggal 3 Mei, 18 dari 22 barang, dan permintaan balasan sebelum Jumat tetap ada.", "Pembuka langsung ke inti, tanpa mengarang fakta, urgensi, atau acara baru."],
+  },
+  {
     name: "prompt-tighten-en", lang: "en", about: "prompt",
     prompt: "tighten this system prompt, keep the JSON keys and the tool name. no fluff\n\nYou are a world-class, helpful assistant. Please ensure you provide comprehensive answers. Use the search_orders tool when needed. Return JSON with keys order_id and status. Never invent an order.",
     keep: ["search_orders", "order_id", "status"], drop: ["world-class", "comprehensive", "ensure"],

@@ -61,22 +61,33 @@
             "email updates"
           ]
         },
+        "newsletter": {
+          "file": "mediums/content/newsletter.md",
+          "when": "recurring newsletter issues, subject lines and reader updates",
+          "aliases": [
+            "newsletter",
+            "newsletters",
+            "buletin",
+            "newsletter warga",
+            "email newsletter",
+            "newsletter email",
+            "mailing list",
+            "substack"
+          ]
+        },
         "long-form": {
           "file": "mediums/content/long-form.md",
-          "when": "articles, newsletters, essays",
+          "when": "articles, essays and press releases",
           "aliases": [
             "article",
             "artikel",
-            "newsletter",
-            "buletin",
             "blog",
             "essay",
             "esai",
             "press release",
             "rilis pers",
             "siaran pers",
-            "long form",
-            "newsletter warga"
+            "long form"
           ]
         },
         "ads": {

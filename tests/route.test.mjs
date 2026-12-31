@@ -36,6 +36,8 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["write an SEO title and meta description for this coffee shop page", "product", "seo"],
     ["tulis judul SEO dan meta description untuk halaman produk ini", "product", "seo"],
     ["optimasi slug url dan heading halaman", "product", "seo"],
+    ["edit this newsletter issue and its subject line", "content", "newsletter"],
+    ["tulis newsletter bulanan untuk anggota koperasi", "content", "newsletter"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);

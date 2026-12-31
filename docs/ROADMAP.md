@@ -65,6 +65,7 @@ Unreleased changes after 0.32.0:
 |---|---|
 | CLI, fact and eval hardening | Unknown flags and missing flag values are rejected with usage errors, missing input files report clean errors, the Action fact gate falls back to `HEAD~1` on zero `BASE_SHA`, `update.mjs` only treats GitHub remotes as the official clone, CJK voice metrics count characters, eval judge tags are escaped and numeric options validated, visuals derive the 185 rule count, the playground warns on short Japanese text, and MCP and Action metadata list all six languages |
 | Fifth UI source | `strapi-en` and `strapi-id` add 100 short English and 100 Indonesian UI strings each from the Strapi admin translations (MIT Expat files outside `ee/`, pinned commit `34eb437`), bringing UI evidence to five products and 500 strings per language; shareable texts hold 1,994 English and 2,777 Indonesian human rows with held-out AUC 0.807 English and 0.921 Indonesian |
+| Writing hardening: newsletter | New `content/newsletter` sub-medium (44 sub-mediums) with subject-line and preview guidance, exact-fact rules, examples in English and Indonesian, manifest aliases, routing tests, paired `newsletter-subject-en`/`newsletter-subject-id` behaviour cases (99 cases) and six README tables |
 | Still gated | Indonesian career texts and written casual Indonesian from 2016 to 2026 remain missing; Mandarin, Japanese, Korean and French stay beta without native review; Brazilian Portuguese stays deferred; newer behaviour cases have no model matrix rerun |
 
 ## 0.32.0 release work

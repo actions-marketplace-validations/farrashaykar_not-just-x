@@ -15,7 +15,7 @@ test("SEO copy is a routed product sub-medium with its own aliases", () => {
   assert.equal(entry.file, "mediums/product/seo.md");
   assert.match(entry.when, /SEO titles/i);
   for (const alias of ["seo", "meta description", "title tag", "judul seo"]) assert.ok(entry.aliases.includes(alias), `missing alias ${alias}`);
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 43);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 44);
   for (const q of ["write an SEO title and meta description for this coffee shop page", "tulis judul SEO dan meta description untuk halaman produk ini"]) {
     const r = routeQuery(q);
     assert.equal(r.chosen.sub, "product/seo", q);

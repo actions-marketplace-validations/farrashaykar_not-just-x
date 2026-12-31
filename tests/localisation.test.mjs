@@ -11,7 +11,7 @@ const readmes = ["README.md", "README.id.md", "README.ms.md", "README.es.md", "R
 
 test("localisation is a shared reference linked from the manifest and all six READMEs", () => {
   assert.ok(manifest.shared.includes("localisation.md"), "localisation.md missing from manifest.shared");
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 43);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 44);
   for (const file of readmes) {
     const text = readFileSync(join(ROOT, file), "utf8");
     assert.ok(text.includes("skills/not-just-x/references/localisation.md"), `${file}: localisation link missing`);
