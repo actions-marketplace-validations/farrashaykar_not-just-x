@@ -140,6 +140,31 @@ Take batches in order. Skip a batch only when it is clearly blocked or already d
 | M | **Detector discovery and calibration** | Check open detectors for Indonesian and the four beta languages (greyscope already lists English, Japanese and Chinese); verify licences, commits and language support, add qualifying detectors to `evals/detectors/README.md` and `score.py`; calibrate where language data has at least 200 human and 200 machine texts, otherwise record the corpus gap | Keep existing detector rows and record screened/rejected candidates with reasons |
 | N | **Release 0.34.0 and handoff** | After at least two substantive green batches: changelog, roadmap, version 0.34.0, all gates and coverage, commit, tag, publish workflow, release notes, npm/provenance check, local plugin updates, run log and handoff report | Revert unfinished work and report the last clean commit |
 
+## Marathon 4 targets
+
+Added 1 January 2027 at the maintainer's request: refresh the backlog map, probe the skill with several available models to find real weaknesses, calibrate open detectors now that Python/PyTorch is allowed, add licence-clear corpus where it unlocks evidence, and execute a marathon of batches. Honesty stays: no run, score, corpus row, review or pass rate is invented; public docs name models and harnesses, never compute providers or gateways.
+
+| ID | Target | Exit condition | Horizon |
+|---|---|---|---|
+| T14 | **Current backlog truth** | A current backlog map names done evidence, open gaps, blocked items and corpus/licence limits; stale detector/readiness/roadmap claims are corrected | 0.35 |
+| T15 | **Multi-model weakness evidence and detector calibration** | Trigger and targeted behaviour cases are run on more than one available model, failures are recorded with exact selectors in local results and neutral labels in public docs; Chinese detector calibration is run on balanced 200/200 texts and published with caveats; unrun languages stay marked uncalibrated | 0.35 |
+| T16 | **Corpus and readiness growth** | New corpus rows have clear licence, provenance, privacy scan, checksums, measure/evidence/weights/playground updates; corpus growth is tied to a readiness or detector threshold and beta labels stay until native review | 0.35 to 0.40 |
+
+## Marathon 4 queue
+
+Take batches in order. Skip a batch only when it is clearly blocked or already done, and log the reason.
+
+| Batch | Scope | Deliverable and acceptance | Fallback if blocked |
+|---|---|---|---|
+| A | **Backlog map and plan** | Add the current backlog map to `docs/BACKLOG-AUDIT.md`, this marathon section and a current roadmap snapshot; commit the docs alone | Record blocked items honestly |
+| B | **Multi-model weakness probes** | Run trigger and a targeted subset of the 105 behaviour cases with at least two available free model routes; record exact selectors in local ignored results, neutral model labels and exact case/check counts in `docs/MODELS.md`, `evals/README.md`, `docs/AUTONOMOUS-PLAN.md`; no unrun pass rates | If a route is rate-limited, record the error and switch to another available route; if fewer than two routes work, mark the batch partial and finish with what was actually run |
+| C | **Fix discovered weaknesses** | Update references, checks or paired cases for repeated failures; add regression tests; sync six READMEs and docs counts; rerun the same cases where budget allows and report before/after honestly | If a failure is judge noise or a single run, record it without changing rules blindly |
+| D | **Chinese detector calibration** | Python/PyTorch install in a temporary environment; score balanced 200/200 zh texts with sloptotal and mokawa-zh using pinned commits; report threshold, false alarms, machine found, AUC and genre/length tables with caveats (HC3 overlap for mokawa, card claims for sloptotal); update `score.py`, `report.mjs`, `evals/detectors/README.md`, `docs/BENCHMARKS.md`, READMEs if numbers change | Keep detector rows uncalibrated and record the exact failure if a model cannot load; never invent numbers |
+| E | **Corpus expansion** | Add licence-clear corpus rows where they unlock threshold or readiness work (e.g. beta human/machine rows or a Chinese human genre); record provenance/licence, run privacy scan, checksums, measure, evidence, weights, playground and docs; keep beta labels | If a source lacks clear licence or network/privacy blocks, record checked sources and leave the gap open |
+| F | **Engineering and docs follow-up** | Fix the two open Low ClawHub items or sync stale detector README numbers and retrieval labels/coverage tests where time permits; every batch keeps all gates green | Record remaining gaps for next marathon |
+| G | **Release 0.35.0** | Only after at least two substantive green batches: changelog, roadmap, version 0.35.0, all gates, tag, publish workflow, release notes, npm/provenance check, local plugin updates | Do not move a tag; stop and report external failures |
+| H | **Handoff** | Run all gates, confirm clean tree, CI green, live URLs, ClawHub status and npm latest, update run log and write a short honest report | Leave last clean commit and report blockers |
+
 ## Run log
 
 Append newest row at the bottom. Keep entries short and factual.
