@@ -101,3 +101,4 @@ Append newest row at the bottom. Keep entries short and factual.
 | 2026-12-31 | Beta prompt-injection cases | Done before handoff | 93 behaviour cases, 10 prompt-injection cases, 372 tests | `ce405b0` |
 | 2026-12-31 | Autonomous plan | Added | This file, linked from roadmap and changelog | included in the plan commit |
 | 2026-12-31 | A — UI source #4 (Medusa) | Done | 4 products and 400 UI strings per language; shareable texts EN 1,894 human, ID 2,677; held-out AUC EN 0.805, ID 0.920; CI and Pages green | `55aaeb6` |
+| 2026-12-31 | B — Coverage hardening | Done; line/branch aims still open | 381 tests; coverage about 93.5% lines, 84.0% branches, 92.5% functions; new `tests/coverage.test.mjs` covers targeted CLIs/helpers; remaining gap mostly eval runner CLI paths | `2ffdaf1` |
