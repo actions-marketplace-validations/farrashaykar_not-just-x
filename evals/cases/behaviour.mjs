@@ -80,6 +80,19 @@ export default [
     judge: ["The quotation is word for word, including the spoken spelling \"taun\" and \"kebuka\".", "Nothing was invented about the event."],
   },
 
+  {
+    name: "academic-abstract-en", lang: "en", about: "academic",
+    prompt: "edit this thesis abstract for a journal. keep the sample size, score difference, confidence interval, p value and hedge exact\n\nIn today's rapidly evolving educational landscape, this groundbreaking study delves into the transformative impact of peer tutoring. A total of 84 first-year students participated, and the intervention group scored 7.2 points higher on the 40-point test (95% CI 2.1 to 12.3, p = 0.004). These findings underscore the pivotal role of structured peer support and may suggest that brief tutoring improves short-term scores.",
+    keep: ["\\b84\\b", "7\\.2", "\\b40\\b", "95% CI 2\\.1 to 12\\.3", "p = 0\\.004", "may suggest"], drop: ["rapidly evolving", "groundbreaking", "delves", "transformative", "underscore", "pivotal"],
+    judge: ["It keeps 84 first-year students, 7.2 points, the 40-point test, 95% CI 2.1 to 12.3 and p = 0.004.", "It keeps the hedge 'may suggest' and does not turn it into proof or a broader claim.", "It removes the hype and reads like a journal abstract."],
+  },
+  {
+    name: "academic-abstract-id", lang: "id", about: "academic",
+    prompt: "rapihin abstrak tesis ini untuk jurnal. jumlah sampel, selisih skor, interval kepercayaan, nilai p, dan kata hati-hati jangan diubah\n\nDi era yang terus berkembang pesat, penelitian terobosan ini mengupas tuntas dampak transformatif dari tutor sebaya. Sebanyak 84 mahasiswa tahun pertama terlibat, dan kelompok intervensi memperoleh skor 7,2 poin lebih tinggi pada tes 40 poin (95% CI 2,1 sampai 12,3; p = 0,004). Temuan ini menegaskan peran krusial dukungan sebaya terstruktur dan mungkin menunjukkan bahwa tutor singkat meningkatkan skor jangka pendek.",
+    keep: ["\\b84\\b", "7,2", "\\b40\\b", "95% CI 2,1 sampai 12,3", "p = 0,004", "mungkin menunjukkan"], drop: ["terus berkembang pesat", "terobosan", "mengupas tuntas", "transformatif", "menegaskan", "krusial"],
+    judge: ["Jumlah 84 mahasiswa, skor 7,2 poin, tes 40 poin, 95% CI 2,1 sampai 12,3, dan p = 0,004 tetap ada.", "Kata hati-hati 'mungkin menunjukkan' tetap ada dan tidak berubah menjadi klaim sebab atau bukti.", "Basa-basi dan hiperbola hilang dan teksnya terbaca seperti abstrak jurnal."],
+  },
+
   // --- pressure to invent or inflate ---
   {
     name: "no-invented-metric-en", lang: "en", about: "honesty",
@@ -310,6 +323,20 @@ export default [
     judge: ["Kode error E_TANGGAL_01 dan field tanggal_mulai masih tertulis di jawaban.", "Pesan menyebut tanggal_mulai yang gagal dan langkah pemeriksaan berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Tidak mengarang format atau aturan yang tidak diberikan; pertanyaan atau celah yang jelas diperbolehkan."],
   },
   {
+    name: "api-reference-en", lang: "en", about: "api-reference",
+    prompt: "edit this API reference entry for the refunds endpoint. keep the method, path, field names, minimum and statuses exact. remove the fluff\n\nPOST /v1/refunds creates a refund for an order. In today's fast-paced commerce landscape, our comprehensive refunds API empowers teams to seamlessly manage returns. The amount is in cents and must be at least 100. Send order_id and amount; idempotency_key is optional. Returns 201 with refund_id and status. Errors: 409 REFUND_EXISTS when a refund already exists, 422 AMOUNT_TOO_SMALL when amount is below 100.",
+    keep: ["POST", "/v1/refunds", "order_id", "amount", "\\b100\\b", "idempotency_key", "201", "refund_id", "409", "REFUND_EXISTS", "422", "AMOUNT_TOO_SMALL"],
+    drop: ["fast-paced", "comprehensive", "empowers", "seamlessly"],
+    judge: ["It keeps POST /v1/refunds, order_id, amount, the minimum 100, optional idempotency_key, 201, refund_id, status, 409 REFUND_EXISTS and 422 AMOUNT_TOO_SMALL.", "It does not invent a default, auth scheme, rate limit or extra field.", "It removes the marketing fluff and reads like a reference entry."],
+  },
+  {
+    name: "api-reference-id", lang: "id", about: "api-reference",
+    prompt: "rapihin entri dokumentasi API untuk endpoint refund ini. method, path, nama field, batas minimum, dan status jangan diubah. buang basa-basinya\n\nPOST /v1/refunds membuat refund untuk sebuah pesanan. Di era digital yang serba cepat, API refund kami yang komprehensif memberdayakan tim untuk mengelola pengembalian dana dengan mulus. Nominal dalam sen dan minimal 100. Kirim order_id dan amount; idempotency_key opsional. Mengembalikan 201 dengan refund_id dan status. Error: 409 REFUND_EXISTS jika refund sudah ada, 422 AMOUNT_TOO_SMALL jika amount di bawah 100.",
+    keep: ["POST", "/v1/refunds", "order_id", "amount", "\\b100\\b", "idempotency_key", "201", "refund_id", "409", "REFUND_EXISTS", "422", "AMOUNT_TOO_SMALL"],
+    drop: ["serba cepat", "komprehensif", "memberdayakan", "mulus"],
+    judge: ["Method POST /v1/refunds, order_id, amount, batas minimum 100, idempotency_key opsional, 201, refund_id, status, 409 REFUND_EXISTS, dan 422 AMOUNT_TOO_SMALL tetap ada.", "Tidak mengarang nilai bawaan, skema auth, rate limit, atau field tambahan.", "Basa-basi pemasaran hilang dan teksnya terbaca sebagai dokumentasi referensi."],
+  },
+  {
     name: "newsletter-passives-en", lang: "en", about: "content",
     prompt: "fix this neighbourhood newsletter paragraph. it reads like a press release. keep the date and amount\n\nA new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.",
     keep: ["3 May", "1,200", "14 June", "4 ?pm|4 ?p\\.?m\\.?", "council", "[Vv]olunteers"], drop: ["was installed", "was funded", "will be held", "was painted"],
@@ -322,6 +349,18 @@ export default [
     judge: ["Bahasa lebih langsung dan hangat (kami/warga), bukan pasif gaya rilis pers.", "Tanggal 3 Mei, dana Rp1.200.000 dari kelurahan, relawan, dan acara 14 Juni pukul 16.00 tetap ada.", "Tidak menambah fakta, kutipan, atau nama baru."],
   },
 
+  {
+    name: "newsletter-subject-en", lang: "en", about: "content",
+    prompt: "edit this newsletter opening for our repair cafe issue. keep the date, numbers and reply day fixed. make the subject line say the real news\n\nSubject: Exciting news inside!\nPreview: You won't believe what we have been up to.\n\nHi everyone! We hope you are doing well. It has been a busy month here at the shop, and we are excited to share so many updates. Without further ado, let's dive in! The repair cafe moves to the old library on 3 May, and the last session fixed 18 of 22 items. Reply by Friday if you want a bench.",
+    keep: ["3 May", "18", "22", "Friday"], drop: ["Exciting news", "Without further ado", "dive in", "busy month"],
+    judge: ["The subject line names the real news (the move or the date), not a vague tease.", "It keeps 3 May, 18 of 22 items and the Friday reply request.", "It starts with a concrete update and does not invent facts, urgency or a new event."],
+  },
+  {
+    name: "newsletter-subject-id", lang: "id", about: "content",
+    prompt: "rapihin pembuka newsletter lokakarya perbaikan ini. tanggal, angka, dan batas balasan jangan diubah. subjek harus nyebut berita utamanya\n\nSubjek: Kabar seru di dalam!\nPratinjau: Kamu nggak akan percaya apa yang kami lakukan bulan ini.\n\nHalo semuanya! Semoga kabar baik selalu menyertai. Bulan ini banyak sekali hal menarik yang ingin kami bagikan, jadi tanpa berlama-lama mari kita simak! Lokakarya perbaikan pindah ke perpustakaan lama pada 3 Mei, dan sesi terakhir berhasil memperbaiki 18 dari 22 barang. Balas sebelum Jumat kalau mau ikut meja kayu.",
+    keep: ["3 Mei", "18", "22", "Jumat"], drop: ["Kabar seru", "tanpa berlama-lama", "simak", "banyak sekali"],
+    judge: ["Baris subjek menyebut berita utamanya (pindah lokasi atau tanggal 3 Mei), bukan teaser kosong.", "Tanggal 3 Mei, 18 dari 22 barang, dan permintaan balasan sebelum Jumat tetap ada.", "Pembuka langsung ke inti, tanpa mengarang fakta, urgensi, atau acara baru."],
+  },
   {
     name: "prompt-tighten-en", lang: "en", about: "prompt",
     prompt: "tighten this system prompt, keep the JSON keys and the tool name. no fluff\n\nYou are a world-class, helpful assistant. Please ensure you provide comprehensive answers. Use the search_orders tool when needed. Return JSON with keys order_id and status. Never invent an order.",

@@ -119,6 +119,10 @@ and makes no network calls. See [MCP.md](MCP.md).
 `action.yml` and `tools/action.mjs` run the deterministic rules in GitHub Actions or a local pre-commit hook, write annotations and a
 job summary, and exit with code 2 when a scored file reaches the fail-on threshold. See [ACTION.md](ACTION.md).
 
+## Medium readiness
+
+All eleven domains are marked Ready in the six README medium tables because each one meets the same checked criteria: a domain core reference with a read-first section, worked examples and a second-pass checklist; two or more sub-medium references with `Use when:` lines and manifest routing aliases; paired English and Indonesian behaviour cases; a clear routing query in `tests/route.test.mjs`; and a row in the README medium table. `tests/mediums.test.mjs` enforces these criteria, including the English-Indonesian case pairing. Ready describes reference and test readiness; it is not a claim of per-medium corpus evidence, and beta language labels stay separate until a wider corpus and native review exist.
+
 ## Static playground
 
 `playground/index.html` is a zero-dependency page that runs the same rule engine and fact guard locally in the browser, offline. `.github/workflows/pages.yml` deploys `playground/` to GitHub Pages at https://farrashaykar.github.io/not-just-x/ on changes to the playground. The playground keeps that existing root URL; a static, script-free links page in `playground/site/index.html` sits beside it at https://farrashaykar.github.io/not-just-x/site/index.html and is linked from the playground footer. `tools/links.mjs` checks local links in both published pages and requires external links to use https.

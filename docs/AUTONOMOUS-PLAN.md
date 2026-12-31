@@ -92,6 +92,31 @@ Take batches in order. Skip a batch only when it is clearly blocked or already d
 - `CHANGELOG.md` has an `Unreleased` entry or the batch is part of a properly versioned release.
 - The run log has one factual row and the final handoff names anything blocked.
 
+## Marathon 2 targets
+
+Added 31 December 2026 at the maintainer's request: keep hardening writing and coding, move the beta languages toward stable, and make every medium domain Ready. Honesty stays: a beta language label changes only after a wider corpus and recorded native review, and Ready for a medium means its references, routing, paired cases and tests are complete, not that it has corpus proof.
+
+| ID | Target | Exit condition | Horizon |
+|---|---|---|---|
+| T8 | **Stable-ready beta language packs** | Mandarin, Japanese, Korean and French have wider licensed human and machine corpora, another model or prompt set, a recorded native review and a stability checklist; labels stay beta until the native review exists | 0.33 to 0.40 |
+| T9 | **All medium domains Ready** | Every domain has a core and sub-medium references, manifest routing aliases, paired English/Indonesian behaviour cases, second-pass guidance, README links and a readiness test; Ready describes reference and test readiness | 0.33 |
+| T10 | **Writing and coding hardening** | New writing and coding sub-mediums ship with references, routing aliases, paired English/Indonesian cases, tests and README links; writing and coding tests and guards stay green | 0.33 |
+
+## Marathon 2 queue
+
+Take batches in order. Skip a batch only when it is clearly blocked or already done, and log the reason.
+
+| Batch | Scope | Deliverable and acceptance | Fallback if blocked |
+|---|---|---|---|
+| A | **Marathon 2 plan** | Add T8, T9, T10 and this A-H queue to the plan; commit the plan alone | Record blocked reasons and continue |
+| B | **Writing hardening sub-medium** | Add `content/newsletter` with a reference, manifest aliases, routing tests, paired English/Indonesian behaviour cases, README tables, docs counts and tests | Use another uncovered writing sub-medium |
+| C | **Coding hardening sub-medium** | Add `code/api-reference` with a reference, manifest aliases, routing tests, paired English/Indonesian behaviour cases, README tables, docs counts and tests; behaviour suite reaches at least 100 cases | Use another uncovered coding sub-medium |
+| D | **Medium readiness gate** | Add `tests/mediums.test.mjs` enforcing domain reference, routing, paired case and second-pass readiness; promote all 11 domains to Ready in the six READMEs and record the criteria | Keep domains that fail the gate Beta and record why |
+| E | **Beta language readiness gate** | Add a readiness document and test covering the four beta packs, their corpus counts, rules, drafts, cases, AUCs and missing native review; keep beta labels and sync docs and READMEs | Record missing data or review as blocked and keep beta labels |
+| F | **Evaluation and engineering depth** | Reach 400+ unit tests and keep coverage above the CI floors; add meaningful tests for new mediums, readiness docs and remaining uncovered helpers | Record the remaining coverage gap honestly |
+| G | **Release 0.33.0** | After at least two substantive green batches: changelog, roadmap, version 0.33.0, every gate and coverage, commit, tag, publish workflow, release notes, npm and provenance check, local plugin updates | Fix workflow once; do not move the tag; stop and report external failures |
+| H | **Morning handoff** | Run all gates, confirm clean tree, live playground HTTP 200 and npm latest, update the run log and write a short report covering commits, evidence, blockers and the next three decisions | Revert unfinished work and report the last clean commit |
+
 ## Run log
 
 Append newest row at the bottom. Keep entries short and factual.
@@ -110,3 +135,7 @@ Append newest row at the bottom. Keep entries short and factual.
 | 2026-12-31 | G — Release 0.32.0 | Done | Version 0.32.0 across package, plugin, VERSION, citation, MCP server, Action docs, issue template and playground engine; changelog and roadmap updated; all gates and coverage pass (383 tests, 118 Markdown files, 2 HTML pages); tag and GitHub release `v0.32.0`; publish workflow green; npm `not-just-x@0.32.0` latest with SLSA v1 provenance; Claude Code and OpenCode local skills updated to 0.32.0 | `840945d` |
 | 2026-12-31 | H — Morning handoff | Done | Final gates pass: 383 tests; coverage 93.52% lines, 83.92% branches, 92.50% functions; lint (88 scripts, 22 JSON files, 7,427 data rows, 111 public docs, version 0.32.0), links (118 Markdown files, 2 HTML pages), visuals, meta, checksums (40 files) and playground engine check; working tree clean; live playground and `/site/` HTTP 200; npm latest 0.32.0; CI green. Blockers: Indonesian career and written casual data, beta native review, A3 detector validation, macOS push CI, pt-BR deferral, coverage 95/85 aims. Next decisions: pick Indonesian data or hand-check route, commission beta native review and wider corpora, and choose coverage or medium-depth work for 0.33.0 | included in this log commit |
 | 2026-12-31 | Post-queue — UI source #5 (Strapi) | Done | 5 products and 500 UI strings per language; shareable texts EN 1,994 human, ID 2,777; held-out AUC EN 0.807, ID 0.921; 383 tests; lint, links, visuals, meta, checksums (42 files), playground check and coverage pass; CI and Pages green; script-only demo score updated to 87 -> 0 | `2a97e88` |
+| 2026-12-31 | Marathon 2 A — Plan | Done | Added T8 stable-ready beta languages, T9 all medium domains Ready, T10 writing and coding hardening, and the Marathon 2 A-H queue; honesty gates keep beta labels pending native review | `f4769cd` |
+| 2026-12-31 | Marathon 2 B — Writing hardening (newsletter) | Done | New `content/newsletter` sub-medium, manifest aliases and email/long-form cross-links; paired `newsletter-subject-en`/`newsletter-subject-id` cases; retrieval rerun for 44 subs; 44 sub-mediums, 99 cases, 385 tests; all gates pass | `1ce7866` |
+| 2026-12-31 | Marathon 2 C — Coding hardening (API reference) | Done | New `code/api-reference` sub-medium, manifest aliases and readme-docs/core cross-links; paired `api-reference-en`/`api-reference-id` cases; retrieval rerun for 45 subs; 45 sub-mediums, 101 cases, 387 tests; all gates pass | `3b08f48` |
+| 2026-12-31 | Marathon 2 D — Medium readiness gate | Done | `tests/mediums.test.mjs` enforces core sections, sub aliases, paired EN/ID cases, routing and README status; all 11 domains marked Ready in six READMEs; paired academic abstract cases added; 103 cases, 391 tests; coverage 93.72% lines, 83.76% branches, 92.61% functions; all gates pass | `8a84425` |

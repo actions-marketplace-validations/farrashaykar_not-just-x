@@ -15,7 +15,7 @@ test("slides are a routed formal sub-medium with their own aliases", () => {
   assert.equal(entry.file, "mediums/formal/slides.md");
   assert.match(entry.when, /slide decks/i);
   for (const alias of ["slide deck", "pitch deck", "speaker notes", "presentasi"]) assert.ok(entry.aliases.includes(alias), `missing alias ${alias}`);
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 43);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 45);
   for (const q of ["turn these notes into a 3-slide deck outline with speaker notes", "rapihin slide presentasi ini"]) {
     const r = routeQuery(q);
     assert.equal(r.chosen.sub, "formal/slides", q);

@@ -19,6 +19,10 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["tighten this podcast intro script", "content", "script"],
     ["caption for a tiktok video", "content", "caption"],
     ["clean up the comments in this bash script", "code", "comments"],
+    ["write API reference docs for the refunds endpoint", "code", "api-reference"],
+    ["tulis dokumentasi API untuk endpoint refund", "code", "api-reference"],
+    ["edit this thesis abstract for a journal", "academic", "paper"],
+    ["rapihin rubrik penilaian dan rencana pembelajaran", "education", "rubric-lesson"],
     ["bikinin pidato perpisahan singkat untuk ketua RT", "formal", "speech"],
     ["rapihin sambutan pembukaan acara", "formal", "speech"],
     ["write a short wedding toast", "formal", "speech"],
@@ -36,6 +40,8 @@ test("routeQuery suggests the expected domain and sub-medium for clear requests"
     ["write an SEO title and meta description for this coffee shop page", "product", "seo"],
     ["tulis judul SEO dan meta description untuk halaman produk ini", "product", "seo"],
     ["optimasi slug url dan heading halaman", "product", "seo"],
+    ["edit this newsletter issue and its subject line", "content", "newsletter"],
+    ["tulis newsletter bulanan untuk anggota koperasi", "content", "newsletter"],
   ];
   for (const [q, dom, sub] of cases) {
     const r = route(q);

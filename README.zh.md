@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3837&logo=npm" alt="npm 版本"></a>
+  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3917&logo=npm" alt="npm 版本"></a>
   <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="GitHub 发布下载量"></a>
   <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub 星标"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
@@ -55,7 +55,7 @@
 
 | 信号 | 结果 |
 |---|---|
-| 测试与规模 | 383 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、43 个子媒介、185 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
+| 测试与规模 | 391 项测试，零依赖，在 Linux 和 Windows 上运行 CI（macOS 为手动工作流）；覆盖 11 个领域、45 个子媒介、185 条规则，包含英文、印尼文、中文及日文、韩文、法文 beta |
 | 事实与含义 | 官方对比中英文和印尼文均保留 100% 列出事实；两种语言每篇文本平均新增陈述 0.0 条、改动陈述 0.1 条；现在还检查单位、时间范围和残留的 `[fill in: ...]` 空位 |
 | 规则分数 | 留出文本 AUC 为印尼文 0.921、英文 0.807、中文 0.599（beta 语料：HC3、维基百科和生成文本） |
 | 触发与行为 | Claude Code 和 OpenCode 默认模型触发提示 20/20；已记录的 61 用例运行中，行为检查在两个模型上的通过率为 96% 到 100% |
@@ -141,21 +141,21 @@
 
 ## 适用媒介
 
-每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、七项 [hardening.md](skills/not-just-x/references/hardening.md) 检查清单、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 43 个子媒介，`route.mjs` 读取它来建议领域和子文件。 排版指引见 [formatting.md](skills/not-just-x/references/formatting.md)。本地化适配指引见 [localisation.md](skills/not-just-x/references/localisation.md)。
+每次请求都从通用约定 [core.md](skills/not-just-x/references/core.md)、语言文件（[english.md](skills/not-just-x/references/language/english.md), [indonesian.md](skills/not-just-x/references/language/indonesian.md), [chinese.md](skills/not-just-x/references/language/chinese.md), [japanese.md](skills/not-just-x/references/language/japanese.md), [korean.md](skills/not-just-x/references/language/korean.md), [french.md](skills/not-just-x/references/language/french.md), [register.md](skills/not-just-x/references/language/register.md), [voice.md](skills/not-just-x/references/language/voice.md), [slang-abbreviations.md](skills/not-just-x/references/language/slang-abbreviations.md)）、七项 [hardening.md](skills/not-just-x/references/hardening.md) 检查清单、一个领域 core 和最接近的子媒介文件开始。[manifest](skills/not-just-x/references/manifest.json) 列出了 11 个领域和 45 个子媒介，`route.mjs` 读取它来建议领域和子文件。 排版指引见 [formatting.md](skills/not-just-x/references/formatting.md)。本地化适配指引见 [localisation.md](skills/not-just-x/references/localisation.md)。
 
 | 媒介 | 状态 | 子媒介 |
 |---|---|---|
-| **[内容](skills/not-just-x/references/mediums/content/core.md)** | 就绪 | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md), [script](skills/not-just-x/references/mediums/content/script.md) |
+| **[内容](skills/not-just-x/references/mediums/content/core.md)** | 就绪 | [caption](skills/not-just-x/references/mediums/content/caption.md), [email](skills/not-just-x/references/mediums/content/email.md), [newsletter](skills/not-just-x/references/mediums/content/newsletter.md), [long-form](skills/not-just-x/references/mediums/content/long-form.md), [ads](skills/not-just-x/references/mediums/content/ads.md), [script](skills/not-just-x/references/mediums/content/script.md) |
 | **[产品](skills/not-just-x/references/mediums/product/core.md)** | 就绪 | [landing](skills/not-just-x/references/mediums/product/landing.md), [listing](skills/not-just-x/references/mediums/product/listing.md), [pricing-support](skills/not-just-x/references/mediums/product/pricing-support.md), [seo](skills/not-just-x/references/mediums/product/seo.md) |
 | **[求职](skills/not-just-x/references/mediums/career/core.md)** | 就绪 | [cv](skills/not-just-x/references/mediums/career/cv.md), [cover-letter](skills/not-just-x/references/mediums/career/cover-letter.md), [profile](skills/not-just-x/references/mediums/career/profile.md), [reviews](skills/not-just-x/references/mediums/career/reviews.md) |
 | **[学术](skills/not-just-x/references/mediums/academic/core.md)** | 就绪 | [abstract](skills/not-just-x/references/mediums/academic/abstract.md), [paper](skills/not-just-x/references/mediums/academic/paper.md), [citations-stats](skills/not-just-x/references/mediums/academic/citations-stats.md) |
-| **[代码](skills/not-just-x/references/mediums/code/core.md)** | 就绪 | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
-| **[UI/UX](skills/not-just-x/references/mediums/ux/core.md)** | Beta | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md), [alt-text](skills/not-just-x/references/mediums/ux/alt-text.md) |
-| **[文档](skills/not-just-x/references/mediums/docs/core.md)** | Beta | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md), [guide](skills/not-just-x/references/mediums/docs/guide.md) |
-| **[提示词](skills/not-just-x/references/mediums/prompt/core.md)** | Beta | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md), [image-prompts](skills/not-just-x/references/mediums/prompt/image-prompts.md) |
-| **[数据](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
-| **[教育](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
-| **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
+| **[代码](skills/not-just-x/references/mediums/code/core.md)** | 就绪 | [comments](skills/not-just-x/references/mediums/code/comments.md), [commits-pr](skills/not-just-x/references/mediums/code/commits-pr.md), [readme-docs](skills/not-just-x/references/mediums/code/readme-docs.md), [api-reference](skills/not-just-x/references/mediums/code/api-reference.md), [errors-logs](skills/not-just-x/references/mediums/code/errors-logs.md) |
+| **[UI/UX](skills/not-just-x/references/mediums/ux/core.md)** | 就绪 | [errors](skills/not-just-x/references/mediums/ux/errors.md), [microcopy](skills/not-just-x/references/mediums/ux/microcopy.md), [notifications-a11y](skills/not-just-x/references/mediums/ux/notifications-a11y.md), [alt-text](skills/not-just-x/references/mediums/ux/alt-text.md) |
+| **[文档](skills/not-just-x/references/mediums/docs/core.md)** | 就绪 | [readme-api](skills/not-just-x/references/mediums/docs/readme-api.md), [runbook-adr](skills/not-just-x/references/mediums/docs/runbook-adr.md), [changelog-release](skills/not-just-x/references/mediums/docs/changelog-release.md), [guide](skills/not-just-x/references/mediums/docs/guide.md) |
+| **[提示词](skills/not-just-x/references/mediums/prompt/core.md)** | 就绪 | [system](skills/not-just-x/references/mediums/prompt/system.md), [tools](skills/not-just-x/references/mediums/prompt/tools.md), [rag-structured](skills/not-just-x/references/mediums/prompt/rag-structured.md), [image-prompts](skills/not-just-x/references/mediums/prompt/image-prompts.md) |
+| **[数据](skills/not-just-x/references/mediums/data/core.md)** | 就绪 | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
+| **[教育](skills/not-just-x/references/mediums/education/core.md)** | 就绪 | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
+| **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | 就绪 | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
 
 ## 安装
 
@@ -235,9 +235,9 @@ humanize these three prompts without making them vague
 
 | 评估 | 范围 | 最新结果 | 详情 |
 |---|---|---|---|
-| 单元与规则测试 | `tests/`，不调用模型 | 383 项测试通过 | `npm test` |
+| 单元与规则测试 | `tests/`，不调用模型 | 391 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 97 个用例（英文 38，印尼文 38，中文 beta 6，日文、韩文、法文 beta 各 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 103 个用例（英文 41，印尼文 41，中文 beta 6，日文、韩文、法文 beta 各 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到 8.3%，tropa-mini 91.7% 到 58.3%，greyscope 91.7% 到 91.7%，vanguard 100.0% 到 41.7%（各 12 对） | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
@@ -288,7 +288,7 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 `data/texts/` 中可共享的文本包括英文 1,994 篇人类文本和 1,592 篇机器文本，印尼文 2,777 篇人类文本和 232 篇机器文本，中文 320 篇人类文本和 288 篇机器文本，以及日文、韩文、法文 beta 各 100 篇人类文本和 108 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写、40 篇 Jakarta Lisan 口语叙述、108 篇印尼文学术摘要、278 篇印尼文技术文档、100 条 Hoppscotch 印尼文 UI 文案、100 条 Jitsi Meet 印尼文 UI 文案、100 条 Zulip 印尼文 UI 文案、100 条 Medusa 印尼文 UI 文案、100 条 Strapi 印尼文 UI 文案、157 篇英文 Kubernetes 文档、100 条 Hoppscotch 英文 UI 文案、100 条 Jitsi Meet 英文 UI 文案、100 条 Zulip 英文 UI 文案、100 条 Medusa 英文 UI 文案、100 条 Strapi 英文 UI 文案、180 条 Dolly 提示、440 条中文 HC3 回答、中文的 100 篇维基百科文章和 68 篇生成文本、日文、韩文、法文 beta 各 100 篇维基百科文章和 108 篇生成文本，以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
-规则共 185 条：19 条共享，44 条英文，35 条印尼文，36 条中文，日文、韩文、法文 beta 各 17 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 320 篇人类文本和 288 篇机器文本（`hc3-zh`、`wiki-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章和 68 篇生成文本）上测量，留出 AUC 为 0.599，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章和 108 篇生成文本测量，留出 AUC 分别为较小的 0.545、0.628 和 0.583；各只有一种模型和两套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 43 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.807，印尼文为 0.921。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 383 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
+规则共 185 条：19 条共享，44 条英文，35 条印尼文，36 条中文，日文、韩文、法文 beta 各 17 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 320 篇人类文本和 288 篇机器文本（`hc3-zh`、`wiki-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章和 68 篇生成文本）上测量，留出 AUC 为 0.599，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章和 108 篇生成文本测量，留出 AUC 分别为较小的 0.545、0.628 和 0.583；各只有一种模型和两套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 45 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.807，印尼文为 0.921。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 391 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
 
 ## 路线图
 
