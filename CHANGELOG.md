@@ -2,9 +2,10 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.32.0] — 2026-12-31
 
 ### Added
+- Docs and project links page: `playground/site/index.html` is published beside the playground at https://farrashaykar.github.io/not-just-x/site/index.html and links the live playground, six README languages, docs, npm package, releases, contributing, Code of Conduct and security policy. The playground footer links to it with a relative link, keeping the playground at its existing root URL and free of network code; `tools/links.mjs` now checks local and https links in both published HTML pages, two new tests bring the suite to 383, and six READMEs, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `docs/AUDIT.md` record the page.
 - Paired behaviour coverage: `injection-ui-id` adds the Indonesian counterpart of the UI-injection case, `injection-tool-en` adds the English counterpart of the tool-output injection case, and `short-ui-en`/`short-ui-id` add short-UI restraint cases. Behaviour suite is 97 cases (38 English, 38 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta), with 12 prompt-injection cases; no model matrix rerun has been done for the newer cases. `tests/evals.test.mjs`, `SECURITY.md`, `docs/MODELS.md`, `evals/README.md`, six READMEs and the changelog/docs counts synced.
 - Coverage hardening: new `tests/coverage.test.mjs` adds nine tests for `repro.mjs` human output and code mode, `format.mjs` unit conversions and CLI errors, `checksums.mjs` CLI modes in a temporary root, `social-curate.mjs` CLI and edge filters, `evals/summary.mjs` CLI tables/answers/baselines, `evals/compare/run.mjs` helpers, and loose judge-answer shapes in `evals/run.mjs`. Unit suite is 381 tests; coverage is about 93.5% lines, 84.0% branches and 92.5% functions; six READMEs, `docs/AUDIT.md` and `docs/ROADMAP.md` updated. The 95% line and 85% branch aims remain open, mostly in the CLI paths of `evals/run.mjs` and `evals/compare/run.mjs`.
 - Autonomous overnight plan: `docs/AUTONOMOUS-PLAN.md` records guardrails, gates, baseline metrics, big targets T1 to T7, an ordered overnight queue A to H and a run log; linked from `docs/ROADMAP.md`.

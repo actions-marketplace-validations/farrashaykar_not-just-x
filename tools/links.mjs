@@ -29,6 +29,28 @@ for (const r of readmes) {
   for (const other of readmes) if (other !== r && !text.includes(`href="${other}"`)) { console.log(`${r}: switcher is missing ${other}`); bad++; }
 }
 if (!readmes.includes("README.md")) { console.log("README.md is missing"); bad++; }
-console.log(`${files.length} markdown files checked, ${readmes.length} README translations (${readmes.join(", ")})`);
+// Published GitHub Pages files: local links and assets must resolve, external links must use https.
+const sitePages = ["playground/index.html", "playground/site/index.html"];
+let siteLinks = 0;
+for (const rel of sitePages) {
+  const file = join(ROOT, rel);
+  if (!existsSync(file)) { console.log(`${rel}: missing published page`); bad++; continue; }
+  const html = readFileSync(file, "utf8");
+  if (html.includes("\uFFFD")) { console.log(`${rel}: replacement character`); bad++; }
+  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    const link = m[1];
+    if (link.startsWith("#")) continue;
+    if (/^https?:\/\//.test(link)) {
+      if (!link.startsWith("https://")) { console.log(`${rel}: external link is not https: ${link}`); bad++; }
+      siteLinks++;
+      continue;
+    }
+    if (/^[a-z][\w+.-]*:/i.test(link)) { console.log(`${rel}: unsupported link scheme: ${link}`); bad++; continue; }
+    const target = resolve(dirname(file), link.split("#")[0].split("?")[0]);
+    if (!existsSync(target)) { console.log(`${rel}: missing link target ${link}`); bad++; }
+    siteLinks++;
+  }
+}
+console.log(`${files.length} markdown files checked, ${sitePages.length} published HTML pages (${siteLinks} links), ${readmes.length} README translations (${readmes.join(", ")})`);
 if (bad) { console.log(`${bad} problem${bad === 1 ? "" : "s"} found`); process.exit(1); }
-console.log("links, images, encoding and switchers ok");
+console.log("links, images, site pages, encoding and switchers ok");
