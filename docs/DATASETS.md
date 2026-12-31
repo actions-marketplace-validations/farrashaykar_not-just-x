@@ -66,3 +66,24 @@ These are leads, not accepted data. Check licence, privacy and ToS again before 
 | Tatoeba Indonesian sentences | CC-BY-2.0-FR | Clean small supplement; example sentences, not conversation |
 
 Screened out: Stack Exchange (no Indonesian site and current dump terms), scraped Mastodon/Bluesky/X/Reddit corpora, GitHub comments (not CC licensed), and customer-chat corpora with unconsented data or NC/ND licences.
+
+## Recheck for Indonesian career and written casual texts (31 December 2026)
+
+Autonomous batch C searched Hugging Face dataset search and the datasets server, GitHub repository search and the `data.go.id` CKAN endpoint for licence-clear human written casual Indonesian from 2016 to 2026 and human Indonesian career prose. No new shareable dataset was added because every candidate failed at least one licence, provenance, privacy or human-authorship gate. The checked candidates and reasons:
+
+| Candidate | Licence claimed | Result and reason |
+|---|---|---|
+| `alflax77/glints-job-scraping`, `dennyans/glints-job-scraping`, `irfanfa/glints-job-scraping` (Hugging Face) | MIT tag | Same scraped Glints job-listing data uploaded three times; `source_platform` and `category_scraped` fields show platform scraping. The uploader cannot establish redistribution rights for platform content, and company/contact details are mixed in. Rejected |
+| `mfhumam/CV-LinkedIn` (Hugging Face) | MIT tag | Real resumes with names, locations, profile links, work history and images. Personal data and no consent. Rejected |
+| `jakartaresearch/poem-tweets` (Hugging Face) | CC-BY-4.0 | Tweets; platform terms, personal data and poem fragments rather than prose casual writing. Rejected |
+| `IndoNLP/indonlu` `emot_emotion-twitter` (GitHub, MIT) | MIT | Tweets collected from Twitter, with platform terms, personal/political content and masked handles; not safe to redistribute as a human casual corpus despite the repo licence. Rejected |
+| `beldua/indonesian-career-skills-50` (Hugging Face) | Apache-2.0 | No data splits or rows served and appears to be a skills list, not career prose. Rejected |
+| `datahiveai/indonesian-conversations-sample` (Hugging Face) | CC-BY-4.0 | Audio-only samples without transcripts. Rejected for this text batch |
+| `tegar1kemang/indonesian-chat`, `fvandi/indonesian-chat-general-50`, `danfikri/indonesian-chat-data` (Hugging Face) | MIT/Apache-2.0 tags | Short chat pairs with an assistant style and no human-authorship provenance; likely synthetic or assistant-generated. Rejected |
+| `dataset-rewriter/Synthetic-Persona-Chat-1k-translated-into-casual-Indonesian...`, `dataset-rewriter/SmallTalkDialogues-translated-into-casual-Indonesian...` (Hugging Face) | MIT | Machine-translated synthetic dialogue, not human-written Indonesian. Rejected |
+| `psetialana/multi_session_chat-informal_indonesian` (Hugging Face) | GPL-3.0 | Licence outside the allowed list and human provenance unclear. Rejected |
+| `satyawikananda/awesome-loker-it-indonesia` (GitHub) | MIT | Curated link list, not licensed prose; underlying job ads are not clearly licensed. Rejected |
+| `yasirabd/crawling-loker-indonesia` (GitHub) | MIT | Scrapes Jobstreet and Glints; platform terms and uploader's rights over the content unclear. Rejected |
+| `data.go.id` CKAN search for lowongan kerja, karier and cv | Portal terms | API returned HTML rather than JSON in the check; no accessible dataset found within the timebox. Blocked |
+
+Existing gated leads remain unchanged: Mozilla Data Collective podcast transcripts need an account and access approval; Karya's full corpus is paid and spoken rather than typed; Tatoeba sentences are CC-BY-2.0-FR example sentences, not recent conversational prose; the shared X/Twitter corpora are ruled out by platform terms. The remaining gaps are tracked in [data/README.md](../data/README.md) and [ROADMAP.md](ROADMAP.md) B1 and B2.
