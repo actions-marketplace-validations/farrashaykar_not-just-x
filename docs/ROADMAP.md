@@ -1,6 +1,6 @@
 # Development plan
 
-Updated 31 December 2026. The released baseline is v0.32.0; the 0.32.0, 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The autonomous overnight queue and big targets are in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md); the backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 31 December 2026. The released baseline is v0.33.0; the 0.33.0, 0.32.0, 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The autonomous overnight queue and big targets are in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md); the backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta and beta packs for Japanese, Korean and French. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, units, time windows, names, dates, quotes, citations, qualifiers, duties, layout and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
@@ -57,19 +57,19 @@ Five batches broaden the evidence and community foundations without changing any
 | Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
 | Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
-## Post-0.32.0 work
+## 0.33.0 release work
 
-Unreleased changes after 0.32.0:
+The 0.33.0 slice includes the post-0.32.0 work and marathon 2:
 
 | Area | State |
 |---|---|
 | CLI, fact and eval hardening | Unknown flags and missing flag values are rejected with usage errors, missing input files report clean errors, the Action fact gate falls back to `HEAD~1` on zero `BASE_SHA`, `update.mjs` only treats GitHub remotes as the official clone, CJK voice metrics count characters, eval judge tags are escaped and numeric options validated, visuals derive the 185 rule count, the playground warns on short Japanese text, and MCP and Action metadata list all six languages |
 | Fifth UI source | `strapi-en` and `strapi-id` add 100 short English and 100 Indonesian UI strings each from the Strapi admin translations (MIT Expat files outside `ee/`, pinned commit `34eb437`), bringing UI evidence to five products and 500 strings per language; shareable texts hold 1,994 English and 2,777 Indonesian human rows with held-out AUC 0.807 English and 0.921 Indonesian |
 | Writing hardening: newsletter | New `content/newsletter` sub-medium with subject-line and preview guidance, exact-fact rules, examples in English and Indonesian, manifest aliases, routing tests and paired `newsletter-subject-en`/`newsletter-subject-id` behaviour cases; six README tables |
-| Coding hardening: API reference | New `code/api-reference` sub-medium (45 sub-mediums) with endpoint, SDK, CLI help and config reference guidance, real examples and missing-fact gaps, manifest aliases, routing tests, paired `api-reference-en`/`api-reference-id` behaviour cases (101 cases) and six README tables |
+| Coding hardening: API reference | New `code/api-reference` sub-medium (45 sub-mediums) with endpoint, SDK, CLI help and config reference guidance, real examples and missing-fact gaps, manifest aliases, routing tests, paired `api-reference-en`/`api-reference-id` behaviour cases (101 cases then, 103 after the academic pair) and six README tables |
 | Medium readiness gate | `tests/mediums.test.mjs` enforces a core reference with read-first, examples and second-pass guidance, sub references with routing aliases, paired English/Indonesian behaviour cases, clear domain routing and the README status; all 11 domains are marked Ready in the six READMEs, and `docs/ARCHITECTURE.md` records that Ready means reference and test readiness, not corpus proof |
 | Beta language readiness gate | New `docs/LANGUAGE-READINESS.md` records stability criteria, current corpus/rules/cases/AUC counts and the native review sign-off table for Mandarin, Japanese, Korean and French; `tests/language-readiness.test.mjs` checks the counts, beta markers and missing-review gate; all four packs stay beta because native review and wider human genres are still missing |
-| Evaluation and engineering depth | Six meaningful tests for route CLI branches, sub-reference guidance, newsletter cross-links and readiness criteria bring the suite to 400 tests; coverage is about 93.87% lines, 84.06% branches and 92.89% functions; 103 behaviour cases; the 95% line and 85% branch aims remain open, mostly in eval runner CLI paths |
+| Evaluation and engineering depth | Six meaningful tests for route CLI branches, sub-reference guidance, newsletter cross-links and readiness criteria bring the suite to 400 tests; coverage is about 93.9% lines, 84.0% branches and 92.9% functions; 103 behaviour cases; the 95% line and 85% branch aims remain open, mostly in eval runner CLI paths |
 | Still gated | Indonesian career texts and written casual Indonesian from 2016 to 2026 remain missing; Mandarin, Japanese, Korean and French stay beta without native review; Brazilian Portuguese stays deferred; newer behaviour cases have no model matrix rerun |
 
 ## 0.32.0 release work
@@ -236,7 +236,8 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 | 0.30.0 | Mandarin and UI evidence, Chinese injection case, coverage floor, Code of Conduct (delivered) | A4, A6, B2, B3, C3, community | Broader Mandarin corpus (320 human, 288 machine, AUC 0.599); Hoppscotch and Jitsi UI strings (200 per language, AUC 0.802 English and 0.919 Indonesian); `injection-zh` brings behaviour suite to 90 cases; CI coverage floors at 85/70/80; `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0; beta labels stay until wider corpus and native review |
 | 0.31.0 | Live playground, third UI source, updater CLI tests (delivered) | C1, B2, B3, C3 | `playground/` live on GitHub Pages at https://farrashaykar.github.io/not-just-x/; `zulip-en` and `zulip-id` bring UI evidence to three products and 300 strings per language, shareable texts 1,794 English and 2,577 Indonesian human rows with held-out AUC 0.804 English and 0.919 Indonesian; `update.mjs` main branches covered, 372 tests |
 | 0.32.0 | Fourth UI source, beta corpus depth, paired behaviour coverage, coverage hardening, docs links page (delivered) | A, B, D, E, F; C recheck blocked, C1, C3, B2, B3 | `medusa-en` and `medusa-id` bring UI evidence to four products and 400 strings per language with shareable texts 1,894 English and 2,677 Indonesian human rows and held-out AUC 0.805 English and 0.920 Indonesian; `prompts-beta-2.json` brings `generated-ja`, `generated-ko` and `generated-fr` to 108 machine rows each across 14 genres with held-out AUC 0.545, 0.628 and 0.583; behaviour suite is 97 cases with 12 injection cases and no model rerun for the newer cases; 383 tests; static docs links page at https://farrashaykar.github.io/not-just-x/site/index.html; all beta labels stay |
-| 0.33.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
+| 0.33.0 | Fifth UI source, newsletter and API-reference sub-mediums, medium readiness, beta readiness checklist, 400 tests (delivered) | T1, T4, T8, T9, T10 | 5 UI products and 500 strings per language (shareable texts 1,994 English and 2,777 Indonesian human rows, AUC 0.807/0.921); 45 sub-mediums and all 11 domains marked Ready under `tests/mediums.test.mjs`; newsletter and API-reference references and paired cases; 103 behaviour cases; 400 tests; beta readiness doc and test keep all four beta labels pending native review; coverage about 93.9/84.0/92.9 with 95/85 aims open |
+| 0.34.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.
 
