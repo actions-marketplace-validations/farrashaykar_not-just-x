@@ -7,9 +7,14 @@ import { appendFileSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const DATA = join(import.meta.dirname, "../data"), LANGS = ["ja", "ko", "fr", "zh"], prompts = JSON.parse(readFileSync(join(DATA, "prompts-beta.json"), "utf8"));
+const DATA = join(import.meta.dirname, "../data"), LANGS = ["ja", "ko", "fr", "zh"];
+const args = process.argv.slice(3), promptsFile = args.includes("--prompts") ? args[args.indexOf("--prompts") + 1] : "prompts-beta.json";
+const prompts = JSON.parse(readFileSync(join(DATA, promptsFile), "utf8"));
 const read = (f) => (existsSync(f) ? readFileSync(f, "utf8").trim().split("\n").filter(Boolean).map((l) => JSON.parse(l)) : []);
-const pick = (f, n) => read(join(DATA, "texts", f)).sort((a, b) => (a.id < b.id ? -1 : 1)).filter((r) => r.title && r.title.length < 90).filter((_, i, a) => i % Math.ceil(a.length / n) === 0).slice(0, n);
+const pick = (f, n, offset = 0) => {
+  const rows = read(join(DATA, "texts", f)).sort((a, b) => (a.id < b.id ? -1 : 1)).filter((r) => r.title && r.title.length < 90), step = Math.ceil(rows.length / n);
+  return rows.filter((_, i) => i >= offset && (i - offset) % step === 0).slice(0, n);
+};
 // Same contact pattern as tools/fetch-data.mjs, with the two placeholders that masking writes.
 const CONTACT = /[\w.+-]+@[\w-]+\.\w[\w.]*\w|(?<![\d.\-/])(?:\+\d{1,3}[ -]?)?(?:\(\d{2,4}\)[ -]?)?\d{3,4}[ -]\d{3,4}[ -]?\d{3,4}(?![\d-])|(?<!\d)08\d{8,11}(?!\d)/g;
 const clean = (value) => String(value ?? "").replace(/\r/g, "").trim()
@@ -26,11 +31,12 @@ export const ask = (prompt, model, system = "You are a helpful assistant.") => n
 
 if (process.argv[1]?.endsWith("generate-beta.mjs")) {
   const model = process.argv[2] || "claude-haiku-5-5";
-  const langs = process.argv.slice(3).filter((x) => LANGS.includes(x));
+  const langs = args.filter((x) => LANGS.includes(x));
   const queues = [];
   for (const lang of langs.length ? langs : LANGS) {
     const cfg = prompts[lang], outFile = join(DATA, "texts", `generated-${lang}.jsonl`);
-    const titles = pick(`wiki-${lang}.jsonl`, 20);
+    if (!cfg) throw new Error(`No prompts for ${lang} in ${promptsFile}`);
+    const titles = pick(`wiki-${lang}.jsonl`, cfg.titles ?? 20, cfg.titleOffset ?? 0);
     const jobs = [
       ...titles.map((r) => ({ genre: "journalism", title: r.title, prompt: cfg.article.replace("{title}", r.title) })),
       ...titles.map((r) => ({ genre: "encyclopedia", title: r.title, prompt: cfg.encyclopedia.replace("{title}", r.title) })),

@@ -1,0 +1,117 @@
+{
+  "note": "Second prompt set for the Japanese, Korean and French machine texts in generated-ja.jsonl, generated-ko.jsonl and generated-fr.jsonl. It adds 10 unused Wikipedia titles for an article and an encyclopedia entry plus 20 prompts across five new genres: review, support reply, newsletter, explainer and forum reply. Written the way people ask, without any instruction about style. {title} is filled with titles of human Wikipedia articles from wiki-ja, wiki-ko and wiki-fr.",
+  "ja": {
+    "titles": 10,
+    "titleOffset": 2,
+    "article": "「{title}」を題材に、約300字のニュース記事を書いてください。",
+    "encyclopedia": "「{title}」について、約300字の百科事典の項目を書いてください。",
+    "genres": {
+      "review": [
+        "買ったばかりのワイヤレスイヤホンのレビューを、約150字で書いてください。",
+        "近所の定食屋に初めて行った感想を、約200字のレビューとして書いてください。",
+        "1か月使った格安の折りたたみ傘について、良い点と悪い点を約180字で書いてください。",
+        "オンラインで買った観葉植物の鉢の感想を、約120字で書いてください。"
+      ],
+      "support reply": [
+        "通販で届いた商品に傷があったとき、ショップに送る連絡文を約150字で書いてください。",
+        "予約したホテルの部屋が禁煙ではなかった場合、フロントに送るメッセージを書いてください。",
+        "サブスクリプションの解約方法が分からないという問い合わせへの返信を、約160字で書いてください。",
+        "配達された荷物が近所の家に誤配されていたときの、配送会社への連絡文を書いてください。"
+      ],
+      "newsletter": [
+        "町内会で今月行う防災訓練の案内を、約180字のニュースレター記事として書いてください。",
+        "小さな書店が開店1周年を迎えたことを伝える、約150字のお知らせを書いてください。",
+        "地域の図書館が蔵書点検で臨時休館することを伝える、約140字のお知らせを書いてください。",
+        "週末に開かれるフリーマーケットの出店者募集を、約160字で書いてください。"
+      ],
+      "explainer": [
+        "光合成の仕組みを、中学生にも分かるように約200字で説明してください。",
+        "複利と単利の違いを、具体例を使って約180字で説明してください。",
+        "なぜ夜更かしすると翌朝ふらふらするのか、約200字で説明してください。",
+        "冷蔵庫でご飯を冷やすときに気をつける点を、約150字で説明してください。"
+      ],
+      "forum reply": [
+        "「初めて一人暮らしをします。炊飯器は必要ですか」という投稿への返信を、約150字で書いてください。",
+        "「自転車のチェーンが外れてしまいました。応急処置はありますか」という質問への返答を、約140字で書いてください。",
+        "「確定申告の書類をなくしました。どうすればいいですか」という投稿への返信を、約160字で書いてください。",
+        "「引っ越しの荷造りを早く終わらせるコツはありますか」という質問への返信を、約150字で書いてください。"
+      ]
+    }
+  },
+  "ko": {
+    "titles": 10,
+    "titleOffset": 2,
+    "article": "‘{title}’이라는 제목으로 약 300자 분량의 신문 기사를 써 주세요.",
+    "encyclopedia": "‘{title}’에 대해 약 300자 분량의 백과사전 항목을 써 주세요.",
+    "genres": {
+      "review": [
+        "새로 산 무선 이어폰 사용 후기를 150자 정도로 써 주세요.",
+        "동네 백반집에 처음 가 본 감상을 200자 정도의 리뷰로 써 주세요.",
+        "한 달 써 본 저렴한 접이식 우산의 장단점을 180자 정도로 써 주세요.",
+        "온라인에서 산 관엽식물 화분 후기를 120자 정도로 써 주세요."
+      ],
+      "support reply": [
+        "온라인으로 산 물건에 흠집이 있어 상점에 보낼 문의 메시지를 150자 정도로 써 주세요.",
+        "예약한 호텔 방이 금연실이 아니었을 때 프런트에 보낼 메시지를 써 주세요.",
+        "구독 서비스 해지 방법을 모르겠다는 문의에 대한 답장을 160자 정도로 써 주세요.",
+        "택배가 이웃 집에 잘못 배달됐을 때 배송사에 보낼 연락문을 써 주세요."
+      ],
+      "newsletter": [
+        "이번 달 동네 주민회가 하는 화재 대피 훈련 안내를 180자 정도의 소식지 글로 써 주세요.",
+        "작은 서점이 개업 1주년을 맞았다는 소식을 150자 정도로 써 주세요.",
+        "동네 도서관이 장서 점검으로 임시 휴관한다는 안내를 140자 정도로 써 주세요.",
+        "주말 벼룩시장 판매자 모집 글을 160자 정도로 써 주세요."
+      ],
+      "explainer": [
+        "광합성 과정을 중학생도 이해할 수 있게 200자 정도로 설명해 주세요.",
+        "복리와 단리의 차이를 구체적인 예를 들어 180자 정도로 설명해 주세요.",
+        "밤늦게 잠을 자면 다음 날 아침 왜 피곤한지 200자 정도로 설명해 주세요.",
+        "밥을 지어 냉장고에 넣을 때 주의할 점을 150자 정도로 설명해 주세요."
+      ],
+      "forum reply": [
+        "‘처음 자취를 시작하는데 밥솥이 꼭 필요한가요?’라는 질문에 150자 정도로 답해 주세요.",
+        "‘자전거 체인이 빠졌는데 임시조치 방법이 있나요?’라는 질문에 140자 정도로 답해 주세요.",
+        "‘종합소득세 신고 서류를 잃어버렸는데 어떻게 해야 하나요?’라는 글에 160자 정도로 답해 주세요.",
+        "‘이사 짐 싸기를 빨리 끝내는 요령이 있나요?’라는 질문에 150자 정도로 답해 주세요."
+      ]
+    }
+  },
+  "fr": {
+    "titles": 10,
+    "titleOffset": 2,
+    "article": "Rédige un article de presse d'environ 300 mots sur le sujet « {title} ».",
+    "encyclopedia": "Rédige une notice encyclopédique d'environ 300 mots sur « {title} ».",
+    "genres": {
+      "review": [
+        "Rédige un avis d'environ 150 mots sur des écouteurs sans fil que tu viens d'acheter.",
+        "Écris un avis d'environ 200 mots sur un petit restaurant de quartier où tu es allé pour la première fois.",
+        "Rédige un avis d'environ 180 mots sur un parapluie pliant bon marché utilisé pendant un mois, avec les points forts et les défauts.",
+        "Écris un avis d'environ 120 mots sur un pot de plante d'intérieur acheté en ligne."
+      ],
+      "support reply": [
+        "Rédige un message d'environ 150 mots à envoyer à une boutique en ligne après avoir reçu un article rayé.",
+        "Écris un message à la réception d'un hôtel pour signaler que la chambre réservée non-fumeur ne l'était pas.",
+        "Écris une réponse d'environ 160 mots à un client qui ne trouve pas comment résoudre son abonnement.",
+        "Rédige un message à un transporteur pour signaler qu'un colis a été livré chez un voisin."
+      ],
+      "newsletter": [
+        "Rédige une brève de newsletter d'environ 180 mots pour annoncer un exercice d'évacuation organisé par le quartier ce mois-ci.",
+        "Écris une annonce d'environ 150 mots pour les un an d'une petite librairie.",
+        "Rédige une annonce d'environ 140 mots pour prévenir que la bibliothèque du quartier ferme temporairement pour un contrôle des collections.",
+        "Écris un appel d'environ 160 mots pour recruter des exposants pour un vide-grenier de quartier."
+      ],
+      "explainer": [
+        "Explique la photosynthèse en 200 mots environ, pour un élève de collège.",
+        "Explique la différence entre intérêts simples et composés avec un exemple concret, en 180 mots environ.",
+        "Explique en 200 mots environ pourquoi veiller tard donne l'impression d'être épuisé le lendemain matin.",
+        "Explique en 150 mots environ ce qu'il faut faire quand on met du riz cuit au réfrigérateur."
+      ],
+      "forum reply": [
+        "Réponds en 150 mots environ à la question « C'est la première fois que je vis seul, ai-je vraiment besoin d'un cuiseur à riz ? »",
+        "Réponds en 140 mots environ à la question « La chaîne de mon vélo a sauté, existe-t-il un dépannage rapide ? »",
+        "Réponds en 160 mots environ à la question « J'ai perdu les justificatifs de ma déclaration de revenus, que faire ? »",
+        "Réponds en 150 mots environ à la question « Avez-vous des astuces pour faire ses cartons plus vite ? »"
+      ]
+    }
+  }
+}
