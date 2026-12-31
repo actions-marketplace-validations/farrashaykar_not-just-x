@@ -19,7 +19,7 @@ Le français est en beta. Les règles et exemples viennent de l'usage français,
 | Tiret dramatique | « Le prix est bas — les fonctions sont nombreuses — le support suit » | Des points et des virgules ; garder un tiret pour une vraie interruption |
 | Fin pleine d'espoir | « J'espère que cela vous aidera », « N'hésitez pas à partager », « Ensemble, nous allons réussir ! » | Finir sur le dernier fait ou la prochaine étape datée |
 | Remerciement de fin | « Merci de votre lecture », « J'espère que cet article vous a plu », « À bientôt pour un prochain article » | Finir sur le dernier fait ou la prochaine étape datée |
-| Appel générique | « Qu'en pensez-vous ? », « Commentez ci-dessous », « Abonnez-vous » | S'arrêter au dernier point concret ; une seule demande si elle est utile |
+| Appel générique | « Qu'en pensez-vous ? », « Commentez ci-dessous », « Abonnez-vous », « Contactez-nous dès aujourd'hui ! », « N'hésitez pas à nous contacter » | S'arrêter au dernier point concret ; une seule demande si elle est utile |
 | Hedges empilés | « Cela pourrait peut-être avoir un impact » | Un seul hedge, ou le chiffre et la limite |
 | Certitude excessive | « N'est rien d'autre qu'une révolution », « Il ne fait aucun doute que », « Sans l'ombre d'un doute » | Dire ce qui a changé et de combien |
 | Reste de chatbot | « En tant qu'IA », « Voici quelques conseils », « N'hésitez pas à demander » | Supprimer et commencer par la réponse |
@@ -69,6 +69,12 @@ La politesse (« vous », « nous vous prions », « cordialement »), les formu
 > Original : Le dossier est prêt. Merci de votre lecture.
 >
 > Réécrit : Le dossier est prêt.
+
+**Annonce, faits et limites**
+
+> Original : Grâce à notre solution innovante, le temps de traitement peut baisser de 40 % au maximum, soit environ deux heures par semaine. Des milliers d'entreprises nous font confiance. L'essai gratuit est ouvert jusqu'au 15 avril et l'accueil répond du lundi au vendredi, de 10 h à 17 h. N'hésitez pas à nous contacter dès aujourd'hui !
+>
+> Réécrit : Le temps de traitement peut baisser de 40 % au maximum, soit environ deux heures par semaine. L'essai gratuit est ouvert jusqu'au 15 avril et l'accueil répond du lundi au vendredi, de 10 h à 17 h.
 
 ## Typographie
 

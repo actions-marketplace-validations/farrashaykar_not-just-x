@@ -21,7 +21,13 @@ test("a trigger case may stop at its turn limit", () => {
   const s = summary([{ name: `trigger-yes-${trigger.find((c) => c.fires).name}`, arms: { with: [run([{ name: "skill", passed: true }], "exit 1: Reached maximum number of turns (3)")] } }]);
   assert.equal(s.broken, 0); assert.match(s.table, /100% \(1\/1\)/);
 });
-test("a failed check fails the run", () => assert.match(summary([{ name, arms: { with: [run([ok, { name: "judge-1", passed: false }])] } }]).table, /0% \(0\/1\)/));
+test("a failed check fails the run and beta language headings are named", () => {
+  assert.match(summary([{ name, arms: { with: [run([ok, { name: "judge-1", passed: false }])] } }]).table, /0% \(0\/1\)/);
+  for (const [lang, heading] of [["ja", "Japanese (beta)"], ["ko", "Korean (beta)"], ["fr", "French (beta)"]]) {
+    const c = behaviour.find((x) => x.lang === lang);
+    assert.match(summary([{ name: c.name, arms: { with: [run([ok])] } }]).table, new RegExp(heading.replace(/[()]/g, "\\$&")));
+  }
+});
 test("ten prompts start the skill and ten do not", () => assert.deepEqual([trigger.filter((c) => c.fires).length, trigger.filter((c) => !c.fires).length], [10, 10]));
 test("both main languages have cases for every purpose and beta packs cover Chinese slang and casual voice in Japanese, Korean and French", () => {
   for (const about of new Set(behaviour.map((c) => c.about))) for (const lang of ["en", "id"]) assert.ok(behaviour.some((c) => c.about === about && c.lang === lang), `${about} ${lang}`);

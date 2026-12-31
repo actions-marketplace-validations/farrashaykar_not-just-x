@@ -101,9 +101,9 @@ const rules = [
   },
   {
     id: "fr-empty-cta", strength: 2, onlyIn: ["general", "content", "product"],
-    why: "A comment or follow prompt that fits any post.", fix: "Stop at the last real point, or ask for one thing you really need.",
-    find: /qu['’]en pensez-vous|dites-moi en commentaire|commentez ci-dessous|abonnez-vous|likez et partagez|n['’]oubliez pas de (?:liker|partager|vous abonner)|partagez si vous êtes d['’]accord/giu,
-    examples: [["Qu'en pensez-vous ? Dites-moi en commentaire et n'oubliez pas de liker et partager !", "L'adresse du magasin est 3 rue de la Gare."], ["Abonnez-vous et likez et partagez cet article !", "Le prochain atelier aura lieu le 8 novembre."]],
+    why: "A comment, follow or generic contact prompt that fits any post.", fix: "Stop at the last real point, or ask for one thing you really need.",
+    find: /qu['’]en pensez-vous|dites-moi en commentaire|commentez ci-dessous|abonnez-vous|likez et partagez|n['’]oubliez pas de (?:liker|partager|vous abonner)|partagez si vous êtes d['’]accord|n['’]hésitez pas à (?:nous )?contacter|contactez-nous dès (?:aujourd'hui|maintenant)/giu,
+    examples: [["Qu'en pensez-vous ? Dites-moi en commentaire et n'oubliez pas de liker et partager !", "L'adresse du magasin est 3 rue de la Gare."], ["Abonnez-vous et likez et partagez cet article !", "Le prochain atelier aura lieu le 8 novembre."], ["L'essai gratuit est ouvert jusqu'au 15 avril. N'hésitez pas à nous contacter dès aujourd'hui !", "L'essai gratuit est ouvert jusqu'au 15 avril."]],
     fine: ["Si vous avez une question, posez-la à l'accueil.", "L'adresse est 3 rue de la Gare."],
   },
   {
