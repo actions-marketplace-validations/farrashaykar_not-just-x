@@ -875,10 +875,10 @@ const rules = [
   },
   {
     id: "zh-ai-disclaimer", strength: 2,
-    why: "A generic disclaimer or capability denial belongs to a chatbot, not the text.", fix: "Delete it, or give the one limit or next step a reader can use.",
-    find: /以上(?:内容|建议|回答|信息)仅供参考|不构成(?:任何)?(?:专业|投资|医疗|法律|税务)建议|请(?:务必)?(?:咨询|结合)(?:专业|当地|相关)(?:人士|机构|部门|规定)|我无法(?:访问|浏览|获取|核实)[^。\n]{0,20}|本回答(?:仅|只)代表[^。\n]{0,20}/gu,
-    examples: [["以上内容仅供参考，不构成投资建议，请咨询专业人士。", "买之前先看费率表，去年这款产品年化是 2.1%。"], ["我无法获取您的实时库存，请以门店为准。", "门店库存每小时更新一次，去之前打 021-555-0134 问一声。"]],
-    fine: ["这份合同需要法务确认。"],
+    why: "A generic chatbot sign-off adds no information; substantive limits and warnings are not boilerplate.", fix: "Delete the empty sign-off, or keep the specific limit, warning or next step.",
+    find: /以上(?:内容|建议|回答|信息)仅供参考|本回答(?:仅|只)代表[^。\n]{0,20}|好的[，,]以下是[^。\n]{0,30}|希望(?:以上|这些)(?:内容|信息)?(?:能)?对(?:你|您)(?:有所|有)?帮助/gu,
+    examples: [["以上内容仅供参考，不构成投资建议，请咨询专业人士。", "买之前先看费率表，去年这款产品年化是 2.1%。"], ["希望以上内容对您有帮助，欢迎随时提问。", "门店库存每天 9 点更新，去之前打 021-555-0134 问一声。"]],
+    fine: ["这份合同需要法务确认。", "以上数据截至 2025 年 12 月，样本只覆盖三个城市，不能代表全国。", "如有胸痛、呼吸困难等症状，请立即拨打急救电话。"],
   },
   {
     id: "zh-hedge-stack", strength: 2,
@@ -1034,8 +1034,9 @@ exports.default = rules.map((r) => ({ lang: "zh", ...r }));
 });
 __define("skills/not-just-x/rules/ja.mjs", function (exports, require) {
 "use strict";
-// Rules for Japanese (beta), written from Japanese usage. Keigo, keigo-like forms used for real politeness and
-// ordinary conjunctions are not flagged by themselves. The pack is beta until it has a measured corpus and native review.
+// Rules for Japanese (beta), written from Japanese usage. Keigo, single ordinary polite requests (such as
+// ご確認いただければ幸いです), ordinary conjunctions and other real politeness are not flagged by themselves.
+// The pack is beta until it has a measured corpus and native review.
 const rules = [
   {
     id: "ja-leftover-chat", strength: 3,
@@ -1081,10 +1082,20 @@ const rules = [
   },
   {
     id: "ja-formal-pile", strength: 2,
-    why: "Report-style verbs and double politeness take three words to say one action.", fix: "Use the plain verb or say who does what by when.",
-    find: /[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|(?:検討|確認)させていただきます|ご確認いただければ幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)|させていただく形になります/gu,
+    why: "Stacked report-style verbs and double politeness bury a plain action; one ordinary polite request is normal Japanese.", fix: "Use the plain verb where it fits, or say who does what by when; keep normal keigo when the register needs it.",
+    measure: (doc) => {
+      const source = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)`;
+      const hardSource = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります`;
+      const out = [];
+      for (const s of doc.sentences) {
+        const all = [...s.text.matchAll(new RegExp(source, "gu"))], hard = [...s.text.matchAll(new RegExp(hardSource, "gu"))];
+        const chosen = hard.length ? hard : all.length >= 2 ? all : [];
+        for (const m of chosen) out.push({ index: s.index + m.index, quote: m[0] });
+      }
+      return out;
+    },
     examples: [["システムを導入することで、業務を効率化することが可能です。ぜひご検討いただければ幸いです。", "システムを入れると、伝票処理の時間が半分になります。"], ["資料を確認させていただきますので、ご確認のほどよろしくお願いいたします。", "資料を見て、金曜までに返事をください。"]],
-    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。"],
+    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。", "ご確認いただければ幸いです。", "ご確認のほどよろしくお願いいたします。", "資料を確認させていただきます。"],
   },
   {
     id: "ja-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],

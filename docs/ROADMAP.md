@@ -64,6 +64,8 @@ Five batches broaden the evidence and community foundations without changing any
 | Chinese free-model data | `data/prompts-zh-2.json` plus two free models (`opencode/deepseek-v4.1-flash-free` 12 texts, a second free model 11 texts; exact IDs in `data/texts/generated-zh.jsonl`) bring `generated-zh` to 91 rows and Mandarin machine corpus to 311 rows; held-out AUC 0.605; beta label stays |
 | C9 practice tasks | Added paired English/Indonesian practice tasks for image prompts, slide decks, SEO copy and localisation (shared reference); practice is 48 files per language; retrieval label set stays at 40 |
 | Beta free-model data | `prompts-beta-3.json` and free models add 21 Japanese, 14 Korean and 16 French machine texts (129/122/124 total); held-out AUC 0.552/0.610/0.544; beta labels stay |
+| ClawHub audit follow-up | All 23 findings on latest skill version 1.0.3 (18 from 1.0.2 plus five; audit 31 December 2026) addressed or documented in `docs/SECURITY-AUDIT.md`: `allowed-tools` scope, 198-line `SKILL.md` with `references/cli.md` and `references/revision.md`, pasted-draft privacy/retention and owner-only temp-copy guidance, Japanese ordinary keigo preserved while stacked politeness is flagged, generic aliases removed, career privacy temp-file guidance, Mandarin caveat preservation, safe `repro --out`, DOI lookup allowlist, and folder-local updater without `git pull`; 410 tests, coverage 93.94/84.32/93.24 |
+| Repository metadata | `.github/repo-meta.json` description names English, Indonesian and beta Mandarin/Japanese/Korean/French; homepage set to live playground; topics add `japanese`, `korean`, `french` and `code-quality` (20 topics) |
 
 ## 0.34.0 release work
 

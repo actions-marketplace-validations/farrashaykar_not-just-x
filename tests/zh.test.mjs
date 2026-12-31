@@ -57,7 +57,7 @@ export const drafts = [
   },
   {
     id: "help-center",
-    rules: ["zh-you-ever", "zh-list-announcement", "zh-vague-filler", "zh-ai-disclaimer"],
+    rules: ["zh-you-ever", "zh-list-announcement", "zh-vague-filler"],
     before: "在快节奏的现代生活中，忘记密码是常有的事。以下是两个步骤：第一，打开设置；第二，点击重置。一般情况下，链接会在 10 分钟内发到邮箱，有效期 24 小时。收不到时打客服电话 400-123-4567，如有问题请咨询专业人士。",
     after: "重置密码：打开设置，点“重置密码”。链接会在 10 分钟内发到邮箱，24 小时内有效。收不到时打客服电话 400-123-4567。",
     keep: ["10 分钟", "24 小时", "400-123-4567"],
@@ -182,4 +182,11 @@ test("casual Mandarin edits keep particles and slang while removing template hab
     assert.equal(facts.changed, 0, `${d.id}: ${JSON.stringify(facts.items)}`);
     for (const kind of ["qualifier", "date", "modality"]) assert.ok(!facts.items.some((x) => x.kind === kind), `${d.id}: ${kind} changed: ${JSON.stringify(facts.items)}`);
   }
+});
+
+test("substantive Mandarin limits and warnings are not flagged as chatbot boilerplate", () => {
+  const substantive = inspect("以上数据截至 2025 年 12 月，样本只覆盖三个城市，不能代表全国。这份合同需要法务确认。如有胸痛、呼吸困难等症状，请立即拨打急救电话。", { lang: "zh", mode: "general" });
+  assert.ok(!substantive.findings.some((f) => f.rule === "zh-ai-disclaimer"));
+  const boilerplate = inspect("以上内容仅供参考，希望以上内容对您有帮助。", { lang: "zh", mode: "general" });
+  assert.ok(boilerplate.findings.some((f) => f.rule === "zh-ai-disclaimer"));
 });

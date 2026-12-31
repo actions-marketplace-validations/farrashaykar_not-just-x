@@ -10,9 +10,11 @@
     "fr": "language/french.md"
   },
   "shared": [
+    "cli.md",
     "formatting.md",
     "hardening.md",
     "localisation.md",
+    "revision.md",
     "language/register.md",
     "language/slang-abbreviations.md",
     "language/voice.md"
@@ -167,18 +169,19 @@
         },
         "pricing-support": {
           "file": "mediums/product/pricing-support.md",
-          "when": "pricing, FAQ, support replies, user-facing release notes",
+          "when": "pricing pages, FAQ, customer reply drafts, user-facing release notes",
           "aliases": [
             "pricing",
-            "price",
+            "pricing page",
+            "pricing table",
+            "subscription tiers",
             "harga",
             "paket harga",
             "harga paket",
-            "plan",
             "faq",
-            "support",
-            "balasan support",
-            "refund",
+            "customer reply",
+            "balasan pelanggan",
+            "return policy",
             "pengembalian dana",
             "kebijakan pengembalian",
             "release notes",
@@ -668,8 +671,7 @@
             "laporan manajemen",
             "ringkasan eksekutif",
             "sales report",
-            "sales summary",
-            "summary",
+            "executive dashboard",
             "analytics"
           ]
         },
@@ -734,8 +736,9 @@
             "rubrik",
             "lesson plan",
             "rencana pelajaran",
-            "explanation",
-            "penjelasan",
+            "lesson guide",
+            "teaching guide",
+            "panduan mengajar",
             "pengajaran",
             "teaching"
           ]

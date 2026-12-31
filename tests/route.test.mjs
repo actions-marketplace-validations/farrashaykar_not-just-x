@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { routeQuery } from "../skills/not-just-x/scripts/route.mjs";
@@ -87,6 +87,16 @@ test("route CLI rejects invalid --top and unreadable drafts", () => {
   const missing = spawnSync(process.execPath, [script, "caption", "--draft", join(ROOT, "no-such-file.md")], { encoding: "utf8" });
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /cannot read/);
+});
+test("generic everyday aliases are not router triggers", () => {
+  const manifest = JSON.parse(readFileSync(join(ROOT, "skills/not-just-x/references/manifest.json"), "utf8"));
+  const all = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation"]) assert.ok(!all.includes(bad), `generic alias still present: ${bad}`);
+  for (const q of ["the support team sent a note", "a simple plan for Saturday", "a short summary of the meeting", "an explanation of photosynthesis"]) {
+    const r = route(q);
+    assert.notEqual(r.chosen?.sub, "product/pricing-support", q);
+    assert.equal(r.subs[0]?.key, r.chosen?.sub, q);
+  }
 });
 test("route CLI human output lists sub files, alternatives and review notes", () => {
   const script = join(ROOT, "skills/not-just-x/scripts/route.mjs");

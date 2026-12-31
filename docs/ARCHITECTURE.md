@@ -9,10 +9,12 @@ dependencies; the skill also works without Node from its Markdown references.
 skills/not-just-x/
 ├── SKILL.md                     decide what is asked + rules for editing + second pass
 ├── references/
+│   ├── cli.md                   script flags, output limits, opt-in network and folder-local update details
 │   ├── core.md                  universal contract for every medium
 │   ├── hardening.md             seven pre-handover checks: vocabulary, punctuation, rhythm, structure, voice, citations, final pass
 │   ├── localisation.md          locale adaptation: dates, numbers, currency, units, addresses, legal wording, layout and images
 │   ├── manifest.json            domains, cores, sub-mediums and when to use each
+│   ├── revision.md              two-round re-read and second-pass editing checklist
 │   ├── language/
 │   │   ├── english.md           English machine habits and spoken fixes
 │   │   ├── indonesian.md        Indonesian habits, register, particles, examples
@@ -25,7 +27,7 @@ skills/not-just-x/
 │       ├── product/             core.md + landing, listing, pricing-support, seo
 │       ├── career/              core.md + cv, cover-letter, profile, reviews
 │       ├── academic/            core.md + abstract, paper, citations-stats
-│       ├── code/                core.md + comments, commits-pr, readme-docs, errors-logs
+│       ├── code/                core.md + comments, commits-pr, api-reference, readme-docs, quality, errors-logs
 │       ├── ux/                  core.md + errors, microcopy, notifications-a11y, alt-text
 │       ├── docs/                core.md + readme-api, runbook-adr, changelog-release, guide
 │       ├── prompt/              core.md + system, tools, rag-structured, image-prompts
@@ -57,7 +59,7 @@ skills/not-just-x/
     ├── paper.mjs                citation, p-value and percentage checks
     ├── route.mjs                suggests a domain core + sub-medium from the request (BM25 over manifest metadata)
     ├── config.mjs               loads .notjustx.json (mode or preset, lang, failOn, failOnFacts, allowFacts, only, skip) and defines presets
-    └── update.mjs               checks GitHub for a newer release and updates a copied skill folder
+    └── update.mjs               checks GitHub for a newer release; --apply syncs only this skill folder from the exact release
 ```
 
 ### Request flow

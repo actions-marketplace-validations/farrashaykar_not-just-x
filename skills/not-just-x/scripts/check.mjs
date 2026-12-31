@@ -10,7 +10,7 @@
 //   node check.mjs draft.md --only en-* --skip en-triads    run only a subset of rules (--rules is an alias for --only)
 // A .notjustx.json in the working directory or a parent can set mode, preset, lang, failOn, failOnFacts, allowFacts, only and skip.
 // Exit codes: 0 clean, 1 usage or file error, 2 score threshold reached, 3 changed fact outside the allow-facts whitelist.
-// Without a kept copy, one file gives its score and findings. Copies are in the system's temporary folder and go after a day.
+// Without a kept copy, one file gives its score and findings. Copies live in the system's temporary folder (owner-only POSIX modes where supported) and expire after a day; delete them earlier for confidential drafts.
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

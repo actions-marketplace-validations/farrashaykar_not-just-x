@@ -49,6 +49,12 @@ test("a retracted paper, and a DOI nobody registered", async () => {
   assert.match((await lookup("10.1/x", "", fake({ doiRA: [{ RA: "Crossref" }], "api.crossref": { message: { ...work.message, "updated-by": [{ type: "retraction" }] } } }))).message, /^RETRACTED/);
   assert.match((await lookup("10.1/x", "", fake({ doiRA: [{ status: "DOI does not exist" }] }))).message, /not registered. Check it by hand/);
 });
+test("DOI lookup rejects non-DOI input before making any request", async () => {
+  let calls = 0;
+  const get = async () => { calls++; throw new Error("must not fetch"); };
+  for (const bad of ["https://example.com/not-a-doi", "not a doi", "", "10.1098"]) await assert.rejects(lookup(bad, "", get), /not a DOI/);
+  assert.equal(calls, 0);
+});
 
 // Found by trying the script on drafts with planted mistakes, 27 December 2026
 const LIST = "\n\n## References\n\n", found = (t, kind) => check(t).items.filter((x) => !kind || x.kind === kind).map((x) => x.message);

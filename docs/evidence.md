@@ -191,12 +191,12 @@ On the 2286 texts kept apart: AUC 0.921.
 
 ## Chinese: 320 human and 311 machine texts
 
-On the 268 texts kept apart: AUC 0.605.
+On the 268 texts kept apart: AUC 0.612.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 0 | 8.3% | 28.7% |
-| 10.0% of the human training texts | 0 | 8.3% | 28.7% |
+| 5.0% of the human training texts | 0 | 8.3% | 30.1% |
+| 10.0% of the human training texts | 0 | 8.3% | 30.1% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
@@ -204,6 +204,7 @@ On the 268 texts kept apart: AUC 0.605.
 | zh-leftover-chat | 0.0% | 3.2% | 21.6 (1.3-367.1) | 1.43 |
 | even-rhythm | 0.3% | 8.7% | 18.9 (3.7-96.8) | 2.13 |
 | zh-contrast-frame | 0.0% | 1.6% | too rare | default |
+| zh-ai-disclaimer | 0.0% | 1.6% | too rare | default |
 | emoji-bullets | 0.0% | 1.3% | too rare | default |
 | hashtag-pile | 0.0% | 1.0% | too rare | default |
 | zh-stock-opening | 0.0% | 1.0% | too rare | default |
@@ -216,7 +217,6 @@ On the 268 texts kept apart: AUC 0.605.
 | zh-stock-metaphor | 0.0% | 0.6% | too rare | default |
 | zh-vague-source | 0.3% | 1.6% | too rare | default |
 | emoji-line-ends | 0.0% | 0.3% | too rare | default |
-| zh-ai-disclaimer | 0.0% | 0.3% | too rare | default |
 | zh-hollow-importance | 0.0% | 0.3% | too rare | default |
 | zh-trend-opening | 0.0% | 0.3% | too rare | default |
 | zh-report-words | 0.3% | 1.0% | too rare | default |
@@ -254,7 +254,7 @@ On the 268 texts kept apart: AUC 0.605.
 | finance | ai | 90 | 0 | 18.9% |
 | finance | human | 90 | 0 | 2.2% |
 | journalism | ai | 22 | 19 | 22.7% |
-| qa | ai | 130 | 0 | 28.5% |
+| qa | ai | 130 | 0 | 29.2% |
 | qa | human | 130 | 0 | 4.6% |
 
 ## Japanese: 100 human and 129 machine texts
@@ -274,7 +274,6 @@ On the 107 texts kept apart: AUC 0.552.
 | emoji-line-ends | 0.0% | 1.6% | too rare | default |
 | leftover-markup | 0.0% | 0.8% | too rare | default |
 | ja-leftover-chat | 0.0% | 0.8% | too rare | default |
-| ja-formal-pile | 0.0% | 0.8% | too rare | default |
 | ja-connector-pile | 0.0% | 0.8% | too rare | default |
 | ja-overpromise | 0.0% | 0.8% | too rare | default |
 | ja-dash-pile | 0.0% | 0.8% | too rare | default |
@@ -286,6 +285,7 @@ On the 107 texts kept apart: AUC 0.552.
 | ja-stock-opening | 0.0% | 0.0% | too rare | default |
 | ja-buzzword | 0.0% | 0.0% | too rare | default |
 | ja-popularity-claim | 0.0% | 0.0% | too rare | default |
+| ja-formal-pile | 0.0% | 0.0% | too rare | default |
 | ja-hype-hook | 0.0% | 0.0% | too rare | default |
 | ja-hope-ending | 0.0% | 0.0% | too rare | default |
 | ja-thanks-closer | 0.0% | 0.0% | too rare | default |

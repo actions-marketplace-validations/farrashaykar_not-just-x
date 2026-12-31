@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -76,4 +76,20 @@ test("repro --out writes the JSON and prints the human summary, and bad input fa
   const missing = run([join(dir, "nope.md")]);
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /cannot read/);
+});
+
+test("repro --out refuses to overwrite an input file, including aliases and hard links", () => {
+  const a = file("guard-a.md", BAD), b = file("guard-b.md", GOOD), alias = join(dir, "guard-alias.md");
+  linkSync(a, alias);
+  for (const target of [a, b, alias]) {
+    const r = run([a, b, "--out", target]);
+    assert.equal(r.status, 1, target);
+    assert.match(r.stderr, /--out cannot overwrite an input file/);
+    assert.equal(readFileSync(a, "utf8"), BAD);
+    assert.equal(readFileSync(b, "utf8"), GOOD);
+  }
+  const relative = run(["guard-a.md", "guard-b.md", "--out", "guard-a.md"], { cwd: dir });
+  assert.equal(relative.status, 1);
+  assert.match(relative.stderr, /--out cannot overwrite an input file/);
+  assert.equal(readFileSync(a, "utf8"), BAD);
 });

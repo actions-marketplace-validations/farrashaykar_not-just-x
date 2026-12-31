@@ -1,5 +1,6 @@
-// Rules for Japanese (beta), written from Japanese usage. Keigo, keigo-like forms used for real politeness and
-// ordinary conjunctions are not flagged by themselves. The pack is beta until it has a measured corpus and native review.
+// Rules for Japanese (beta), written from Japanese usage. Keigo, single ordinary polite requests (such as
+// ご確認いただければ幸いです), ordinary conjunctions and other real politeness are not flagged by themselves.
+// The pack is beta until it has a measured corpus and native review.
 const rules = [
   {
     id: "ja-leftover-chat", strength: 3,
@@ -45,10 +46,20 @@ const rules = [
   },
   {
     id: "ja-formal-pile", strength: 2,
-    why: "Report-style verbs and double politeness take three words to say one action.", fix: "Use the plain verb or say who does what by when.",
-    find: /[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|(?:検討|確認)させていただきます|ご確認いただければ幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)|させていただく形になります/gu,
+    why: "Stacked report-style verbs and double politeness bury a plain action; one ordinary polite request is normal Japanese.", fix: "Use the plain verb where it fits, or say who does what by when; keep normal keigo when the register needs it.",
+    measure: (doc) => {
+      const source = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)`;
+      const hardSource = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります`;
+      const out = [];
+      for (const s of doc.sentences) {
+        const all = [...s.text.matchAll(new RegExp(source, "gu"))], hard = [...s.text.matchAll(new RegExp(hardSource, "gu"))];
+        const chosen = hard.length ? hard : all.length >= 2 ? all : [];
+        for (const m of chosen) out.push({ index: s.index + m.index, quote: m[0] });
+      }
+      return out;
+    },
     examples: [["システムを導入することで、業務を効率化することが可能です。ぜひご検討いただければ幸いです。", "システムを入れると、伝票処理の時間が半分になります。"], ["資料を確認させていただきますので、ご確認のほどよろしくお願いいたします。", "資料を見て、金曜までに返事をください。"]],
-    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。"],
+    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。", "ご確認いただければ幸いです。", "ご確認のほどよろしくお願いいたします。", "資料を確認させていただきます。"],
   },
   {
     id: "ja-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],
