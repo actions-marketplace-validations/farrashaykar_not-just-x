@@ -41,7 +41,6 @@
             "unggahan",
             "thread",
             "utas",
-            "post",
             "caption tiktok",
             "tiktok caption",
             "caption youtube",
@@ -55,8 +54,6 @@
             "email",
             "emails",
             "surel",
-            "reply",
-            "balasan",
             "email ke klien",
             "client email",
             "supplier email",
@@ -265,7 +262,6 @@
           "when": "performance reviews, recommendation letters, interview prep",
           "aliases": [
             "performance review",
-            "review",
             "rekomendasi",
             "recommendation",
             "interview",
@@ -366,8 +362,6 @@
             "pesan commit",
             "pull request",
             "pr",
-            "review",
-            "issue",
             "changelog commit"
           ]
         },
@@ -429,10 +423,6 @@
             "error message",
             "pesan error",
             "pesan kesalahan",
-            "error",
-            "galat",
-            "log",
-            "logs",
             "exception",
             "validation error",
             "di kode",
@@ -458,28 +448,23 @@
             "error message",
             "pesan error",
             "form error",
-            "validation",
             "upload error",
-            "destructive",
-            "confirm",
             "error 413",
-            "microcopy error"
+            "microcopy error",
+            "validation error",
+            "destructive confirmation"
           ]
         },
         "microcopy": {
           "file": "mediums/ux/microcopy.md",
           "when": "buttons, labels, empty/loading states, onboarding",
           "aliases": [
-            "button",
-            "tombol",
-            "label",
             "empty state",
-            "loading",
             "onboarding",
             "microcopy",
             "ui copy",
             "success state",
-            "interface"
+            "loading state"
           ]
         },
         "notifications-a11y": {
@@ -534,9 +519,7 @@
             "quickstart",
             "cli docs",
             "technical docs",
-            "dokumentasi",
             "docs teknis",
-            "documentation",
             "product docs"
           ]
         },
@@ -610,13 +593,11 @@
           "file": "mediums/prompt/tools.md",
           "when": "tool and function descriptions, parameters, error cases",
           "aliases": [
-            "tool",
-            "alat",
             "function description",
             "tool description",
             "deskripsi tool",
-            "parameter",
-            "tool schema"
+            "tool schema",
+            "tool parameter"
           ]
         },
         "rag-structured": {
@@ -671,8 +652,7 @@
             "laporan manajemen",
             "ringkasan eksekutif",
             "sales report",
-            "executive dashboard",
-            "analytics"
+            "executive dashboard"
           ]
         },
         "charts": {
@@ -717,12 +697,7 @@
           "aliases": [
             "umpan balik",
             "student feedback",
-            "nilai",
-            "siswa",
-            "murid",
-            "guru",
             "draft siswa",
-            "esai",
             "umpan balik siswa",
             "feedback siswa"
           ]

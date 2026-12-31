@@ -105,7 +105,15 @@ export function syncDir(from, to) {
   const files = walk(from, from), keep = new Set(files);
   for (const f of files) {
     if (!f || f.startsWith("../") || f.startsWith("/") || /^[a-zA-Z]:/.test(f)) throw new Error(`refusing unsafe path in update: ${f}`);
+    let parent = to;
+    for (const part of f.split("/").slice(0, -1)) {
+      parent = join(parent, part);
+      if (!existsSync(parent)) continue;
+      const st = lstatSync(parent);
+      if (st.isSymbolicLink() || !st.isDirectory()) throw new Error(`refusing unsafe target path in update: ${relative(to, parent)}`);
+    }
     const dest = join(to, f);
+    if (existsSync(dest) && lstatSync(dest).isSymbolicLink()) throw new Error(`refusing unsafe target file in update: ${f}`);
     mkdirSync(dirname(dest), { recursive: true });
     cpSync(join(from, f), dest);
   }

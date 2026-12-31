@@ -48,11 +48,10 @@ const rules = [
     id: "ja-formal-pile", strength: 2,
     why: "Stacked report-style verbs and double politeness bury a plain action; one ordinary polite request is normal Japanese.", fix: "Use the plain verb where it fits, or say who does what by when; keep normal keigo when the register needs it.",
     measure: (doc) => {
-      const source = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)`;
-      const hardSource = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります`;
       const out = [];
       for (const s of doc.sentences) {
-        const all = [...s.text.matchAll(new RegExp(source, "gu"))], hard = [...s.text.matchAll(new RegExp(hardSource, "gu"))];
+        const all = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)/gu)];
+        const hard = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります/gu)];
         const chosen = hard.length ? hard : all.length >= 2 ? all : [];
         for (const m of chosen) out.push({ index: s.index + m.index, quote: m[0] });
       }
@@ -70,10 +69,10 @@ const rules = [
   },
   {
     id: "ja-hope-ending", strength: 2,
-    why: "The text ends on a hope or a cheer for everyone.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)|(?:なれば|いただければ)幸いです[。！!]?$/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
-    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。ご参加いただければ幸いです。", "申込書は今週中に送ってください。"]],
-    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。"],
+    why: "The text ends on a cheer or a wish for everyone rather than a fact or next step.", fix: "End on the last fact, or what happens next and when; a single ordinary polite request is not a cheer.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。一緒に頑張りましょう！", "申込書は今週中に送ってください。"]],
+    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。", "ご確認いただければ幸いです。"],
   },
   {
     id: "ja-thanks-closer", strength: 2,

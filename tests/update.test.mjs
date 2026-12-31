@@ -41,6 +41,12 @@ test("update refuses symlinks in the release or target so it stays folder-local"
     symlinkSync(to, toLink, kind);
     assert.throws(() => syncDir(from, toLink), /refusing unsafe skill folder/);
     assert.equal(readFileSync(join(to, "keep.txt"), "utf8"), "keep");
+    const from2 = join(dir, "from2"), target2 = join(dir, "target2");
+    mkdirSync(join(from2, "scripts"), { recursive: true }); mkdirSync(target2);
+    writeFileSync(join(from2, "scripts", "x.mjs"), "new");
+    symlinkSync(outside, join(target2, "scripts"), kind);
+    assert.throws(() => syncDir(from2, target2), /refusing unsafe target path in update/);
+    assert.equal(existsSync(join(outside, "x.mjs")), false);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test("latestVersion reads the release tag and falls back to VERSION", async () => {

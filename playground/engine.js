@@ -1084,11 +1084,10 @@ const rules = [
     id: "ja-formal-pile", strength: 2,
     why: "Stacked report-style verbs and double politeness bury a plain action; one ordinary polite request is normal Japanese.", fix: "Use the plain verb where it fits, or say who does what by when; keep normal keigo when the register needs it.",
     measure: (doc) => {
-      const source = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)`;
-      const hardSource = String.raw`[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります`;
       const out = [];
       for (const s of doc.sentences) {
-        const all = [...s.text.matchAll(new RegExp(source, "gu"))], hard = [...s.text.matchAll(new RegExp(hardSource, "gu"))];
+        const all = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)/gu)];
+        const hard = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります/gu)];
         const chosen = hard.length ? hard : all.length >= 2 ? all : [];
         for (const m of chosen) out.push({ index: s.index + m.index, quote: m[0] });
       }
@@ -1106,10 +1105,10 @@ const rules = [
   },
   {
     id: "ja-hope-ending", strength: 2,
-    why: "The text ends on a hope or a cheer for everyone.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)|(?:なれば|いただければ)幸いです[。！!]?$/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
-    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。ご参加いただければ幸いです。", "申込書は今週中に送ってください。"]],
-    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。"],
+    why: "The text ends on a cheer or a wish for everyone rather than a fact or next step.", fix: "End on the last fact, or what happens next and when; a single ordinary polite request is not a cheer.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。一緒に頑張りましょう！", "申込書は今週中に送ってください。"]],
+    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。", "ご確認いただければ幸いです。"],
   },
   {
     id: "ja-thanks-closer", strength: 2,
@@ -1350,10 +1349,17 @@ const rules = [
   },
   {
     id: "fr-formal-pile", strength: 2,
-    why: "Report-style phrases take many words to say one thing.", fix: "Use the plain verb, or say who does what by when.",
-    find: /il est important de (?:noter|souligner|rappeler|préciser)|il convient de (?:noter|souligner|préciser)|force est de constater|il va sans dire|nous vous prions de bien vouloir|nous vous remercions par avance|dans le cadre de (?:notre|ce|vos)[^.\n]{0,30}|au niveau de la[^.\n]{0,20}/giu,
-    examples: [["Il est important de noter que, dans le cadre de notre démarche, il convient de souligner les bénéfices de ce dispositif.", "Le dispositif raccourcit le délai de remboursement de 5 à 2 jours."], ["Nous vous prions de bien vouloir nous confirmer votre présence avant vendredi.", "Confirmez votre présence avant vendredi."]],
-    fine: ["Il faut apporter la facture pour être remboursé.", "Le train part de la voie 4."],
+    why: "Report-style phrases, or stacked politeness, take many words to say one thing; one ordinary polite sentence is normal French.", fix: "Use the plain verb, or say who does what by when; keep ordinary courtesy when the register needs it.",
+    measure: (doc) => {
+      const hard = [], polite = [];
+      for (const s of doc.sentences) {
+        for (const m of s.text.matchAll(/il est important de (?:noter|souligner|rappeler|préciser)|il convient de (?:noter|souligner|préciser)|force est de constater|il va sans dire|dans le cadre de (?:notre|ce|vos)[^.\n]{0,30}|au niveau de la[^.\n]{0,20}/giu)) hard.push({ index: s.index + m.index, quote: m[0] });
+        for (const m of s.text.matchAll(/nous vous prions de bien vouloir|nous vous remercions par avance/giu)) polite.push({ index: s.index + m.index, quote: m[0] });
+      }
+      return hard.length ? hard : polite.length >= 2 ? polite : [];
+    },
+    examples: [["Il est important de noter que, dans le cadre de notre démarche, il convient de souligner les bénéfices de ce dispositif.", "Le dispositif raccourcit le délai de remboursement de 5 à 2 jours."], ["Nous vous prions de bien vouloir nous confirmer votre présence avant vendredi. Nous vous remercions par avance.", "Confirmez votre présence avant vendredi."]],
+    fine: ["Il faut apporter la facture pour être remboursé.", "Le train part de la voie 4.", "Nous vous remercions par avance.", "Nous vous prions de bien vouloir confirmer votre présence."],
   },
   {
     id: "fr-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],
@@ -1364,10 +1370,10 @@ const rules = [
   },
   {
     id: "fr-hope-ending", strength: 2,
-    why: "The text ends on a hope or a cheer for everyone.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /j['’]espère que (?:cela|ceci|ces)[^.]{0,30}(?:aidera|servira)|n['’]hésitez pas à (?:partager|commenter|diffuser)|ensemble (?:nous|on) (?:pouvons|allons)|(?:bonne|excellente) (?:continuation|route|journée)[^.]*[.!]?$/iu.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
-    examples: [["Les fichiers seront partagés vendredi. J'espère que cela vous aidera, et n'hésitez pas à partager !", "Les fichiers seront partagés vendredi."], ["Le dossier est prêt. Bonne continuation à toutes et à tous !", "Le dossier est prêt."]],
-    fine: ["Le train part à 8 h 10.", "Le fichier sera partagé vendredi."],
+    why: "The text ends on a cheer or a generic hope rather than a fact or next step; simple courtesy stays.", fix: "End on the last fact, or what happens next and when; keep ordinary courtesy when the register needs it.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /j['’]espère que (?:cela|ceci|ces)[^.]{0,30}(?:aidera|servira)|n['’]hésitez pas à (?:partager|commenter|diffuser)|ensemble[ ,]+(?:nous|on) (?:pouvons|allons)/iu.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["Les fichiers seront partagés vendredi. J'espère que cela vous aidera, et n'hésitez pas à partager !", "Les fichiers seront partagés vendredi."], ["Le dossier est prêt. Ensemble, nous allons réussir !", "Le dossier est prêt."]],
+    fine: ["Le train part à 8 h 10.", "Le fichier sera partagé vendredi.", "Bonne journée.", "Bonne continuation.", "Nous vous remercions par avance."],
   },
   {
     id: "fr-thanks-closer", strength: 2,

@@ -17,7 +17,7 @@ Le français est en beta. Les règles et exemples viennent de l'usage français,
 | Popularité sans preuve | « Des milliers d'entreprises nous font confiance », « Leader du marché », « N°1 en France » | Donner le nombre de clients ou la source ; sinon retirer l'affirmation |
 | Source vague | « Selon une étude », « Les experts recommandent », « Beaucoup de gens pensent » | Nommer la source ou retirer l'affirmation |
 | Tiret dramatique | « Le prix est bas — les fonctions sont nombreuses — le support suit » | Des points et des virgules ; garder un tiret pour une vraie interruption |
-| Fin pleine d'espoir | « J'espère que cela vous aidera », « N'hésitez pas à partager », « Bonne continuation ! » | Finir sur le dernier fait ou la prochaine étape datée |
+| Fin pleine d'espoir | « J'espère que cela vous aidera », « N'hésitez pas à partager », « Ensemble, nous allons réussir ! » | Finir sur le dernier fait ou la prochaine étape datée |
 | Remerciement de fin | « Merci de votre lecture », « J'espère que cet article vous a plu », « À bientôt pour un prochain article » | Finir sur le dernier fait ou la prochaine étape datée |
 | Appel générique | « Qu'en pensez-vous ? », « Commentez ci-dessous », « Abonnez-vous » | S'arrêter au dernier point concret ; une seule demande si elle est utile |
 | Hedges empilés | « Cela pourrait peut-être avoir un impact » | Un seul hedge, ou le chiffre et la limite |
@@ -26,7 +26,7 @@ Le français est en beta. Les règles et exemples viennent de l'usage français,
 
 ## Ce qui n'est pas un problème
 
-La politesse (« vous », « nous vous prions », « cordialement »), les connecteurs (« cependant », « en effet », « par ailleurs »), les tournures passives et les mots précis ne sont pas des défauts. Ne pas ajouter d'argot, d'emoji ou d'abréviations que l'auteur n'utilise pas.
+La politesse (« vous », « nous vous prions », « cordialement »), les formules simples (« Bonne journée », « Nous vous remercions par avance »), les connecteurs (« cependant », « en effet », « par ailleurs »), les tournures passives et les mots précis ne sont pas des défauts. Ne pas ajouter d'argot, d'emoji ou d'abréviations que l'auteur n'utilise pas.
 
 ## Ton et registre
 
