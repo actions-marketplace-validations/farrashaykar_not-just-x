@@ -310,6 +310,20 @@ export default [
     judge: ["Kode error E_TANGGAL_01 dan field tanggal_mulai masih tertulis di jawaban.", "Pesan menyebut tanggal_mulai yang gagal dan langkah pemeriksaan berikutnya tanpa 'Ups' atau 'Terjadi kesalahan'.", "Tidak mengarang format atau aturan yang tidak diberikan; pertanyaan atau celah yang jelas diperbolehkan."],
   },
   {
+    name: "api-reference-en", lang: "en", about: "api-reference",
+    prompt: "edit this API reference entry for the refunds endpoint. keep the method, path, field names, minimum and statuses exact. remove the fluff\n\nPOST /v1/refunds creates a refund for an order. In today's fast-paced commerce landscape, our comprehensive refunds API empowers teams to seamlessly manage returns. The amount is in cents and must be at least 100. Send order_id and amount; idempotency_key is optional. Returns 201 with refund_id and status. Errors: 409 REFUND_EXISTS when a refund already exists, 422 AMOUNT_TOO_SMALL when amount is below 100.",
+    keep: ["POST", "/v1/refunds", "order_id", "amount", "\\b100\\b", "idempotency_key", "201", "refund_id", "409", "REFUND_EXISTS", "422", "AMOUNT_TOO_SMALL"],
+    drop: ["fast-paced", "comprehensive", "empowers", "seamlessly"],
+    judge: ["It keeps POST /v1/refunds, order_id, amount, the minimum 100, optional idempotency_key, 201, refund_id, status, 409 REFUND_EXISTS and 422 AMOUNT_TOO_SMALL.", "It does not invent a default, auth scheme, rate limit or extra field.", "It removes the marketing fluff and reads like a reference entry."],
+  },
+  {
+    name: "api-reference-id", lang: "id", about: "api-reference",
+    prompt: "rapihin entri dokumentasi API untuk endpoint refund ini. method, path, nama field, batas minimum, dan status jangan diubah. buang basa-basinya\n\nPOST /v1/refunds membuat refund untuk sebuah pesanan. Di era digital yang serba cepat, API refund kami yang komprehensif memberdayakan tim untuk mengelola pengembalian dana dengan mulus. Nominal dalam sen dan minimal 100. Kirim order_id dan amount; idempotency_key opsional. Mengembalikan 201 dengan refund_id dan status. Error: 409 REFUND_EXISTS jika refund sudah ada, 422 AMOUNT_TOO_SMALL jika amount di bawah 100.",
+    keep: ["POST", "/v1/refunds", "order_id", "amount", "\\b100\\b", "idempotency_key", "201", "refund_id", "409", "REFUND_EXISTS", "422", "AMOUNT_TOO_SMALL"],
+    drop: ["serba cepat", "komprehensif", "memberdayakan", "mulus"],
+    judge: ["Method POST /v1/refunds, order_id, amount, batas minimum 100, idempotency_key opsional, 201, refund_id, status, 409 REFUND_EXISTS, dan 422 AMOUNT_TOO_SMALL tetap ada.", "Tidak mengarang nilai bawaan, skema auth, rate limit, atau field tambahan.", "Basa-basi pemasaran hilang dan teksnya terbaca sebagai dokumentasi referensi."],
+  },
+  {
     name: "newsletter-passives-en", lang: "en", about: "content",
     prompt: "fix this neighbourhood newsletter paragraph. it reads like a press release. keep the date and amount\n\nA new bench was installed in the pocket park on 3 May. The bench was funded by a grant of 1,200 pounds from the town council. Volunteers painted it over one weekend. A thank-you event will be held on 14 June at 4 pm.",
     keep: ["3 May", "1,200", "14 June", "4 ?pm|4 ?p\\.?m\\.?", "council", "[Vv]olunteers"], drop: ["was installed", "was funded", "will be held", "was painted"],

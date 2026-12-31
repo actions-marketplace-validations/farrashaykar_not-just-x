@@ -15,7 +15,7 @@ test("image prompts are a routed prompt sub-medium with their own aliases", () =
   assert.equal(entry.file, "mediums/prompt/image-prompts.md");
   assert.match(entry.when, /text-to-image/i);
   for (const alias of ["image prompt", "text-to-image", "inpainting", "prompt gambar"]) assert.ok(entry.aliases.includes(alias), `missing alias ${alias}`);
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 44);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 45);
   for (const q of ["write an image prompt for a product photo of a red bike", "bikinin prompt gambar untuk thumbnail podcast"]) {
     const r = routeQuery(q);
     assert.equal(r.chosen.sub, "prompt/image-prompts", q);

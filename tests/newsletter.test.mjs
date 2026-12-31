@@ -15,7 +15,7 @@ test("newsletter is a routed Content sub-medium with its own aliases", () => {
   assert.equal(entry.file, "mediums/content/newsletter.md");
   assert.match(entry.when, /newsletter/i);
   for (const alias of ["newsletter", "buletin", "email newsletter", "mailing list"]) assert.ok(entry.aliases.includes(alias), `missing alias ${alias}`);
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 44);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 45);
   assert.ok(!manifest.domains.content.subs["long-form"].aliases.includes("newsletter"), "newsletter alias belongs to content/newsletter");
   for (const q of ["edit this newsletter issue and its subject line", "tulis newsletter bulanan untuk anggota koperasi"]) {
     const r = routeQuery(q);

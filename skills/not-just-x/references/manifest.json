@@ -368,13 +368,29 @@
             "changelog commit"
           ]
         },
+        "api-reference": {
+          "file": "mediums/code/api-reference.md",
+          "when": "API reference pages, endpoint docs, SDK docs, CLI help and config reference",
+          "aliases": [
+            "api reference",
+            "api docs",
+            "api documentation",
+            "referensi api",
+            "dokumentasi api",
+            "cli help",
+            "cli reference",
+            "command reference",
+            "config reference",
+            "referensi konfigurasi",
+            "sdk docs",
+            "endpoint docs"
+          ]
+        },
         "readme-docs": {
           "file": "mediums/code/readme-docs.md",
-          "when": "repo READMEs, CLI help and changelogs inside a codebase (not product docs or developer release notes)",
+          "when": "repo READMEs and changelogs inside a codebase (not API references or product docs)",
           "aliases": [
             "readme",
-            "cli help",
-            "api reference",
             "changelog",
             "kode",
             "codebase readme",
