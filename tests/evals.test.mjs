@@ -102,12 +102,13 @@ test("keep patterns and judge checks become named graders", () => {
 test("the held-out comparison task set loads and every listed fact is in its draft", async () => {
   const { loadTasks } = await import("../evals/compare/run.mjs");
   const tasks = loadTasks();
-  assert.equal(tasks.length, 24);
+  assert.equal(tasks.length, 36);
   assert.equal(tasks.filter((t) => t.lang === "en").length, 12);
   assert.equal(tasks.filter((t) => t.lang === "id").length, 12);
-  assert.equal(new Set(tasks.map((t) => t.id)).size, 24);
+  assert.equal(tasks.filter((t) => t.lang === "zh").length, 12);
+  assert.equal(new Set(tasks.map((t) => t.id)).size, 36);
   for (const t of tasks) { assert.ok(t.domain && t.register && t.request, t.id); assert.ok(t.facts.length >= 5, t.id); assert.ok(t.avoid.length >= 2, t.id); }
-  assert.deepEqual(tasks.filter((t) => t.domain === "clean").map((t) => t.lang).sort(), ["en", "id"]);
+  assert.deepEqual(tasks.filter((t) => t.domain === "clean").map((t) => t.lang).sort(), ["en", "id", "zh"]);
   const practice = spawnSync(process.execPath, [join(import.meta.dirname, "../evals/compare/run.mjs"), "--set", "practice", "--list"], { encoding: "utf8" });
   assert.equal(practice.status, 0, practice.stderr);
   for (const id of ["en/content-short-video-script", "en/content-chat-shorthand", "en/formal-welcome-remarks", "en/docs-help-center-guide", "id/content-skrip-video-pendek", "id/content-singkatan-chat", "id/formal-sambutan-perpisahan", "id/docs-panduan-help-center"]) assert.ok(practice.stdout.includes(id), id);

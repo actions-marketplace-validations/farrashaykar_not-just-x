@@ -10,12 +10,12 @@ import { EDITOR, RESULTS, arg, armsFor, claude, hasFact, hash, loadArms, loadTas
 
 export const JUDGE = EDITOR, POINTS = ["natural", "clear", "fits", "meaning"];
 const OUT = join(RESULTS, arg("dir", "compare"), "judge"), ANCHORS = readFileSync(join(import.meta.dirname, "README.md"), "utf8").match(/### Anchors\n([\s\S]*?)\n###/)[1].trim();
-const NAMES = { en: "English", id: "Indonesian" };
+const NAMES = { en: "English", id: "Indonesian", zh: "Mandarin Chinese" };
 
 // ---- Blinding ----
 const straight = (t) => t.replace(/^\uFEFF/, "").replace(/\r/g, "").replace(/[“”„]/g, '"').replace(/[‘’]/g, "'").replace(/[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
 const LABEL = /^(?:here(?:'s| is)|berikut|final (?:rewrite|version|text)|(?:naskah|teks|hasil|versi) (?:akhir|bersih|revisi|suntingan)|antislop active|\[?mode:|gate:)/i;
-const NOTES = /^(?:#+ |\*\*)?(?:changes(?: made)?|what (?:i )?changed|edits made|verification|notes?|delivery gate|catatan(?: penyunting)?|perubahan|daftar (?:perubahan|selisih)|poin konfirmasi|gate:)/i;
+const NOTES = /^(?:#+ |\*\*)?(?:changes(?: made)?|what (?:i )?changed|edits made|verification|notes?|delivery gate|catatan(?: penyunting)?|perubahan|daftar (?:perubahan|selisih)|poin konfirmasi|修改说明|改动说明|备注|说明|自检|检查结果|gate:)/i;
 export function blind(text, draft) {
   const source = straight(draft), start = straight(text); let t = start;
   if (!/^```/.test(source)) t = t.replace(/^```\w*\n([\s\S]*)\n```$/, "$1");

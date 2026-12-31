@@ -13,7 +13,7 @@ Search method: `gh search repos` for `chinese humanizer`, `japanese humanizer`, 
 | Korean (`ko`) | [epoko77-ai/im-not-ai](https://github.com/epoko77-ai/im-not-ai) | `2b38e63cbb48ac23d2909bce6d8206e214f90b20` | 2.5.4 | MIT | 7,240 | `skills/humanize-korean` | Korean humanizer with 86 pattern taxonomy, route hints (light/standard/heavy) and lexicon; install via Claude Code plugin marketplace or `git clone` + `./install.sh`; includes Python scripts and deterministic gates, while the comparison harness disallows shell, so verify how well the skill works without its scripts before adding it as an active arm |
 | French (`fr`) | [kofekod23/french-humanizer](https://github.com/kofekod23/french-humanizer) | `6e0913b227639d1c89c450f1a92ed20cee7e336c` | v0.6.0 | MIT (LICENSE text; GitHub API license field reports "Other" because of the adaptation notice) | 2 | `.` (`SKILL.md` at root, plus `references/` and `scripts/`) | French adaptation of `blader/humanizer` with 42 register profiles, French-specific patterns, examples and optional Python scan/clean scripts; install by cloning into `~/.claude/skills/french-humanizer` and invoking `/french-humanizer` or asking in plain French; very small adoption, treat as an exploratory peer |
 
-All four candidates are complete skill folders with a `SKILL.md` and references or scripts. None has been scored in `evals/compare` yet; the comparison runner currently covers English and Indonesian tasks only and its prompt template has no `zh`/`ja`/`ko`/`fr` branch.
+All four candidates are complete skill folders with a `SKILL.md` and references or scripts. None has been scored in `evals/compare` yet. The runner now loads 12 native Mandarin tasks (`tasks/zh/`) and has a Chinese prompt branch; those drafts are hand-authored planning fixtures, and the full Mandarin comparison run has not been executed yet, so no Mandarin result is published. Japanese, Korean and French tasks and prompt branches do not exist yet.
 
 ## Screened and rejected candidates
 
@@ -31,6 +31,7 @@ All four candidates are complete skill folders with a `SKILL.md` and references 
 
 ## What comes next
 
-- Write 12 native-language tasks for the first target language (planned: Mandarin) and update the runner prompt template to speak the task language; never translate the English or Indonesian drafts.
-- Re-check each candidate's `SKILL.md` behaviour without shell access before making it an active arm, especially `im-not-ai` and `french-humanizer`, which ship optional scripts.
+- The 12 Mandarin tasks and Chinese prompt branch are ready; run the first recorded Mandarin comparison within the model budget, or record the run as blocked without publishing pass rates. Replace the hand-authored Mandarin drafts with generated or reviewed drafts before treating a result as comparable to the English/Indonesian run.
+- Write 12 native-language tasks and a prompt branch for Japanese, Korean and French next; never translate the English or Indonesian drafts.
+- Re-check each candidate's `SKILL.md` behaviour without shell access before making it an active arm, especially `im-not-ai` and `french-humanizer`, which ship optional scripts, and decide whether `qu-ai-wei` becomes an active Mandarin arm.
 - Compare against the plain prompt baseline where a peer fails to load or is found to be a poor language fit; record sample sizes, judge limits and same-model bias in `RESULTS.md`.

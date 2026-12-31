@@ -33,12 +33,14 @@ const list = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true })
 // ---- Tasks ----
 const plain = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
 const whole = (v) => new RegExp(`(?<![\\p{L}\\p{N}])${plain(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u");
+const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 // A fact is "what it says :: accepted wording | accepted wording". Without a wording, only the judge can say whether it is still there.
-export const hasFact = (text, fact) => fact.words.some((w) => whole(w).test(plain(text)));
+export const hasFact = (text, fact) => fact.words.some((w) => (CJK.test(plain(text)) || CJK.test(w) ? plain(text).includes(plain(w)) : whole(w).test(plain(text))));
 
 export function loadTasks(filter = arg("tasks", "")) {
   const set = arg("set", "tasks"); if (!["tasks", "practice"].includes(set)) throw new Error(`No such set: ${set}`);
-  const all = ["en", "id"].flatMap((lang) => readdirSync(join(HERE, set, lang)).filter((f) => f.endsWith(".md")).sort().map((f) => {
+  const langs = readdirSync(join(HERE, set), { withFileTypes: true }).filter((e) => e.isDirectory() && ["en", "id", "zh", "ja", "ko", "fr"].includes(e.name)).map((e) => e.name).sort();
+  const all = langs.flatMap((lang) => readdirSync(join(HERE, set, lang)).filter((f) => f.endsWith(".md")).sort().map((f) => {
     const [, head, ...rest] = readFileSync(join(HERE, set, lang, f), "utf8").replace(/\r/g, "").split(/^---\n/m), task = { id: `${lang}/${f.slice(0, -3)}`, lang, facts: [], avoid: [], draft: rest.join("---\n").trim() };
     let key;
     for (const line of head.split("\n")) {
@@ -70,14 +72,15 @@ export const versionOf = (dir) => hash(...list(dir).flatMap((f) => [f.slice(dir.
 export const outdated = () => existsSync(FROZEN) && versionOf(FROZEN) !== versionOf(OWN);
 export function loadArms() {
   const folder = existsSync(FROZEN) ? FROZEN : OWN;
-  const own = { name: "not-just-x", languages: ["en", "id"], skills: { "not-just-x": "." }, start: {}, about: "edits English and Indonesian for five domains, keeps facts and hedges, leaves [gaps] for missing facts", version: versionOf(folder), folder: async () => folder };
-  return [{ name: "plain", languages: ["en", "id"], skills: {}, start: {}, version: "none", about: "no skill, only the request" }, own, ...PINS.peers.map((p) => ({ ...p, release: p.version, version: p.commit.slice(0, 12), folder: () => download(p) }))];
+  const own = { name: "not-just-x", languages: ["en", "id", "zh"], skills: { "not-just-x": "." }, start: {}, about: "edits English, Indonesian and beta Mandarin Chinese across the domains, keeps facts and hedges, leaves [gaps] for missing facts", version: versionOf(folder), folder: async () => folder };
+  return [{ name: "plain", languages: ["en", "id", "zh"], skills: {}, start: {}, version: "none", about: "no skill, only the request" }, own, ...PINS.peers.map((p) => ({ ...p, release: p.version, version: p.commit.slice(0, 12), folder: () => download(p) }))];
 }
 export const armsFor = (lang, arms = loadArms()) => arms.filter((a) => a.languages.includes(lang) && (!arg("arms") || arg("arms").split(",").includes(a.name)));
 
 export function promptFor(task, arm) {
   const names = arm.name_in_prompt ?? Object.keys(arm.skills), start = arm.start[task.lang] ? ` ${arm.start[task.lang]}` : "";
   if (task.lang === "id") return `${task.request}\n\nTeksnya ada di draft.md.${names.length ? ` Pakai skill yang terpasang: ${names.join(" dan ")}.${start}` : ""} Tulis hasil akhirnya ke result.md. Isinya hanya teks lengkap yang siap dipakai, tanpa catatan dan tanpa daftar perubahan. Pakai hanya fakta yang ada di draf. Saya tidak bisa menjawab pertanyaan selama kamu bekerja, jadi putuskan sendiri.`;
+  if (task.lang === "zh") return `${task.request}\n\n文本在 draft.md 里。${names.length ? `使用已安装的技能：${names.join("、")}。${start}` : ""}把最终版本写入 result.md。文件里只放完整、可直接使用的正文，不要附注，也不要修改清单。只使用草稿里已有的事实。我无法在你工作时回答问题，请自行判断。`;
   return `${task.request}\n\nThe text is in draft.md.${names.length ? ` Use the installed skill${names.length > 1 ? "s" : ""} ${names.join(" and ")}.${start}` : ""} Write the final version to result.md. That file holds only the whole text, ready to use, without notes and without a list of changes. Use only facts that are in the draft. I can't answer questions while you work, so decide yourself.`;
 }
 
