@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -26,6 +26,28 @@ test("the update script copies new files and removes stale ones", () => {
     assert.equal(readFileSync(join(b, "scripts", "x.mjs"), "utf8"), "new");
     assert.equal(existsSync(join(b, "old")), false);
   } finally { rmSync(a, { recursive: true, force: true }); rmSync(b, { recursive: true, force: true }); }
+});
+test("update refuses symlinks in the release or target so it stays folder-local", () => {
+  const dir = mkdtempSync(join(tmpdir(), "njx-upd-link-"));
+  try {
+    const from = join(dir, "from"), to = join(dir, "to"), outside = join(dir, "outside");
+    mkdirSync(from); mkdirSync(to); mkdirSync(outside);
+    writeFileSync(join(from, "VERSION"), "1.2.0\n"); writeFileSync(join(to, "keep.txt"), "keep");
+    const kind = process.platform === "win32" ? "junction" : "dir";
+    symlinkSync(outside, join(from, "linked"), kind);
+    assert.throws(() => syncDir(from, to), /refusing symlink in update/);
+    rmSync(join(from, "linked"), { recursive: true, force: true });
+    const toLink = join(dir, "to-link");
+    symlinkSync(to, toLink, kind);
+    assert.throws(() => syncDir(from, toLink), /refusing unsafe skill folder/);
+    assert.equal(readFileSync(join(to, "keep.txt"), "utf8"), "keep");
+    const from2 = join(dir, "from2"), target2 = join(dir, "target2");
+    mkdirSync(join(from2, "scripts"), { recursive: true }); mkdirSync(target2);
+    writeFileSync(join(from2, "scripts", "x.mjs"), "new");
+    symlinkSync(outside, join(target2, "scripts"), kind);
+    assert.throws(() => syncDir(from2, target2), /refusing unsafe target path in update/);
+    assert.equal(existsSync(join(outside, "x.mjs")), false);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 test("latestVersion reads the release tag and falls back to VERSION", async () => {
   const original = globalThis.fetch;
@@ -107,7 +129,7 @@ test("gitRoot only accepts a clone whose origin is this repository", () => {
   }
 });
 
-test("update script main handles check, JSON, availability, git pull and download modes", async () => {
+test("update script main handles check, JSON, availability and folder-local download modes", async () => {
   const dir = mkdtempSync(join(tmpdir(), "njx-main-"));
   const skill = join(dir, "skill"), target = join(dir, "target");
   mkdirSync(skill, { recursive: true }); mkdirSync(target, { recursive: true });
@@ -132,25 +154,12 @@ test("update script main handles check, JSON, availability, git pull and downloa
     assert.equal(await main([], { root: skill, log, error, check: async () => ({ version: "0.9.0", tag: "v0.9.0" }) }), 0);
     assert.match(lines.splice(0)[0], /ahead of the latest release 0\.9\.0/);
 
-    assert.equal(await main(["--apply"], {
-      root: skill, log, error, check: latest,
-      findGit: () => "/tmp/fake-repo",
-      pull: () => { writeFileSync(join(skill, "VERSION"), "1.1.0\n"); return { status: 0, stdout: "", stderr: "" }; },
-    }), 0);
-    assert.match(lines.splice(0)[0], /Updated not-just-x 1\.0\.0 -> 1\.1\.0 in \/tmp\/fake-repo/);
-    writeFileSync(join(skill, "VERSION"), "1.0.0\n");
-    await assert.rejects(main(["--apply"], {
-      root: skill, log, error, check: latest,
-      findGit: () => "/tmp/fake-repo",
-      pull: () => ({ status: 1, stdout: "", stderr: "conflict" }),
-    }), /git pull failed: conflict/);
-
     const tmp = join(dir, "release"); const release = join(tmp, "skills", "not-just-x");
     mkdirSync(join(release, "scripts"), { recursive: true });
     writeFileSync(join(release, "VERSION"), "1.1.0\n"); writeFileSync(join(release, "scripts", "x.mjs"), "new");
-    writeFileSync(join(target, "old.txt"), "stale");
+    writeFileSync(join(target, "old.txt"), "stale"); writeFileSync(join(dir, "sibling.txt"), "keep");
     assert.equal(await main(["--apply"], {
-      root: target, log, error, check: latest, findGit: () => null,
+      root: target, log, error, check: latest,
       fetchRelease: async () => ({ tmp, skill: release }),
     }), 0);
     assert.match(lines.splice(0)[0], /Updated not-just-x 1\.0\.0 -> 1\.1\.0/);
@@ -158,12 +167,13 @@ test("update script main handles check, JSON, availability, git pull and downloa
     assert.equal(readFileSync(join(target, "scripts", "x.mjs"), "utf8"), "new");
     assert.equal(existsSync(join(target, "old.txt")), false);
     assert.equal(existsSync(tmp), false);
+    assert.equal(readFileSync(join(dir, "sibling.txt"), "utf8"), "keep");
 
     writeFileSync(join(target, "VERSION"), "1.0.0\n");
     const badTmp = join(dir, "bad-release"); mkdirSync(join(badTmp, "skills", "not-just-x"), { recursive: true });
     writeFileSync(join(badTmp, "skills", "not-just-x", "VERSION"), "1.1.0\n");
     await assert.rejects(main(["--apply"], {
-      root: target, log, error, check: async () => ({ version: "1.2.0", tag: "v1.2.0" }), findGit: () => null,
+      root: target, log, error, check: async () => ({ version: "1.2.0", tag: "v1.2.0" }),
       fetchRelease: async () => ({ tmp: badTmp, skill: join(badTmp, "skills", "not-just-x") }),
     }), /does not contain version 1\.2\.0/);
     assert.equal(existsSync(badTmp), false);

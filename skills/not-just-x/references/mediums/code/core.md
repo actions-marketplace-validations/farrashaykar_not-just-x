@@ -87,15 +87,17 @@ behaviour is unverified. After an edit to comments only, the diff must show noth
 
 ## Example, English comments
 
+Documentation example only; the skill never executes this snippet.
+
 **Before**
 
 ```python
-# This function handles sending rows to the warehouse API
-def send(rows):
+# Writes each row of the weekly report to a local CSV
+def save(rows):
     # Loop through the rows in batches of 25
     for i in range(0, len(rows), 25):
-        # The API rejects more than 25 rows per call
-        post(rows[i:i + 25])
+        # The local report writer rejects more than 25 rows per call
+        write_rows(rows[i:i + 25])
         # Sleep for 2 seconds
         time.sleep(2)
 ```
@@ -103,10 +105,10 @@ def send(rows):
 **After**
 
 ```python
-def send(rows):
+def save(rows):
     for i in range(0, len(rows), 25):
-        # The API rejects more than 25 rows per call
-        post(rows[i:i + 25])
+        # The local report writer rejects more than 25 rows per call
+        write_rows(rows[i:i + 25])
         time.sleep(2)
 ```
 

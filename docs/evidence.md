@@ -191,12 +191,12 @@ On the 2286 texts kept apart: AUC 0.921.
 
 ## Chinese: 320 human and 311 machine texts
 
-On the 268 texts kept apart: AUC 0.605.
+On the 268 texts kept apart: AUC 0.612.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 0 | 8.3% | 28.7% |
-| 10.0% of the human training texts | 0 | 8.3% | 28.7% |
+| 5.0% of the human training texts | 0 | 8.3% | 30.1% |
+| 10.0% of the human training texts | 0 | 8.3% | 30.1% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
@@ -204,6 +204,7 @@ On the 268 texts kept apart: AUC 0.605.
 | zh-leftover-chat | 0.0% | 3.2% | 21.6 (1.3-367.1) | 1.43 |
 | even-rhythm | 0.3% | 8.7% | 18.9 (3.7-96.8) | 2.13 |
 | zh-contrast-frame | 0.0% | 1.6% | too rare | default |
+| zh-ai-disclaimer | 0.0% | 1.6% | too rare | default |
 | emoji-bullets | 0.0% | 1.3% | too rare | default |
 | hashtag-pile | 0.0% | 1.0% | too rare | default |
 | zh-stock-opening | 0.0% | 1.0% | too rare | default |
@@ -216,7 +217,6 @@ On the 268 texts kept apart: AUC 0.605.
 | zh-stock-metaphor | 0.0% | 0.6% | too rare | default |
 | zh-vague-source | 0.3% | 1.6% | too rare | default |
 | emoji-line-ends | 0.0% | 0.3% | too rare | default |
-| zh-ai-disclaimer | 0.0% | 0.3% | too rare | default |
 | zh-hollow-importance | 0.0% | 0.3% | too rare | default |
 | zh-trend-opening | 0.0% | 0.3% | too rare | default |
 | zh-report-words | 0.3% | 1.0% | too rare | default |
@@ -254,42 +254,42 @@ On the 268 texts kept apart: AUC 0.605.
 | finance | ai | 90 | 0 | 18.9% |
 | finance | human | 90 | 0 | 2.2% |
 | journalism | ai | 22 | 19 | 22.7% |
-| qa | ai | 130 | 0 | 28.5% |
+| qa | ai | 130 | 0 | 29.2% |
 | qa | human | 130 | 0 | 4.6% |
 
-## Japanese: 100 human and 108 machine texts
+## Japanese: 100 human and 129 machine texts
 
-On the 98 texts kept apart: AUC 0.545.
+On the 107 texts kept apart: AUC 0.552.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 0 | 6.1% | 14.3% |
-| 10.0% of the human training texts | 0 | 6.1% | 14.3% |
+| 5.0% of the human training texts | 0 | 6.1% | 15.5% |
+| 10.0% of the human training texts | 0 | 6.1% | 15.5% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
-| even-rhythm | 0.0% | 8.3% | 17.6 (1.0-298.6) | 1.83 |
-| emoji-bullets | 0.0% | 2.8% | too rare | default |
-| hashtag-pile | 0.0% | 2.8% | too rare | default |
-| emoji-line-ends | 0.0% | 1.9% | too rare | default |
-| leftover-markup | 0.0% | 0.9% | too rare | default |
-| ja-formal-pile | 0.0% | 0.9% | too rare | default |
-| ja-connector-pile | 0.0% | 0.9% | too rare | default |
-| ja-dash-pile | 0.0% | 0.9% | too rare | default |
+| even-rhythm | 0.0% | 8.5% | 17.9 (1.1-299.6) | 1.69 |
+| emoji-bullets | 0.0% | 2.3% | too rare | default |
+| hashtag-pile | 0.0% | 2.3% | too rare | default |
+| emoji-line-ends | 0.0% | 1.6% | too rare | default |
+| leftover-markup | 0.0% | 0.8% | too rare | default |
+| ja-leftover-chat | 0.0% | 0.8% | too rare | default |
+| ja-connector-pile | 0.0% | 0.8% | too rare | default |
+| ja-overpromise | 0.0% | 0.8% | too rare | default |
+| ja-dash-pile | 0.0% | 0.8% | too rare | default |
 | leftover-placeholder | 0.0% | 0.0% | too rare | default |
 | bold-label-bullets | 0.0% | 0.0% | too rare | default |
 | bold-scatter | 0.0% | 0.0% | too rare | default |
 | triads | 0.0% | 0.0% | too rare | default |
-| ja-leftover-chat | 0.0% | 0.0% | too rare | default |
 | ja-contrast-frame | 0.0% | 0.0% | too rare | default |
 | ja-stock-opening | 0.0% | 0.0% | too rare | default |
 | ja-buzzword | 0.0% | 0.0% | too rare | default |
 | ja-popularity-claim | 0.0% | 0.0% | too rare | default |
+| ja-formal-pile | 0.0% | 0.0% | too rare | default |
 | ja-hype-hook | 0.0% | 0.0% | too rare | default |
 | ja-hope-ending | 0.0% | 0.0% | too rare | default |
 | ja-thanks-closer | 0.0% | 0.0% | too rare | default |
 | ja-vague-source | 0.0% | 0.0% | too rare | default |
-| ja-overpromise | 0.0% | 0.0% | too rare | default |
 | ja-empty-cta | 0.0% | 0.0% | too rare | default |
 | ja-hedge-stack | 0.0% | 0.0% | too rare | default |
 | ja-pseudo-insight | 0.0% | 0.0% | too rare | default |
@@ -298,30 +298,30 @@ On the 98 texts kept apart: AUC 0.545.
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
-| encyclopedia | ai | 30 | 0 | 0.0% |
+| encyclopedia | ai | 32 | 0 | 0.0% |
 | encyclopedia | human | 100 | 0 | 0.0% |
-| journalism | ai | 30 | 0 | 6.7% |
+| journalism | ai | 33 | 0 | 9.1% |
 
-## Korean: 100 human and 108 machine texts
+## Korean: 100 human and 122 machine texts
 
-On the 58 texts kept apart: AUC 0.628.
+On the 62 texts kept apart: AUC 0.610.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 33 | 3.2% | 25.9% |
-| 10.0% of the human training texts | 0 | 3.2% | 29.6% |
+| 5.0% of the human training texts | 33 | 3.2% | 22.6% |
+| 10.0% of the human training texts | 0 | 3.2% | 25.8% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
-| even-rhythm | 0.0% | 8.3% | 17.6 (1.0-298.6) | 2.00 |
-| emoji-line-ends | 0.0% | 3.7% | too rare | default |
-| emoji-bullets | 0.0% | 2.8% | too rare | default |
-| ko-formal-pile | 0.0% | 2.8% | too rare | default |
-| ko-hope-ending | 0.0% | 2.8% | too rare | default |
-| leftover-placeholder | 0.0% | 0.9% | too rare | default |
-| hashtag-pile | 0.0% | 0.9% | too rare | default |
-| ko-stock-opening | 0.0% | 0.9% | too rare | default |
-| ko-empty-cta | 0.0% | 0.9% | too rare | default |
+| even-rhythm | 0.0% | 7.4% | 15.6 (0.9-264.8) | 1.93 |
+| emoji-line-ends | 0.0% | 3.3% | too rare | default |
+| emoji-bullets | 0.0% | 2.5% | too rare | default |
+| ko-formal-pile | 0.0% | 2.5% | too rare | default |
+| ko-hope-ending | 0.0% | 2.5% | too rare | default |
+| leftover-placeholder | 0.0% | 0.8% | too rare | default |
+| hashtag-pile | 0.0% | 0.8% | too rare | default |
+| ko-stock-opening | 0.0% | 0.8% | too rare | default |
+| ko-empty-cta | 0.0% | 0.8% | too rare | default |
 | leftover-markup | 0.0% | 0.0% | too rare | default |
 | bold-label-bullets | 0.0% | 0.0% | too rare | default |
 | bold-scatter | 0.0% | 0.0% | too rare | default |
@@ -335,35 +335,35 @@ On the 58 texts kept apart: AUC 0.628.
 | ko-connector-pile | 0.0% | 0.0% | too rare | default |
 | ko-vague-source | 0.0% | 0.0% | too rare | default |
 | ko-pseudo-insight | 0.0% | 0.0% | too rare | default |
-| ko-dash-pile | 3.0% | 1.9% | too rare | default |
-| ko-popularity-claim | 2.0% | 0.9% | too rare | default |
+| ko-dash-pile | 3.0% | 1.6% | too rare | default |
+| ko-popularity-claim | 2.0% | 0.8% | too rare | default |
 | ko-hedge-stack | 1.0% | 0.0% | too rare | default |
 | ko-overpromise | 2.0% | 0.0% | too rare | default |
-| same-opening | 15.0% | 0.0% | 0.0 (0.0-0.5) | 0.00 |
+| same-opening | 15.0% | 0.0% | 0.0 (0.0-0.4) | 0.00 |
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
-| encyclopedia | ai | 30 | 0 | 6.7% |
+| encyclopedia | ai | 31 | 0 | 6.5% |
 | encyclopedia | human | 100 | 0 | 2.0% |
-| journalism | ai | 30 | 0 | 20.0% |
+| journalism | ai | 32 | 0 | 18.8% |
 
-## French: 100 human and 108 machine texts
+## French: 100 human and 124 machine texts
 
-On the 77 texts kept apart: AUC 0.583.
+On the 80 texts kept apart: AUC 0.544.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 0 | 5.1% | 21.1% |
-| 10.0% of the human training texts | 0 | 5.1% | 21.1% |
+| 5.0% of the human training texts | 2 | 5.1% | 19.5% |
+| 10.0% of the human training texts | 0 | 12.8% | 19.5% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
-| leftover-placeholder | 0.0% | 13.0% | 26.9 (1.6-444.6) | 2.47 |
-| emoji-bullets | 0.0% | 4.6% | too rare | default |
-| even-rhythm | 0.0% | 3.7% | too rare | default |
-| hashtag-pile | 0.0% | 2.8% | too rare | default |
-| emoji-line-ends | 0.0% | 2.8% | too rare | default |
-| fr-contrast-frame | 0.0% | 0.9% | too rare | default |
+| leftover-placeholder | 0.0% | 11.3% | 23.4 (1.4-388.0) | 2.33 |
+| even-rhythm | 0.0% | 4.8% | too rare | default |
+| emoji-bullets | 0.0% | 4.0% | too rare | default |
+| hashtag-pile | 0.0% | 2.4% | too rare | default |
+| emoji-line-ends | 0.0% | 2.4% | too rare | default |
+| fr-contrast-frame | 0.0% | 0.8% | too rare | default |
 | leftover-markup | 0.0% | 0.0% | too rare | default |
 | bold-label-bullets | 0.0% | 0.0% | too rare | default |
 | bold-scatter | 0.0% | 0.0% | too rare | default |
@@ -382,12 +382,12 @@ On the 77 texts kept apart: AUC 0.583.
 | fr-empty-cta | 0.0% | 0.0% | too rare | default |
 | fr-hedge-stack | 0.0% | 0.0% | too rare | default |
 | fr-pseudo-insight | 0.0% | 0.0% | too rare | default |
-| fr-dash-pile | 7.0% | 1.9% | 0.3 (0.1-1.3) | 0.00 |
-| same-opening | 10.0% | 0.9% | 0.1 (0.0-0.7) | 0.00 |
+| fr-dash-pile | 7.0% | 3.2% | 0.5 (0.2-1.5) | 0.03 |
+| same-opening | 10.0% | 0.8% | 0.1 (0.0-0.6) | 0.00 |
 | fr-formal-pile | 4.0% | 0.0% | too rare | default |
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
-| encyclopedia | ai | 30 | 0 | 0.0% |
+| encyclopedia | ai | 32 | 0 | 0.0% |
 | encyclopedia | human | 100 | 0 | 0.0% |
-| journalism | ai | 30 | 0 | 10.0% |
+| journalism | ai | 31 | 0 | 9.7% |

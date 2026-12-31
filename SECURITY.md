@@ -2,10 +2,15 @@
 
 ## Scope
 
-not-just-x runs locally. `skills/not-just-x/scripts/paper.mjs --lookup` sends only DOI strings to public registries, and
-`skills/not-just-x/scripts/update.mjs` contacts GitHub to check for or download a release. The other scoring, fact, typography,
-alt-text, register, SEO, slide, routing and repro checks make no network requests. The evaluation runners and data generation or
-fetch tools contact model APIs or public dataset endpoints only when you run them, and you supply the credentials.
+not-just-x runs locally. `skills/not-just-x/scripts/paper.mjs --lookup` sends only validated DOI strings to public registries
+(`doi.org`, `api.crossref.org` and `api.datacite.org`), and `skills/not-just-x/scripts/update.mjs` contacts GitHub to check for
+or download a release. The other scoring, fact, typography, alt-text, register, SEO, slide, routing and repro checks make no
+network requests. The evaluation runners and data generation or fetch tools contact model APIs or public dataset endpoints only
+when you run them, and you supply the credentials.
+
+`skills/not-just-x/SKILL.md` declares its tool scope with `allowed-tools`. No script runs automatically on skill load, and
+no editing or scoring script uploads user text. The ClawHub audit follow-up is recorded in
+[docs/SECURITY-AUDIT.md](docs/SECURITY-AUDIT.md).
 
 ## Report a vulnerability
 
@@ -24,5 +29,19 @@ You should get an initial response within a few days.
 - Scripts run with your user's permissions. Do not run untrusted forks of `paper.mjs` or other scripts with secrets in the
   environment.
 - Never commit API keys, tokens or private data. Dataset files must contain shareable texts only; see `data/README.md`.
-- `paper.mjs --lookup` has no credentials and only sends DOI strings; review its output before relying on it.
+- `paper.mjs --lookup` has no credentials, rejects non-DOI input before fetching, sends only DOI strings to the allowlisted
+  registry hosts, disables redirects, and uses timeouts and a 250 ms gap between requests; review its output before relying on it.
+- `update.mjs --apply` is optional maintenance, never part of text editing. It downloads the exact release version it checked,
+  verifies the release `VERSION`, refuses symlinks and unsafe paths, and replaces files only inside the installed skill folder.
+  It never runs `git` or modifies a parent repository. Without `--apply` it only prints the version check.
+- `repro.mjs --out` refuses any output path that resolves to an input file (including relative aliases, symlinks and hard links),
+  so a report cannot overwrite the draft it scored.
+- Pasted drafts: `references/cli.md` requires a private temporary folder outside the project and cloud sync, owner-only permissions
+  where supported, and immediate deletion after the check. `check.mjs --start` stores kept copies under the system temp folder
+  `not-just-x` with directory mode `0700` and file mode `0600` where supported, and removes copies older than one day on later runs;
+  delete that folder earlier for confidential drafts. Never save drafts in the repository or a persistent `notes.md`.
+- Career guidance keeps sensitive notes in a private temporary file outside the project and deletes it after the check; pass
+  `--redact` to `facts.mjs` when reports contain contact details. The Mandarin guidance keeps substantive limits, risk warnings
+  and AI-use disclosures; only empty chatbot sign-offs are treated as boilerplate. The Japanese guidance keeps ordinary single
+  polite requests and keigo; only stacked report-style phrases, double politeness or two formal markers in one sentence are flagged.
 - No runtime dependencies are used, which keeps the supply-chain surface small. Keep it that way.

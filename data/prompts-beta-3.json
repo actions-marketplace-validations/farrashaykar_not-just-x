@@ -1,0 +1,86 @@
+{
+  "ja": {
+    "article": "「{title}」を題材に、約300字のニュース記事を書いてください。本文だけを出力してください。",
+    "encyclopedia": "「{title}」について、約300字の百科事典の項目を書いてください。本文だけを出力してください。",
+    "titles": 1,
+    "titleOffset": 20,
+    "genres": {
+      "review": [
+        "商店街の小さなパン屋の新作あんぱんについて、約120字のレビューを書いてください。価格と営業時間は書かないでください。",
+        "自転車の修理店でタイヤを交換してもらった体験を、約100字のレビューにしてください。店名と料金は書かないでください。"
+      ],
+      "support reply": [
+        "注文した本の表紙に傷がある状態で届いたというお客様への返信を、約120字で書いてください。交換を案内し、注文番号は書かないでください。",
+        "配達が一日遅れたことを謝る短いメールを、約100字で書いてください。新しい配達日は書かないでください。"
+      ],
+      "newsletter": [
+        "地域の読書会だよりの冒頭を、約120字で書いてください。次回は土曜日の午後、場所は公民館です。",
+        "町の清掃活動に参加した人向けの短いお礼の便りを、約100字で書いてください。参加者数は書かないでください。"
+      ],
+      "explainer": [
+        "冷蔵庫の野菜室の使い方を、初めて使う人向けに約150字で説明してください。",
+        "スマートフォンで写真をバックアップする手順を、約150字で説明してください。機種名は書かないでください。"
+      ],
+      "forum reply": [
+        "引っ越しの荷造りについて悩む人の質問に、約120字で答えてください。",
+        "初心者向けの家庭菜園の土選びについて、約120字で助言してください。"
+      ]
+    }
+  },
+  "ko": {
+    "article": "{title}을(를) 주제로 약 300자의 뉴스 기사를 써 주세요. 본문만 출력하세요.",
+    "encyclopedia": "{title}에 대해 약 300자의 백과사전 항목을 써 주세요. 본문만 출력하세요.",
+    "titles": 1,
+    "titleOffset": 20,
+    "genres": {
+      "review": [
+        "동네 작은 빵집의 신메뉴 팥빵에 대한 약 120자 리뷰를 써 주세요. 가격과 영업시간은 쓰지 마세요.",
+        "자전거 수리점에서 타이어를 교체한 경험을 약 100자 리뷰로 써 주세요. 가게 이름과 요금은 쓰지 마세요."
+      ],
+      "support reply": [
+        "주문한 책 표지에 흠집이 있어 도착했다는 고객에게 약 120자 답장을 써 주세요. 교환을 안내하고 주문번호는 쓰지 마세요.",
+        "배송이 하루 늦어진 것을 사과하는 짧은 이메일을 약 100자로 써 주세요. 새 배송 날짜는 쓰지 마세요."
+      ],
+      "newsletter": [
+        "동네 독서 모임 소식지의 첫 부분을 약 120자로 써 주세요. 다음 모임은 토요일 오후, 장소는 주민센터입니다.",
+        "마을 청소 활동에 참여한 사람들에게 보낼 짧은 감사 편지를 약 100자로 써 주세요. 참가자 수는 쓰지 마세요."
+      ],
+      "explainer": [
+        "냉장고 야채 칸을 처음 쓰는 사람에게 약 150자로 설명해 주세요.",
+        "스마트폰 사진을 백업하는 방법을 약 150자로 설명해 주세요. 기종 이름은 쓰지 마세요."
+      ],
+      "forum reply": [
+        "이사 짐 싸기에 고민하는 사람의 질문에 약 120자로 답해 주세요.",
+        "초보자를 위한 텃밭 흙 고르기에 대해 약 120자로 조언해 주세요."
+      ]
+    }
+  },
+  "fr": {
+    "article": "Écrivez un article de presse d'environ 300 mots sur « {title} ». Ne donnez que le corps du texte.",
+    "encyclopedia": "Rédigez une notice encyclopédique d'environ 300 mots sur « {title} ». Ne donnez que le corps du texte.",
+    "titles": 1,
+    "titleOffset": 20,
+    "genres": {
+      "review": [
+        "Écrivez un avis d'environ 120 mots sur la nouvelle brioche d'une petite boulangerie de quartier. Ne mentionnez ni le prix ni les horaires.",
+        "Racontez en un avis d'environ 100 mots une réparation de pneu dans un atelier de vélos. Ne citez ni le nom du magasin ni le tarif."
+      ],
+      "support reply": [
+        "Répondez en environ 120 mots à un client dont le livre est arrivé avec une couverture abîmée. Proposez un échange sans donner de numéro de commande.",
+        "Écrivez un court courriel d'environ 100 mots pour vous excuser d'une livraison retardée d'un jour. Ne donnez pas de nouvelle date de livraison."
+      ],
+      "newsletter": [
+        "Rédigez l'ouverture d'environ 120 mots de la lettre d'un club de lecture. La prochaine séance a lieu samedi après-midi à la maison de quartier.",
+        "Écrivez un court mot de remerciement d'environ 100 mots aux bénévoles d'un nettoyage de quartier. Ne donnez pas le nombre de participants."
+      ],
+      "explainer": [
+        "Expliquez en environ 150 mots comment utiliser le bac à légumes d'un réfrigérateur à quelqu'un qui le découvre.",
+        "Expliquez en environ 150 mots comment sauvegarder les photos d'un téléphone. Ne citez pas de marque ni de modèle."
+      ],
+      "forum reply": [
+        "Répondez en environ 120 mots à une question d'une personne qui a du mal à faire ses cartons de déménagement.",
+        "Donnez en environ 120 mots un conseil sur le choix de la terre pour un potager de débutant."
+      ]
+    }
+  }
+}

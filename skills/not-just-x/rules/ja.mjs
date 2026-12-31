@@ -1,5 +1,6 @@
-// Rules for Japanese (beta), written from Japanese usage. Keigo, keigo-like forms used for real politeness and
-// ordinary conjunctions are not flagged by themselves. The pack is beta until it has a measured corpus and native review.
+// Rules for Japanese (beta), written from Japanese usage. Keigo, single ordinary polite requests (such as
+// ご確認いただければ幸いです), ordinary conjunctions and other real politeness are not flagged by themselves.
+// The pack is beta until it has a measured corpus and native review.
 const rules = [
   {
     id: "ja-leftover-chat", strength: 3,
@@ -45,10 +46,19 @@ const rules = [
   },
   {
     id: "ja-formal-pile", strength: 2,
-    why: "Report-style verbs and double politeness take three words to say one action.", fix: "Use the plain verb or say who does what by when.",
-    find: /[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|(?:検討|確認)させていただきます|ご確認いただければ幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)|させていただく形になります/gu,
+    why: "Stacked report-style verbs and double politeness bury a plain action; one ordinary polite request is normal Japanese.", fix: "Use the plain verb where it fits, or say who does what by when; keep normal keigo when the register needs it.",
+    measure: (doc) => {
+      const out = [];
+      for (const s of doc.sentences) {
+        const all = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります|(?:検討|確認|伺|拝見)させていただきます|ご(?:確認|検討)いただければ幸いです|(?:ご確認|ご検討)いただけますと幸いです|(?:ご検討|ご確認|ご理解)のほど(?:よろしくお願いいたします|お願い申し上げます)/gu)];
+        const hard = [...s.text.matchAll(/[\p{Script=Han}\p{Script=Hiragana}ー]{1,10}することが(?:可能です|できます)|させていただく形になります/gu)];
+        const chosen = hard.length ? hard : all.length >= 2 ? all : [];
+        for (const m of chosen) out.push({ index: s.index + m.index, quote: m[0] });
+      }
+      return out;
+    },
     examples: [["システムを導入することで、業務を効率化することが可能です。ぜひご検討いただければ幸いです。", "システムを入れると、伝票処理の時間が半分になります。"], ["資料を確認させていただきますので、ご確認のほどよろしくお願いいたします。", "資料を見て、金曜までに返事をください。"]],
-    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。"],
+    fine: ["明日の会議に出席できる人は教えてください。", "経費の締め日は毎月25日です。", "ご確認いただければ幸いです。", "ご確認のほどよろしくお願いいたします。", "資料を確認させていただきます。"],
   },
   {
     id: "ja-hype-hook", strength: 2, onlyIn: ["general", "content", "product"],
@@ -59,10 +69,10 @@ const rules = [
   },
   {
     id: "ja-hope-ending", strength: 2,
-    why: "The text ends on a hope or a cheer for everyone.", fix: "End on the last fact, or what happens next and when.",
-    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)|(?:なれば|いただければ)幸いです[。！!]?$/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
-    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。ご参加いただければ幸いです。", "申込書は今週中に送ってください。"]],
-    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。"],
+    why: "The text ends on a cheer or a wish for everyone rather than a fact or next step.", fix: "End on the last fact, or what happens next and when; a single ordinary polite request is not a cheer.",
+    measure: (doc) => { const s = doc.sentences.at(-1); return s && /(?:できることを|成長を|幸せを|ご多幸を)願(?:っています|っております|います)|(?:一緒に|共に)(?:頑張りましょう|成長していきましょう|歩んでいきましょう)/u.test(s.text) ? [{ index: s.index, quote: s.text }] : []; },
+    examples: [["資料は金曜日までに共有します。皆さんの成長を願っています。一緒に頑張りましょう！", "資料は金曜日までに共有します。"], ["申込書は今週中に送ってください。一緒に頑張りましょう！", "申込書は今週中に送ってください。"]],
+    fine: ["明日は雨が降るでしょう。", "来週の打ち合わせは水曜10時です。", "ご確認いただければ幸いです。"],
   },
   {
     id: "ja-thanks-closer", strength: 2,
