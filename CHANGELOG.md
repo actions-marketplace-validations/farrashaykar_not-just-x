@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.34.0] — 2027-01-01
 
 ### Changed
 - Detector screening (partial): checked open detector candidates on 1 January 2027 and recorded five candidates with pins and licences in `evals/detectors/README.md` (`yuchuantian/AIGC_detector_zhv3`, `mokawa3018/cmj-chinese-aigc-text-detector`, `bibbbu/multilingual-ai-human-detector_xlm-roberta-base`, `sloptotal/multilingual-fast-ai-detector`, `yaya36095/xlm-roberta-text-detector`, plus existing greyscope for `zh`) and rejected unclearly licensed or non-commercial candidates. `score.py`/`DETECTORS` are unchanged; calibration is blocked by no Python/PyTorch on the maintainer machine and by 100/108 corpus size for `ja`/`ko`/`fr` (5% threshold needs 200/200). No detector scores are claimed.

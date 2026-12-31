@@ -1,6 +1,6 @@
 # Development plan
 
-Updated 31 December 2026. The released baseline is v0.33.0; the 0.33.0, 0.32.0, 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The autonomous overnight queue and big targets are in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md); the backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
+Updated 1 January 2027. The released baseline is v0.34.0; the 0.34.0, 0.33.0, 0.32.0, 0.31.0, 0.30.0 and 0.29.0 batches are recorded below. The autonomous overnight queue and big targets are in [AUTONOMOUS-PLAN.md](AUTONOMOUS-PLAN.md); the backlog audit is in [BACKLOG-AUDIT.md](BACKLOG-AUDIT.md).
 
 `not-just-x` is an anti-slop and humanizer skill for every medium, in English and Indonesian, with Mandarin Chinese in beta and beta packs for Japanese, Korean and French. It detects machine-made habits, rewrites text while keeping voice and facts, and guards numbers, units, time windows, names, dates, quotes, citations, qualifiers, duties, layout and register. Three pillars: **Detect**, **Transform**, **Guard**.
 
@@ -57,7 +57,7 @@ Five batches broaden the evidence and community foundations without changing any
 | Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
 | Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
-## Post-0.33.0 work
+## 0.34.0 release work
 
 | Area | State |
 |---|---|
@@ -267,7 +267,8 @@ Done after the audit in 0.24.0: harness and IDE badge wording, composite Action 
 | 0.31.0 | Live playground, third UI source, updater CLI tests (delivered) | C1, B2, B3, C3 | `playground/` live on GitHub Pages at https://farrashaykar.github.io/not-just-x/; `zulip-en` and `zulip-id` bring UI evidence to three products and 300 strings per language, shareable texts 1,794 English and 2,577 Indonesian human rows with held-out AUC 0.804 English and 0.919 Indonesian; `update.mjs` main branches covered, 372 tests |
 | 0.32.0 | Fourth UI source, beta corpus depth, paired behaviour coverage, coverage hardening, docs links page (delivered) | A, B, D, E, F; C recheck blocked, C1, C3, B2, B3 | `medusa-en` and `medusa-id` bring UI evidence to four products and 400 strings per language with shareable texts 1,894 English and 2,677 Indonesian human rows and held-out AUC 0.805 English and 0.920 Indonesian; `prompts-beta-2.json` brings `generated-ja`, `generated-ko` and `generated-fr` to 108 machine rows each across 14 genres with held-out AUC 0.545, 0.628 and 0.583; behaviour suite is 97 cases with 12 injection cases and no model rerun for the newer cases; 383 tests; static docs links page at https://farrashaykar.github.io/not-just-x/site/index.html; all beta labels stay |
 | 0.33.0 | Fifth UI source, newsletter and API-reference sub-mediums, medium readiness, beta readiness checklist, 400 tests (delivered) | T1, T4, T8, T9, T10 | 5 UI products and 500 strings per language (shareable texts 1,994 English and 2,777 Indonesian human rows, AUC 0.807/0.921); 45 sub-mediums and all 11 domains marked Ready under `tests/mediums.test.mjs`; newsletter and API-reference references and paired cases; 103 behaviour cases; 400 tests; beta readiness doc and test keep all four beta labels pending native review; coverage about 93.9/84.0/92.9 with 95/85 aims open |
-| 0.34.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
+| 0.34.0 | Code quality medium and standards, beta peer landscape, Mandarin task support, practice/detector screening, eval cleanup (delivered) | T4, T6, T7, T10, T11, T12, T13 | `code/quality` sub-medium and `docs/CODE-QUALITY.md` with global standards check; PR #4 eval temp/session cleanup merged; 12 native Mandarin tasks + runner/judge/report support (run not executed); four new practice pairs; detector candidates screened; 46 sub-mediums, 105 cases, 403 tests, coverage about 94/84/93; beta labels stay; no unrun pass rates or detector scores |
+| 0.35.0+ | Medium and language expansion | C9, D3, native review | Only after data and coverage gates; one pack at a time with native review |
 
 Versions are targets, not promises. If a slice grows, split it and keep the evidence claims honest.
 
