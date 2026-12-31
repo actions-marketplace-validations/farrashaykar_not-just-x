@@ -92,7 +92,7 @@ Intervals are 95% bootstrap intervals over tasks. Twelve tasks per language are 
   moved three places when two other versions in the same reading were new. Single tasks prove nothing.
 - We tried the scripts on two tasks first and saw that not-just-x came third of six and sixth of eight. It repaired drafts line by line where others told them
   again. We changed the skill because of that, so both tasks moved to `practice/` and two new ones took their place. The anchors and the arms did not change.
-- `practice/` holds the tuning drafts and the retired official drafts, 40 per language. We tuned the skill on them with `--set practice`, against
+- `practice/` holds the tuning drafts and the retired official drafts, 44 per language: the earlier 40 plus paired practice tasks for `content/newsletter`, `code/api-reference`, `code/quality` and `ux/alt-text`. Those four new pairs are not yet in the retrieval experiment label set, so the retrieval tables stay at the earlier 40 labelled items. We tuned the skill on them with `--set practice`, against
   the same peers. Their numbers are not a result.
 - In the current published 30 December 2026 run, drafts, editor and judge are DeepSeek models, and the judge is the same model as the editor, so it
   may share its blind spots. The earlier run used Claude models with a larger judge. Newer runs use the configured OpenCode default model for both
