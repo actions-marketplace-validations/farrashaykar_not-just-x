@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.35.0] — 1 January 2027
 
 ### Added
 - Beta-language corpus expansion from free models: `data/prompts-beta-3.json` adds 12 prompts for each of Japanese, Korean and French (one Wikipedia title plus 10 prompts across five existing genres) and `generated-ja`/`generated-ko`/`generated-fr` gain 21/14/16 machine texts from free OpenCode models and the free hosted route (a few requests timed out and were skipped). Totals are now 129 Japanese, 122 Korean and 124 French machine texts; held-out AUC Japanese 0.552, Korean 0.610, French 0.544; all three stay beta. Weights, evidence, checksums, six READMEs, `docs/LANGUAGE-READINESS.md` and other docs synced.
