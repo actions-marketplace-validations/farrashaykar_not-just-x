@@ -59,7 +59,7 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
   }
 });
 
-test("Beta corpora keep 100 human Wikipedia rows and 108 machine rows for Japanese, Korean and French, and 68 for Chinese", () => {
+test("Beta corpora keep 100 human Wikipedia rows and the current generated rows for Japanese, Korean, French and Chinese", () => {
   const prompts = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta.json"), "utf8"));
   const prompts2 = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta-2.json"), "utf8"));
   for (const lang of ["ja", "ko", "fr", "zh"]) {
@@ -87,6 +87,21 @@ test("Beta corpora keep 100 human Wikipedia rows and 108 machine rows for Japane
       assert.equal(prompts2[lang].titles, 10, `prompts2-${lang} titles`);
       assert.equal(Object.values(prompts2[lang].genres).flat().length + 2, 22, `prompts2-${lang} templates`);
     }
+  }
+});
+
+test("Chinese Wikinews rows are clean, licensed, unique and human news", () => {
+  assert.ok(files.includes("news-zh.jsonl"));
+  const rows = readRows("news-zh.jsonl");
+  assert.equal(rows.length, 100);
+  assert.equal(new Set(rows.map((r) => r.id)).size, 100);
+  assert.equal(new Set(rows.map((r) => r.text)).size, 100);
+  for (const r of rows) {
+    assert.equal(r.lang, "zh"); assert.equal(r.label, "human"); assert.equal(r.genre, "news");
+    assert.equal(r.licence, "CC-BY-4.0"); assert.equal(r.credit, "Chinese Wikinews contributors");
+    assert.match(r.ref, /^https:\/\/zh\.wikinews\.org\/w\/index\.php\?oldid=\d+$/);
+    assert.ok(r.title && r.text.length >= 80, `short news row ${r.id}`);
+    assert.ok(!/https?:\/\/|\{\{|\[\[|\]\]|<[a-z/]|www\.|@/i.test(r.text), `markup or contact in ${r.id}`);
   }
 });
 
