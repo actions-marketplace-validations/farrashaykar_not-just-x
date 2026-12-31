@@ -2,6 +2,12 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
+## [Unreleased]
+
+### Added
+- Chinese dataset expansion from free models: `data/prompts-zh-2.json` adds 12 Chinese prompts (one Wikipedia title for article and encyclopedia entries plus 10 prompts across five existing genres) and `generated-zh` gains 23 machine texts: 12 from `opencode/deepseek-v4.1-flash-free` and 11 from `second free model` (one free provider request timed out and was skipped). `generated-zh` is now 91 rows, Mandarin machine corpus 311 rows, Mandarin held-out AUC 0.605; `tools/generate-beta.mjs` supports `opencode/` and `free provider/` model prefixes through `opencode run`; checksums, weights, evidence, six READMEs and docs counts synced; beta label stays.
+- C9 practice tasks: added paired English/Indonesian practice tasks for `prompt/image-prompts`, `formal/slides`, `product/seo` and shared localisation, bringing practice to 48 files per language; the retrieval experiment label set remains the earlier 40 labelled items and is noted as such.
+
 ## [0.34.0] — 2027-01-01
 
 ### Changed

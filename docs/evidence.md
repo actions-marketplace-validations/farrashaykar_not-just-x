@@ -189,39 +189,39 @@ On the 2286 texts kept apart: AUC 0.921.
 | spoken | human | 29 | 0 | 0.0% |
 | ui | human | 500 | 0 | 0.2% |
 
-## Chinese: 320 human and 288 machine texts
+## Chinese: 320 human and 311 machine texts
 
-On the 260 texts kept apart: AUC 0.599.
+On the 268 texts kept apart: AUC 0.605.
 
 | Threshold set at | Score | Human texts above it | Machine texts above it |
 |---|---|---|---|
-| 5.0% of the human training texts | 0 | 8.3% | 27.3% |
-| 10.0% of the human training texts | 0 | 8.3% | 27.3% |
+| 5.0% of the human training texts | 0 | 8.3% | 28.7% |
+| 10.0% of the human training texts | 0 | 8.3% | 28.7% |
 
 | Rule | Human texts | Machine texts | Ratio (95% interval) | Weight |
 |---|---|---|---|---|
-| zh-filler | 0.0% | 5.9% | 38.9 (2.3-643.6) | 1.92 |
-| zh-leftover-chat | 0.0% | 3.5% | 23.3 (1.4-396.3) | 1.49 |
-| even-rhythm | 0.3% | 9.4% | 20.4 (4.0-104.5) | 2.21 |
-| emoji-bullets | 0.0% | 1.4% | too rare | default |
+| zh-filler | 0.0% | 5.5% | 36.0 (2.2-596.2) | 1.85 |
+| zh-leftover-chat | 0.0% | 3.2% | 21.6 (1.3-367.1) | 1.43 |
+| even-rhythm | 0.3% | 8.7% | 18.9 (3.7-96.8) | 2.13 |
+| zh-contrast-frame | 0.0% | 1.6% | too rare | default |
+| emoji-bullets | 0.0% | 1.3% | too rare | default |
 | hashtag-pile | 0.0% | 1.0% | too rare | default |
-| zh-contrast-frame | 0.0% | 1.0% | too rare | default |
 | zh-stock-opening | 0.0% | 1.0% | too rare | default |
-| zh-vague-filler | 0.6% | 5.2% | 6.9 (1.8-25.9) | 1.12 |
-| zh-list-announcement | 0.3% | 2.8% | 6.3 (1.1-35.5) | 1.33 |
-| zh-translationese | 0.9% | 6.3% | 5.9 (1.9-18.2) | 1.24 |
-| zh-action-slogan | 0.0% | 0.7% | too rare | default |
-| zh-officialese-verbs | 0.0% | 0.7% | too rare | default |
-| zh-stock-metaphor | 0.0% | 0.7% | too rare | default |
+| zh-vague-filler | 0.6% | 4.8% | 6.4 (1.7-24.0) | 1.05 |
+| zh-list-announcement | 0.3% | 2.6% | 5.8 (1.0-32.8) | 1.25 |
+| zh-translationese | 0.9% | 6.1% | 5.7 (1.9-17.7) | 1.24 |
+| zh-action-slogan | 0.0% | 0.6% | too rare | default |
+| zh-assistant-preamble | 0.0% | 0.6% | too rare | default |
+| zh-officialese-verbs | 0.0% | 0.6% | too rare | default |
+| zh-stock-metaphor | 0.0% | 0.6% | too rare | default |
+| zh-vague-source | 0.3% | 1.6% | too rare | default |
 | emoji-line-ends | 0.0% | 0.3% | too rare | default |
 | zh-ai-disclaimer | 0.0% | 0.3% | too rare | default |
 | zh-hollow-importance | 0.0% | 0.3% | too rare | default |
-| zh-assistant-preamble | 0.0% | 0.3% | too rare | default |
 | zh-trend-opening | 0.0% | 0.3% | too rare | default |
 | zh-report-words | 0.3% | 1.0% | too rare | default |
-| zh-vague-source | 0.3% | 1.0% | too rare | default |
-| zh-you-ever | 0.6% | 1.4% | too rare | default |
-| zh-hope-ending | 1.6% | 2.8% | 1.7 (0.6-5.0) | 0.00 |
+| zh-you-ever | 0.6% | 1.3% | too rare | default |
+| zh-hope-ending | 1.6% | 2.6% | 1.6 (0.6-4.6) | 0.00 |
 | leftover-placeholder | 0.0% | 0.0% | too rare | default |
 | leftover-markup | 0.0% | 0.0% | too rare | default |
 | bold-label-bullets | 0.0% | 0.0% | too rare | default |
@@ -241,20 +241,20 @@ On the 260 texts kept apart: AUC 0.599.
 | zh-preachy-tone | 0.0% | 0.0% | too rare | default |
 | zh-hype-hook | 0.0% | 0.0% | too rare | default |
 | zh-pseudo-insight | 0.0% | 0.0% | too rare | default |
-| zh-connector-pile | 1.6% | 1.0% | 0.7 (0.2-2.7) | 0.00 |
+| zh-connector-pile | 1.6% | 1.3% | 0.8 (0.2-2.9) | 0.00 |
 | zh-hedge-stack | 0.3% | 0.0% | too rare | default |
+| zh-dash-pile | 1.3% | 0.3% | too rare | default |
 | zh-overpromise | 0.6% | 0.0% | too rare | default |
-| zh-dash-pile | 1.3% | 0.0% | too rare | default |
-| same-opening | 5.9% | 0.0% | 0.0 (0.0-0.5) | 0.00 |
+| same-opening | 5.9% | 0.0% | 0.0 (0.0-0.4) | 0.00 |
 
 | Genre | Label | Texts | Median score | Above 60 |
 |---|---|---|---|---|
-| encyclopedia | ai | 20 | 0 | 5.0% |
+| encyclopedia | ai | 21 | 0 | 4.8% |
 | encyclopedia | human | 100 | 0 | 0.0% |
 | finance | ai | 90 | 0 | 18.9% |
 | finance | human | 90 | 0 | 2.2% |
-| journalism | ai | 20 | 18 | 25.0% |
-| qa | ai | 130 | 0 | 30.0% |
+| journalism | ai | 22 | 19 | 22.7% |
+| qa | ai | 130 | 0 | 28.5% |
 | qa | human | 130 | 0 | 4.6% |
 
 ## Japanese: 100 human and 108 machine texts
