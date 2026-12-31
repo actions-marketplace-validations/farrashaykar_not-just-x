@@ -2,7 +2,7 @@
 
 Nobody hears a bad sentence before it is written down. So an edit takes two rounds, also for a short text:
 
-- **Round one:** save the first version to the file. Without files, write it out in your working notes.
+- **Round one:** save the first version to the file. Without files, write it out in your working notes. If you are editing a file that already exists, keep a copy of the original until the user accepts the change, and replace that file only when the user asked you to edit it; never overwrite unrelated existing content.
 - **Round two:** go through that saved version with the two steps below, and change the file. If you are about to answer and the file was written only once, round two is still missing.
 
 1. **Quote the three sentences** a stranger would most likely call stiff, clumsy or machine-made. There are always three. Check the lines you did not touch too: the most generic phrase is often the one the draft already had ("passionate about results", "It was installed"). For each, think of two other ways to say it and take the one the writer would say aloud. If the draft had it better, take that; if the sentence carries a real preference or detail, rephrase the phrase, do not delete the sentence. Unchanged is right only if the line already sounds spoken: a stiff sentence that carries a point you want ("a policy that works in an ordinary week can look very different when the queue is at its fullest") needs a shorter, plainer rewrite, not a copy.

@@ -91,7 +91,7 @@ test("route CLI rejects invalid --top and unreadable drafts", () => {
 test("generic everyday aliases are not router triggers", () => {
   const manifest = JSON.parse(readFileSync(join(ROOT, "skills/not-just-x/references/manifest.json"), "utf8"));
   const all = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
-  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm"]) assert.ok(!all.includes(bad), `generic alias still present: ${bad}`);
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas", "in the code", "this code", "di kode", "kode ini"]) assert.ok(!all.includes(bad), `generic alias still present: ${bad}`);
   for (const q of ["the support team sent a note", "a simple plan for Saturday", "a short summary of the meeting", "an explanation of photosynthesis"]) {
     const r = route(q);
     assert.notEqual(r.chosen?.sub, "product/pricing-support", q);

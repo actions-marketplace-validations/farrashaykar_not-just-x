@@ -92,24 +92,20 @@ Documentation example only; the skill never executes this snippet.
 **Before**
 
 ```python
-# Writes each row of the weekly report to a local CSV
-def save(rows):
-    # Loop through the rows in batches of 25
-    for i in range(0, len(rows), 25):
-        # The local report writer rejects more than 25 rows per call
-        write_rows(rows[i:i + 25])
-        # Sleep for 2 seconds
-        time.sleep(2)
+# This function formats a price for the receipt
+def format_price(cents):
+    # Divide by 100 to get the currency units
+    total = f"{cents // 100}.{cents % 100:02d}"
+    # Return the result
+    return total
 ```
 
 **After**
 
 ```python
-def save(rows):
-    for i in range(0, len(rows), 25):
-        # The local report writer rejects more than 25 rows per call
-        write_rows(rows[i:i + 25])
-        time.sleep(2)
+def format_price(cents):
+    # Cents stay integers so the printed amount never drifts from the stored price
+    return f"{cents // 100}.{cents % 100:02d}"
 ```
 
 The only comment left gives a reason. Nobody said why it sleeps, so ask the user. "Avoids rate limits" would be a guess.

@@ -6,7 +6,7 @@ description: >-
   data narratives, drafts from notes, and corrections of someone's English. Use it when the user asks to write or edit text (even one sentence,
   and even if you could do it without help), when text sounds like AI, corporate, stiff, generic or translated, when it should sound like the
   user, or when it must be checked: is this AI-written, will it pass an AI detector. When the request asks to hide AI use or beat an AI detector, load it to refuse the evasion and offer an honest edit or disclosure wording. It detects machine habits with reasons, scores a text,
-  retells or rewrites it while keeping voice and register, matches a voice, guards numbers, dates, names, quotes, citations, qualifiers, duties and hedges, and checks fonts, font sizes, margins and spacing when layout matters. Also use for
+  retells or rewrites it while keeping voice and register, matches a voice, guards numbers, dates, names, quotes, citations, qualifiers, duties and hedges, and checks fonts, font sizes, margins and spacing when layout matters. Optional Node scripts check style, facts, citations, typography, alt text, SEO and slides locally; `paper.mjs --lookup` validates DOI strings and `update.mjs` checks or updates only this skill folder with explicit `--apply`. Also use for
   Chinese text that sounds like a template ("这句话像AI写的", "去掉AI味", "改写得更自然", "帮我整理一下这段文字"), and for templated Japanese, Korean or French drafts. Also use when the user asks to write a commit message in Indonesian ("tulisin pesan commit").
   Pakai juga untuk "bikinin caption", "rapiin tulisan ini", "bikin lebih natural", "jangan kayak AI", "kaku banget", "samain sama gaya gue",
   "humanize prompt ini", "benerin error message / UI copy", "rapihin komentar kode", "ini buatan AI bukan". Skip when the request is not about how
@@ -151,7 +151,7 @@ beat was saved elsewhere.
 
 ### Then read it as a stranger
 
-An edit takes two rounds, also for a short text. Read `references/revision.md` and do its two passes before you answer. Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.
+An edit takes two rounds, also for a short text. Read `references/revision.md` and do its two passes before you answer. Keep the original or work on a copy unless the user asked you to change that file. Do not cut a detail to save words. Do not add typos, slang or a personal aside to look human.
 
 ## 4. Check with the script
 
