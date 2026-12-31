@@ -140,6 +140,10 @@ For endpoint, SDK, CLI help and config reference entries, use `api-reference.md`
 
 A migration note says what changed, who is affected, what to do (with a command or code example), the deadline or version, and what happens if nothing changes. Put breaking changes first. Do not call a breaking change "seamless".
 
+## Code quality reviews
+
+For code quality reports, review checklists, static-analysis summaries, technical-debt notes and standards crosswalks, use `quality.md` and the checked global standards list in [docs/CODE-QUALITY.md](../../../../../docs/CODE-QUALITY.md). Quote the file, symbol and evidence; use a plain severity scale; separate facts from risks and preferences; and name a standard edition or requirement only when it is verified. A mapping to ISO/IEC 25010, ISO/IEC 5055, OWASP ASVS, CWE, SEI CERT or NIST SSDF is a review pointer, not a compliance claim. Ask for the smallest testable fix.
+
 ## Second pass for this medium
 
 - Compare every claim with the diff or code. Remove anything the diff does not support and tell the user.

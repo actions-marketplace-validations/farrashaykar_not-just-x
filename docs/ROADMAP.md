@@ -57,6 +57,14 @@ Five batches broaden the evidence and community foundations without changing any
 | Community Code of Conduct | `CODE_OF_CONDUCT.md` adapted from Contributor Covenant 3.0 with project-specific rules for honest evidence, language respect, data privacy, responsible automation, reporting, appeals and moderation; linked from `CONTRIBUTING.md` |
 | Still gated | Mandarin, Japanese, Korean and French remain beta: corpora are small and native review is missing. UI evidence covers two products, Indonesian career texts and written casual Indonesian remain thin, and Brazilian Portuguese (D3) stays deferred behind the gate |
 
+## Post-0.33.0 work
+
+| Area | State |
+|---|---|
+| Code quality medium | New `code/quality` sub-medium (46 sub-mediums) covers quality reports, review checklists, static-analysis summaries, technical debt and standards crosswalks; paired `code-quality-en`/`code-quality-id` cases bring the behaviour suite to 105 cases |
+| Global standards check | New `docs/CODE-QUALITY.md` records official links and checked editions for ISO/IEC 25010:2023, ISO/IEC 5055:2021, OWASP ASVS 5.0.0, OWASP Top 10, CWE Top 25 2025, SEI CERT, NIST SP 800-218 SSDF 1.1, WCAG 2.2 and Google Engineering Practices, plus an honest repository self-check; it is a checklist, not a certification |
+| Still gated | Indonesian career texts and written casual Indonesian remain missing; Mandarin, Japanese, Korean and French stay beta without native review; coverage 95/85 aims remain open; no third-party SAST/DAST or independent security audit |
+
 ## 0.33.0 release work
 
 The 0.33.0 slice includes the post-0.32.0 work and marathon 2:

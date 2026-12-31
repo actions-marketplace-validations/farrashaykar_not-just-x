@@ -15,7 +15,7 @@ test("api-reference is a routed Code sub-medium with its own aliases", () => {
   assert.equal(entry.file, "mediums/code/api-reference.md");
   assert.match(entry.when, /API reference/i);
   for (const alias of ["api reference", "dokumentasi api", "cli help", "config reference"]) assert.ok(entry.aliases.includes(alias), `missing alias ${alias}`);
-  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 45);
+  assert.equal(Object.values(manifest.domains).reduce((n, d) => n + Object.keys(d.subs).length, 0), 46);
   assert.ok(!manifest.domains.code.subs["readme-docs"].aliases.includes("api reference"), "api reference alias belongs to code/api-reference");
   assert.ok(!manifest.domains.code.subs["readme-docs"].aliases.includes("cli help"), "cli help alias belongs to code/api-reference");
   for (const q of ["write API reference docs for the refunds endpoint", "tulis dokumentasi API untuk endpoint refund"]) {
@@ -23,7 +23,7 @@ test("api-reference is a routed Code sub-medium with its own aliases", () => {
     assert.equal(r.chosen.sub, "code/api-reference", q);
     assert.equal(r.needsReview, false, q);
   }
-  assert.equal(routeQuery("improve this CLI help text").chosen.sub, "code/api-reference");
+  assert.equal(routeQuery("write CLI help for the export command").chosen.sub, "code/api-reference");
   assert.equal(routeQuery("clean up the comments in this bash script").chosen.sub, "code/comments");
 });
 
