@@ -14,7 +14,9 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
   assert.ok(skill.split(/\r?\n/).length <= 200, "SKILL.md grew past the scanner line bound");
   for (const name of ["cli.md", "revision.md"]) assert.ok(manifest.shared.includes(name), `${name} missing from shared manifest`);
   const aliases = Object.values(manifest.domains).flatMap((d) => Object.values(d.subs).flatMap((s) => s.aliases ?? []));
-  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
+  for (const bad of ["price", "plan", "support", "refund", "summary", "explanation", "feedback", "reply", "review", "confirm", "post", "thread", "utas"]) assert.ok(!aliases.includes(bad), `generic alias returned: ${bad}`);
+  const revision = read("skills/not-just-x/references/revision.md");
+  for (const part of ["keep a copy of the original", "replace that file only when the user asked", "never overwrite unrelated existing content"]) assert.ok(revision.includes(part), `revision overwrite guard missing: ${part}`);
   const comments = read("skills/not-just-x/references/mediums/code/comments.md"), codeCore = read("skills/not-just-x/references/mediums/code/core.md");
   for (const text of [comments, codeCore]) {
     assert.ok(text.includes("Documentation example only"));
@@ -59,7 +61,7 @@ test("the security follow-up covers the ClawHub snapshots and is linked from SEC
   const doc = read("docs/SECURITY-AUDIT.md");
   assert.ok(doc.includes("https://clawhub.ai/farrashaykar/skills/not-just-x/security-audit"));
   assert.match(doc, /false positive/i);
-  for (const part of ["18 findings", "23 findings", "Findings (26)", "Version 1.0.4", "French, Japanese and Korean rewrite examples", "Citation-editing example", "Reference-letter example", "Pasted drafts", "Japanese pack flags ordinary polite requests", "feedback", "Destination symlinks checked only after copying", "French rules flag standalone politeness", "Japanese ending rule flags the exact standalone polite request", "syncs only the installed skill folder"]) {
+  for (const part of ["18 findings", "23 findings", "Findings (26)", "Version 1.0.4", "Version 1.0.5", "French, Japanese and Korean rewrite examples", "Citation-editing example", "Reference-letter example", "Pasted drafts", "Japanese pack flags ordinary polite requests", "feedback", "Destination symlinks checked only after copying", "French rules flag standalone politeness", "Japanese ending rule flags the exact standalone polite request", "Revision workflow requires writing and changing a file", "syncs only the installed skill folder"]) {
     assert.ok(doc.includes(part), `SECURITY-AUDIT missing ${part}`);
   }
   const security = read("SECURITY.md");
