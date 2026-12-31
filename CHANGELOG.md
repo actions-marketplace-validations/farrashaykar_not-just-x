@@ -4,6 +4,9 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 
 ## [Unreleased]
 
+### Added
+- Fifth UI data source: `strapi-en` and `strapi-id` add 100 short English and 100 Indonesian UI strings each from Strapi admin translations (`packages/core/admin/admin/src/translations/{en,id}.json`, MIT Expat files outside `ee/`, pinned commit `34eb437`), using the same flattening, spread, filtering and Indonesian cue rules as the other UI sources. `data/README.md`, `tools/fetch-data.mjs`, `tests/data.test.mjs`, `data/CHECKSUMS.sha256`, weights and `docs/evidence.md` updated; UI evidence now covers five products and 500 strings per language, shareable texts hold 1,994 English and 2,777 Indonesian human rows with held-out AUC 0.807 English and 0.921 Indonesian, and six READMEs, `docs/BENCHMARKS.md`, `docs/AUDIT.md`, `docs/DATASETS.md`, `docs/ROADMAP.md` and the classifier snapshot note are synced.
+
 ### Fixed
 - CLI hardening: all `skills/not-just-x/scripts` CLIs reject unknown flags and missing flag values with usage errors, and missing input files report `cannot read` instead of a stack trace; `generate-beta.mjs` accepts `--prompts` before or after the model and language arguments. `tools/action.mjs` falls back to `HEAD~1` when `BASE_SHA` is all zeros so the fact gate still runs on first pushes, and rejects flag values that are missing. `update.mjs` only treats GitHub remotes as the official clone. Voice profiles for Mandarin and Japanese now count characters, sentence lengths and pronouns correctly; the eval judge escapes request/answer closing tags before embedding answers, and eval runners reject non-positive numeric options and unsafe model selectors. The generated visual assets derive the current rule count (185) instead of the stale 131, the playground uses the character warning for Japanese as well as Mandarin, and the MCP server and Action metadata list all six languages.
 

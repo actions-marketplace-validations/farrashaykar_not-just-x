@@ -70,6 +70,7 @@ const UI_PROJECTS = {
   jitsi: { repo: "jitsi/jitsi-meet", sha: "4e71bbc5ab578931ce6eac9ef471a9069b8b05af", en: "lang/main.json", id: "lang/main-id.json", licence: "Apache-2.0", credit: "Jitsi Meet contributors" },
   zulip: { repo: "zulip/zulip", sha: "1476eb0b3d5adcfa8e159b3c0e58bfa027cc4cce", pair: "locale/id/translations.json", licence: "Apache-2.0", credit: "Zulip contributors" },
   medusa: { repo: "medusajs/medusa", sha: "bcca1e18c19dba5e62b9fe267495b35bcc343d4d", en: "packages/admin/dashboard/src/i18n/translations/en.json", id: "packages/admin/dashboard/src/i18n/translations/id.json", licence: "MIT", credit: "Medusa contributors" },
+  strapi: { repo: "strapi/strapi", sha: "34eb4370b8ca2eabd707bc86f076c7dd3397a937", en: "packages/core/admin/admin/src/translations/en.json", id: "packages/core/admin/admin/src/translations/id.json", licence: "MIT", credit: "Strapi contributors" },
 };
 const UI_ID_CUE = /\b(?:yang|dan|atau|untuk|tidak|belum|sudah|dengan|pada|dari|ini|itu|anda|kamu|pilih|buka|tutup|simpan|hapus|salin|tempel|cari|muat|kirim|ubah|tambah|semua|gagal|berhasil|sedang|akan|harus|bisa|dapat|lagi|juga|hanya|lebih|paling|setiap|saat|jika|agar|supaya|karena|oleh|dalam|atas|bawah|sebelum|sesudah|kembali|ulang|lanjut|selesai|mulai|hentikan|jalankan|gunakan|masukkan|keluar|masuk|daftar|halaman|pengaturan|tema|bahasa|waktu|tanggal|nama|kunci|nilai|ukuran|jumlah|hasil|kesalahan|pesan|contoh|kode|berkas|folder|proyek|koleksi|lingkungan|permintaan|respons|akun|pengguna|profil|izin|akses|sandi|rahasia|aman|bahaya|bersihkan|perbarui|segarkan|unduh|unggah|impor|ekspor|bagikan|hubungkan|putuskan|aktif|nonaktif|aktifkan|nonaktifkan|tersedia|diperlukan|opsional|otomatis|manual|bawaan|kustom|acak|urutkan|saring|tampilkan|sembunyikan|perluas|perkecil|potong|batalkan|ulangi|tunggu|memuat|memproses|menyimpan|mengunggah|mengunduh|menghapus|membuat|mengubah|menambah|memilih|membuka|menutup|mencari|mengirim|menerima|menjalankan|menghentikan|menggunakan|mengatur|melihat|menampilkan|menyembunyikan|mendukung|mendapatkan|memerlukan|memiliki|berisi|termasuk|salah|benar|kosong|penuh|baru|lama|cepat|lambat|besar|kecil|tinggi|rendah|panjang|pendek|mudah|sulit|sama|berbeda|lain|lainnya|beberapa|banyak|sedikit|satu|dua|tiga|pertama|terakhir|sekarang|nanti|segera|minggu|bulan|tahun|menit|detik)\b|\p{L}{3,}(?:kan|nya)\b/iu;
 const flattenUi = (o, p = "", out = []) => { for (const [k, v] of Object.entries(o)) { if (typeof v === "string") out.push([p + k, v.trim().replace(/\s+/g, " ")]); else if (v && typeof v === "object") flattenUi(v, p + k + ".", out); } return out; };
@@ -153,6 +154,8 @@ const SOURCES = {
   "zulip-id": uiSource("zulip", "id"),
   "medusa-en": uiSource("medusa", "en"),
   "medusa-id": uiSource("medusa", "id"),
+  "strapi-en": uiSource("strapi", "en"),
+  "strapi-id": uiSource("strapi", "id"),
   "talk-id": async () => {
     // Comments in the archives of Warung Kopi, the village pump of Indonesian Wikipedia: the only informal Indonesian here that may be shared
     const out = [], pages = (await wiki({ list: "allpages", apprefix: "Warung Kopi", apnamespace: 4, aplimit: 500 })).allpages.filter((p) => /arsip/i.test(p.title));
@@ -221,7 +224,7 @@ if (process.argv[1]?.endsWith("fetch-data.mjs")) {
   const wanted = process.argv.slice(2), missing = (s) => !["texts", "cache"].some((d) => existsSync(join(DATA, d, `${s}.jsonl`)));
   await Promise.all(Object.keys(SOURCES).filter((s) => (wanted.length ? wanted.includes(s) : missing(s))).map(async (s) => {
     try {
-      const min = s === "talk-id-recent" ? 35 : /^(?:hoppscotch|jitsi|zulip|medusa)-/.test(s) ? 1 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
+      const min = s === "talk-id-recent" ? 35 : /^(?:hoppscotch|jitsi|zulip|medusa|strapi)-/.test(s) ? 1 : 60, seen = new Set(), list = (await SOURCES[s]()).filter((r) => words(r.text) >= min && !seen.has(r.text) && seen.add(r.text)), n = split(s, list);
       console.log(`${s}: ${list.filter((r) => r.label === "human").length} human, ${list.filter((r) => r.label === "ai").length} ai; ${n.free} free to share, ${n.rest} only for measuring`);
     } catch (e) { console.error(`${s}: ${e.message}`); process.exitCode = 1; }
   }));
