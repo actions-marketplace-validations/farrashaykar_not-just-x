@@ -5,6 +5,7 @@ All notable changes to not-just-x are recorded here. The format follows Keep a C
 ## [Unreleased]
 
 ### Changed
+- Beta-language peer landscape: added `evals/compare/PEERS-BETA.md` and `beta_candidates` in `evals/compare/peers.json` with four commit-pinned MIT candidates checked on 1 January 2027 (`qu-ai-wei` for Simplified Chinese, `japanese-humanizer` for Japanese, `im-not-ai` for Korean, `french-humanizer` for French), notes on scripts and adoption caveats, and screened/rejected candidates with reasons; linked from `evals/compare/README.md` and `docs/ROADMAP.md`. None is an active arm until beta-language tasks and runner prompts exist.
 - Development plan: added Marathon 3 targets T11 (multi-language peer comparison beyond the current English and Indonesian two-language set), T12 (skill evaluation refresh for the 105-case behaviour suite and practice tasks) and T13 (detector expansion and calibration for Indonesian and beta languages) with queue I-N in `docs/AUTONOMOUS-PLAN.md`; `docs/ROADMAP.md` and the compare/detector READMEs record the current two-language peer and detector limits plus the planned checks for Mandarin, Japanese, Korean and French.
 
 ### Added
