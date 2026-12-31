@@ -2,7 +2,7 @@
 
 All notable changes to not-just-x are recorded here. The format follows Keep a Changelog and the project uses semantic versioning.
 
-## [Unreleased]
+## [0.32.0] — 2026-12-31
 
 ### Added
 - Docs and project links page: `playground/site/index.html` is published beside the playground at https://farrashaykar.github.io/not-just-x/site/index.html and links the live playground, six README languages, docs, npm package, releases, contributing, Code of Conduct and security policy. The playground footer links to it with a relative link, keeping the playground at its existing root URL and free of network code; `tools/links.mjs` now checks local and https links in both published HTML pages, two new tests bring the suite to 383, and six READMEs, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md` and `docs/AUDIT.md` record the page.
