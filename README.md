@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3917&logo=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB3947&logo=npm" alt="npm version"></a>
   <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="GitHub release downloads"></a>
   <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub stars"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
@@ -55,7 +55,7 @@ The name comes from the sentence every model loves: "It's not just X, it's Y."
 
 | Signal | Result |
 |---|---|
-| Tests and size | 391 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 45 sub-mediums and 185 rules across English, Indonesian, Mandarin and beta Japanese, Korean and French |
+| Tests and size | 394 tests, zero dependencies, CI on Linux and Windows (macOS manual workflow); 11 domains, 45 sub-mediums and 185 rules across English, Indonesian, Mandarin and beta Japanese, Korean and French |
 | Facts and meaning | Kept 100% of listed facts in English and 100% in Indonesian in the official comparison; 0.0 added statements per text and 0.1 changed statements per text in both languages; units, time windows and leftover `[fill in: ...]` gaps are now checked too |
 | Rule score | Held-out AUC 0.921 in Indonesian, 0.807 in English and 0.599 in Mandarin (beta corpus: HC3, Wikipedia and generated texts) |
 | Trigger and behaviour | 20/20 trigger prompts on Claude Code and the default OpenCode model; 96% to 100% of behaviour checks in the recorded 61-case runs passed across both models |
@@ -235,7 +235,7 @@ The skill first decides whether you want a check, an edit, a new text from notes
 
 | Evaluation | Scope | Latest result | Details |
 |---|---|---|---|
-| Unit and rule tests | `tests/`, no model | 391 tests pass | `npm test` |
+| Unit and rule tests | `tests/`, no model | 394 tests pass | `npm test` |
 | Trigger cases | 20 prompts (10 should start, 10 should stay quiet) | Claude Code 20/20, default OpenCode 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | Behaviour cases | 103 cases (41 English, 41 Indonesian, 6 Chinese beta, 5 each Japanese, Korean and French beta); recorded runs cover the earlier 61-case version | OpenCode default (0.21.0 files): 25/29 clean English, 22/29 Indonesian, 2/3 Chinese beta; 97% / 96% / 96% checks. Claude Code (0.19.0 files): 22/29, 22/29, 3/3; 96% / 96% / 100% checks | [docs/MODELS.md](docs/MODELS.md) |
 | Peer comparison | 24 held-out tasks, 7 English and 9 Indonesian arms, 3 judge readings | `not-just-x` mean rank 3.5/7 English (first of 7) and 4.3/9 Indonesian (third of 9); listed facts kept 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
@@ -288,7 +288,7 @@ The skill has been tested in Claude Code (`claude-sonnet-5-6`) and in OpenCode (
 
 Shareable texts in `data/texts/` hold 1,994 human and 1,592 machine texts in English, 2,777 human and 232 machine texts in Indonesian, 320 human and 288 machine texts in Mandarin, and 100 human and 108 machine texts each in beta Japanese, Korean and French: human journalism, Wikipedia, blogs, Wikipedia discussions from 2022 to 2026, curated IndoNLU reviews, 29 Karya spoken transcripts, 40 Jakarta Lisan spoken narratives, 108 Indonesian academic abstracts, 278 Indonesian technical docs, 100 Hoppscotch Indonesian UI strings, 100 Jitsi Meet Indonesian UI strings, 100 Zulip Indonesian UI strings, 100 Medusa Indonesian UI strings, 100 Strapi Indonesian UI strings, 157 English Kubernetes docs, 100 Hoppscotch English UI strings, 100 Jitsi Meet English UI strings, 100 Zulip English UI strings, 100 Medusa English UI strings, 100 Strapi English UI strings, 180 Dolly prompts, 440 HC3 Mandarin answers, 100 Wikipedia articles and 68 generated texts for Mandarin, 100 Wikipedia articles and 108 generated texts for each beta Japanese, Korean and French language, and machine texts across genres. Every source and licence is listed in [data/README.md](data/README.md).
 
-The rules number 185: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese and 17 each for beta Japanese, Korean and French. Mandarin is still beta: its rules are tested against 17 focused and 3 casual drafts and measured on 320 human and 288 machine texts (`hc3-zh`, `wiki-zh` and `generated-zh`: HC3 answers, 100 Wikipedia articles and 68 generated texts), which gives a held-out AUC of 0.599; the list is still evolving. Japanese, Korean and French are beta too: each is measured on 100 human Wikipedia articles and 108 generated texts, giving small held-out AUCs of 0.545, 0.628 and 0.583, with one model and two prompt sets and no native review yet. The references are a universal core, language files, formatting guidance and 11 domains with 45 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.807 in English and 0.921 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 391 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles.
+The rules number 185: 19 shared, 44 English, 35 Indonesian, 36 Mandarin Chinese and 17 each for beta Japanese, Korean and French. Mandarin is still beta: its rules are tested against 17 focused and 3 casual drafts and measured on 320 human and 288 machine texts (`hc3-zh`, `wiki-zh` and `generated-zh`: HC3 answers, 100 Wikipedia articles and 68 generated texts), which gives a held-out AUC of 0.599; the list is still evolving. Japanese, Korean and French are beta too: each is measured on 100 human Wikipedia articles and 108 generated texts, giving small held-out AUCs of 0.545, 0.628 and 0.583, with one model and two prompt sets and no native review yet. The references are a universal core, language files, formatting guidance and 11 domains with 45 sub-mediums, all listed in `references/manifest.json`. On held-out texts the score reaches AUC 0.807 in English and 0.921 in Indonesian. Per-rule tables are in [docs/evidence.md](docs/evidence.md). The suite has 394 tests and runs on Linux and Windows in CI; macOS runs in a manual workflow while GitHub-hosted macOS capacity settles. Language readiness checklist: [docs/LANGUAGE-READINESS.md](docs/LANGUAGE-READINESS.md).
 
 ## Roadmap
 

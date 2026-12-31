@@ -1,0 +1,40 @@
+# Language readiness
+
+This page is the stability checklist for the beta language packs: Mandarin (`zh`), Japanese (`ja`), Korean (`ko`) and French (`fr`). It exists because the maintainer asked the autonomous marathon to move the beta packs toward stable. The labels stay **beta** until every criterion below is met and a real native review is recorded. No readiness claim is made from corpus size or a machine score alone.
+
+## Criteria before any stable label
+
+1. **Wider licensed corpus.** At least 300 human texts across at least four human genres and at least 150 machine texts from at least two models or prompt sets, with licence, provenance, privacy scan and checksums recorded in [data/README.md](../data/README.md).
+2. **Rules, reference and drafts.** Rule count and language reference are complete, with habit rows, examples in the language, focused drafts and paired behaviour cases, plus a passing fact guard.
+3. **Measured evidence.** Held-out AUC and per-rule tables are published in [docs/evidence.md](evidence.md) with corpus limits and false-alarm notes by genre. Recorded model runs are refreshed after behaviour cases change.
+4. **Native review.** A named reviewer or organisation, variety or regional scope, reviewed files and prompts, date, findings and follow-up issues are recorded in the sign-off table below. Reviews by the author or by an AI model do not count as native review.
+5. **Docs and release.** Six READMEs, [docs/MODELS.md](MODELS.md), [docs/DATASETS.md](DATASETS.md), [docs/FAQ.md](FAQ.md), `docs/ROADMAP.md` and `CHANGELOG.md` agree with the label. Stable labels are a separate release decision.
+
+## Current status (31 December 2026)
+
+| Language | Label | Rules | Human rows | Machine rows | Machine sources | Behaviour cases | Held-out AUC | Native review | Main gaps |
+|---|---|---:|---:|---:|---|---:|---:|---|---|
+| Mandarin (`zh`) | beta | 36 | 320 | 288 | 2 (`chatgpt` HC3, `claude-haiku-5-5` generated-zh), 1 prompt set | 6 | 0.599 | not recorded | Human genres are open QA, finance and encyclopedia; another model or prompt set; native review |
+| Japanese (`ja`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.545 | not recorded | Human rows are encyclopedia only (100); second model; native review |
+| Korean (`ko`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.628 | not recorded | Human rows are encyclopedia only (100); second model; native review |
+| French (`fr`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.583 | not recorded | Human rows are encyclopedia only (100); second model; native review |
+
+Rows and labels must match `data/texts/`, `skills/not-just-x/rules/*.mjs`, `skills/not-just-x/references/language/*.md`, `evals/cases/behaviour.mjs` and [docs/evidence.md](evidence.md); `tests/language-readiness.test.mjs` checks the table and the beta labels.
+
+## Native review sign-off
+
+Record a review here before changing a pack label. One row per reviewer and variant.
+
+| Language | Reviewer or organisation | Variant or scope | Files, prompts and cases reviewed | Date | Outcome | Follow-up |
+|---|---|---|---|---|---|---|
+| Mandarin (`zh`) | not yet recorded | - | - | - | blocked pending native review | Record review or keep beta |
+| Japanese (`ja`) | not yet recorded | - | - | - | blocked pending native review | Record review or keep beta |
+| Korean (`ko`) | not yet recorded | - | - | - | blocked pending native review | Record review or keep beta |
+| French (`fr`) | not yet recorded | - | - | - | blocked pending native review | Record review or keep beta |
+
+## What the current beta labels mean
+
+- The rules and references are usable and tested, with beta labels in the language files and READMEs.
+- The machine corpora are small: Japanese, Korean and French human rows are all encyclopedia articles from one dump, and each pack has one machine model (two prompt sets).
+- Mandarin has a larger corpus and two machine sources, but its human genres are still narrow and it has no recorded native review.
+- No pack will be renamed stable by an autonomous batch. The blocker is a human review, not a missing file or a failing test.
