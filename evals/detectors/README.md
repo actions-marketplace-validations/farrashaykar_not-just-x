@@ -93,6 +93,12 @@ Vanguard is held out. Its result stays hidden until you add `--final`. Do that o
 
 Two comparisons keep the result honest. Put a plain "rewrite this" prompt next to the skill, and run human texts through the skill as well. The second shows whether editing makes human writing look like machine writing.
 
+## Planned detector expansion
+
+Calibration rows exist only for English (four headline detectors) and Indonesian (two candidates below the 50% bar). greyscope lists English, Japanese and Chinese support, but only English has been calibrated here. There are no calibrated Japanese, Korean, French or Chinese detector rows yet.
+
+The next plan (T13 in [docs/AUTONOMOUS-PLAN.md](../../docs/AUTONOMOUS-PLAN.md)) checks additional open detectors for Indonesian and the four beta languages: licence, pinned commit, language support, model size and reproducible scoring are recorded before a detector enters the table or `score.py`. A calibration row is added only where at least 200 human and 200 machine texts of that language exist, because the 5% threshold needs that sample. Mandarin has 320 human and 288 machine texts in `data/texts/`; Japanese, Korean and French have 100 and 108 each, so corpus expansion comes first for those three. Screened candidates that fail licence, language or sample requirements are recorded with reasons, and no score is quoted from a detector that was not run.
+
 ## Limits
 
 - A change in score is not evidence about who wrote a text. [Professional human editing moves these scores too](https://arxiv.org/html/2608.26710).

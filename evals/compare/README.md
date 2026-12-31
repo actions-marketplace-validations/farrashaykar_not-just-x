@@ -106,6 +106,12 @@ Intervals are 95% bootstrap intervals over tasks. Twelve tasks per language are 
 - The authors of not-just-x chose the tasks and the measures.
 - Half the arms work in a language that they were not made for in the Indonesian part.
 
+## Planned multi-language expansion
+
+The current comparison covers only English and Indonesian: 12 drafts per language, five peers made for English and two made for Indonesian. No peer skill has been checked or pinned for Mandarin, Japanese, Korean or French, and the beta-language tasks do not exist yet.
+
+The next plan (T11 in [docs/AUTONOMOUS-PLAN.md](../../docs/AUTONOMOUS-PLAN.md)) checks open peer skills for `zh`, `ja`, `ko` and `fr` under MIT, Apache-2.0, BSD or CC, pins commits, records language fit or rejection reasons, and writes 12 native-language tasks for one language first (starting with Mandarin), never translated from the English or Indonesian tasks. Where no fair peer exists, it uses a recorded plain-prompt baseline and says so. Results will include task count, model and judge limits, and same-model bias. The related skill evaluation refresh (T12) reruns the behaviour matrix on the current 105 cases, since the recorded matrix rows still cover the earlier 61-case version.
+
 ## Run it
 
 ```

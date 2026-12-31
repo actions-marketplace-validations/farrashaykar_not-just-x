@@ -117,6 +117,29 @@ Take batches in order. Skip a batch only when it is clearly blocked or already d
 | G | **Release 0.33.0** | After at least two substantive green batches: changelog, roadmap, version 0.33.0, every gate and coverage, commit, tag, publish workflow, release notes, npm and provenance check, local plugin updates | Fix workflow once; do not move the tag; stop and report external failures |
 | H | **Morning handoff** | Run all gates, confirm clean tree, live playground HTTP 200 and npm latest, update the run log and write a short report covering commits, evidence, blockers and the next three decisions | Revert unfinished work and report the last clean commit |
 
+## Marathon 3 targets
+
+Added 1 January 2027 at the maintainer's request: widen the peer comparison beyond its current English and Indonesian only coverage, refresh the skill evaluation, and expand open AI-text detectors where licence and calibration allow. Honesty stays: no peer, task, detector, score or licence is invented; a detector gets no calibration row until it is actually run on a language with enough human and machine texts.
+
+| ID | Target | Exit condition | Horizon |
+|---|---|---|---|
+| T11 | **Multi-language peer comparison** | Peer landscape for Mandarin, Japanese, Korean and French is documented (checked repositories, licences, pinned commits, language fit or reasons none match); native-language tasks are written for each target language, never translated from English/Indonesian; fair peers run where licence-clear, otherwise a recorded plain-prompt baseline is used; results carry sample sizes, judge limits and same-model bias | 0.34 to 0.40 |
+| T12 | **Skill evaluation refresh** | Behaviour matrix is rerun on the current 105 cases (recorded matrices currently cover 61), practice tasks cover new mediums and sub-mediums, eval CLI/helper gaps are tested, and docs/MODELS, evals/README, RESULTS and READMEs match the recorded runs with no unrun pass claims | 0.34 |
+| T13 | **Detector expansion and calibration** | New open detectors and additional Indonesian candidates are checked for licence, pinned commit, language coverage and reproducibility; calibrated detector rows exist only where at least 200 human and 200 machine texts of that language allow the 5% threshold, otherwise the blocked reason and corpus gap are recorded; the detector table, score script and docs are synced | 0.34 to 0.40 |
+
+## Marathon 3 queue
+
+Take batches in order. Skip a batch only when it is clearly blocked or already done, and log the reason.
+
+| Batch | Scope | Deliverable and acceptance | Fallback if blocked |
+|---|---|---|---|
+| I | **Marathon 3 plan** | Add T11, T12, T13 and this I-N queue to the plan; note the two-language peer limitation and current detector coverage in `evals/compare/README.md` and `evals/detectors/README.md` | Record blocked reasons and continue |
+| J | **Peer landscape for four beta languages** | Search for Mandarin, Japanese, Korean and French peer skills under MIT, Apache-2.0, BSD or CC; pin commits, record startup docs and language fit in `evals/compare/peers.json`/README where clear; record rejected candidates and reasons | Keep the peer set English/Indonesian and use a documented plain-prompt baseline for the beta languages |
+| K | **Beta-language peer tasks and first recorded comparison** | Write 12 native-language tasks for one beta language first (likely Mandarin, then Japanese, Korean, French), with facts and avoid lists, frozen after writing; run a recorded comparison and publish sample sizes and limits in RESULTS/MODELS/READMEs | Stop at the first language if model budget or judge quality blocks; record what was checked |
+| L | **Skill evaluation refresh** | Rerun the behaviour matrix on all 105 cases, add paired practice tasks for the newer mediums/sub-mediums, and record matrix totals and limits; update `docs/MODELS.md`, `evals/README.md`, `evals/compare/RESULTS.md`, six READMEs and docs counts | If model access blocks the rerun, add the practice tasks and record the matrix as blocked without pass rates |
+| M | **Detector discovery and calibration** | Check open detectors for Indonesian and the four beta languages (greyscope already lists English, Japanese and Chinese); verify licences, commits and language support, add qualifying detectors to `evals/detectors/README.md` and `score.py`; calibrate where language data has at least 200 human and 200 machine texts, otherwise record the corpus gap | Keep existing detector rows and record screened/rejected candidates with reasons |
+| N | **Release 0.34.0 and handoff** | After at least two substantive green batches: changelog, roadmap, version 0.34.0, all gates and coverage, commit, tag, publish workflow, release notes, npm/provenance check, local plugin updates, run log and handoff report | Revert unfinished work and report the last clean commit |
+
 ## Run log
 
 Append newest row at the bottom. Keep entries short and factual.
