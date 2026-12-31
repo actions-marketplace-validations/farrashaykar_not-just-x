@@ -90,6 +90,7 @@ test("playground page is offline, wired to the engine and safe with text", () =>
     assert.ok(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource)\s*\(/.test(text), `${name} must not make network requests`);
   }
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(app), "app must render with textContent and DOM nodes");
+  assert.match(app, /\["zh", "ja"\]\.includes\(result\.language\)/, "short-text warning uses characters for Japanese and Mandarin");
   assert.ok(!/\b(?:vast\.?ai|colab|google)\b/i.test(html + app), "playground must not name compute providers");
 });
 

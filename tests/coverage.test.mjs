@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { inspectFormat } from "../skills/not-just-x/scripts/format.mjs";
 import { classifyText, curateRows } from "../tools/social-curate.mjs";
-import { armsFor, hasFact, loadArms, loadTasks, opencodeDefaultModel, promptFor, versionOf } from "../evals/compare/run.mjs";
+import { armsFor, hasFact, loadArms, loadTasks, modelSpec, opencodeDefaultModel, promptFor, versionOf } from "../evals/compare/run.mjs";
 import { judgeGraders } from "../evals/run.mjs";
 
 const ROOT = join(import.meta.dirname, ".."), run = (script, args, opts = {}) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8", ...opts });
@@ -170,6 +170,11 @@ test("summary CLI prints tables, answers, costs, saves baselines and flags regre
 });
 
 test("compare runner helpers load arms and tasks, build prompts and read versions", () => {
+  assert.deepEqual(modelSpec("vercel/deepseek/deepseek-v4.1-flash-1214#high"), { selector: "vercel/deepseek/deepseek-v4.1-flash-1214", id: "deepseek/deepseek-v4.1-flash-1214", variant: "high" });
+  assert.throws(() => modelSpec("model; rm -rf /"), /Invalid model selector/);
+  assert.throws(() => modelSpec("model#a#b"), /Invalid model selector/);
+  const badJobs = spawnSync(process.execPath, [join(ROOT, "evals/compare/run.mjs"), "--list", "--jobs", "0"], { encoding: "utf8" });
+  assert.equal(badJobs.status, 1); assert.match(badJobs.stderr, /--jobs must be a positive integer/);
   const tasks = loadTasks("en/content-tool-library-post");
   assert.equal(tasks.length, 1); assert.equal(tasks[0].id, "en/content-tool-library-post");
   assert.ok(hasFact(tasks[0].draft, tasks[0].facts.find((f) => f.words.length)));

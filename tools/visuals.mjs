@@ -5,8 +5,9 @@
 // The PNG exports (banner.png, social-preview.png) and the real terminal screenshot (demo.png) are committed static files.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { RULES } from "../skills/not-just-x/scripts/slop.mjs";
 
-const ROOT = join(import.meta.dirname, ".."), ASSETS = join(ROOT, "docs/assets");
+const ROOT = join(import.meta.dirname, ".."), ASSETS = join(ROOT, "docs/assets"), RULE_COUNT = RULES.length;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const svg = (w, h, title, desc, body, bg = "#0f172a") => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title desc">
   <title id="title">${esc(title)}</title>
@@ -34,7 +35,7 @@ function banner() {
   ${loop(110, 116, 0.17, "loop")}
   <text x="178" y="148" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-weight:800;font-size:78px;letter-spacing:-2px;fill:#ffffff">not-just-x</text>
   <text x="180" y="194" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:26px;fill:#e9d5ff">Anti-slop &amp; humanizer for every medium</text>
-  <text x="180" y="226" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#a5b4fc">English + Indonesian + Mandarin · 131 rules · blind evals · open data · zero dependencies</text>
+  <text x="180" y="226" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#a5b4fc">6 languages · ${RULE_COUNT} rules · blind evals · open data · zero dependencies</text>
   <g style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
     <rect x="180" y="250" width="84" height="30" rx="15" fill="#ffffff" fill-opacity="0.10" stroke="#c4b5fd" stroke-opacity="0.45"/>
     <text x="222" y="270" text-anchor="middle" style="font-size:13px;fill:#ede9fe">Detect</text>
@@ -67,7 +68,7 @@ function socialPreview() {
   ${loop(116, 128, 0.165, "sloop")}
   <text x="184" y="172" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:92px;font-weight:800;letter-spacing:-3px;fill:#ffffff">not-just-x</text>
   <text x="186" y="228" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:25px;fill:#e9d5ff">Anti-slop &amp; humanizer for every medium</text>
-  <text x="186" y="266" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#a5b4fc">English + Indonesian + Mandarin · 131 rules · blind evals</text>
+  <text x="186" y="266" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#a5b4fc">6 languages · ${RULE_COUNT} rules · blind evals</text>
   <text x="186" y="288" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:16px;fill:#a5b4fc">open data · zero dependencies</text>
   <g style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
     <rect x="186" y="316" width="88" height="34" rx="17" fill="#ffffff" fill-opacity="0.10" stroke="#c4b5fd" stroke-opacity="0.45"/>

@@ -17,6 +17,7 @@ test("MCP initialize and tools/list expose the six tools", () => {
   assert.match(init.result.serverInfo.name, /not-just-x/);
   assert.deepEqual(list.result.tools.map((t) => t.name).sort(), ["check_edit", "facts_diff", "paper_check", "route_text", "score_text", "voice_profile"]);
   for (const t of list.result.tools) assert.equal(t.inputSchema.type, "object");
+  for (const t of list.result.tools.filter((x) => x.inputSchema.properties?.lang)) assert.match(t.inputSchema.properties.lang.description, /ja, ko or fr/);
 });
 
 test("MCP score_text and check_edit return useful structured results", () => {

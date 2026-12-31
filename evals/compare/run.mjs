@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { isMain } from "../../skills/not-just-x/scripts/cli.mjs";
 
 // The editor and the judge are whichever model OpenCode uses by default, so changing the default model changes the comparison too.
 export function opencodeDefaultModel() {
@@ -28,7 +28,7 @@ export const arg = (name, fallback) => { const i = process.argv.indexOf(`--${nam
 const HERE = import.meta.dirname, OWN = join(HERE, "../../skills/not-just-x"), PINS = JSON.parse(readFileSync(join(HERE, "peers.json"), "utf8"));
 export const RESULTS = join(HERE, "../results"), OUT = join(RESULTS, arg("dir", "compare")), FROZEN = join(OUT, "not-just-x");
 export const hash = (...parts) => createHash("sha256").update(parts.join("\0")).digest("hex").slice(0, 12);
-const list = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => join(f.parentPath, f.name)).sort();
+const list = (dir) => readdirSync(dir, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => join(f.parentPath ?? f.path, f.name)).sort();
 
 // ---- Tasks ----
 const plain = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, " ");
@@ -102,11 +102,19 @@ export const RUNNER = process.env.NJX_RUNNER === "claude" ? "claude" : CONFIG_MO
 const flag = (args, name) => { const i = args.indexOf(name); return i < 0 ? null : args[i + 1]; };
 // The default model is written as provider/model (for example vercel/deepseek/...). OpenCode takes the whole selector; the Gateway takes the part
 // after `vercel/`.
-const modelSpec = (name) => {
-  const [selector, variant] = String(name).split("#");
+/**
+ * Split a model selector into its editor selector, gateway id and optional variant.
+ * @param {string} name
+ * @returns {{ selector: string, id: string, variant?: string }}
+ */
+export function modelSpec(name) {
+  if (name == null || typeof name !== "string" || !name.trim()) throw new Error("A model selector is required");
+  const parts = name.split("#"), selector = parts[0], variant = parts[1];
+  if (parts.length > 2 || !/^[A-Za-z0-9][A-Za-z0-9._/@:+~-]*$/.test(selector) || (variant !== undefined && !/^[A-Za-z0-9._-]+$/.test(variant))) throw new Error(`Invalid model selector: ${name}`);
   const id = selector.startsWith("vercel/") ? selector.slice("vercel/".length) : selector;
+  if (!id) throw new Error(`Invalid model selector: ${name}`);
   return { selector, id, variant };
-};
+}
 let gatewayKey;
 function vercelKey() {
   if (gatewayKey) return gatewayKey;
@@ -259,7 +267,9 @@ export function saved(task, arm) {
   return r && !r.unfinished && r.key === keyOf(task, arm) ? r : null; // a changed skill, draft or prompt makes an old run void
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
+  const jobsRaw = arg("jobs", "2"), jobs = Number(jobsRaw);
+  if (!Number.isInteger(jobs) || jobs < 1) throw new Error(`--jobs must be a positive integer, got: ${jobsRaw}`);
   if (!process.argv.includes("--list") && (process.argv.includes("--fresh") || !existsSync(FROZEN))) { rmSync(FROZEN, { recursive: true, force: true }); cpSync(OWN, FROZEN, { recursive: true }); }
   const tasks = loadTasks(), arms = loadArms(), only = arg("arms")?.split(","), unknown = only?.filter((n) => !arms.some((a) => a.name === n)); if (unknown?.length) throw new Error(`No such arm: ${unknown.join(", ")}`);
   // Each task starts with another arm, so that no arm always runs first
@@ -267,7 +277,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (process.argv.includes("--list")) { for (const t of tasks) console.log(`${t.id}: ${armsFor(t.lang, arms).map((a) => `${a.name} ${saved(t, a) ? "done" : "open"}`).join(", ")}`); console.log(`${queue.length} runs left`); process.exit(); }
   for (const a of arms) if (a.repo && queue.some(([, x]) => x === a)) await a.folder();
   let done = 0, broken = 0, inRow = 0, cost = 0, stop;
-  await Promise.all(Array.from({ length: Number(arg("jobs", "2")) }, async () => {
+  await Promise.all(Array.from({ length: jobs }, async () => {
     for (let job; !stop && (job = queue.shift()); ) {
       const [t, a] = job, file = path(t, a); mkdirSync(dirname(file), { recursive: true });
       try {

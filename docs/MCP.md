@@ -15,7 +15,7 @@
 
 Allowed modes: `general`, `content`, `product`, `career`, `academic`, `code`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`.
 
-Allowed languages for `score_text` and `check_edit`: `en`, `id`, `zh`; when `lang` is omitted the language is detected. Allowed presets: `caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`; a preset picks a mode, so send either `mode` or `preset`. Rule selectors follow [RULES.md](RULES.md): exact ids or trailing `*` prefixes in `only` and `skip`.
+Allowed languages for `score_text` and `check_edit`: `en`, `id`, `zh`, `ja`, `ko` and `fr` (`ja`, `ko` and `fr` are beta); when `lang` is omitted the language is detected. Allowed presets: `caption`, `email`, `listing`, `landing`, `cv`, `paper`, `code-comment`, `ux`, `docs`, `prompt`, `data`, `education`, `formal`; a preset picks a mode, so send either `mode` or `preset`. Rule selectors follow [RULES.md](RULES.md): exact ids or trailing `*` prefixes in `only` and `skip`.
 
 ## Configure a client
 
