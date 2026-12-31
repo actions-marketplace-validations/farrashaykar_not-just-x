@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { test } from "node:test";
 import vm from "node:vm";
 import { compare } from "../skills/not-just-x/scripts/facts.mjs";
@@ -91,4 +91,31 @@ test("playground page is offline, wired to the engine and safe with text", () =>
   }
   assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(app), "app must render with textContent and DOM nodes");
   assert.ok(!/\b(?:vast\.?ai|colab|google)\b/i.test(html + app), "playground must not name compute providers");
+});
+
+test("site links page is static and links the playground, README languages, docs, npm, releases and security policy", () => {
+  const page = readFileSync(join(PLAY, "site/index.html"), "utf8");
+  const index = readFileSync(join(PLAY, "index.html"), "utf8");
+  const hrefs = [...page.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const repo = "https://github.com/farrashaykar/not-just-x";
+  const required = [
+    "../index.html",
+    "https://www.npmjs.com/package/not-just-x",
+    `${repo}/releases`,
+    `${repo}/blob/main/SECURITY.md`,
+    repo,
+    ...["README.md", "README.id.md", "README.ms.md", "README.es.md", "README.ja.md", "README.zh.md"].map((f) => `${repo}/blob/main/${f}`),
+    ...["ARCHITECTURE.md", "MODELS.md", "BENCHMARKS.md", "DATASETS.md", "RULES.md", "FAQ.md", "ROADMAP.md"].map((f) => `${repo}/blob/main/docs/${f}`),
+    `${repo}/blob/main/CONTRIBUTING.md`,
+    `${repo}/blob/main/CODE_OF_CONDUCT.md`,
+  ];
+  for (const link of required) assert.ok(hrefs.includes(link), `site page is missing ${link}`);
+  assert.match(index, /href="site\/index\.html"/, "playground footer must link the site page");
+  for (const href of hrefs) {
+    assert.ok(/^(?:https:\/\/|\.\.?\/)/.test(href), `unexpected site link ${href}`);
+    if (!/^https?:/.test(href)) assert.ok(existsSync(resolve(PLAY, "site", href.split("#")[0])), `missing relative link ${href}`);
+  }
+  assert.ok(!/<script/i.test(page), "site page must be static and script free");
+  assert.ok(!/\bon(?:click|load|error)=/i.test(page), "site page must not use inline handlers");
+  assert.ok(!/\b(?:vast\.?ai|colab|google)\b/i.test(page), "site page must not name compute providers");
 });

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>not-just-x docs and links</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f7f4; --panel: #fff; --ink: #1c1c1a; --muted: #5c5c57; --line: #dcdcd5; --accent: #1f6f5c; --chip: #eef2ef; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #141513; --panel: #1d1f1c; --ink: #eceee8; --muted: #a4a79e; --line: #343831; --accent: #6fc7b0; --chip: #262b26; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 18px 48px; }
+  header h1 { margin: 0 0 6px; font-size: 1.7rem; letter-spacing: -0.01em; }
+  header p { margin: 0 0 20px; color: var(--muted); max-width: 70ch; }
+  .eyebrow { margin: 0 0 10px; font-size: 0.9rem; }
+  a { color: var(--accent); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+  h2 { font-size: 1.12rem; margin: 0 0 12px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  @media (max-width: 720px) { .links { grid-template-columns: 1fr; } }
+  .links li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+  .links a { font-weight: 600; }
+  .links span { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { display: inline-block; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--chip); text-decoration: none; font-weight: 600; font-size: 0.93rem; }
+  footer { color: var(--muted); font-size: 0.86rem; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow"><a href="../index.html">not-just-x playground</a></p>
+    <h1>not-just-x docs and links</h1>
+    <p>A small static index for the project. The playground runs the same rules and fact guard as the command line tool in your browser tab; this page only holds links and loads no scripts or trackers.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="start">
+    <h2 id="start">Start here</h2>
+    <ul class="links">
+      <li><a href="../index.html">Live playground</a><span>Check a draft and compare an edit with the fact guard. Runs offline once loaded.</span></li>
+      <li><a href="https://www.npmjs.com/package/not-just-x">npm package</a><span>Install the CLI with npm install -g not-just-x.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/releases">Releases</a><span>Release notes, tags and version history.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x">Source repository</a><span>Code, issues, pull requests and licence.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/SECURITY.md">Security policy</a><span>How to report a vulnerability and how untrusted text is handled.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/CONTRIBUTING.md">Contributing</a><span>Setup, tests, data rules and review expectations.</span></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="readmes">
+    <h2 id="readmes">README languages</h2>
+    <ul class="chips">
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/README.md" lang="en">English</a></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/README.id.md" lang="id">Bahasa Indonesia</a></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/README.ms.md" lang="ms">Bahasa Melayu</a></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/README.es.md" lang="es">Español</a></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/README.ja.md" lang="ja">日本語</a></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/README.zh.md" lang="zh">中文</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" aria-labelledby="docs">
+    <h2 id="docs">Docs</h2>
+    <ul class="links">
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/ARCHITECTURE.md">Architecture</a><span>How the skill, rules, CLI, MCP server, Action and playground fit together.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/MODELS.md">Models and behaviour</a><span>Tested models, harnesses and the behaviour case suite.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/BENCHMARKS.md">Benchmarks and evidence</a><span>Measured corpora, held-out AUC and detector results.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/DATASETS.md">Datasets</a><span>Sources, licences, provenance checks and remaining gaps.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/RULES.md">Rules</a><span>Rule counts, domains and what each rule flags.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/FAQ.md">FAQ</a><span>Languages, detectors, facts, limits and cost.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/docs/ROADMAP.md">Roadmap</a><span>Phases, backlog and release slices.</span></li>
+      <li><a href="https://github.com/farrashaykar/not-just-x/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a><span>Community expectations, reporting and appeals.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    not-just-x is released under the MIT licence. A low score means no known pattern was found, not that the text is good; a high score is not proof that a machine wrote it.
+  </footer>
+</main>
+</body>
+</html>
