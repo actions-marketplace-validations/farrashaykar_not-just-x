@@ -63,6 +63,7 @@ Five batches broaden the evidence and community foundations without changing any
 |---|---|
 | Chinese free-model data | `data/prompts-zh-2.json` plus two free models (`opencode/deepseek-v4.1-flash-free` 12 texts, a second free model 11 texts; exact IDs in `data/texts/generated-zh.jsonl`) bring `generated-zh` to 91 rows and Mandarin machine corpus to 311 rows; held-out AUC 0.605; beta label stays |
 | C9 practice tasks | Added paired English/Indonesian practice tasks for image prompts, slide decks, SEO copy and localisation (shared reference); practice is 48 files per language; retrieval label set stays at 40 |
+| Beta free-model data | `prompts-beta-3.json` and free models add 21 Japanese, 14 Korean and 16 French machine texts (129/122/124 total); held-out AUC 0.552/0.610/0.544; beta labels stay |
 
 ## 0.34.0 release work
 

@@ -15,9 +15,9 @@ This page is the stability checklist for the beta language packs: Mandarin (`zh`
 | Language | Label | Rules | Human rows | Machine rows | Machine sources | Behaviour cases | Held-out AUC | Native review | Main gaps |
 |---|---|---:|---:|---:|---|---:|---:|---|---|
 | Mandarin (`zh`) | beta | 36 | 320 | 311 | 4 (`chatgpt` HC3, `claude-haiku-5-5` generated-zh, `opencode/deepseek-v4.1-flash-free` 12, second free model 11; exact IDs in the data rows), 2 prompt sets | 6 | 0.605 | not recorded | Human genres are open QA, finance and encyclopedia; wider human genres and native review |
-| Japanese (`ja`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.545 | not recorded | Human rows are encyclopedia only (100); second model; native review |
-| Korean (`ko`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.628 | not recorded | Human rows are encyclopedia only (100); second model; native review |
-| French (`fr`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.583 | not recorded | Human rows are encyclopedia only (100); second model; native review |
+| Japanese (`ja`) | beta | 17 | 100 | 129 | 3 (`claude-haiku-5-5`, `opencode/deepseek-v4.1-flash-free`, `opencode/flint-v1.1-free`, plus free hosted route), 3 prompt sets | 5 | 0.552 | not recorded | Human rows are encyclopedia only (100); wider human genres; native review |
+| Korean (`ko`) | beta | 17 | 100 | 122 | 2 (`claude-haiku-5-5`, `opencode/deepseek-v4.1-flash-free`, plus free hosted route), 3 prompt sets | 5 | 0.610 | not recorded | Human rows are encyclopedia only (100); wider human genres; native review |
+| French (`fr`) | beta | 17 | 100 | 124 | 2 (`claude-haiku-5-5`, `opencode/deepseek-v4.1-flash-free`, plus free hosted route), 3 prompt sets | 5 | 0.544 | not recorded | Human rows are encyclopedia only (100); wider human genres; native review |
 
 Rows and labels must match `data/texts/`, `skills/not-just-x/rules/*.mjs`, `skills/not-just-x/references/language/*.md`, `evals/cases/behaviour.mjs` and [docs/evidence.md](evidence.md); `tests/language-readiness.test.mjs` checks the table and the beta labels.
 

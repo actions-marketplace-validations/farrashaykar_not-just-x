@@ -34,7 +34,7 @@ test("quality reference and standards crosswalk cover global standards and paire
     assert.ok(ref.includes(part), `quality.md missing ${part}`);
   }
   assert.match(ref, /not proof of compliance|not a compliance claim/i);
-  for (const part of ["Checked 31 December 2026", "ISO/IEC 25010", "ISO/IEC 5055", "OWASP ASVS", "CWE Top 25", "NIST SP 800-218", "SEI CERT", "WCAG", "Google Engineering Practices", "https://www.iso.org/standard/78176.html", "https://www.iso.org/standard/80623.html", "https://asvs.owasp.org/", "https://csrc.nist.gov/pubs/sp/800/218/final", "https://www.w3.org/TR/WCAG22/", "not a certification", "Coverage is about 93.9% lines and 84.3% branches"]) {
+  for (const part of ["Checked 31 December 2026", "ISO/IEC 25010", "ISO/IEC 5055", "OWASP ASVS", "CWE Top 25", "NIST SP 800-218", "SEI CERT", "WCAG", "Google Engineering Practices", "https://www.iso.org/standard/78176.html", "https://www.iso.org/standard/80623.html", "https://asvs.owasp.org/", "https://csrc.nist.gov/pubs/sp/800/218/final", "https://www.w3.org/TR/WCAG22/", "not a certification", "Coverage is about 93.9% lines and 84.2% branches"]) {
     assert.ok(doc.includes(part), `CODE-QUALITY missing ${part}`);
   }
   const cases = behaviour.filter((c) => c.about === "code-quality");

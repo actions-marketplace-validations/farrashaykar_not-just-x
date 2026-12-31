@@ -13,7 +13,7 @@ test("data files match the checksum manifest", () => {
   assert.deepEqual(result, { ok: true, changed: [], missing: [], extra: [] });
   const listed = manifest(ROOT).trim().split("\n").map((line) => line.split("  ").slice(1).join("  "));
   for (const name of files) assert.ok(listed.includes(`data/texts/${name}`), `not hashed: data/texts/${name}`);
-  for (const name of ["data/README.md", "data/prompts-casual.json", "data/prompts-id.json", "data/prompts-beta.json", "data/prompts-beta-2.json", "data/prompts-zh-2.json"]) assert.ok(listed.includes(name), `not hashed: ${name}`);
+  for (const name of ["data/README.md", "data/prompts-casual.json", "data/prompts-id.json", "data/prompts-beta.json", "data/prompts-beta-2.json", "data/prompts-beta-3.json", "data/prompts-zh-2.json"]) assert.ok(listed.includes(name), `not hashed: ${name}`);
   assert.ok(!listed.some((path) => path.includes("/cache/")), "cache files must not be hashed");
 });
 
@@ -63,7 +63,7 @@ test("Beta corpora keep 100 human Wikipedia rows and 108 machine rows for Japane
   const prompts = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta.json"), "utf8"));
   const prompts2 = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta-2.json"), "utf8"));
   for (const lang of ["ja", "ko", "fr", "zh"]) {
-    const wiki = readRows(`wiki-${lang}.jsonl`), gen = readRows(`generated-${lang}.jsonl`), expected = lang === "zh" ? 91 : 108;
+    const wiki = readRows(`wiki-${lang}.jsonl`), gen = readRows(`generated-${lang}.jsonl`), expected = { zh: 91, ja: 129, ko: 122, fr: 124 }[lang];
     assert.equal(wiki.length, 100, `wiki-${lang} rows`);
     assert.equal(gen.length, expected, `generated-${lang} rows`);
     assert.equal(new Set(wiki.map((r) => r.text.toLowerCase())).size, 100, `wiki-${lang} unique`);
@@ -76,12 +76,12 @@ test("Beta corpora keep 100 human Wikipedia rows and 108 machine rows for Japane
       assert.ok(!/https?:\/\/|\{\{|\[\[|<[a-z/]/i.test(r.text), `markup in ${r.id}`);
     }
     for (const r of gen) {
-      assert.equal(r.lang, lang); assert.equal(r.label, "ai"); assert.ok(["claude-haiku-5-5", "opencode/deepseek-v4.1-flash-free", "openrouter/openrouter/free"].includes(r.model), `${r.id}: model ${r.model}`);
+      assert.equal(r.lang, lang); assert.equal(r.label, "ai"); assert.ok(["claude-haiku-5-5", "opencode/deepseek-v4.1-flash-free", "opencode/flint-v1.1-free", "openrouter/openrouter/free"].includes(r.model), `${r.id}: model ${r.model}`);
       assert.equal(r.licence, "CC0-1.0"); assert.match(r.prompt, /\S/); assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(r.text.length >= 40, `short generated row ${r.id}`);
     }
     assert.equal(new Set(gen.map((r) => r.genre)).size, lang === "zh" ? 9 : 14, `generated-${lang} genres`);
-    if (lang !== "zh") assert.ok(gen.every((r) => r.model === "claude-haiku-5-5"), `generated-${lang} model`);
+    assert.ok(gen.some((r) => r.model === "claude-haiku-5-5"), `generated-${lang} model`);
     assert.equal(Object.values(prompts[lang].genres).flat().length + 2, 30, `prompts-${lang} templates`);
     if (lang !== "zh") {
       assert.equal(prompts2[lang].titles, 10, `prompts2-${lang} titles`);
