@@ -15,9 +15,9 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/v/not-just-x?label=npm&color=CB4007&logo=npm" alt="npm バージョン"></a>
   <a href="https://www.npmjs.com/package/not-just-x"><img src="https://img.shields.io/npm/dm/not-just-x?label=downloads&color=CB3837&logo=npm" alt="npm downloads"></a>
-  <a href="https://github.com/farrashaykar/not-just-x/releases"><img src="https://img.shields.io/github/downloads/farrashaykar/not-just-x/total?label=release%20downloads&color=0f172a" alt="GitHub リリースダウンロード"></a>
   <a href="https://github.com/farrashaykar/not-just-x/stargazers"><img src="https://img.shields.io/github/stars/farrashaykar/not-just-x?label=stars&color=0f172a" alt="GitHub スター"></a>
   <a href="https://upstar.dev/t/agent-skills"><img src="https://img.shields.io/badge/Upstar-%235%20Agent%20skills%20this%20week-0f172a?style=flat" alt="Upstar: #5 in Agent skills this week (Dec 24-30, 2026)"></a>
+  <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
 </p>
 
 <p align="center">
@@ -28,7 +28,6 @@
 </p>
 
 <p align="center">
-  <a href="#インストール"><img src="https://img.shields.io/badge/Claude%20Code-plugin-8A2BE2.svg" alt="Claude Code プラグイン"></a>
   <a href="https://github.com/farrashaykar/not-just-x/issues"><img src="https://img.shields.io/badge/support-GitHub%20issues-181717.svg?logo=github" alt="サポート: GitHub Issues"></a>
   <a href="#テストしたモデルとハーネス"><img src="https://img.shields.io/badge/harness%20%26%20IDE-Claude%20Code%20%7C%20OpenCode%20%7C%20any%20agent-8A2BE2.svg" alt="ハーネスと IDE: Claude Code、OpenCode、任意のエージェント"></a>
   <a href="#ツールボックス"><img src="https://img.shields.io/badge/interfaces-CLI%20%7C%20MCP%20%7C%20Action-blue.svg" alt="インターフェース: CLI、MCP サーバー、GitHub Action"></a>
