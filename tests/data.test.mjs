@@ -13,7 +13,7 @@ test("data files match the checksum manifest", () => {
   assert.deepEqual(result, { ok: true, changed: [], missing: [], extra: [] });
   const listed = manifest(ROOT).trim().split("\n").map((line) => line.split("  ").slice(1).join("  "));
   for (const name of files) assert.ok(listed.includes(`data/texts/${name}`), `not hashed: data/texts/${name}`);
-  for (const name of ["data/README.md", "data/prompts-casual.json", "data/prompts-id.json", "data/prompts-beta.json"]) assert.ok(listed.includes(name), `not hashed: ${name}`);
+  for (const name of ["data/README.md", "data/prompts-casual.json", "data/prompts-id.json", "data/prompts-beta.json", "data/prompts-beta-2.json"]) assert.ok(listed.includes(name), `not hashed: ${name}`);
   assert.ok(!listed.some((path) => path.includes("/cache/")), "cache files must not be hashed");
 });
 
@@ -59,14 +59,15 @@ test("data files follow the JSONL schema and do not reuse ids", () => {
   }
 });
 
-test("Beta corpora keep 100 human Wikipedia rows and 68 machine rows each for Japanese, Korean, French and Chinese", () => {
+test("Beta corpora keep 100 human Wikipedia rows and 108 machine rows for Japanese, Korean and French, and 68 for Chinese", () => {
   const prompts = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta.json"), "utf8"));
+  const prompts2 = JSON.parse(readFileSync(join(ROOT, "data/prompts-beta-2.json"), "utf8"));
   for (const lang of ["ja", "ko", "fr", "zh"]) {
-    const wiki = readRows(`wiki-${lang}.jsonl`), gen = readRows(`generated-${lang}.jsonl`);
+    const wiki = readRows(`wiki-${lang}.jsonl`), gen = readRows(`generated-${lang}.jsonl`), expected = lang === "zh" ? 68 : 108;
     assert.equal(wiki.length, 100, `wiki-${lang} rows`);
-    assert.equal(gen.length, 68, `generated-${lang} rows`);
+    assert.equal(gen.length, expected, `generated-${lang} rows`);
     assert.equal(new Set(wiki.map((r) => r.text.toLowerCase())).size, 100, `wiki-${lang} unique`);
-    assert.equal(new Set(gen.map((r) => r.prompt)).size, 68, `generated-${lang} unique prompts`);
+    assert.equal(new Set(gen.map((r) => r.prompt)).size, expected, `generated-${lang} unique prompts`);
     for (const r of wiki) {
       assert.equal(r.lang, lang); assert.equal(r.label, "human"); assert.equal(r.genre, "encyclopedia");
       assert.equal(r.licence, "CC-BY-SA-3.0"); assert.match(r.credit, /Wikipedia contributors$/);
@@ -79,8 +80,12 @@ test("Beta corpora keep 100 human Wikipedia rows and 68 machine rows each for Ja
       assert.equal(r.licence, "CC0-1.0"); assert.match(r.prompt, /\S/); assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(r.text.length >= 40, `short generated row ${r.id}`);
     }
-    assert.equal(new Set(gen.map((r) => r.genre)).size, 9, `generated-${lang} genres`);
+    assert.equal(new Set(gen.map((r) => r.genre)).size, lang === "zh" ? 9 : 14, `generated-${lang} genres`);
     assert.equal(Object.values(prompts[lang].genres).flat().length + 2, 30, `prompts-${lang} templates`);
+    if (lang !== "zh") {
+      assert.equal(prompts2[lang].titles, 10, `prompts2-${lang} titles`);
+      assert.equal(Object.values(prompts2[lang].genres).flat().length + 2, 22, `prompts2-${lang} templates`);
+    }
   }
 });
 

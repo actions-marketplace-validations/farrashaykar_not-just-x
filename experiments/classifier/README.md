@@ -13,7 +13,7 @@ This is a style and habit experiment on held-out corpus rows. It does not show w
 
 ## Method
 
-- **Data:** only `data/texts/*.jsonl`, with `lang` in `en`/`id` and `label` in `human`/`ai`. The recorded run used the 4,260-row snapshot before the 400 English and 400 Indonesian Hoppscotch, Jitsi, Zulip and Medusa UI rows were added: English 1,057 human / 1,592 AI; Indonesian 1,379 human / 232 AI. Four duplicate-text rows (two pairs, all AI, both test) were kept. `data/cache` is not used. Rerun `run.mjs` to refresh the tables on the current corpus.
+- **Data:** only `data/texts/*.jsonl`, with `lang` in `en`/`id` and `label` in `human`/`ai`. The recorded run used the 4,260-row snapshot before the 400 English and 400 Indonesian UI rows and the second beta prompt set were added: English 1,057 human / 1,592 AI; Indonesian 1,379 human / 232 AI. Four duplicate-text rows (two pairs, all AI, both test) were kept. `data/cache` is not used. Rerun `run.mjs` to refresh the tables on the current corpus.
 - **Split:** copied from `tools/measure.mjs`:
 
   ```js
