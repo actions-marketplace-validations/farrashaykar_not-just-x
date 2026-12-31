@@ -185,6 +185,12 @@ test("compare runner helpers load arms and tasks, build prompts and read version
   const idTask = { lang: "id", request: "Tolong rapikan teks ini." };
   assert.match(promptFor(idTask, own), /Pakai skill yang terpasang: not-just-x/);
   assert.match(promptFor(idTask, plain), /Teksnya ada di draft\.md\./);
+  const zhTask = { lang: "zh", request: "请检查这段文字。" };
+  assert.match(promptFor(zhTask, own), /使用已安装的技能：not-just-x/);
+  assert.match(promptFor(zhTask, plain), /文本在 draft\.md 里。/);
+  assert.ok(hasFact("这项研究调查了 84 位学生，并提到 CWE-20 输入校验。", { words: ["84", "CWE-20"] }));
+  const badArm = spawnSync(process.execPath, [join(ROOT, "evals/compare/run.mjs"), "--list", "--arms", "no-such-arm"], { encoding: "utf8" });
+  assert.equal(badArm.status, 1); assert.match(badArm.stderr, /No such arm: no-such-arm/);
   const dir = mkdtempSync(join(tmpdir(), "njx-version-"));
   try {
     writeFileSync(join(dir, "a.txt"), "one");

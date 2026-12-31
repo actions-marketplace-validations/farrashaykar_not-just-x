@@ -14,7 +14,7 @@ This page is the stability checklist for the beta language packs: Mandarin (`zh`
 
 | Language | Label | Rules | Human rows | Machine rows | Machine sources | Behaviour cases | Held-out AUC | Native review | Main gaps |
 |---|---|---:|---:|---:|---|---:|---:|---|---|
-| Mandarin (`zh`) | beta | 36 | 320 | 288 | 2 (`chatgpt` HC3, `claude-haiku-5-5` generated-zh), 1 prompt set | 6 | 0.599 | not recorded | Human genres are open QA, finance and encyclopedia; another model or prompt set; native review |
+| Mandarin (`zh`) | beta | 36 | 320 | 311 | 4 (`chatgpt` HC3, `claude-haiku-5-5` generated-zh, `opencode/deepseek-v4.1-flash-free` 12, second free model 11; exact IDs in the data rows), 2 prompt sets | 6 | 0.605 | not recorded | Human genres are open QA, finance and encyclopedia; wider human genres and native review |
 | Japanese (`ja`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.545 | not recorded | Human rows are encyclopedia only (100); second model; native review |
 | Korean (`ko`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.628 | not recorded | Human rows are encyclopedia only (100); second model; native review |
 | French (`fr`) | beta | 17 | 100 | 108 | 1 (`claude-haiku-5-5`), 2 prompt sets | 5 | 0.583 | not recorded | Human rows are encyclopedia only (100); second model; native review |

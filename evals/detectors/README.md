@@ -99,6 +99,28 @@ Calibration rows exist only for English (four headline detectors) and Indonesian
 
 The next plan (T13 in [docs/AUTONOMOUS-PLAN.md](../../docs/AUTONOMOUS-PLAN.md)) checks additional open detectors for Indonesian and the four beta languages: licence, pinned commit, language support, model size and reproducible scoring are recorded before a detector enters the table or `score.py`. A calibration row is added only where at least 200 human and 200 machine texts of that language exist, because the 5% threshold needs that sample. Mandarin has 320 human and 288 machine texts in `data/texts/`; Japanese, Korean and French have 100 and 108 each, so corpus expansion comes first for those three. Screened candidates that fail licence, language or sample requirements are recorded with reasons, and no score is quoted from a detector that was not run.
 
+## Screened detector candidates (1 January 2027)
+
+The planned expansion was checked against the Hugging Face models API and model cards on 1 January 2027. No weights were run in this batch: the maintainer machine has no Python or PyTorch installed, and Japanese, Korean and French still have only 100 human and 108 machine texts each, below the 200/200 sample needed for a 5% threshold. Mandarin has 320 human and 288 machine texts, so a Mandarin calibration is possible on a scoring machine after the candidate's label mapping is verified. Candidate entries below are **not** in `DETECTORS` or `score.py` yet and have no calibration row.
+
+| Language fit | Candidate | Pinned revision | Licence | Checked notes | Decision |
+|---|---|---|---|---|---|
+| Chinese (`zh`) | [yuchuantian/AIGC_detector_zhv3](https://huggingface.co/yuchuantian/AIGC_detector_zhv3) | `47695ff451b32c225dd938f4f478f7fdc6aa6bb0` | Apache-2.0 | 11,096 downloads; model card has only the licence header, so architecture and label order must be checked before scoring | Candidate for `zh` calibration after card/code inspection |
+| Chinese (`zh`) | [mokawa3018/cmj-chinese-aigc-text-detector](https://huggingface.co/mokawa3018/cmj-chinese-aigc-text-detector) | `ade5833a8eae59444f6a3bb85b72417ca02da07f` | Apache-2.0 | Chinese binary classifier with PyTorch and ONNX weights; card states `0 = human`; project linked on GitHub | Candidate for `zh` calibration after label mapping and preprocessing check |
+| Chinese (`zh`) | [bibbbu/multilingual-ai-human-detector_xlm-roberta-base](https://huggingface.co/bibbbu/multilingual-ai-human-detector_xlm-roberta-base) | `b4aa2e06d8428b4d27f2ef625267044d74b2eeb8` | MIT | XLM-RoBERTa base; card lists English, Chinese and Vietnamese; trained on HC3, HC3-Chinese and Vietnamese Reddit data | Candidate for `zh`; check overlap with HC3 texts and label order |
+| Multilingual (`zh`, `fr`, `ja`, `ko`, not `id`) | [sloptotal/multilingual-fast-ai-detector](https://huggingface.co/sloptotal/multilingual-fast-ai-detector) | `c097a4ca9f515ab6df517685765437ba5d97e03e` | MIT | mmBERT base, card lists `en, es, zh, fr, de, ru, pt, it, nl, ja, ko, ar, hi, pl, tr`; recent and 0 downloads, so treat as exploratory | Candidate for `zh`/`fr`/`ja`/`ko` after language-specific calibration; `ja`/`ko`/`fr` blocked by corpus size |
+| Multilingual (languages not specified) | [yaya36095/xlm-roberta-text-detector](https://huggingface.co/yaya36095/xlm-roberta-text-detector) | `67be71eab5c49f8ec2c1b8e0e224db48e50e91f3` | MIT | Card calls it multilingual XLM-RoBERTa but does not list supported languages | Candidate only after language coverage is verified |
+| Existing coverage | greyscope | `93e895d425d5e7738a347a0f1036494778707a19` | Apache-2.0 | Card lists English, Japanese and Chinese; only English has a calibration row here | Candidate to calibrate on Chinese; Japanese needs corpus growth first |
+
+Rejected or not added in this pass:
+
+- [Hello-SimpleAI/chatgpt-detector-roberta-chinese](https://huggingface.co/Hello-SimpleAI/chatgpt-detector-roberta-chinese): no licence field in the repository metadata; rejected until a clear licence is recorded.
+- [IntelligencesOuvertes/teneur-french-ai-detector-1.0-S](https://huggingface.co/IntelligencesOuvertes/teneur-french-ai-detector-1.0-S): CC-BY-NC-4.0, non-commercial; rejected for this open benchmark without explicit permission.
+- [Faraysz/indobert_ai_detector](https://huggingface.co/Faraysz/indobert_ai_detector) and the `ads2009/*-indomai` detector family: no licence field in repository metadata; rejected as unclear licence.
+- No new permissively licensed Indonesian detector was found beyond `indobert-platina` and `saksara`, both already below the 50% bar; no dedicated Japanese or Korean detector with a clear permissive licence was found beyond the multilingual candidates above.
+
+Calibration remains blocked for this batch: Python/PyTorch is unavailable on the maintainer machine, and `ja`/`ko`/`fr` only have 100 human and 108 machine rows in `data/texts/` (the 5% threshold needs 200/200). No score is quoted from a detector that was not run.
+
 ## Limits
 
 - A change in score is not evidence about who wrote a text. [Professional human editing moves these scores too](https://arxiv.org/html/2608.26710).

@@ -25,6 +25,28 @@ const clean = (value) => String(value ?? "").replace(/\r/g, "").trim()
   .replace(CONTACT, (m) => (m.includes("@") ? "name@example.com" : "000-0000"));
 
 export const ask = (prompt, model, system = "You are a helpful assistant.") => new Promise((done, fail) => {
+  if (/^(?:opencode|openrouter)\//.test(model)) {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^OPENCODE_(SESSION_ID|TERMINAL|ROOT)/.test(k)));
+    const p = spawn("opencode", ["run", "-m", model, "--format", "json", "--auto", "--archived"], { cwd: tmpdir(), env, shell: true, stdio: ["pipe", "pipe", "pipe"] });
+    let out = "", err = "", late = false; const stop = setTimeout(() => { late = true; p.kill(); }, 180000);
+    p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d)); p.on("error", fail);
+    p.on("close", () => {
+      clearTimeout(stop);
+      let cost = 0, text = "", sawError = null;
+      for (const line of out.split(/\r?\n/).filter(Boolean)) {
+        let o; try { o = JSON.parse(line); } catch { continue; }
+        if (o.type === "step_finish") cost += o.part?.cost ?? 0;
+        else if (o.type === "text" && o.part?.text) text = o.part.text;
+        else if (o.type === "error") sawError = String(o.error?.message ?? JSON.stringify(o)).slice(0, 200);
+      }
+      if (late) return fail(new Error("opencode call timed out"));
+      if (sawError && !text) return fail(new Error(sawError));
+      if (!text) return fail(new Error((err || "no text in opencode response").slice(0, 300)));
+      done({ result: text, total_cost_usd: cost });
+    });
+    p.stdin.end(`${system}${system ? "\n\n" : ""}${prompt}`);
+    return;
+  }
   const p = spawn("claude", ["-p", "--model", model, "--system-prompt", system, "--tools", "", "--strict-mcp-config", "--setting-sources", "", "--no-session-persistence", "--output-format", "json"], { cwd: tmpdir(), stdio: ["pipe", "pipe", "pipe"] });
   let out = "", err = ""; p.stdout.on("data", (d) => (out += d)); p.stderr.on("data", (d) => (err += d)); p.on("error", fail);
   p.on("close", () => { try { let j = JSON.parse(out); if (Array.isArray(j)) j = j.at(-1); if (j.is_error) throw new Error(j.result); done(j); } catch (e) { fail(new Error(`${e.message} ${err}`.slice(0, 300))); } });
