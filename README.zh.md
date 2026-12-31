@@ -90,9 +90,6 @@
 
 最后的空白是故意的。原稿没有说读者后来告诉了他什么，所以技能选择提问，而不是编造。
 
-<details>
-<summary>改结构，不只是换词：三个较长修改示例</summary>
-
 ## 改结构，不只是换词
 
 三处修改改变了顺序和行文流，而不只是替换禁用词。每一处都保留原有事实和限定词。
@@ -133,8 +130,6 @@
 
 说明：新闻稿式被动句和 "will be held" 改成人、动作和日期。保留事实：5 月 3 日、1,200 英镑、镇议会、志愿者、6 月 14 日下午 4 点。没有新增人名、引语或额外事实。
 
-</details>
-
 ## 它能做什么
 
 | 职能 | 做什么 | 得到什么 |
@@ -143,9 +138,6 @@
 | 改写 | 检查、修改、根据笔记写作，或改写机器腔句子，同时保留好句子、笑话、署名、段落和语域 | 保持作者自己的语域，而不是通用网络俚语 |
 | 守卫 | 修改前后比较数字、单位、时间范围、日期、姓名、引语、链接、引用、限定词、范围、义务、保留语气和残留的 `[fill in: ...]` 空位 | 精确事实保留；缺失事实变成 `[fill in: ...]` 空位，而不是编造 |
 | 匹配与检查 | 从两三个样本建立声音画像，检查论文引用和 p 值，把英文、印尼文、中文和日文、韩文、法文 beta 分开处理，从 CSS/HTML 检查字体、字号、行高和页边距，并检查 HTML、SVG 或 Markdown 中的替代文本 | 可复用的声音画像、论文、排版与替代文本检查，避免跨语言直译 |
-
-<details>
-<summary>适用媒介：11 个领域、43 个子媒介及全部参考链接</summary>
 
 ## 适用媒介
 
@@ -164,8 +156,6 @@
 | **[数据](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[教育](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[正式文书](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
-
-</details>
 
 ## 安装
 
@@ -201,9 +191,6 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
-<details>
-<summary>工具箱：脚本、MCP 服务器、Action 与离线 playground</summary>
-
 ### 工具箱
 
 | 工具 | 用途 |
@@ -238,14 +225,9 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
-</details>
-
 ## 工作原理
 
 技能先判断你要的是检查、编辑、根据笔记写作，还是匹配某个人的声音。它加载对应的语言和媒介参考文件，在有 Node 时使用确定性规则，然后进行第二遍检查，看编辑破坏了什么：丢失的事实或限定词、删掉的玩笑或结尾、合并的段落、被磨平的说法、语体漂移，或者一连串过短的句子。更多细节见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
-
-<details>
-<summary>效果如何：测试、同行对比与检测工具详情</summary>
 
 ## 效果如何
 
@@ -302,21 +284,11 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 本技能已在 Claude Code（`claude-sonnet-5-6`）和 OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）中测试。在 20 条提示的触发测试中，Claude Code 和 OpenCode 默认模型都通过了 20/20。在 61 个用例的行为套件（英文 29，印尼文 29，中文 beta 3）中，使用 0.19.0 文件的 Claude Code 运行得到英文 22/29、印尼文 22/29 干净运行，两种语言检查通过率均为 96%，中文 beta 3/3（28/28 项检查）；有 4 个回答没有调用技能（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。使用 0.21.0 文件的 OpenCode 默认模型运行得到英文 25/29 干净运行（检查通过率 97%）、印尼文 22/29（96%）、中文 beta 2/3（27/28 项检查）；有 2 个回答没有调用技能（detector-en、slang-ambiguous-zh）。两次运行使用的文件和用例不同，因此请在各次运行内比较检查结果，而不是跨运行环境比较。完整数字和失败项见 [docs/MODELS.md](docs/MODELS.md)。
 
-</details>
-
-<details>
-<summary>数据与证据：可共享文本与来源</summary>
-
 ## 数据与证据
 
 `data/texts/` 中可共享的文本包括英文 1,894 篇人类文本和 1,592 篇机器文本，印尼文 2,677 篇人类文本和 232 篇机器文本，中文 320 篇人类文本和 288 篇机器文本，以及日文、韩文、法文 beta 各 100 篇人类文本和 108 篇机器文本：人类新闻、维基百科、博客、2022 至 2026 年维基百科讨论、精挑的 IndoNLU 评论、29 篇 Karya 口语转写、40 篇 Jakarta Lisan 口语叙述、108 篇印尼文学术摘要、278 篇印尼文技术文档、100 条 Hoppscotch 印尼文 UI 文案、100 条 Jitsi Meet 印尼文 UI 文案、100 条 Zulip 印尼文 UI 文案、100 条 Medusa 印尼文 UI 文案、157 篇英文 Kubernetes 文档、100 条 Hoppscotch 英文 UI 文案、100 条 Jitsi Meet 英文 UI 文案、100 条 Zulip 英文 UI 文案、100 条 Medusa 英文 UI 文案、180 条 Dolly 提示、440 条中文 HC3 回答、中文的 100 篇维基百科文章和 68 篇生成文本、日文、韩文、法文 beta 各 100 篇维基百科文章和 108 篇生成文本，以及多体裁机器文本。每个来源和许可证都列在 [data/README.md](data/README.md)。
 
 规则共 185 条：19 条共享，44 条英文，35 条印尼文，36 条中文，日文、韩文、法文 beta 各 17 条。中文仍在 beta：规则用 17 篇聚焦草稿和 3 篇口语草稿测试，并在 320 篇人类文本和 288 篇机器文本（`hc3-zh`、`wiki-zh` 和 `generated-zh`：HC3 回答、100 篇维基百科文章和 68 篇生成文本）上测量，留出 AUC 为 0.599，规则列表仍在演化。日文、韩文和法文也仍是 beta：各用 100 篇人类维基百科文章和 108 篇生成文本测量，留出 AUC 分别为较小的 0.545、0.628 和 0.583；各只有一种模型和两套提示词，且尚无母语审校。参考文件包括通用 core、语言文件、排版指引以及 11 个领域和 43 个子媒介，全部列在 `references/manifest.json`。在保留文本上，英文 AUC 为 0.805，印尼文为 0.920。逐规则表格见 [docs/evidence.md](docs/evidence.md)。测试有 381 项，在 Linux 和 Windows 上通过 CI 运行；macOS 在 GitHub 托管 macOS 容量恢复前使用手动工作流。
-
-</details>
-
-<details>
-<summary>路线图与发布阶段</summary>
 
 ## 路线图
 
@@ -329,8 +301,6 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 | 4 | 语言扩展：日文、韩文、法文 beta 包；巴西葡萄牙语 | beta 包已上线；巴西葡萄牙语待门槛通过 |
 
 详细计划见 [docs/ROADMAP.md](docs/ROADMAP.md)。
-
-</details>
 
 ## 它做不到的事
 
@@ -348,9 +318,6 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 最强的地方是精确。事实守卫追踪数字、单位、时间范围、日期、名称、引文、链接、引用、限定语、上限、义务、模糊语和残留占位空位，并在三个已测量语言中报告变化；日文、韩文和法文 beta 还追踪日期、星期、紧贴数字的单位和精度标记。英文和印尼文有语料证据和两个 harness 上的 61 用例行为运行；印尼文还有针对英语技能未覆盖的本地说法的规则。中文、日文、韩文和法文仍是 beta，语料较小。
 
 如果学校或期刊要求声明使用 AI，请如实声明。这个技能不会删除这类声明。
-
-<details>
-<summary>FAQ：语言、检测工具、事实与费用</summary>
 
 ## FAQ
 
@@ -380,8 +347,6 @@ Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVI
 
 **免费吗？**
 是的，MIT 许可证。你可以使用、fork，或提交规则与数据提案；更多问题见 [docs/FAQ.md](docs/FAQ.md)。
-
-</details>
 
 ## 仓库结构
 

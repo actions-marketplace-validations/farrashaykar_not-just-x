@@ -90,9 +90,6 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 
 最後の空欄は意図したものです。元の下書きには読者から何を聞いたか書かれていないので、スキルは作り話をせず質問として残します。
 
-<details>
-<summary>言葉の差し替えではなく、構成を変える：3つの長い編集例</summary>
-
 ## 言葉の差し替えではなく、構成を変える
 
 禁止語を置き換えるだけでなく、順序と流れを変えた 3 つの編集です。どれも元の事実と限定表現を保ちます。
@@ -133,8 +130,6 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 
 メモ：広報風の受動態と "will be held" を人と日付に変えます。保持した事実：5 月 3 日、1,200 ポンド、町議会、ボランティア、6 月 14 日、午後 4 時。名前、引用、追加の事実は出てきません。
 
-</details>
-
 ## できること
 
 | 役割 | 内容 | 得られるもの |
@@ -143,9 +138,6 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 | 変換 | 確認、編集、メモからの執筆、または機械的な文の言い換えを行い、良い文、冗談、署名、段落、レジスターを保ちます | 汎用のスラングではなく、書き手自身のレベル |
 | 保護 | 数値、単位、時間窓、日付、名前、引用、リンク、出典、限定表現、上限・下限、義務、ヘッジ、残った `[fill in: ...]` の空欄を前後で比較します | 正確な事実は残し、足りない事実は捏造せず `[fill in: ...]` の空欄にします |
 | 声とチェック | 2〜3 個のサンプルから声をプロファイルし、論文の引用と p 値を確認し、英語・インドネシア語・中国語と日本語・韓国語・フランス語のベータを分けて扱い、CSS/HTML のフォント、サイズ、行間、余白と HTML・SVG・Markdown の代替テキストも確認します | 再利用できる声のプロファイル、論文・レイアウト・代替テキストのチェック、言語間の直訳なし |
-
-<details>
-<summary>対応メディア：11分野・43サブメディアと全リファレンスへのリンク</summary>
 
 ## 対応メディア
 
@@ -164,8 +156,6 @@ Node、CLI、プラグインは不要です。[`skills/not-just-x/SKILL.md`](ski
 | **[データ](skills/not-just-x/references/mediums/data/core.md)** | ベータ | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[教育](skills/not-just-x/references/mediums/education/core.md)** | ベータ | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[フォーマル](skills/not-just-x/references/mediums/formal/core.md)** | ベータ | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
-
-</details>
 
 ## インストール
 
@@ -201,9 +191,6 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
-<details>
-<summary>ツールボックス：スクリプト、MCP サーバー、Action、オフライン playground</summary>
-
 ### ツールボックス
 
 | ツール | 用途 |
@@ -238,14 +225,9 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
-</details>
-
 ## 仕組み
 
 まず、チェック、編集、メモからの執筆、声の照合のどれを求められているかを決めます。対応する言語とメディアのリファレンスを読み込み、Node があれば決定的なルールを使い、そのあと編集で壊れやすいものを二巡目で確認します。事実や限定語が抜けていないか、冗談や締めくくりが消えていないか、段落が結合されていないか、言葉が平板になっていないか、レジスターがずれていないか、短く硬い文が続いていないかです。詳しくは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
-
-<details>
-<summary>評価結果の詳細：テスト、ピア比較、検出ツール</summary>
 
 ## 評価結果
 
@@ -302,21 +284,11 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 
 このスキルは Claude Code（`claude-sonnet-5-6`）と OpenCode（`deepseek-v4.1-flash-1214`、`kimi-k3`、`deepseek-v4-pro`、`particle-1:free`、`flint-v1.1:free`、`intellect-4:free`）でテストしています。20 プロンプトのトリガー suite では Claude Code と OpenCode のデフォルトモデルがどちらも 20/20 で合格しました。61 ケースの behaviour suite（英語 29、インドネシア語 29、中国語ベータ 3）では、0.19.0 ファイルでの Claude Code 実行が英語 22/29・インドネシア語 22/29 のクリーン実行、両言語でチェック合格 96%、中国語ベータ 3/3（28/28 チェック）でした。4 件の回答はスキルを呼び出していません（commit-message-id、detector-en、marketplace-en、slang-ambiguous-zh）。0.21.0 ファイルでの OpenCode 既定モデルの実行は、英語 25/29 のクリーン実行（チェック合格 97%）、インドネシア語 22/29（96%）、中国語ベータ 2/3（27/28 チェック）でした。2 件の回答はスキルを呼び出していません（detector-en、slang-ambiguous-zh）。2 つの実行はファイルとケースが異なるため、ハーネス間ではなく各実行内でチェックを比較してください。詳細な数値と失敗は [docs/MODELS.md](docs/MODELS.md) にあります。
 
-</details>
-
-<details>
-<summary>データと根拠：共有できるテキストと出典</summary>
-
 ## データと根拠
 
 `data/texts/` で共有できるテキストは、英語が人間 1,894 本と機械 1,592 本、インドネシア語が人間 2,677 本と機械 232 本、中国語が人間 320 本と機械 288 本、日本語・韓国語・フランス語のベータがそれぞれ人間 100 本と機械 108 本です。人間のジャーナリズム、Wikipedia、ブログ、2022 年から 2026 年までの Wikipedia の議論、厳選した IndoNLU のレビュー、Karya の音声書き起こし 29 本、Jakarta Lisan の話し言葉 40 本、インドネシア語の学術要旨 108 本、インドネシア語の技術文書 278 本、Hoppscotch のインドネシア語 UI 文言 100 本、Jitsi Meet のインドネシア語 UI 文言 100 本、Zulip のインドネシア語 UI 文言 100 本、Medusa のインドネシア語 UI 文言 100 本、英語の Kubernetes 文書 157 本、Hoppscotch の英語 UI 文言 100 本、Jitsi Meet の英語 UI 文言 100 本、Zulip の英語 UI 文言 100 本、Medusa の英語 UI 文言 100 本、Dolly のプロンプト 180 本、中国語 HC3 の回答 440 本、中国語の Wikipedia 記事 100 本と生成テキスト 68 本、日本語・韓国語・フランス語のベータ各言語の Wikipedia 記事 100 本と生成テキスト 108 本、複数ジャンルの機械テキストを含みます。出典とライセンスはすべて [data/README.md](data/README.md) にあります。
 
 ルールは 185 個で、共有 19、英語 44、インドネシア語 35、中国語 36、日本語・韓国語・フランス語のベータが各 17 です。中国語はまだベータで、17 本の集中的な下書きと 3 本のカジュアル下書きでテストし、320 本の人間テキストと 288 本の機械テキスト（`hc3-zh`、`wiki-zh`、`generated-zh`：HC3 の回答、Wikipedia 記事 100 本、生成テキスト 68 本）で計測しています。保持テキストの AUC は 0.599 で、ルール一覧も成長中です。日本語・韓国語・フランス語もベータで、それぞれ人間の Wikipedia 記事 100 本と生成テキスト 108 本で計測し、保持テキストの AUC は 0.545、0.628、0.583 と小さい値です。モデルは 1 つ、プロンプト集合は 2 つで、ネイティブレビューはまだありません。リファレンスは共通 core、言語ファイル、タイポグラフィ指針、11 ドメインと 43 サブメディアで、すべて `references/manifest.json` に載っています。保持されたテキストでスコアの AUC は英語 0.805、インドネシア語 0.920 でした。ルールごとの表は [docs/evidence.md](docs/evidence.md) にあります。テストは 381 件あり、CI では Linux と Windows 上で動き、macOS は GitHub の macOS ランナー容量が落ち着くまで手動ワークフローで動きます。
-
-</details>
-
-<details>
-<summary>ロードマップとリリース段階</summary>
 
 ## ロードマップ
 
@@ -329,8 +301,6 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 | 4 | 言語拡張: 日本語・韓国語・フランス語のベータパック、ブラジル・ポルトガル語 | ベータパック実施中、ブラジル・ポルトガル語はゲート後まで保留 |
 
 項目ごとの計画は [docs/ROADMAP.md](docs/ROADMAP.md) にあります。
-
-</details>
 
 ## できないこと
 
@@ -348,9 +318,6 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 最も強いのは正確さです。ファクトガードは数字、単位、時間窓、日付、名前、引用、リンク、出典、限定語、上限、義務、ヘッジ、残ったプレースホルダーの空欄を追跡し、計測済み 3 言語で変更を報告します。日本語・韓国語・フランス語のベータでは日付、曜日、数字に付く単位、精度を表す語も追跡します。英語とインドネシア語にはコーパス証拠と 2 つのハーネスでの 61 ケースの振る舞い実行があり、インドネシア語には英語中心のスキルが扱わない地域の癖に対するルールもあります。中国語・日本語・韓国語・フランス語はベータで、コーパスは小さいままです。
 
 大学やジャーナルが AI 利用の申告を求める場合は、申告してください。このスキルはその注記を消しません。
-
-<details>
-<summary>FAQ：言語、検出ツール、事実、料金</summary>
 
 ## FAQ
 
@@ -380,8 +347,6 @@ Desklib と tropa-mini は CPU で、greyscope と vanguard（held out）は NVI
 
 **無料ですか。**
 はい、MIT ライセンスです。利用も fork も、ルールやデータの提案も歓迎します。ほかの質問は [docs/FAQ.md](docs/FAQ.md) にあります。
-
-</details>
 
 ## このリポジトリの構成
 

@@ -90,9 +90,6 @@ Para una configuración reutilizable, rellena [`examples/brand-voice-template.md
 
 El hueco del final es intencional. El borrador no dice qué le contó la audiencia, así que la skill pregunta en lugar de inventarlo.
 
-<details>
-<summary>Estructura, no solo cambiar palabras: tres ediciones más largas</summary>
-
 ## Estructura, no solo cambiar palabras
 
 Tres ediciones que cambian el orden y el flujo, no solo las palabras prohibidas. Cada una conserva los hechos y matices originales.
@@ -133,8 +130,6 @@ Nota: la frase se convierte en una línea de especificaciones con el precio y lo
 
 Nota: las pasivas de nota de prensa y "will be held" se vuelven personas y fechas. Hechos conservados: 3 de mayo, 1.200 libras, ayuntamiento, voluntarios, 14 de junio, 4 pm. No aparece ningún nombre, cita ni hecho extra.
 
-</details>
-
 ## Qué hace
 
 | Tarea | Qué hace | Qué obtienes |
@@ -143,9 +138,6 @@ Nota: las pasivas de nota de prensa y "will be held" se vuelven personas y fecha
 | Transformar | Revisa, edita, escribe desde notas o reescribe frases con forma de máquina conservando las buenas, los chistes, las firmas, los párrafos y el registro | Texto en el nivel del autor, no jerga genérica |
 | Proteger | Compara números, unidades, ventanas de tiempo, fechas, nombres, citas, enlaces, referencias, matices, límites, obligaciones, hedges y huecos `[fill in: ...]` sobrantes antes y después | Los hechos exactos se quedan; los que faltan se vuelven huecos `[fill in: ...]`, no invenciones |
 | Igualar y comprobar | Crea un perfil de voz con dos o tres muestras, revisa citas y valores p de artículos, separa inglés, indonesio, mandarín y packs beta de japonés, coreano y francés, y revisa fuentes, tamaños, interlineado y márgenes de CSS/HTML y el texto alternativo en HTML, SVG o Markdown | Un perfil de voz reutilizable, revisión de artículos, maquetación y texto alternativo, y sin traducción entre idiomas |
-
-<details>
-<summary>Qué cubre: 11 medios, 43 submedios y todos los enlaces de referencia</summary>
 
 ## Qué cubre
 
@@ -164,8 +156,6 @@ Cada solicitud parte del contrato universal [core.md](skills/not-just-x/referenc
 | **[Datos](skills/not-just-x/references/mediums/data/core.md)** | Beta | [dashboard](skills/not-just-x/references/mediums/data/dashboard.md), [charts](skills/not-just-x/references/mediums/data/charts.md), [metrics-dictionary](skills/not-just-x/references/mediums/data/metrics-dictionary.md) |
 | **[Educación](skills/not-just-x/references/mediums/education/core.md)** | Beta | [feedback](skills/not-just-x/references/mediums/education/feedback.md), [rubric-lesson](skills/not-just-x/references/mediums/education/rubric-lesson.md), [quiz](skills/not-just-x/references/mediums/education/quiz.md) |
 | **[Formal](skills/not-just-x/references/mediums/formal/core.md)** | Beta | [letters](skills/not-just-x/references/mediums/formal/letters.md), [notices](skills/not-just-x/references/mediums/formal/notices.md), [policy-sop](skills/not-just-x/references/mediums/formal/policy-sop.md), [speech](skills/not-just-x/references/mediums/formal/speech.md), [slides](skills/not-just-x/references/mediums/formal/slides.md) |
-
-</details>
 
 ## Instalación
 
@@ -201,9 +191,6 @@ node skills/not-just-x/scripts/paper.mjs thesis.md --lookup
 node skills/not-just-x/scripts/route.mjs "bikinin caption ig"
 ```
 
-<details>
-<summary>Caja de herramientas: scripts, servidor MCP, Action y playground sin conexión</summary>
-
 ### Caja de herramientas
 
 | Herramienta | Uso |
@@ -238,14 +225,9 @@ rewrite this error message and keep the error code
 humanize these three prompts without making them vague
 ```
 
-</details>
-
 ## Cómo funciona
 
 La skill primero decide si quieres una revisión, una edición, un texto nuevo a partir de notas o un ajuste de voz. Carga la referencia del idioma y del medio que corresponde, usa reglas deterministas cuando Node está disponible y luego hace una segunda pasada para revisar lo que la edición puede romper: un hecho o matiz perdido, un chiste o despedida eliminada, párrafos fusionados, palabras más planas, un cambio de registro o una seguidilla de frases cortas y rígidas. Más detalle en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-<details>
-<summary>Qué tan bien funciona: pruebas, comparación con pares y detectores en detalle</summary>
 
 ## Qué tan bien funciona
 
@@ -302,21 +284,11 @@ Desklib y tropa-mini se volvieron a ejecutar en CPU y greyscope y vanguard (held
 
 La skill se ha probado en Claude Code (`claude-sonnet-5-6`) y en OpenCode (`deepseek-v4.1-flash-1214`, `kimi-k3`, `deepseek-v4-pro`, `particle-1:free`, `flint-v1.1:free`, `intellect-4:free`). En la suite de activación de 20 prompts, Claude Code y el modelo predeterminado de OpenCode pasaron 20/20. En la suite de comportamiento de 61 casos (29 inglés, 29 indonesio, 3 chino beta), la ejecución de Claude Code sobre los archivos 0.19.0 tuvo 22/29 ejecuciones limpias en inglés y 22/29 en indonesio, 96% de comprobaciones superadas en ambos idiomas y 3/3 ejecuciones limpias en chino beta (28/28 comprobaciones); cuatro respuestas no llamaron a la skill (commit-message-id, detector-en, marketplace-en, slang-ambiguous-zh). La ejecución predeterminada de OpenCode sobre los archivos 0.21.0 tuvo 25/29 ejecuciones limpias en inglés (97% de comprobaciones), 22/29 en indonesio (96%) y 2/3 en chino beta (27/28 comprobaciones); dos respuestas no llamaron a la skill (detector-en, slang-ambiguous-zh). Las ejecuciones usaron archivos y casos distintos, así que compara las comprobaciones dentro de cada ejecución y no entre harness. Las cifras completas y los fallos están en [docs/MODELS.md](docs/MODELS.md).
 
-</details>
-
-<details>
-<summary>Datos y evidencia: textos compartibles y fuentes</summary>
-
 ## Datos y evidencia
 
 Los textos compartibles en `data/texts/` reúnen 1,894 textos humanos y 1,592 de máquina en inglés, 2,677 humanos y 232 de máquina en indonesio, 320 humanos y 288 de máquina en mandarín, y 100 humanos y 108 de máquina para cada pack beta de japonés, coreano y francés: periodismo humano, Wikipedia, blogs, discusiones de Wikipedia de 2022 a 2026, reseñas curadas de IndoNLU, 29 transcripciones habladas de Karya, 40 narraciones habladas de Jakarta Lisan, 108 resúmenes académicos en indonesio, 278 documentos técnicos en indonesio, 100 textos de UI de Hoppscotch en indonesio, 100 textos de UI de Jitsi Meet en indonesio, 100 textos de UI de Zulip en indonesio, 100 textos de UI de Medusa en indonesio, 157 documentos de Kubernetes en inglés, 100 textos de UI de Hoppscotch en inglés, 100 textos de UI de Jitsi Meet en inglés, 100 textos de UI de Zulip en inglés, 100 textos de UI de Medusa en inglés, 180 prompts de Dolly, 440 respuestas de HC3 en mandarín, 100 artículos de Wikipedia y 68 textos generados para mandarín, 100 artículos de Wikipedia y 108 textos generados por idioma beta, y textos de máquina de varios géneros. Cada fuente y licencia está en [data/README.md](data/README.md).
 
 Las reglas son 185: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino mandarín y 17 para cada pack beta de japonés, coreano y francés. El mandarín sigue en beta: sus reglas se prueban en 17 borradores enfocados y 3 casuales, y se miden con 320 textos humanos y 288 de máquina (`hc3-zh`, `wiki-zh` y `generated-zh`: respuestas HC3, 100 artículos de Wikipedia y 68 textos generados), con una AUC reservada de 0.599; la lista sigue evolucionando. El japonés, el coreano y el francés también siguen en beta: cada uno se mide con 100 artículos humanos de Wikipedia y 108 textos generados, con AUC reservada pequeña de 0.545, 0.628 y 0.583; hay un solo modelo y dos conjuntos de prompts, y aún no hay revisión nativa. Las referencias son un core universal, archivos de idioma, guía de tipografía y 11 dominios con 43 submedios, todos en `references/manifest.json`. En textos reservados el puntaje alcanza AUC 0.805 en inglés y 0.920 en indonesio. Las tablas por regla están en [docs/evidence.md](docs/evidence.md). La suite tiene 381 pruebas y corre en Linux y Windows con CI; macOS corre en un flujo manual mientras se normaliza la capacidad de los runners macOS de GitHub.
-
-</details>
-
-<details>
-<summary>Hoja de ruta y fases de lanzamiento</summary>
 
 ## Hoja de ruta
 
@@ -329,8 +301,6 @@ Las reglas son 185: 19 compartidas, 44 de inglés, 35 de indonesio, 36 de chino 
 | 4 | Expansión de idiomas: packs beta de japonés, coreano y francés; portugués brasileño | Packs beta activos; portugués brasileño diferido tras la puerta |
 
 El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
-
-</details>
 
 ## Lo que no puede hacer
 
@@ -348,9 +318,6 @@ El plan detallado está en [docs/ROADMAP.md](docs/ROADMAP.md).
 Donde es más fuerte: en la exactitud. El guardián de hechos sigue números, unidades, ventanas de tiempo, fechas, nombres, citas, enlaces, referencias, matices, límites, obligaciones, hedges y huecos de marcador sobrantes, e informa los cambios en los tres idiomas medidos, con fechas, días de la semana, unidades unidas al número y marcadores de precisión también rastreados para los packs beta de japonés, coreano y francés. El inglés y el indonesio tienen evidencia de corpus y ejecuciones de comportamiento de 61 casos en dos harness; el indonesio además tiene reglas para hábitos locales que las skills centradas en inglés no cubren. El mandarín, el japonés, el coreano y el francés están en beta con corpus pequeños.
 
 Si tu universidad o revista te pide declarar que usaste IA, dilo. La skill nunca borra esa nota.
-
-<details>
-<summary>FAQ: idiomas, detectores, hechos y costo</summary>
 
 ## FAQ
 
@@ -380,8 +347,6 @@ No. Todos los scripts se ejecutan de forma local y sin conexión. Solo `paper.mj
 
 **¿Es gratis?**
 Sí, licencia MIT. Puedes usarla, hacer un fork o enviar una propuesta de regla o de datos; más preguntas se responden en [docs/FAQ.md](docs/FAQ.md).
-
-</details>
 
 ## En este repositorio
 
