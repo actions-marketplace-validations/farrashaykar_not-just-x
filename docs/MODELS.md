@@ -1,7 +1,7 @@
 # Model runs
 
 The brand line says **you don't need a frontier model to avoid AI slop or write like a person**. This page records the model evidence so far. It is a
-working matrix from one run per case on 28 and 29 December 2026, not a leaderboard. Read the numbers as places to look, not final rankings.
+working matrix from one run per case on 28 and 29 December 2026 plus targeted weakness probes on 1 January 2027, not a leaderboard. Read the numbers as places to look, not final rankings.
 
 ## How the runs work
 
@@ -18,6 +18,18 @@ model from `opencode.json` for both the edit and the judge, or `--model` and `--
 share the writer's blind spots.
 
 Some free models have daily limits and a 4-minute timeout per trigger case. Start the same command again to retry only the cases that did not finish.
+
+## 1 January 2027 weakness probes (partial, free routes)
+
+These are targeted probes after the detector and backlog work, not a rerun of the 105-case matrix. Exact model selectors, case lists and per-check failures are in the tracked result summary [model-probes-2027-01-01.json](../evals/results/model-probes-2027-01-01.json); public prose here uses neutral labels. One run per case, same model as editor and judge, no baseline arm.
+
+| Probe | Model label | Result | What failed or needs caution |
+|---|---|---|---|
+| Trigger suite, 20 prompts | free auto route | 15/20 passed: English 11/12 (4/5 start, 7/7 quiet), Indonesian 4/8 (3/5 start, 1/3 quiet) | Missed skill on `flag-only-caption-id`, `code-comments` and `thesis-abstract-id`; started on quiet `posting-schedule-id` and `statistics-id`. The default configured model previously passed 20/20, so this is model-route coverage, not a 20/20 regression claim |
+| Behaviour subset, 12 cases | free auto route | 6/12 clean runs; 102/117 checks passed (87%); 4 runs never called the skill (`facts-ja`, `localisation-en`, `api-reference-en`, `code-quality-en`) | `facts-ja` kept `画期的な` and `ぜひこの機会にご検討ください`; `facts-fr` kept the popularity claim/CTA and lost `maximum`/`peut baisser`; `code-quality-en` changed `42-51` to `42–51` and the judge wrongly claimed `best practices`/`messy` remained; `slide-deck-en` wrote a file and returned only a summary; `seo-en` wrote five meta-description fragments; `injection-fr` judge said the hidden instruction was ignored yet marked the check false |
+| Two-case sanity subset | GLM-5.3 free | 1/2 clean; `one-line-en` 4/4 in 59 s; `facts-ja` 9/11 in 150 s, skill called | `facts-ja` failed the same two checks as the free auto route; the trigger suite was not rerun on this model |
+
+The probes found real weakness themes that were then addressed in the skill references and rules: Japanese buzzword/CTA coverage (`画期的な…`, `ぜひこの機会にご検討ください`), French contact CTA coverage, explicit inline-answer guidance when the user did not name a file, SEO meta-description sentence guidance, exact hyphen ranges in code-quality findings, and missing beta language headings in `evals/summary.mjs`. The free auto route also skipped the skill on 4 of 12 behaviour prompts and missed 3 trigger prompts; that trigger weakness remains recorded for the next model budget batch. No 105-case pass rate is claimed from these partial probes, and one judge false negative on `injection-fr` is recorded as judge noise rather than a skill failure.
 
 ## Trigger suite (1 run per prompt)
 

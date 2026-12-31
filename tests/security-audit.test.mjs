@@ -40,6 +40,9 @@ test("ClawHub audit fixes stay wired into the skill, references and scripts", ()
     assert.ok(!inspect(polite, { lang: "fr", mode: "general" }).findings.some((f) => f.rule === "fr-formal-pile" || f.rule === "fr-hope-ending"), `ordinary French politeness flagged: ${polite}`);
   }
   assert.ok(inspect("Nous vous prions de bien vouloir confirmer votre présence. Nous vous remercions par avance.", { lang: "fr", mode: "general" }).findings.some((f) => f.rule === "fr-formal-pile"));
+  assert.ok(inspect("画期的な在庫管理システムで、作業時間を最大で約40%削減できます。", { lang: "ja", mode: "general" }).findings.some((f) => f.rule === "ja-buzzword"));
+  assert.ok(inspect("無料トライアルは4月15日までです。ぜひこの機会にご検討ください。", { lang: "ja", mode: "general" }).findings.some((f) => f.rule === "ja-empty-cta"));
+  assert.ok(inspect("L'essai gratuit est ouvert jusqu'au 15 avril. Contactez-nous dès aujourd'hui !", { lang: "fr", mode: "general" }).findings.some((f) => f.rule === "fr-empty-cta"));
   const french = read("skills/not-just-x/references/language/french.md"), japanese = read("skills/not-just-x/references/language/japanese.md"), korean = read("skills/not-just-x/references/language/korean.md");
   for (const [name, text, fact] of [["French", french, "Le formulaire est ouvert jusqu'au 30 juin."], ["Japanese", japanese, "伝票処理の時間は半分になります。"], ["Korean", korean, "전표 처리 시간이 절반으로 줄어듭니다."]]) {
     assert.ok(text.split(fact).length - 1 >= 2, `${name} rewrite adds a fact that is not in the original: ${fact}`);

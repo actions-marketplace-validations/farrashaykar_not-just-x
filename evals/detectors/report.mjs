@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Turns the scores of score.py into thresholds and tables. A detector score is only read against human texts scored by the same detector.
-//   node evals/detectors/report.mjs set <out.jsonl>          picks the calibration texts: balanced by genre and length, test half only
+//   node evals/detectors/report.mjs set <out.jsonl> [lang]   picks the calibration texts: balanced by genre and length, test half only; zh uses all zh rows
 //   node evals/detectors/report.mjs calibrate [scores.jsonl] [--final]  threshold at 5% false alarms, machine texts found there, by genre and length
 //   node evals/detectors/report.mjs texts <compare.jsonl> <out.jsonl>   turns a comparison file into the input of score.py
 //   node evals/detectors/report.mjs pairs <scores.jsonl> [--final]      change per detector, "before" against every other version
@@ -12,10 +12,10 @@ import { join } from "node:path";
 import { auc, load } from "../../tools/measure.mjs";
 
 export const NOTE = "Detector scores show how the text looks to these tools at this date. They do not prove who wrote it.";
-export const HELD_OUT = "vanguard", FPR = 0.05, BASELINE = join(import.meta.dirname, "../results/detectors/calibration.jsonl"), NAMES = { en: "English", id: "Indonesian" };
+export const HELD_OUT = "vanguard", FPR = 0.05, BASELINE = join(import.meta.dirname, "../results/detectors/calibration.jsonl"), NAMES = { en: "English", id: "Indonesian", zh: "Chinese" };
 // Where the makers draw the line themselves, on the scale of score.py. Log odds, so 0 is a probability of 0.5. tropa-mini: 0.9756 in
-// serving_head.json. greyscope: binary_threshold in calibration.json. The Indonesian cards name no threshold, so 0.5 is assumed.
-const VENDOR = { desklib: 0, "tropa-mini": Math.log(0.975591219 / 0.024408781), vanguard: 0, greyscope: 0.8368942339, "indobert-platina": 0, saksara: 0.5 };
+// serving_head.json. greyscope: binary_threshold in calibration.json. sloptotal: score 55 maps to logit 1.2109 in calibration.json.
+const VENDOR = { desklib: 0, "tropa-mini": Math.log(0.975591219 / 0.024408781), vanguard: 0, greyscope: 0.8368942339, "indobert-platina": 0, saksara: 0.5, sloptotal: 1.2109, "mokawa-zh": 0 };
 const PER_LABEL = 200, MIN_WORDS = 50, GATE = 0.5, BANDS = ["50-99", "100-299", "300+"];
 const read = (f) => readFileSync(f, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 const pct = (x) => `${(100 * x).toFixed(1)}%`, count = (t) => t.split(/\s+/).filter(Boolean).length, band = (w) => BANDS[w < 100 ? 0 : w < 300 ? 1 : 2];
@@ -26,7 +26,7 @@ const median = (l) => { const s = [...l].sort((x, y) => x - y), n = s.length; re
 const hash = (s) => createHash("sha256").update(String(s)).digest("hex");
 const source = (t) => t.pair ?? t.title ?? t.id;
 const testHalf = (t) => parseInt(hash(source(t)).slice(0, 8), 16) % 10 >= 6; // the same split as half() in tools/measure.mjs
-const GROUPS = { en: [["second language", /^(essay-toefl|learner)$/], ["posts", /^(linkedin|social-reddit|discussion_board)$/], ["essays", /essay/], ["articles", /^news|^blog/]], id: [["news", /^news$/], ["articles", /^journalism$/], ["chat answers", /^chat answer$/]] };
+const GROUPS = { en: [["second language", /^(essay-toefl|learner)$/], ["posts", /^(linkedin|social-reddit|discussion_board)$/], ["essays", /essay/], ["articles", /^news|^blog/]], id: [["news", /^news$/], ["articles", /^journalism$/], ["chat answers", /^chat answer$/]], zh: [["qa", /^qa$/], ["finance", /^finance$/], ["encyclopedia", /^encyclopedia$/], ["other", /./]] };
 const groupOf = (t) => GROUPS[t.lang].find(([, re]) => re.test(t.genre))?.[0] ?? "other";
 
 // Takes one text at a time from each bucket in turn, so that small buckets are used up and large ones fill the rest
@@ -35,10 +35,27 @@ function takeTurns(list, key, n) {
   while (out.length < n && buckets.some((b) => b.length)) for (const b of buckets) if (b.length && out.length < n) out.push(b.shift());
   return out;
 }
-export function pickTexts(all) {
+export function pickTexts(all, onlyLang) {
   const out = [];
-  for (const lang of ["en", "id"]) {
-    const seen = new Set(), mine = all.filter((t) => t.lang === lang && ["human", "ai"].includes(t.label) && testHalf(t) && count(t.text) >= MIN_WORDS && !seen.has(t.text) && seen.add(t.text))
+  for (const lang of onlyLang ? [onlyLang] : ["en", "id"]) {
+    if (!GROUPS[lang]) throw new Error(`no calibration grouping for ${lang}`);
+    const seen = new Set();
+    if (lang === "zh") {
+      for (const label of ["human", "ai"]) {
+        const seenText = new Set();
+        const rows = all.filter((t) => t.lang === "zh" && t.label === label && !seenText.has(t.text) && seenText.add(t.text))
+          .map((t) => ({ t, group: groupOf(t), order: hash(`${source(t)} calibration`) }));
+        const buckets = [...by(rows, (x) => x.group)].sort((a, b) => String(a[0]).localeCompare(String(b[0]))).map(([, list]) => list.sort((x, y) => (x.order < y.order ? -1 : 1)));
+        const chosen = [];
+        for (let turn = 0; chosen.length < PER_LABEL && buckets.some((b) => b.length); turn++) {
+          const bucket = buckets[turn % buckets.length];
+          if (bucket.length) chosen.push(bucket.shift());
+        }
+        for (const { t, group } of chosen.sort((x, y) => (x.order < y.order ? -1 : 1))) out.push({ id: t.id, lang, label: t.label, group, genre: t.genre, ...(source(t) !== t.id && { source: hash(source(t)).slice(0, 8) }), text: t.text });
+      }
+      continue;
+    }
+    const mine = all.filter((t) => t.lang === lang && ["human", "ai"].includes(t.label) && testHalf(t) && count(t.text) >= MIN_WORDS && !seen.has(t.text) && seen.add(t.text))
       .map((t) => ({ t, group: groupOf(t), band: band(count(t.text)), order: hash(`${source(t)} calibration`) })).sort((x, y) => (x.order < y.order ? -1 : 1));
     const cell = (x) => `${x.group}|${x.band}`, core = mine.filter((x) => x.group !== "second language"), ai = takeTurns(core.filter((x) => x.t.label === "ai"), cell, PER_LABEL);
     // Every machine text gets a human text of the same group and length. If there is none, the length counts first, then a neighbouring length
@@ -110,7 +127,7 @@ export function showCalibration(result, { final = false } = {}) {
     if (!shown.length) { if (lang === "id") out.push("\nNo validated open detector for Indonesian."); continue; }
     out.push("\n| Detector | Human texts flagged at the maker's threshold | Machine texts found there | Our threshold | False alarms | Machine texts found (95% interval) | AUC |", "|---|---|---|---|---|---|---|");
     for (const r of shown) out.push(`| ${r.detector} | ${r.vendor ? pct(r.vendor[0]) : "none given"} | ${r.vendor ? pct(r.vendor[1]) : "-"} | ${r.cut.toFixed(2)} | ${pct(r.falseAlarms)} | ${pct(r.found)} (${pct(r.range[0])} to ${pct(r.range[1])}) | ${r.auc.toFixed(3)} |`);
-    for (const [title, key] of [["Genre", "groups"], ["Words", "bands"]]) for (const [label, what] of [["human", "Human texts wrongly flagged"], ["ai", "Machine texts found"]]) {
+    for (const [title, key] of [["Genre", "groups"], [lang === "zh" ? "Characters" : "Words", "bands"]]) for (const [label, what] of [["human", "Human texts wrongly flagged"], ["ai", "Machine texts found"]]) {
       const names = shown[0][key].filter((g) => g[label].n).map((g) => g.name); out.push(`\n${what}, by ${title.toLowerCase()}:\n`, `| Detector | ${names.join(" | ")} |`, `|---|${names.map(() => "---|").join("")}`);
       for (const r of shown) out.push(`| ${r.detector} | ${names.map((n) => part(r[key].find((g) => g.name === n)[label])).join(" | ")} |`);
     }
@@ -137,8 +154,10 @@ export function showPairs(result, { arms = ["before", "after"], final = false } 
 if (process.argv[1]?.endsWith("report.mjs")) {
   const [command, file, ...rest] = process.argv.slice(2);
   if (command === "set" && file) {
-    const texts = pickTexts(load()); writeFileSync(file, texts.map((t) => JSON.stringify(t)).join("\n") + "\n");
-    for (const [k, l] of [...by(texts, (t) => `${t.lang} ${t.label} | ${t.group}`)].sort()) console.log(`${k}: ${l.length} (${BANDS.map((b) => `${b} words ${l.filter((t) => band(count(t.text)) === b).length}`).join(", ")})`);
+    const texts = pickTexts(load(), rest[0]); writeFileSync(file, texts.map((t) => JSON.stringify(t)).join("\n") + "\n");
+    const unit = rest[0] === "zh" ? "chars" : "words";
+    const len = (t) => (t.lang === "zh" ? [...String(t.text)].length : count(t.text));
+    for (const [k, l] of [...by(texts, (t) => `${t.lang} ${t.label} | ${t.group}`)].sort()) console.log(`${k}: ${l.length} (${BANDS.map((b) => `${b} ${unit} ${l.filter((t) => band(len(t)) === b).length}`).join(", ")})`);
   } else if (command === "calibrate") console.log(`${showCalibration(calibrate(read(file && file !== "--final" ? file : BASELINE)), { final: process.argv.includes("--final") })}\n\n${NOTE}`);
   else if (command === "texts" && file && rest[0]) writeFileSync(rest[0], spread(read(file)).map((t) => JSON.stringify(t)).join("\n") + "\n");
   else if (command === "pairs" && file) {

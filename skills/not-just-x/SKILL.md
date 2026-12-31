@@ -168,7 +168,7 @@ Run the final checklist in `references/hardening.md` before you write the answer
 
 **After an edit or a new text:** the text first, complete and ready to use, in one version unless the user asked for options. After it, at most
 three notes of one line each, unless the domain file asks for more: a gap to fill, a fact that looked wrong, a change of meaning the user should
-approve. Leave out what you did well, how long the text is, and why you chose each word. If the text is in a file, change the file and say in a
+approve. Leave out what you did well, how long the text is, and why you chose each word. If the user gave the text in the chat and did not name a file, put the finished text in the reply and do not create a file for it. If the text is in a file, change the file and say in a
 line or two what changed.
 
 **After a check:** the score with one line on what drives it, then the sentences worth fixing, each with the quote, the reason, and what

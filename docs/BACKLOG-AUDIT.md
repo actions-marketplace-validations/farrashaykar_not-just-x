@@ -1,5 +1,32 @@
 # Backlog audit: skipped, deferred and unfinished work
 
+## Current backlog map (1 January 2027, post-v0.34.0)
+
+This is the live map of what is still unfinished after the 0.34.0 release and the post-release free-model data, ClawHub security, and corpus work. The v0.23.0 audit below is kept as historical evidence and is not the current baseline.
+
+| Area | Done and verified | Still open or blocked |
+|---|---|---|
+| Skill surface | 11 domains, 46 sub-mediums, 185 rules (19 shared, 44 English, 35 Indonesian, 36 Mandarin, 17 each Japanese, Korean and French), 6 languages, zero runtime dependencies | Beta packs zh/ja/ko/fr stay beta; no native review sign-off |
+| Unit and contract gates | 410 tests; lint, links, checksums (44 files), visuals, metadata, playground parity; coverage 93.96% lines / 84.31% branches / 93.25% functions | Coverage aims 95/85 lines/branches and 90% functions remain open, mostly eval CLI paths |
+| Official comparison | 30 December 2026 held-out EN/ID run: 24 drafts (12 each), 7 EN peers + plain, 9 ID arms + plain, 3 judge readings; `not-just-x` rank 3.5/7 EN and 4.3/9 ID, facts 100% both | Mandarin: 12 native tasks exist as hand-authored planning fixtures, no recorded run; ja/ko/fr: no tasks/active arms; four MIT peer candidates pinned only (`PEERS-BETA.md`); plain baseline needed where no fair peer |
+| Behaviour and trigger runs | 105 behaviour cases (42 EN, 42 ID, 6 zh, 5 each ja/ko/fr), 20 trigger prompts; recorded matrices still cover the 61-case version | Rerun 105 cases with available models, record failures and limits in `docs/MODELS.md`; model matrix for beta cases is still missing; a partial multi-model probe is the current marathon batch |
+| Detectors | 4 English headline detectors calibrated on 30 Dec 96-text set (desklib 8.3%, tropa-mini 58.3%, vanguard 41.7%, greyscope 91.7% above threshold); ID candidates below 50%; sloptotal and mokawa Chinese candidates now wired into `score.py`/`report.mjs` | Chinese calibration in progress on 200/200 balanced zh texts; ID still no validated detector; ja/ko/fr only 100 human (encyclopedia only) and 129/122/124 machine, below 200/200; detector README stale “108 machine” wording; corpus expansion allowed by maintainer |
+| Language corpus and readiness | Shareable data: EN 1,994 human / 1,592 machine; ID 2,777 / 232; zh 320 / 311 (hc3-zh, wiki-zh, generated-zh); ja/ko/fr 100 human / 129, 122, 124 machine (wiki + three prompt sets/free models); held-out AUC zh 0.605, ja 0.552, ko 0.610, fr 0.544; beta labels remain | Readiness gates for zh/ja/ko/fr: ≥300 human across ≥4 genres, ≥150 machine from ≥2 models/sets, native review; human genres for ja/ko/fr are only Wikipedia encyclopedia; zh human only QA/finance/encyclopedia plus generated machine genres; Indonesian career and written casual, human Indonesian academic/code and English docs/UI/prompts still missing; pt-BR deferred (#2), French seed issue #1 open |
+| Practice and retrieval | 48 practice files per EN/ID language (including newsletter, API reference, quality, alt-text, image prompts, slides, SEO, localisation); retrieval experiment label set 40 | Eight new practice pairs are not yet in the retrieval label set; retrieval README tables still describe earlier manifest snapshot |
+| Security and governance | ClawHub audit published through skill version 1.0.7; `docs/SECURITY-AUDIT.md` maps visible findings across snapshots; `allowed-tools` declared; updater folder-local with pre-copy symlink checks; `repro --out` input guard; DOI lookup allowlist; GitHub About/topics updated | 1.0.7 audit still shows 17 visible findings (mostly scanner artifact/false-positive/expected network; 2 Low open: CV alias ambiguity, Japanese conventional closing); no independent SAST/accessibility audit; macOS push CI still manual |
+| Release and distribution | v0.34.0 tag/release/npm latest; live playground and `/site/`; automatic ClawHub workflow; site metadata synced | Unreleased changes since v0.34.0; no 0.35.0 yet; release only after two substantive green batches; no paid compute action without explicit permission (Vast.ai) |
+
+### Current priority queue (Marathon 4)
+
+1. **Model weakness probes:** run trigger and a targeted 105-case behaviour subset with several available free model routes; record exact selectors in local result files, neutral model labels in public prose, counts, failures and limits without claiming unrun totals.
+2. **Fix discovered weaknesses:** update references, cases or checks for repeated failures; add regression tests; keep all counts and READMEs synced.
+3. **Chinese detector calibration:** finish sloptotal and mokawa 200/200 calibration, publish threshold/AUC/genre table and caveats (HC3 overlap for mokawa; sloptotal card claims no HC3 overlap); update score/report/README/BENCHMARKS; no scores for unrun languages.
+4. **Corpus expansion:** use maintainer permission to add licence-clear corpus where it unlocks detector or readiness work; record provenance, privacy scan, checksums, measure/evidence/weights/playground sync; never lower licence or native-review gates.
+5. **Engineering gaps:** close low ClawHub items, sync stale detector/readiness numbers, and add retrieval labels or coverage tests if time remains.
+6. **Handoff:** all gates, CI green, clean tree, run log and honest remaining blockers.
+
+## Historical audit (v0.23.0)
+
 Audit date: 30 December 2026. Baseline: release v0.23.0, commit `9c96772`.
 Working tree at audit time: `evals/compare/README.md` modified, 24 old held-out tasks moved to `practice/` and a new 12 EN + 12 ID task set added under `evals/compare/tasks/` (uncommitted). A fresh comparison is in progress. This audit created only this file and committed nothing. The rebuilt development plan is now in [ROADMAP.md](ROADMAP.md); line references below describe the v0.23.0 snapshot.
 
