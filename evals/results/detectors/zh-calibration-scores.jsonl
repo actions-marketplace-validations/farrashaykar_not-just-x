@@ -1,0 +1,800 @@
+{"id": "hc3-open_qa-h-118", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 134, "detector": "sloptotal", "score": -0.47510463}
+{"id": "hc3-open_qa-h-119", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 136, "detector": "sloptotal", "score": -0.706191659}
+{"id": "zhwiki-174456", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "24b7d02f", "words": 214, "detector": "sloptotal", "score": -0.6633505821}
+{"id": "zhwiki-174614", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "947f6880", "words": 492, "detector": "sloptotal", "score": -0.1035841256}
+{"id": "zhwiki-174670", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0f160225", "words": 514, "detector": "sloptotal", "score": 0.4594610333}
+{"id": "hc3-open_qa-h-088", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 138, "detector": "sloptotal", "score": -1.045052171}
+{"id": "zhwiki-174669", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "79332236", "words": 478, "detector": "sloptotal", "score": 0.1020621285}
+{"id": "hc3-open_qa-h-054", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 143, "detector": "sloptotal", "score": -0.4852076173}
+{"id": "hc3-open_qa-h-081", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 83, "detector": "sloptotal", "score": -0.9464655519}
+{"id": "hc3-open_qa-h-120", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 74, "detector": "sloptotal", "score": -0.6230666041}
+{"id": "hc3-finance-h-073", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 86, "detector": "sloptotal", "score": -0.9597355127}
+{"id": "hc3-finance-h-020", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 77, "detector": "sloptotal", "score": -0.4937665462}
+{"id": "zhwiki-174477", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "e84cb5ac", "words": 521, "detector": "sloptotal", "score": 0.8390626907}
+{"id": "hc3-open_qa-h-089", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "sloptotal", "score": -0.9912852645}
+{"id": "zhwiki-174585", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "af144f54", "words": 104, "detector": "sloptotal", "score": -0.4445753098}
+{"id": "hc3-open_qa-h-115", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 75, "detector": "sloptotal", "score": -1.258854508}
+{"id": "hc3-finance-h-080", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 119, "detector": "sloptotal", "score": -0.8313586116}
+{"id": "hc3-finance-h-039", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 148, "detector": "sloptotal", "score": -0.6001141667}
+{"id": "hc3-open_qa-h-008", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 160, "detector": "sloptotal", "score": -0.2546729445}
+{"id": "hc3-open_qa-h-124", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 82, "detector": "sloptotal", "score": -1.025196314}
+{"id": "hc3-open_qa-h-007", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 157, "detector": "sloptotal", "score": -1.165040851}
+{"id": "zhwiki-174640", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "30772a4e", "words": 184, "detector": "sloptotal", "score": -0.3730829954}
+{"id": "hc3-finance-h-033", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 161, "detector": "sloptotal", "score": -1.103921294}
+{"id": "hc3-open_qa-h-021", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 138, "detector": "sloptotal", "score": -0.6678693891}
+{"id": "zhwiki-174502", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7d255874", "words": 378, "detector": "sloptotal", "score": -0.2234652787}
+{"id": "zhwiki-174548", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4324e662", "words": 446, "detector": "sloptotal", "score": 0.8717184067}
+{"id": "hc3-open_qa-h-005", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 117, "detector": "sloptotal", "score": -1.19555974}
+{"id": "hc3-open_qa-h-090", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 88, "detector": "sloptotal", "score": -0.6654611826}
+{"id": "hc3-finance-h-064", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 63, "detector": "sloptotal", "score": -1.135079503}
+{"id": "hc3-finance-h-012", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 84, "detector": "sloptotal", "score": -0.8592217565}
+{"id": "hc3-open_qa-h-011", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 179, "detector": "sloptotal", "score": -1.253898025}
+{"id": "hc3-open_qa-h-014", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "sloptotal", "score": -1.857325077}
+{"id": "zhwiki-174773", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "625f2128", "words": 536, "detector": "sloptotal", "score": 0.2376373708}
+{"id": "zhwiki-174455", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c1f1b000", "words": 253, "detector": "sloptotal", "score": -0.004418991506}
+{"id": "zhwiki-174605", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0a3881e8", "words": 452, "detector": "sloptotal", "score": 0.3918574452}
+{"id": "hc3-finance-h-007", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 136, "detector": "sloptotal", "score": -0.3244871497}
+{"id": "zhwiki-1033515", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "3b5767ff", "words": 266, "detector": "sloptotal", "score": -0.01983080432}
+{"id": "zhwiki-174646", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "8002fed7", "words": 557, "detector": "sloptotal", "score": 0.5045105219}
+{"id": "hc3-finance-h-062", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 96, "detector": "sloptotal", "score": -0.7996031046}
+{"id": "zhwiki-174566", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "2394cbc1", "words": 245, "detector": "sloptotal", "score": 0.1929967403}
+{"id": "zhwiki-174808", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "1513de8b", "words": 271, "detector": "sloptotal", "score": -0.3117694855}
+{"id": "hc3-open_qa-h-047", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 189, "detector": "sloptotal", "score": -0.441090107}
+{"id": "hc3-open_qa-h-074", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 79, "detector": "sloptotal", "score": -0.9810045362}
+{"id": "zhwiki-2763633", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "a151063b", "words": 528, "detector": "sloptotal", "score": 0.08743805438}
+{"id": "hc3-finance-h-022", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 101, "detector": "sloptotal", "score": -0.5664355159}
+{"id": "hc3-finance-h-030", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 87, "detector": "sloptotal", "score": -0.9664052725}
+{"id": "hc3-open_qa-h-071", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 81, "detector": "sloptotal", "score": -0.1193561256}
+{"id": "hc3-finance-h-050", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 187, "detector": "sloptotal", "score": -0.4877699614}
+{"id": "zhwiki-174788", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "362dcb80", "words": 447, "detector": "sloptotal", "score": 0.3528388143}
+{"id": "zhwiki-174515", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "db66d6c2", "words": 547, "detector": "sloptotal", "score": -0.115992859}
+{"id": "zhwiki-174600", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "09517c9c", "words": 282, "detector": "sloptotal", "score": 0.04821748659}
+{"id": "hc3-open_qa-h-013", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 61, "detector": "sloptotal", "score": -1.600457549}
+{"id": "hc3-open_qa-h-109", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 84, "detector": "sloptotal", "score": -1.685081482}
+{"id": "hc3-finance-h-090", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 89, "detector": "sloptotal", "score": -0.2667481899}
+{"id": "hc3-finance-h-055", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 71, "detector": "sloptotal", "score": -0.9749017954}
+{"id": "hc3-open_qa-h-024", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 197, "detector": "sloptotal", "score": 0.6850528121}
+{"id": "hc3-open_qa-h-116", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 60, "detector": "sloptotal", "score": -1.212919712}
+{"id": "zhwiki-174470", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "684bbec8", "words": 505, "detector": "sloptotal", "score": 0.6164674163}
+{"id": "zhwiki-174448", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "fab5d4fd", "words": 717, "detector": "sloptotal", "score": -0.07059332728}
+{"id": "hc3-open_qa-h-068", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 183, "detector": "sloptotal", "score": -0.2097408473}
+{"id": "hc3-open_qa-h-040", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 190, "detector": "sloptotal", "score": 0.4328140616}
+{"id": "hc3-open_qa-h-072", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 133, "detector": "sloptotal", "score": -1.145198822}
+{"id": "hc3-open_qa-h-028", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 86, "detector": "sloptotal", "score": -1.447079301}
+{"id": "hc3-open_qa-h-049", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 140, "detector": "sloptotal", "score": -0.4953861833}
+{"id": "zhwiki-174647", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "3d7875c0", "words": 484, "detector": "sloptotal", "score": 0.306430757}
+{"id": "hc3-open_qa-h-003", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 86, "detector": "sloptotal", "score": -1.238533497}
+{"id": "zhwiki-1033478", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "13ee389a", "words": 140, "detector": "sloptotal", "score": -0.7502323389}
+{"id": "hc3-finance-h-044", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 60, "detector": "sloptotal", "score": -1.04944253}
+{"id": "hc3-finance-h-035", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 399, "detector": "sloptotal", "score": -0.01056582853}
+{"id": "hc3-open_qa-h-107", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 108, "detector": "sloptotal", "score": -1.452060699}
+{"id": "zhwiki-174534", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "1868ec34", "words": 473, "detector": "sloptotal", "score": 0.08025395125}
+{"id": "zhwiki-174609", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "a4af3e9a", "words": 322, "detector": "sloptotal", "score": 0.003770349547}
+{"id": "zhwiki-174593", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0361bf5b", "words": 619, "detector": "sloptotal", "score": 0.08852078766}
+{"id": "hc3-finance-h-060", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 263, "detector": "sloptotal", "score": -0.1439405978}
+{"id": "zhwiki-174474", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c856652d", "words": 218, "detector": "sloptotal", "score": -0.09384255856}
+{"id": "hc3-open_qa-h-063", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 120, "detector": "sloptotal", "score": -0.8437929153}
+{"id": "zhwiki-174730", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "252d936e", "words": 517, "detector": "sloptotal", "score": -1.112136006}
+{"id": "hc3-open_qa-h-077", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 91, "detector": "sloptotal", "score": -1.465699673}
+{"id": "hc3-finance-h-024", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 140, "detector": "sloptotal", "score": -0.6035593748}
+{"id": "hc3-open_qa-h-112", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 74, "detector": "sloptotal", "score": -1.403266072}
+{"id": "hc3-finance-h-014", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 70, "detector": "sloptotal", "score": -0.8162094951}
+{"id": "hc3-finance-h-058", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 86, "detector": "sloptotal", "score": -0.7774631977}
+{"id": "hc3-finance-h-075", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 189, "detector": "sloptotal", "score": 0.07149377465}
+{"id": "hc3-open_qa-h-103", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 165, "detector": "sloptotal", "score": -0.8775687814}
+{"id": "hc3-open_qa-h-010", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 83, "detector": "sloptotal", "score": -1.296165824}
+{"id": "zhwiki-2763701", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "6ad73f68", "words": 230, "detector": "sloptotal", "score": -0.3863670826}
+{"id": "zhwiki-2763699", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "928d376c", "words": 105, "detector": "sloptotal", "score": 0.06228584051}
+{"id": "hc3-finance-h-038", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 65, "detector": "sloptotal", "score": -0.3386265039}
+{"id": "hc3-finance-h-083", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 171, "detector": "sloptotal", "score": -0.247110948}
+{"id": "hc3-open_qa-h-031", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 76, "detector": "sloptotal", "score": -0.8932784796}
+{"id": "hc3-open_qa-h-012", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 67, "detector": "sloptotal", "score": -1.574495792}
+{"id": "hc3-open_qa-h-101", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 85, "detector": "sloptotal", "score": -1.35302949}
+{"id": "hc3-finance-h-047", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 215, "detector": "sloptotal", "score": -0.5507861376}
+{"id": "zhwiki-2763646", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "22b21c27", "words": 292, "detector": "sloptotal", "score": -0.1500899047}
+{"id": "hc3-open_qa-h-058", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 133, "detector": "sloptotal", "score": -0.7559300065}
+{"id": "hc3-open_qa-h-060", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "sloptotal", "score": -0.284766376}
+{"id": "hc3-open_qa-h-070", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 76, "detector": "sloptotal", "score": -1.895081162}
+{"id": "hc3-open_qa-h-039", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 78, "detector": "sloptotal", "score": -1.003465652}
+{"id": "hc3-finance-h-089", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 95, "detector": "sloptotal", "score": -0.4003626704}
+{"id": "zhwiki-174661", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7017908a", "words": 579, "detector": "sloptotal", "score": 0.4475267529}
+{"id": "hc3-open_qa-h-017", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 96, "detector": "sloptotal", "score": -0.5890612006}
+{"id": "hc3-open_qa-h-004", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 187, "detector": "sloptotal", "score": -1.10376966}
+{"id": "hc3-finance-h-069", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 114, "detector": "sloptotal", "score": -0.7062602043}
+{"id": "zhwiki-174650", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "ab22c63f", "words": 584, "detector": "sloptotal", "score": 0.5978629589}
+{"id": "hc3-finance-h-077", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 180, "detector": "sloptotal", "score": -0.4853340387}
+{"id": "zhwiki-174777", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "8488b73a", "words": 441, "detector": "sloptotal", "score": 0.1346513927}
+{"id": "hc3-finance-h-008", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 111, "detector": "sloptotal", "score": -0.6200425625}
+{"id": "hc3-finance-h-036", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 210, "detector": "sloptotal", "score": -0.311671257}
+{"id": "hc3-finance-h-086", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 108, "detector": "sloptotal", "score": -0.217924282}
+{"id": "hc3-open_qa-h-050", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "sloptotal", "score": -0.8098148108}
+{"id": "hc3-finance-h-042", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 105, "detector": "sloptotal", "score": -0.3872314095}
+{"id": "hc3-open_qa-h-036", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 176, "detector": "sloptotal", "score": -0.7790508866}
+{"id": "zhwiki-174541", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "282a5a65", "words": 532, "detector": "sloptotal", "score": -0.06216011196}
+{"id": "hc3-finance-h-079", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 207, "detector": "sloptotal", "score": -0.2629698515}
+{"id": "hc3-open_qa-h-129", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 72, "detector": "sloptotal", "score": -1.528773069}
+{"id": "hc3-open_qa-h-019", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 139, "detector": "sloptotal", "score": -0.9438908696}
+{"id": "hc3-open_qa-h-038", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 134, "detector": "sloptotal", "score": -0.8294966817}
+{"id": "hc3-open_qa-h-067", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 162, "detector": "sloptotal", "score": -0.9916580319}
+{"id": "hc3-finance-h-085", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 402, "detector": "sloptotal", "score": 0.1753592491}
+{"id": "hc3-open_qa-h-055", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 135, "detector": "sloptotal", "score": -1.352429271}
+{"id": "hc3-open_qa-h-111", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 80, "detector": "sloptotal", "score": -1.186234951}
+{"id": "zhwiki-174649", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4c417e2f", "words": 449, "detector": "sloptotal", "score": 0.7113076448}
+{"id": "hc3-open_qa-h-075", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 142, "detector": "sloptotal", "score": -0.7407112718}
+{"id": "hc3-finance-h-027", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 318, "detector": "sloptotal", "score": -0.3177521229}
+{"id": "hc3-open_qa-h-128", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 76, "detector": "sloptotal", "score": -0.8667378426}
+{"id": "hc3-open_qa-h-096", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 144, "detector": "sloptotal", "score": -0.3373106718}
+{"id": "hc3-finance-h-051", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 225, "detector": "sloptotal", "score": -0.4267341495}
+{"id": "hc3-finance-h-072", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 69, "detector": "sloptotal", "score": -0.520011723}
+{"id": "hc3-open_qa-h-091", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 102, "detector": "sloptotal", "score": -0.7894937396}
+{"id": "zhwiki-174624", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "78d8abe6", "words": 613, "detector": "sloptotal", "score": 0.5046428442}
+{"id": "hc3-finance-h-057", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 119, "detector": "sloptotal", "score": -0.766995728}
+{"id": "zhwiki-174492", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "b1312a44", "words": 169, "detector": "sloptotal", "score": -0.2336808294}
+{"id": "zhwiki-174542", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "3529ef4f", "words": 539, "detector": "sloptotal", "score": 0.3515970111}
+{"id": "hc3-open_qa-h-079", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 145, "detector": "sloptotal", "score": -0.8763594031}
+{"id": "hc3-finance-h-021", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 356, "detector": "sloptotal", "score": -0.345826447}
+{"id": "hc3-finance-h-049", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 119, "detector": "sloptotal", "score": -0.8303689361}
+{"id": "hc3-open_qa-h-020", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 132, "detector": "sloptotal", "score": -1.010410786}
+{"id": "zhwiki-174564", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "624812da", "words": 441, "detector": "sloptotal", "score": -0.3005945086}
+{"id": "zhwiki-1033452", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c2968969", "words": 163, "detector": "sloptotal", "score": -1.197763681}
+{"id": "hc3-finance-h-041", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 239, "detector": "sloptotal", "score": -0.6271002889}
+{"id": "hc3-finance-h-013", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 321, "detector": "sloptotal", "score": -0.3536677957}
+{"id": "hc3-open_qa-h-009", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 102, "detector": "sloptotal", "score": -1.126471519}
+{"id": "hc3-open_qa-h-037", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 100, "detector": "sloptotal", "score": -1.073800921}
+{"id": "hc3-finance-h-003", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 382, "detector": "sloptotal", "score": -0.3223535419}
+{"id": "hc3-finance-h-043", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 90, "detector": "sloptotal", "score": -0.7826085687}
+{"id": "zhwiki-2763627", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "01576343", "words": 538, "detector": "sloptotal", "score": -0.03422949836}
+{"id": "hc3-open_qa-h-098", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 140, "detector": "sloptotal", "score": -1.356509924}
+{"id": "hc3-open_qa-h-016", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 178, "detector": "sloptotal", "score": -0.8654156923}
+{"id": "zhwiki-174615", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "f7d25152", "words": 465, "detector": "sloptotal", "score": 0.6313290596}
+{"id": "hc3-open_qa-h-002", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 88, "detector": "sloptotal", "score": -0.7144489288}
+{"id": "hc3-open_qa-h-065", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 117, "detector": "sloptotal", "score": -1.128528237}
+{"id": "zhwiki-174608", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "272f0703", "words": 524, "detector": "sloptotal", "score": -0.1753721237}
+{"id": "hc3-open_qa-h-086", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 133, "detector": "sloptotal", "score": -0.5270289779}
+{"id": "hc3-open_qa-h-083", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 134, "detector": "sloptotal", "score": -1.061998606}
+{"id": "hc3-finance-h-081", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 68, "detector": "sloptotal", "score": -0.9055728316}
+{"id": "hc3-finance-h-045", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 97, "detector": "sloptotal", "score": -0.8212476373}
+{"id": "zhwiki-174658", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7ab6f74a", "words": 491, "detector": "sloptotal", "score": 0.3695185781}
+{"id": "zhwiki-174706", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "22ca4af4", "words": 487, "detector": "sloptotal", "score": 0.1936719269}
+{"id": "zhwiki-174736", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "21b7e17b", "words": 519, "detector": "sloptotal", "score": -0.3297734857}
+{"id": "hc3-finance-h-065", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 220, "detector": "sloptotal", "score": -0.2537797689}
+{"id": "zhwiki-174651", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "20aaad8e", "words": 530, "detector": "sloptotal", "score": 0.9238448739}
+{"id": "zhwiki-2763617", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "9edfd5c7", "words": 245, "detector": "sloptotal", "score": 0.116946131}
+{"id": "zhwiki-2763664", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0a78d701", "words": 594, "detector": "sloptotal", "score": -0.1808811426}
+{"id": "zhwiki-174557", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "77b91d80", "words": 583, "detector": "sloptotal", "score": -0.1311799884}
+{"id": "zhwiki-174483", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c355cee8", "words": 391, "detector": "sloptotal", "score": 0.4112844467}
+{"id": "hc3-finance-h-009", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 65, "detector": "sloptotal", "score": -0.6095584035}
+{"id": "zhwiki-174683", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "edd2b7f9", "words": 502, "detector": "sloptotal", "score": 0.01853078976}
+{"id": "hc3-finance-h-017", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 333, "detector": "sloptotal", "score": 0.107694827}
+{"id": "hc3-finance-h-025", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 369, "detector": "sloptotal", "score": -0.3464912176}
+{"id": "zhwiki-174657", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4fda79a1", "words": 444, "detector": "sloptotal", "score": 0.7218289375}
+{"id": "hc3-finance-h-031", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 108, "detector": "sloptotal", "score": -0.6458238363}
+{"id": "hc3-finance-h-054", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 182, "detector": "sloptotal", "score": 0.1034999713}
+{"id": "zhwiki-174462", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "1b6980d3", "words": 547, "detector": "sloptotal", "score": 0.2098463774}
+{"id": "zhwiki-174807", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "632b36ab", "words": 413, "detector": "sloptotal", "score": -0.5992844105}
+{"id": "zhwiki-174659", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "62b9c143", "words": 545, "detector": "sloptotal", "score": 0.7370844483}
+{"id": "zhwiki-174513", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "92ac8b09", "words": 484, "detector": "sloptotal", "score": 0.4684544802}
+{"id": "hc3-finance-h-048", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 134, "detector": "sloptotal", "score": -0.2415504605}
+{"id": "hc3-finance-h-016", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 301, "detector": "sloptotal", "score": -0.3247229457}
+{"id": "hc3-finance-h-019", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 91, "detector": "sloptotal", "score": -0.9910249114}
+{"id": "hc3-finance-h-046", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 134, "detector": "sloptotal", "score": -0.6185267568}
+{"id": "zhwiki-174656", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "20014776", "words": 425, "detector": "sloptotal", "score": 0.8827521205}
+{"id": "zhwiki-174672", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "8431e376", "words": 351, "detector": "sloptotal", "score": 0.6952376962}
+{"id": "zhwiki-174732", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4623775d", "words": 601, "detector": "sloptotal", "score": -0.09300258011}
+{"id": "zhwiki-174671", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c0988fd8", "words": 536, "detector": "sloptotal", "score": 0.6115007401}
+{"id": "hc3-finance-h-056", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 134, "detector": "sloptotal", "score": -0.6178913116}
+{"id": "hc3-finance-h-015", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 60, "detector": "sloptotal", "score": -0.4892949462}
+{"id": "zhwiki-2763644", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "b6f6d110", "words": 436, "detector": "sloptotal", "score": 0.1875050664}
+{"id": "zhwiki-174589", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "f65b3e3f", "words": 312, "detector": "sloptotal", "score": -0.2689700127}
+{"id": "hc3-finance-h-070", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 259, "detector": "sloptotal", "score": 0.3071635365}
+{"id": "zhwiki-174528", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7ae688bd", "words": 494, "detector": "sloptotal", "score": 0.2035369128}
+{"id": "zhwiki-174762", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0d185dae", "words": 543, "detector": "sloptotal", "score": 0.4753773808}
+{"id": "hc3-finance-h-006", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 196, "detector": "sloptotal", "score": -0.1682203412}
+{"id": "hc3-finance-h-074", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 177, "detector": "sloptotal", "score": -0.8155921698}
+{"id": "hc3-finance-h-002", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 144, "detector": "sloptotal", "score": -0.592222333}
+{"id": "hc3-finance-h-071", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 121, "detector": "sloptotal", "score": -0.1962783784}
+{"id": "hc3-finance-h-059", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 96, "detector": "sloptotal", "score": -1.070706964}
+{"id": "hc3-finance-h-052", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 402, "detector": "sloptotal", "score": 0.8351439834}
+{"id": "hc3-finance-h-082", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 110, "detector": "sloptotal", "score": -0.2722908854}
+{"id": "hc3-finance-h-028", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 110, "detector": "sloptotal", "score": -0.666877389}
+{"id": "hc3-finance-h-088", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 189, "detector": "sloptotal", "score": -0.1794924587}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-1-mybxi4ao", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 167, "detector": "sloptotal", "score": 1.091800928}
+{"id": "gen-zh-claude-haiku-5-5-22-myakel9h", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "24b7d02f", "words": 442, "detector": "sloptotal", "score": 2.300222158}
+{"id": "gen-zh-claude-haiku-5-5-2-myake5lu", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "24b7d02f", "words": 355, "detector": "sloptotal", "score": 1.438575506}
+{"id": "hc3-open_qa-a-034", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 417, "detector": "sloptotal", "score": -1.175453067}
+{"id": "hc3-open_qa-a-126", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 229, "detector": "sloptotal", "score": 0.8085279465}
+{"id": "hc3-finance-a-037", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 198, "detector": "sloptotal", "score": 1.159846663}
+{"id": "hc3-finance-a-071", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 320, "detector": "sloptotal", "score": 1.833549857}
+{"id": "hc3-open_qa-a-006", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 133, "detector": "sloptotal", "score": 0.1891138107}
+{"id": "hc3-finance-a-029", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 109, "detector": "sloptotal", "score": 0.2154928297}
+{"id": "hc3-finance-a-046", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 74, "detector": "sloptotal", "score": -0.01622737572}
+{"id": "gen-zh-claude-haiku-5-5-66-myakfrpm", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 3055, "detector": "sloptotal", "score": 1.26568687}
+{"id": "hc3-finance-a-032", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 81, "detector": "sloptotal", "score": -0.3187228441}
+{"id": "hc3-open_qa-a-074", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 338, "detector": "sloptotal", "score": 0.6675617099}
+{"id": "hc3-finance-a-087", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 87, "detector": "sloptotal", "score": 0.1154747382}
+{"id": "hc3-finance-a-015", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 82, "detector": "sloptotal", "score": 0.3299482465}
+{"id": "hc3-open_qa-a-114", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 244, "detector": "sloptotal", "score": 2.035924196}
+{"id": "hc3-finance-a-075", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 80, "detector": "sloptotal", "score": -0.2007556707}
+{"id": "hc3-finance-a-090", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 81, "detector": "sloptotal", "score": -0.110791564}
+{"id": "hc3-finance-a-065", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 254, "detector": "sloptotal", "score": 0.83732903}
+{"id": "hc3-open_qa-a-082", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 374, "detector": "sloptotal", "score": 0.6339353919}
+{"id": "hc3-open_qa-a-084", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 201, "detector": "sloptotal", "score": 0.5399039984}
+{"id": "hc3-open_qa-a-052", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 379, "detector": "sloptotal", "score": 1.299061656}
+{"id": "hc3-open_qa-a-089", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 252, "detector": "sloptotal", "score": 2.059031725}
+{"id": "hc3-open_qa-a-044", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 316, "detector": "sloptotal", "score": 0.2157793343}
+{"id": "gen-zh-claude-haiku-5-5-26-myakeouh", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "af144f54", "words": 533, "detector": "sloptotal", "score": 2.042621613}
+{"id": "gen-zh-claude-haiku-5-5-11-myakec02", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "af144f54", "words": 241, "detector": "sloptotal", "score": 1.388599753}
+{"id": "hc3-open_qa-a-025", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 313, "detector": "sloptotal", "score": 0.9636660814}
+{"id": "gen-zh-claude-haiku-5-5-40-myakf2wn", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 231, "detector": "sloptotal", "score": 1.967457414}
+{"id": "hc3-open_qa-a-045", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 375, "detector": "sloptotal", "score": 2.109364271}
+{"id": "hc3-open_qa-a-053", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 234, "detector": "sloptotal", "score": 0.9867169857}
+{"id": "hc3-open_qa-a-060", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 203, "detector": "sloptotal", "score": 0.5247083902}
+{"id": "hc3-open_qa-a-019", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 271, "detector": "sloptotal", "score": 0.6930198669}
+{"id": "hc3-open_qa-a-093", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 299, "detector": "sloptotal", "score": 0.9901843667}
+{"id": "hc3-finance-a-060", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 335, "detector": "sloptotal", "score": 1.133402824}
+{"id": "hc3-open_qa-a-036", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 72, "detector": "sloptotal", "score": -0.1753530353}
+{"id": "hc3-open_qa-a-059", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 170, "detector": "sloptotal", "score": 0.588947773}
+{"id": "gen-zh-claude-haiku-5-5-43-myakf4fs", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "625f2128", "words": 281, "detector": "sloptotal", "score": 0.9261372089}
+{"id": "gen-zh-claude-haiku-5-5-20-myakejf6", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "625f2128", "words": 269, "detector": "sloptotal", "score": 1.164752364}
+{"id": "hc3-open_qa-a-103", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 231, "detector": "sloptotal", "score": 2.261659145}
+{"id": "hc3-open_qa-a-091", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 115, "detector": "sloptotal", "score": 0.2434216291}
+{"id": "gen-zh-claude-haiku-5-5-32-myakeu7j", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "0a3881e8", "words": 378, "detector": "sloptotal", "score": 1.264366984}
+{"id": "gen-zh-claude-haiku-5-5-12-myakecj2", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "0a3881e8", "words": 348, "detector": "sloptotal", "score": 1.976033568}
+{"id": "hc3-finance-a-050", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 292, "detector": "sloptotal", "score": 1.394845247}
+{"id": "hc3-open_qa-a-068", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 102, "detector": "sloptotal", "score": 0.838601768}
+{"id": "hc3-open_qa-a-096", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 60, "detector": "sloptotal", "score": -0.4965339303}
+{"id": "hc3-finance-a-072", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 209, "detector": "sloptotal", "score": 0.4938001037}
+{"id": "hc3-finance-a-045", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 127, "detector": "sloptotal", "score": -0.2949766517}
+{"id": "hc3-open_qa-a-004", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 370, "detector": "sloptotal", "score": 1.343362451}
+{"id": "hc3-finance-a-079", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 218, "detector": "sloptotal", "score": 1.054362416}
+{"id": "hc3-finance-a-007", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 378, "detector": "sloptotal", "score": 1.120991349}
+{"id": "hc3-finance-a-082", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 101, "detector": "sloptotal", "score": -0.2453356236}
+{"id": "hc3-finance-a-055", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 289, "detector": "sloptotal", "score": -1.345332861}
+{"id": "hc3-finance-a-048", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 116, "detector": "sloptotal", "score": -0.2502503991}
+{"id": "hc3-open_qa-a-058", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 340, "detector": "sloptotal", "score": 1.857316613}
+{"id": "hc3-finance-a-064", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 250, "detector": "sloptotal", "score": 1.567117453}
+{"id": "hc3-finance-a-033", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 118, "detector": "sloptotal", "score": -0.405783534}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-9-mybxibba", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 238, "detector": "sloptotal", "score": 0.3648031354}
+{"id": "hc3-finance-a-005", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 163, "detector": "sloptotal", "score": 0.1229331866}
+{"id": "gen-zh-claude-haiku-5-5-27-myakepaw", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "db66d6c2", "words": 245, "detector": "sloptotal", "score": 0.6224797368}
+{"id": "gen-zh-claude-haiku-5-5-8-myake7o2", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "db66d6c2", "words": 279, "detector": "sloptotal", "score": 1.210573196}
+{"id": "hc3-finance-a-076", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 291, "detector": "sloptotal", "score": 0.627662003}
+{"id": "hc3-open_qa-a-011", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 108, "detector": "sloptotal", "score": 0.3585551381}
+{"id": "hc3-open_qa-a-023", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 267, "detector": "sloptotal", "score": 0.3228786588}
+{"id": "gen-zh-openrouter/openrouter/free-11-mybxoxjz", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 388, "detector": "sloptotal", "score": 0.2744817138}
+{"id": "hc3-open_qa-a-083", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 354, "detector": "sloptotal", "score": 0.1379833519}
+{"id": "gen-zh-openrouter/openrouter/free-6-mybxmnqn", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 329, "detector": "sloptotal", "score": 1.974022031}
+{"id": "hc3-open_qa-a-105", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 172, "detector": "sloptotal", "score": 0.1213049814}
+{"id": "hc3-finance-a-006", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 102, "detector": "sloptotal", "score": -0.2017756552}
+{"id": "hc3-open_qa-a-110", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 242, "detector": "sloptotal", "score": 1.55792141}
+{"id": "gen-zh-claude-haiku-5-5-55-myakfchj", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 196, "detector": "sloptotal", "score": 1.394437075}
+{"id": "hc3-open_qa-a-016", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 168, "detector": "sloptotal", "score": -0.4063498378}
+{"id": "hc3-open_qa-a-064", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 276, "detector": "sloptotal", "score": 0.5277098417}
+{"id": "gen-zh-claude-haiku-5-5-19-myakej5q", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "13ee389a", "words": 380, "detector": "sloptotal", "score": 2.151365519}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-12-mybxjq2w", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "13ee389a", "words": 400, "detector": "sloptotal", "score": 0.03351349011}
+{"id": "gen-zh-claude-haiku-5-5-6-myake6d1", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "13ee389a", "words": 421, "detector": "sloptotal", "score": 2.267773628}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-11-mybxipvw", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "13ee389a", "words": 333, "detector": "sloptotal", "score": -0.09788433462}
+{"id": "gen-zh-openrouter/openrouter/free-4-mybxlqth", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "13ee389a", "words": 267, "detector": "sloptotal", "score": 1.047766328}
+{"id": "hc3-open_qa-a-108", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 72, "detector": "sloptotal", "score": -0.2628939748}
+{"id": "hc3-finance-a-008", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 193, "detector": "sloptotal", "score": -0.06542278081}
+{"id": "hc3-open_qa-a-030", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 135, "detector": "sloptotal", "score": 0.3633946776}
+{"id": "hc3-open_qa-a-031", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 251, "detector": "sloptotal", "score": 1.24330163}
+{"id": "hc3-finance-a-038", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 214, "detector": "sloptotal", "score": 0.9153057337}
+{"id": "gen-zh-claude-haiku-5-5-49-myakf817", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 459, "detector": "sloptotal", "score": 1.128359914}
+{"id": "hc3-open_qa-a-116", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 156, "detector": "sloptotal", "score": 0.461292088}
+{"id": "hc3-finance-a-058", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 345, "detector": "sloptotal", "score": 1.740083575}
+{"id": "hc3-open_qa-a-063", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 323, "detector": "sloptotal", "score": 1.280475259}
+{"id": "hc3-open_qa-a-008", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 349, "detector": "sloptotal", "score": 0.9098950028}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-2-mybxi4os", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 199, "detector": "sloptotal", "score": 1.702968359}
+{"id": "gen-zh-claude-haiku-5-5-63-myakfi51", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 367, "detector": "sloptotal", "score": 1.259962082}
+{"id": "gen-zh-claude-haiku-5-5-37-myakf1dm", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "252d936e", "words": 345, "detector": "sloptotal", "score": 0.8811555505}
+{"id": "gen-zh-claude-haiku-5-5-17-myakehd0", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "252d936e", "words": 348, "detector": "sloptotal", "score": 1.004984617}
+{"id": "hc3-open_qa-a-003", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 219, "detector": "sloptotal", "score": 0.9170618057}
+{"id": "hc3-open_qa-a-102", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 415, "detector": "sloptotal", "score": 1.192233562}
+{"id": "hc3-open_qa-a-043", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 344, "detector": "sloptotal", "score": 1.86270535}
+{"id": "hc3-finance-a-004", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 339, "detector": "sloptotal", "score": 1.206914544}
+{"id": "hc3-open_qa-a-087", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 252, "detector": "sloptotal", "score": 0.2566070855}
+{"id": "hc3-open_qa-a-009", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 233, "detector": "sloptotal", "score": 0.7775322795}
+{"id": "hc3-open_qa-a-041", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 355, "detector": "sloptotal", "score": -0.8162232041}
+{"id": "hc3-open_qa-a-029", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 148, "detector": "sloptotal", "score": 1.146140337}
+{"id": "hc3-open_qa-a-130", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 273, "detector": "sloptotal", "score": 1.22765851}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-4-mybxi67u", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 80, "detector": "sloptotal", "score": 0.4306383133}
+{"id": "hc3-open_qa-a-069", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 192, "detector": "sloptotal", "score": 0.8876561522}
+{"id": "hc3-open_qa-a-021", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 432, "detector": "sloptotal", "score": 1.42270267}
+{"id": "hc3-open_qa-a-012", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 268, "detector": "sloptotal", "score": 1.080436587}
+{"id": "hc3-finance-a-085", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 243, "detector": "sloptotal", "score": 1.225990295}
+{"id": "hc3-finance-a-040", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 203, "detector": "sloptotal", "score": 0.2791662216}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-3-mybxi5ce", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 313, "detector": "sloptotal", "score": 2.745527744}
+{"id": "hc3-open_qa-a-005", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 216, "detector": "sloptotal", "score": 1.049768806}
+{"id": "hc3-finance-a-041", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 278, "detector": "sloptotal", "score": 0.363322258}
+{"id": "hc3-open_qa-a-098", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 290, "detector": "sloptotal", "score": 2.084469318}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-6-mybxib9p", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 122, "detector": "sloptotal", "score": -0.4830780625}
+{"id": "hc3-finance-a-010", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 131, "detector": "sloptotal", "score": 0.04999586567}
+{"id": "hc3-open_qa-a-123", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 361, "detector": "sloptotal", "score": 1.811424017}
+{"id": "hc3-finance-a-078", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 226, "detector": "sloptotal", "score": 1.060513973}
+{"id": "hc3-finance-a-077", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 228, "detector": "sloptotal", "score": 1.378344417}
+{"id": "hc3-open_qa-a-048", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 374, "detector": "sloptotal", "score": 1.068044662}
+{"id": "gen-zh-claude-haiku-5-5-65-myakfmpd", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 2077, "detector": "sloptotal", "score": 1.569954991}
+{"id": "hc3-open_qa-a-055", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 383, "detector": "sloptotal", "score": 0.0284364894}
+{"id": "gen-zh-openrouter/openrouter/free-5-mybxlveo", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 270, "detector": "sloptotal", "score": 2.008571148}
+{"id": "hc3-open_qa-a-066", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 353, "detector": "sloptotal", "score": 0.9919906855}
+{"id": "hc3-open_qa-a-037", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 351, "detector": "sloptotal", "score": 1.753093481}
+{"id": "gen-zh-claude-haiku-5-5-34-myakeykc", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "4c417e2f", "words": 292, "detector": "sloptotal", "score": 0.6991552114}
+{"id": "gen-zh-claude-haiku-5-5-15-myakefyk", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "4c417e2f", "words": 331, "detector": "sloptotal", "score": 1.56744349}
+{"id": "hc3-finance-a-013", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 326, "detector": "sloptotal", "score": -0.04332085699}
+{"id": "gen-zh-claude-haiku-5-5-47-myakf6se", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 185, "detector": "sloptotal", "score": 1.166717052}
+{"id": "hc3-open_qa-a-001", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 278, "detector": "sloptotal", "score": 1.05301702}
+{"id": "hc3-open_qa-a-075", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 114, "detector": "sloptotal", "score": -0.07802197337}
+{"id": "gen-zh-claude-haiku-5-5-57-myakfdpt", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 173, "detector": "sloptotal", "score": 0.3033660054}
+{"id": "gen-zh-claude-haiku-5-5-64-myakfl0k", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 819, "detector": "sloptotal", "score": 1.6682024}
+{"id": "hc3-finance-a-088", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 111, "detector": "sloptotal", "score": 0.8359942436}
+{"id": "hc3-finance-a-039", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 124, "detector": "sloptotal", "score": 0.3371056318}
+{"id": "gen-zh-claude-haiku-5-5-30-myaker8j", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "3529ef4f", "words": 297, "detector": "sloptotal", "score": 0.7249881029}
+{"id": "gen-zh-claude-haiku-5-5-7-myake7hm", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "3529ef4f", "words": 312, "detector": "sloptotal", "score": 1.519634724}
+{"id": "hc3-open_qa-a-115", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 298, "detector": "sloptotal", "score": 2.650258303}
+{"id": "hc3-open_qa-a-117", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 224, "detector": "sloptotal", "score": 0.1547306329}
+{"id": "hc3-finance-a-034", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 184, "detector": "sloptotal", "score": 1.167975068}
+{"id": "gen-zh-openrouter/openrouter/free-10-mybxmp3l", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 123, "detector": "sloptotal", "score": -0.2206723392}
+{"id": "hc3-finance-a-066", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 327, "detector": "sloptotal", "score": 1.192327142}
+{"id": "gen-zh-claude-haiku-5-5-52-myakfbl4", "lang": "zh", "label": "ai", "group": "other", "genre": "career", "words": 507, "detector": "sloptotal", "score": 2.177900791}
+{"id": "hc3-finance-a-073", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 239, "detector": "sloptotal", "score": 1.0150249}
+{"id": "gen-zh-claude-haiku-5-5-29-myakeqh2", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "f7d25152", "words": 386, "detector": "sloptotal", "score": 0.9372054935}
+{"id": "gen-zh-claude-haiku-5-5-10-myakebgc", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "f7d25152", "words": 320, "detector": "sloptotal", "score": 1.136534095}
+{"id": "hc3-finance-a-028", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 153, "detector": "sloptotal", "score": -0.3726539612}
+{"id": "gen-zh-openrouter/openrouter/free-3-mybxlqi5", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 150, "detector": "sloptotal", "score": 0.8743628263}
+{"id": "hc3-finance-a-009", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 230, "detector": "sloptotal", "score": 0.5428663492}
+{"id": "gen-zh-claude-haiku-5-5-51-myakfaam", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 376, "detector": "sloptotal", "score": 1.317414761}
+{"id": "gen-zh-claude-haiku-5-5-67-myakfrz7", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 3591, "detector": "sloptotal", "score": 1.260193706}
+{"id": "hc3-finance-a-016", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 73, "detector": "sloptotal", "score": 0.5675908327}
+{"id": "hc3-finance-a-001", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 345, "detector": "sloptotal", "score": 1.302279949}
+{"id": "hc3-finance-a-057", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 320, "detector": "sloptotal", "score": 0.8346621394}
+{"id": "hc3-finance-a-083", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 146, "detector": "sloptotal", "score": 0.241390422}
+{"id": "hc3-finance-a-026", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 127, "detector": "sloptotal", "score": -0.4664492607}
+{"id": "gen-zh-claude-haiku-5-5-54-myakfch6", "lang": "zh", "label": "ai", "group": "other", "genre": "career", "words": 702, "detector": "sloptotal", "score": 2.071778297}
+{"id": "hc3-finance-a-020", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 150, "detector": "sloptotal", "score": 0.4395469427}
+{"id": "gen-zh-claude-haiku-5-5-24-myakendt", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "c355cee8", "words": 328, "detector": "sloptotal", "score": 1.802621603}
+{"id": "gen-zh-claude-haiku-5-5-3-myake5rx", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "c355cee8", "words": 298, "detector": "sloptotal", "score": 2.589664221}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-8-mybxibb8", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 147, "detector": "sloptotal", "score": 1.073045969}
+{"id": "gen-zh-claude-haiku-5-5-44-myakf4jh", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 188, "detector": "sloptotal", "score": 0.0747070387}
+{"id": "hc3-finance-a-022", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 278, "detector": "sloptotal", "score": 1.787011027}
+{"id": "hc3-finance-a-027", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 86, "detector": "sloptotal", "score": -0.741440773}
+{"id": "hc3-finance-a-035", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 137, "detector": "sloptotal", "score": 1.345497012}
+{"id": "gen-zh-claude-haiku-5-5-61-myakfgxw", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 432, "detector": "sloptotal", "score": 2.350353241}
+{"id": "hc3-finance-a-053", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 90, "detector": "sloptotal", "score": -0.02657987922}
+{"id": "hc3-finance-a-081", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 202, "detector": "sloptotal", "score": 1.111042619}
+{"id": "hc3-finance-a-056", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 351, "detector": "sloptotal", "score": 0.7714499831}
+{"id": "hc3-finance-a-043", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 223, "detector": "sloptotal", "score": 0.9384247065}
+{"id": "hc3-finance-a-012", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 169, "detector": "sloptotal", "score": 0.9340222478}
+{"id": "gen-zh-claude-haiku-5-5-36-myakeze3", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "4fda79a1", "words": 306, "detector": "sloptotal", "score": 1.315602064}
+{"id": "gen-zh-claude-haiku-5-5-13-myakedgo", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "4fda79a1", "words": 350, "detector": "sloptotal", "score": 2.379683495}
+{"id": "gen-zh-claude-haiku-5-5-48-myakf7wx", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 429, "detector": "sloptotal", "score": 2.259733677}
+{"id": "hc3-finance-a-089", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 94, "detector": "sloptotal", "score": 0.07143050432}
+{"id": "gen-zh-claude-haiku-5-5-38-myakf1p7", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "632b36ab", "words": 324, "detector": "sloptotal", "score": 0.4615578055}
+{"id": "gen-zh-claude-haiku-5-5-16-myakeh49", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "632b36ab", "words": 341, "detector": "sloptotal", "score": 1.838837147}
+{"id": "hc3-finance-a-047", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 130, "detector": "sloptotal", "score": -0.4287931919}
+{"id": "gen-zh-claude-haiku-5-5-45-myakf4qa", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 485, "detector": "sloptotal", "score": 2.157924652}
+{"id": "gen-zh-claude-haiku-5-5-58-myakffff", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 281, "detector": "sloptotal", "score": 1.73649776}
+{"id": "gen-zh-claude-haiku-5-5-33-myakeyiw", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "8431e376", "words": 245, "detector": "sloptotal", "score": 1.547685504}
+{"id": "gen-zh-claude-haiku-5-5-14-myakedjq", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "8431e376", "words": 323, "detector": "sloptotal", "score": 1.022688508}
+{"id": "hc3-finance-a-049", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 119, "detector": "sloptotal", "score": -0.2095926255}
+{"id": "hc3-finance-a-062", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 181, "detector": "sloptotal", "score": 0.860791564}
+{"id": "gen-zh-claude-haiku-5-5-41-myakf33z", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "b6f6d110", "words": 245, "detector": "sloptotal", "score": 1.015473127}
+{"id": "gen-zh-claude-haiku-5-5-21-myakek7z", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "b6f6d110", "words": 304, "detector": "sloptotal", "score": 0.9951065779}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-10-mybxili4", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 120, "detector": "sloptotal", "score": 0.3282858133}
+{"id": "gen-zh-claude-haiku-5-5-62-myakfgy1", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 364, "detector": "sloptotal", "score": 2.221598148}
+{"id": "gen-zh-openrouter/openrouter/free-1-mybxlqds", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 261, "detector": "sloptotal", "score": 1.241805434}
+{"id": "gen-zh-openrouter/openrouter/free-2-mybxlqi0", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 156, "detector": "sloptotal", "score": 0.7447455525}
+{"id": "gen-zh-claude-haiku-5-5-60-myakfgh0", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 321, "detector": "sloptotal", "score": 2.076073885}
+{"id": "gen-zh-claude-haiku-5-5-25-myakenx4", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "d2125e42", "words": 384, "detector": "sloptotal", "score": 0.7135264874}
+{"id": "gen-zh-claude-haiku-5-5-1-myake5hw", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "d2125e42", "words": 466, "detector": "sloptotal", "score": 1.501526833}
+{"id": "gen-zh-claude-haiku-5-5-31-myakerpm", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "ff0c012e", "words": 329, "detector": "sloptotal", "score": 0.9663382173}
+{"id": "gen-zh-claude-haiku-5-5-9-myakealr", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "ff0c012e", "words": 286, "detector": "sloptotal", "score": 1.156398058}
+{"id": "gen-zh-claude-haiku-5-5-46-myakf4xl", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 146, "detector": "sloptotal", "score": 0.7672904134}
+{"id": "gen-zh-claude-haiku-5-5-56-myakfdjf", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 879, "detector": "sloptotal", "score": 2.396486759}
+{"id": "gen-zh-claude-haiku-5-5-68-myakfv60", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 10507, "detector": "sloptotal", "score": 0.58234936}
+{"id": "gen-zh-openrouter/openrouter/free-9-mybxmnzv", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 229, "detector": "sloptotal", "score": 0.2830063701}
+{"id": "gen-zh-openrouter/openrouter/free-7-mybxmnzt", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 212, "detector": "sloptotal", "score": 1.801406622}
+{"id": "gen-zh-claude-haiku-5-5-35-myakeypj", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "4de3efc4", "words": 286, "detector": "sloptotal", "score": 1.05700171}
+{"id": "gen-zh-claude-haiku-5-5-18-myakeho2", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "4de3efc4", "words": 366, "detector": "sloptotal", "score": 1.830144882}
+{"id": "gen-zh-claude-haiku-5-5-28-myakeps4", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "702c2258", "words": 317, "detector": "sloptotal", "score": 1.075321555}
+{"id": "gen-zh-claude-haiku-5-5-23-myakem8g", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "46b6c126", "words": 321, "detector": "sloptotal", "score": 0.5713737011}
+{"id": "hc3-open_qa-h-118", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 134, "detector": "mokawa-zh", "score": -3.520471692}
+{"id": "hc3-open_qa-h-119", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 136, "detector": "mokawa-zh", "score": -5.01277256}
+{"id": "zhwiki-174456", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "24b7d02f", "words": 214, "detector": "mokawa-zh", "score": -0.8193643689}
+{"id": "zhwiki-174614", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "947f6880", "words": 492, "detector": "mokawa-zh", "score": -1.769031286}
+{"id": "zhwiki-174670", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0f160225", "words": 514, "detector": "mokawa-zh", "score": -3.551581979}
+{"id": "hc3-open_qa-h-088", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 138, "detector": "mokawa-zh", "score": -4.8043046}
+{"id": "zhwiki-174669", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "79332236", "words": 478, "detector": "mokawa-zh", "score": -4.184593558}
+{"id": "hc3-open_qa-h-054", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 143, "detector": "mokawa-zh", "score": -3.697077036}
+{"id": "hc3-open_qa-h-081", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 83, "detector": "mokawa-zh", "score": -5.355633974}
+{"id": "hc3-open_qa-h-120", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 74, "detector": "mokawa-zh", "score": -2.155786037}
+{"id": "hc3-finance-h-073", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 86, "detector": "mokawa-zh", "score": -3.556330919}
+{"id": "hc3-finance-h-020", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 77, "detector": "mokawa-zh", "score": -1.842581272}
+{"id": "zhwiki-174477", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "e84cb5ac", "words": 521, "detector": "mokawa-zh", "score": -2.132929683}
+{"id": "hc3-open_qa-h-089", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "mokawa-zh", "score": -5.107102871}
+{"id": "zhwiki-174585", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "af144f54", "words": 104, "detector": "mokawa-zh", "score": -1.860758781}
+{"id": "hc3-open_qa-h-115", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 75, "detector": "mokawa-zh", "score": -4.577937841}
+{"id": "hc3-finance-h-080", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 119, "detector": "mokawa-zh", "score": -4.422108889}
+{"id": "hc3-finance-h-039", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 148, "detector": "mokawa-zh", "score": -3.092449903}
+{"id": "hc3-open_qa-h-008", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 160, "detector": "mokawa-zh", "score": -4.405333757}
+{"id": "hc3-open_qa-h-124", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 82, "detector": "mokawa-zh", "score": -4.759448051}
+{"id": "hc3-open_qa-h-007", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 157, "detector": "mokawa-zh", "score": -5.046277523}
+{"id": "zhwiki-174640", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "30772a4e", "words": 184, "detector": "mokawa-zh", "score": -3.960199714}
+{"id": "hc3-finance-h-033", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 161, "detector": "mokawa-zh", "score": -4.737311363}
+{"id": "hc3-open_qa-h-021", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 138, "detector": "mokawa-zh", "score": -5.124476671}
+{"id": "zhwiki-174502", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7d255874", "words": 378, "detector": "mokawa-zh", "score": -3.596819997}
+{"id": "zhwiki-174548", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4324e662", "words": 446, "detector": "mokawa-zh", "score": 3.295498371}
+{"id": "hc3-open_qa-h-005", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 117, "detector": "mokawa-zh", "score": -5.411453247}
+{"id": "hc3-open_qa-h-090", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 88, "detector": "mokawa-zh", "score": 0.2517057061}
+{"id": "hc3-finance-h-064", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 63, "detector": "mokawa-zh", "score": -0.001922130585}
+{"id": "hc3-finance-h-012", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 84, "detector": "mokawa-zh", "score": -4.839524269}
+{"id": "hc3-open_qa-h-011", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 179, "detector": "mokawa-zh", "score": -3.723329425}
+{"id": "hc3-open_qa-h-014", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "mokawa-zh", "score": -4.430320024}
+{"id": "zhwiki-174773", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "625f2128", "words": 536, "detector": "mokawa-zh", "score": -5.025197268}
+{"id": "zhwiki-174455", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c1f1b000", "words": 253, "detector": "mokawa-zh", "score": 0.5749517614}
+{"id": "zhwiki-174605", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0a3881e8", "words": 452, "detector": "mokawa-zh", "score": -1.296356887}
+{"id": "hc3-finance-h-007", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 136, "detector": "mokawa-zh", "score": -4.29927969}
+{"id": "zhwiki-1033515", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "3b5767ff", "words": 266, "detector": "mokawa-zh", "score": 0.2299552411}
+{"id": "zhwiki-174646", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "8002fed7", "words": 557, "detector": "mokawa-zh", "score": -1.127725959}
+{"id": "hc3-finance-h-062", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 96, "detector": "mokawa-zh", "score": -1.491120934}
+{"id": "zhwiki-174566", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "2394cbc1", "words": 245, "detector": "mokawa-zh", "score": 1.331664503}
+{"id": "zhwiki-174808", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "1513de8b", "words": 271, "detector": "mokawa-zh", "score": -5.179952383}
+{"id": "hc3-open_qa-h-047", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 189, "detector": "mokawa-zh", "score": 1.100777462}
+{"id": "hc3-open_qa-h-074", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 79, "detector": "mokawa-zh", "score": -5.519421339}
+{"id": "zhwiki-2763633", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "a151063b", "words": 528, "detector": "mokawa-zh", "score": -0.6181750968}
+{"id": "hc3-finance-h-022", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 101, "detector": "mokawa-zh", "score": -4.173802376}
+{"id": "hc3-finance-h-030", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 87, "detector": "mokawa-zh", "score": -0.5849111006}
+{"id": "hc3-open_qa-h-071", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 81, "detector": "mokawa-zh", "score": -4.053085923}
+{"id": "hc3-finance-h-050", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 187, "detector": "mokawa-zh", "score": -5.359464645}
+{"id": "zhwiki-174788", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "362dcb80", "words": 447, "detector": "mokawa-zh", "score": -3.938741088}
+{"id": "zhwiki-174515", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "db66d6c2", "words": 547, "detector": "mokawa-zh", "score": -2.5525527}
+{"id": "zhwiki-174600", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "09517c9c", "words": 282, "detector": "mokawa-zh", "score": 0.4694168195}
+{"id": "hc3-open_qa-h-013", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 61, "detector": "mokawa-zh", "score": -5.347304106}
+{"id": "hc3-open_qa-h-109", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 84, "detector": "mokawa-zh", "score": -4.549508333}
+{"id": "hc3-finance-h-090", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 89, "detector": "mokawa-zh", "score": -2.96074903}
+{"id": "hc3-finance-h-055", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 71, "detector": "mokawa-zh", "score": -3.971208453}
+{"id": "hc3-open_qa-h-024", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 197, "detector": "mokawa-zh", "score": -0.5382566452}
+{"id": "hc3-open_qa-h-116", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 60, "detector": "mokawa-zh", "score": -5.340781212}
+{"id": "zhwiki-174470", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "684bbec8", "words": 505, "detector": "mokawa-zh", "score": -1.507737398}
+{"id": "zhwiki-174448", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "fab5d4fd", "words": 717, "detector": "mokawa-zh", "score": -3.123216629}
+{"id": "hc3-open_qa-h-068", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 183, "detector": "mokawa-zh", "score": -5.129461527}
+{"id": "hc3-open_qa-h-040", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 190, "detector": "mokawa-zh", "score": 0.2864535078}
+{"id": "hc3-open_qa-h-072", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 133, "detector": "mokawa-zh", "score": -4.245227218}
+{"id": "hc3-open_qa-h-028", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 86, "detector": "mokawa-zh", "score": -4.360697985}
+{"id": "hc3-open_qa-h-049", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 140, "detector": "mokawa-zh", "score": -5.579805613}
+{"id": "zhwiki-174647", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "3d7875c0", "words": 484, "detector": "mokawa-zh", "score": -1.530028343}
+{"id": "hc3-open_qa-h-003", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 86, "detector": "mokawa-zh", "score": -5.410969496}
+{"id": "zhwiki-1033478", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "13ee389a", "words": 140, "detector": "mokawa-zh", "score": -3.514530182}
+{"id": "hc3-finance-h-044", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 60, "detector": "mokawa-zh", "score": -5.499812841}
+{"id": "hc3-finance-h-035", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 399, "detector": "mokawa-zh", "score": -5.261974096}
+{"id": "hc3-open_qa-h-107", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 108, "detector": "mokawa-zh", "score": -4.309207916}
+{"id": "zhwiki-174534", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "1868ec34", "words": 473, "detector": "mokawa-zh", "score": -2.996522903}
+{"id": "zhwiki-174609", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "a4af3e9a", "words": 322, "detector": "mokawa-zh", "score": 3.821246505}
+{"id": "zhwiki-174593", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0361bf5b", "words": 619, "detector": "mokawa-zh", "score": -1.364083827}
+{"id": "hc3-finance-h-060", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 263, "detector": "mokawa-zh", "score": -0.6343840266}
+{"id": "zhwiki-174474", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c856652d", "words": 218, "detector": "mokawa-zh", "score": -0.4459351972}
+{"id": "hc3-open_qa-h-063", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 120, "detector": "mokawa-zh", "score": -4.024442315}
+{"id": "zhwiki-174730", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "252d936e", "words": 517, "detector": "mokawa-zh", "score": -0.4134302586}
+{"id": "hc3-open_qa-h-077", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 91, "detector": "mokawa-zh", "score": -5.418525696}
+{"id": "hc3-finance-h-024", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 140, "detector": "mokawa-zh", "score": 0.7153728977}
+{"id": "hc3-open_qa-h-112", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 74, "detector": "mokawa-zh", "score": -5.136855364}
+{"id": "hc3-finance-h-014", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 70, "detector": "mokawa-zh", "score": -4.486176014}
+{"id": "hc3-finance-h-058", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 86, "detector": "mokawa-zh", "score": 0.5817814842}
+{"id": "hc3-finance-h-075", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 189, "detector": "mokawa-zh", "score": -4.06984365}
+{"id": "hc3-open_qa-h-103", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 165, "detector": "mokawa-zh", "score": -5.693315506}
+{"id": "hc3-open_qa-h-010", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 83, "detector": "mokawa-zh", "score": -2.16019541}
+{"id": "zhwiki-2763701", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "6ad73f68", "words": 230, "detector": "mokawa-zh", "score": -2.2465716}
+{"id": "zhwiki-2763699", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "928d376c", "words": 105, "detector": "mokawa-zh", "score": -1.451332271}
+{"id": "hc3-finance-h-038", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 65, "detector": "mokawa-zh", "score": 0.489241235}
+{"id": "hc3-finance-h-083", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 171, "detector": "mokawa-zh", "score": -4.543923378}
+{"id": "hc3-open_qa-h-031", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 76, "detector": "mokawa-zh", "score": -4.439002514}
+{"id": "hc3-open_qa-h-012", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 67, "detector": "mokawa-zh", "score": -4.823670387}
+{"id": "hc3-open_qa-h-101", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 85, "detector": "mokawa-zh", "score": -1.906192839}
+{"id": "hc3-finance-h-047", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 215, "detector": "mokawa-zh", "score": -4.611439466}
+{"id": "zhwiki-2763646", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "22b21c27", "words": 292, "detector": "mokawa-zh", "score": -3.089169502}
+{"id": "hc3-open_qa-h-058", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 133, "detector": "mokawa-zh", "score": -5.203748465}
+{"id": "hc3-open_qa-h-060", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "mokawa-zh", "score": -4.728147984}
+{"id": "hc3-open_qa-h-070", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 76, "detector": "mokawa-zh", "score": -5.179889202}
+{"id": "hc3-open_qa-h-039", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 78, "detector": "mokawa-zh", "score": 1.543099463}
+{"id": "hc3-finance-h-089", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 95, "detector": "mokawa-zh", "score": -4.583929777}
+{"id": "zhwiki-174661", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7017908a", "words": 579, "detector": "mokawa-zh", "score": -1.944911718}
+{"id": "hc3-open_qa-h-017", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 96, "detector": "mokawa-zh", "score": 1.779618204}
+{"id": "hc3-open_qa-h-004", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 187, "detector": "mokawa-zh", "score": -4.61934495}
+{"id": "hc3-finance-h-069", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 114, "detector": "mokawa-zh", "score": -2.922230959}
+{"id": "zhwiki-174650", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "ab22c63f", "words": 584, "detector": "mokawa-zh", "score": 0.6662148172}
+{"id": "hc3-finance-h-077", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 180, "detector": "mokawa-zh", "score": -5.230001688}
+{"id": "zhwiki-174777", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "8488b73a", "words": 441, "detector": "mokawa-zh", "score": -4.817440748}
+{"id": "hc3-finance-h-008", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 111, "detector": "mokawa-zh", "score": -4.291976929}
+{"id": "hc3-finance-h-036", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 210, "detector": "mokawa-zh", "score": -3.761279106}
+{"id": "hc3-finance-h-086", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 108, "detector": "mokawa-zh", "score": -0.1603858322}
+{"id": "hc3-open_qa-h-050", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 123, "detector": "mokawa-zh", "score": -5.065117121}
+{"id": "hc3-finance-h-042", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 105, "detector": "mokawa-zh", "score": 0.1765434593}
+{"id": "hc3-open_qa-h-036", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 176, "detector": "mokawa-zh", "score": -4.255239487}
+{"id": "zhwiki-174541", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "282a5a65", "words": 532, "detector": "mokawa-zh", "score": -1.632685006}
+{"id": "hc3-finance-h-079", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 207, "detector": "mokawa-zh", "score": -4.221048951}
+{"id": "hc3-open_qa-h-129", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 72, "detector": "mokawa-zh", "score": -4.243659854}
+{"id": "hc3-open_qa-h-019", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 139, "detector": "mokawa-zh", "score": -4.973003864}
+{"id": "hc3-open_qa-h-038", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 134, "detector": "mokawa-zh", "score": -5.037209272}
+{"id": "hc3-open_qa-h-067", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 162, "detector": "mokawa-zh", "score": -5.061271906}
+{"id": "hc3-finance-h-085", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 402, "detector": "mokawa-zh", "score": -4.790824652}
+{"id": "hc3-open_qa-h-055", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 135, "detector": "mokawa-zh", "score": -5.684288263}
+{"id": "hc3-open_qa-h-111", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 80, "detector": "mokawa-zh", "score": -5.145681381}
+{"id": "zhwiki-174649", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4c417e2f", "words": 449, "detector": "mokawa-zh", "score": -1.401745021}
+{"id": "hc3-open_qa-h-075", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 142, "detector": "mokawa-zh", "score": -5.43482089}
+{"id": "hc3-finance-h-027", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 318, "detector": "mokawa-zh", "score": -4.912154913}
+{"id": "hc3-open_qa-h-128", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 76, "detector": "mokawa-zh", "score": -3.044838071}
+{"id": "hc3-open_qa-h-096", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 144, "detector": "mokawa-zh", "score": -5.161939383}
+{"id": "hc3-finance-h-051", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 225, "detector": "mokawa-zh", "score": -3.093687415}
+{"id": "hc3-finance-h-072", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 69, "detector": "mokawa-zh", "score": -4.977160215}
+{"id": "hc3-open_qa-h-091", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 102, "detector": "mokawa-zh", "score": -5.702355385}
+{"id": "zhwiki-174624", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "78d8abe6", "words": 613, "detector": "mokawa-zh", "score": -4.470672369}
+{"id": "hc3-finance-h-057", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 119, "detector": "mokawa-zh", "score": -4.566515207}
+{"id": "zhwiki-174492", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "b1312a44", "words": 169, "detector": "mokawa-zh", "score": -0.5841415729}
+{"id": "zhwiki-174542", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "3529ef4f", "words": 539, "detector": "mokawa-zh", "score": -4.378851175}
+{"id": "hc3-open_qa-h-079", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 145, "detector": "mokawa-zh", "score": -5.359914064}
+{"id": "hc3-finance-h-021", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 356, "detector": "mokawa-zh", "score": -5.014088631}
+{"id": "hc3-finance-h-049", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 119, "detector": "mokawa-zh", "score": -0.7976779193}
+{"id": "hc3-open_qa-h-020", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 132, "detector": "mokawa-zh", "score": -5.45055294}
+{"id": "zhwiki-174564", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "624812da", "words": 441, "detector": "mokawa-zh", "score": -5.089435577}
+{"id": "zhwiki-1033452", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c2968969", "words": 163, "detector": "mokawa-zh", "score": -3.986322165}
+{"id": "hc3-finance-h-041", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 239, "detector": "mokawa-zh", "score": -4.2975173}
+{"id": "hc3-finance-h-013", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 321, "detector": "mokawa-zh", "score": -4.951735735}
+{"id": "hc3-open_qa-h-009", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 102, "detector": "mokawa-zh", "score": -5.164277554}
+{"id": "hc3-open_qa-h-037", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 100, "detector": "mokawa-zh", "score": -4.217520595}
+{"id": "hc3-finance-h-003", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 382, "detector": "mokawa-zh", "score": -4.979551077}
+{"id": "hc3-finance-h-043", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 90, "detector": "mokawa-zh", "score": -2.213978708}
+{"id": "zhwiki-2763627", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "01576343", "words": 538, "detector": "mokawa-zh", "score": -4.262495875}
+{"id": "hc3-open_qa-h-098", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 140, "detector": "mokawa-zh", "score": -5.444866896}
+{"id": "hc3-open_qa-h-016", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 178, "detector": "mokawa-zh", "score": -5.625595808}
+{"id": "zhwiki-174615", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "f7d25152", "words": 465, "detector": "mokawa-zh", "score": -0.9433300793}
+{"id": "hc3-open_qa-h-002", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 88, "detector": "mokawa-zh", "score": -4.612755537}
+{"id": "hc3-open_qa-h-065", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 117, "detector": "mokawa-zh", "score": -5.531970739}
+{"id": "zhwiki-174608", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "272f0703", "words": 524, "detector": "mokawa-zh", "score": 0.3886220977}
+{"id": "hc3-open_qa-h-086", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 133, "detector": "mokawa-zh", "score": -4.840624809}
+{"id": "hc3-open_qa-h-083", "lang": "zh", "label": "human", "group": "qa", "genre": "qa", "words": 134, "detector": "mokawa-zh", "score": -5.654779196}
+{"id": "hc3-finance-h-081", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 68, "detector": "mokawa-zh", "score": 0.3502178565}
+{"id": "hc3-finance-h-045", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 97, "detector": "mokawa-zh", "score": -2.565235257}
+{"id": "zhwiki-174658", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7ab6f74a", "words": 491, "detector": "mokawa-zh", "score": -2.570149064}
+{"id": "zhwiki-174706", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "22ca4af4", "words": 487, "detector": "mokawa-zh", "score": 0.08210156858}
+{"id": "zhwiki-174736", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "21b7e17b", "words": 519, "detector": "mokawa-zh", "score": -4.180927515}
+{"id": "hc3-finance-h-065", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 220, "detector": "mokawa-zh", "score": -4.968805313}
+{"id": "zhwiki-174651", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "20aaad8e", "words": 530, "detector": "mokawa-zh", "score": -1.589227438}
+{"id": "zhwiki-2763617", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "9edfd5c7", "words": 245, "detector": "mokawa-zh", "score": 0.7679635361}
+{"id": "zhwiki-2763664", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0a78d701", "words": 594, "detector": "mokawa-zh", "score": -3.225860953}
+{"id": "zhwiki-174557", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "77b91d80", "words": 583, "detector": "mokawa-zh", "score": -1.566442728}
+{"id": "zhwiki-174483", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c355cee8", "words": 391, "detector": "mokawa-zh", "score": -4.336581707}
+{"id": "hc3-finance-h-009", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 65, "detector": "mokawa-zh", "score": -4.017874479}
+{"id": "zhwiki-174683", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "edd2b7f9", "words": 502, "detector": "mokawa-zh", "score": -3.818448901}
+{"id": "hc3-finance-h-017", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 333, "detector": "mokawa-zh", "score": -3.664470553}
+{"id": "hc3-finance-h-025", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 369, "detector": "mokawa-zh", "score": -4.378776789}
+{"id": "zhwiki-174657", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4fda79a1", "words": 444, "detector": "mokawa-zh", "score": -1.093775153}
+{"id": "hc3-finance-h-031", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 108, "detector": "mokawa-zh", "score": -4.635035276}
+{"id": "hc3-finance-h-054", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 182, "detector": "mokawa-zh", "score": 0.9153911322}
+{"id": "zhwiki-174462", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "1b6980d3", "words": 547, "detector": "mokawa-zh", "score": -3.776850104}
+{"id": "zhwiki-174807", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "632b36ab", "words": 413, "detector": "mokawa-zh", "score": -4.089904904}
+{"id": "zhwiki-174659", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "62b9c143", "words": 545, "detector": "mokawa-zh", "score": -3.51904428}
+{"id": "zhwiki-174513", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "92ac8b09", "words": 484, "detector": "mokawa-zh", "score": -4.54132843}
+{"id": "hc3-finance-h-048", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 134, "detector": "mokawa-zh", "score": -2.251618564}
+{"id": "hc3-finance-h-016", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 301, "detector": "mokawa-zh", "score": -5.073752165}
+{"id": "hc3-finance-h-019", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 91, "detector": "mokawa-zh", "score": -3.896530628}
+{"id": "hc3-finance-h-046", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 134, "detector": "mokawa-zh", "score": -4.999723196}
+{"id": "zhwiki-174656", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "20014776", "words": 425, "detector": "mokawa-zh", "score": -2.617465734}
+{"id": "zhwiki-174672", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "8431e376", "words": 351, "detector": "mokawa-zh", "score": -2.888834}
+{"id": "zhwiki-174732", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "4623775d", "words": 601, "detector": "mokawa-zh", "score": -2.747887611}
+{"id": "zhwiki-174671", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "c0988fd8", "words": 536, "detector": "mokawa-zh", "score": -1.536017179}
+{"id": "hc3-finance-h-056", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 134, "detector": "mokawa-zh", "score": -4.305585623}
+{"id": "hc3-finance-h-015", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 60, "detector": "mokawa-zh", "score": -2.026169002}
+{"id": "zhwiki-2763644", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "b6f6d110", "words": 436, "detector": "mokawa-zh", "score": -3.416211128}
+{"id": "zhwiki-174589", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "f65b3e3f", "words": 312, "detector": "mokawa-zh", "score": -3.064614296}
+{"id": "hc3-finance-h-070", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 259, "detector": "mokawa-zh", "score": -4.61921382}
+{"id": "zhwiki-174528", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "7ae688bd", "words": 494, "detector": "mokawa-zh", "score": -3.215996265}
+{"id": "zhwiki-174762", "lang": "zh", "label": "human", "group": "encyclopedia", "genre": "encyclopedia", "source": "0d185dae", "words": 543, "detector": "mokawa-zh", "score": -1.416208565}
+{"id": "hc3-finance-h-006", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 196, "detector": "mokawa-zh", "score": -1.966274977}
+{"id": "hc3-finance-h-074", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 177, "detector": "mokawa-zh", "score": -4.497534513}
+{"id": "hc3-finance-h-002", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 144, "detector": "mokawa-zh", "score": -3.439049244}
+{"id": "hc3-finance-h-071", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 121, "detector": "mokawa-zh", "score": 0.5842780555}
+{"id": "hc3-finance-h-059", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 96, "detector": "mokawa-zh", "score": -4.982498407}
+{"id": "hc3-finance-h-052", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 402, "detector": "mokawa-zh", "score": -2.80984652}
+{"id": "hc3-finance-h-082", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 110, "detector": "mokawa-zh", "score": -3.562910318}
+{"id": "hc3-finance-h-028", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 110, "detector": "mokawa-zh", "score": -2.549486399}
+{"id": "hc3-finance-h-088", "lang": "zh", "label": "human", "group": "finance", "genre": "finance", "words": 189, "detector": "mokawa-zh", "score": -3.763609529}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-1-mybxi4ao", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 167, "detector": "mokawa-zh", "score": 2.876538515}
+{"id": "gen-zh-claude-haiku-5-5-22-myakel9h", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "24b7d02f", "words": 442, "detector": "mokawa-zh", "score": 1.660869718}
+{"id": "gen-zh-claude-haiku-5-5-2-myake5lu", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "24b7d02f", "words": 355, "detector": "mokawa-zh", "score": 5.570920706}
+{"id": "hc3-open_qa-a-034", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 417, "detector": "mokawa-zh", "score": -1.201323032}
+{"id": "hc3-open_qa-a-126", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 229, "detector": "mokawa-zh", "score": 1.936757147}
+{"id": "hc3-finance-a-037", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 198, "detector": "mokawa-zh", "score": 5.833652973}
+{"id": "hc3-finance-a-071", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 320, "detector": "mokawa-zh", "score": 7.304611444}
+{"id": "hc3-open_qa-a-006", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 133, "detector": "mokawa-zh", "score": 4.636523247}
+{"id": "hc3-finance-a-029", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 109, "detector": "mokawa-zh", "score": 2.829925418}
+{"id": "hc3-finance-a-046", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 74, "detector": "mokawa-zh", "score": 5.246655941}
+{"id": "gen-zh-claude-haiku-5-5-66-myakfrpm", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 3055, "detector": "mokawa-zh", "score": -1.562594175}
+{"id": "hc3-finance-a-032", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 81, "detector": "mokawa-zh", "score": 5.521521091}
+{"id": "hc3-open_qa-a-074", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 338, "detector": "mokawa-zh", "score": 6.120457411}
+{"id": "hc3-finance-a-087", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 87, "detector": "mokawa-zh", "score": 4.645877838}
+{"id": "hc3-finance-a-015", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 82, "detector": "mokawa-zh", "score": 3.687549233}
+{"id": "hc3-open_qa-a-114", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 244, "detector": "mokawa-zh", "score": 6.555581808}
+{"id": "hc3-finance-a-075", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 80, "detector": "mokawa-zh", "score": 3.22668016}
+{"id": "hc3-finance-a-090", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 81, "detector": "mokawa-zh", "score": 1.376652718}
+{"id": "hc3-finance-a-065", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 254, "detector": "mokawa-zh", "score": 5.417154312}
+{"id": "hc3-open_qa-a-082", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 374, "detector": "mokawa-zh", "score": 0.8703531772}
+{"id": "hc3-open_qa-a-084", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 201, "detector": "mokawa-zh", "score": 5.516170263}
+{"id": "hc3-open_qa-a-052", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 379, "detector": "mokawa-zh", "score": -0.453654252}
+{"id": "hc3-open_qa-a-089", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 252, "detector": "mokawa-zh", "score": 5.711179018}
+{"id": "hc3-open_qa-a-044", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 316, "detector": "mokawa-zh", "score": 5.392124891}
+{"id": "gen-zh-claude-haiku-5-5-26-myakeouh", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "af144f54", "words": 533, "detector": "mokawa-zh", "score": -2.656109095}
+{"id": "gen-zh-claude-haiku-5-5-11-myakec02", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "af144f54", "words": 241, "detector": "mokawa-zh", "score": 4.996259689}
+{"id": "hc3-open_qa-a-025", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 313, "detector": "mokawa-zh", "score": 7.069498062}
+{"id": "gen-zh-claude-haiku-5-5-40-myakf2wn", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 231, "detector": "mokawa-zh", "score": 5.674899101}
+{"id": "hc3-open_qa-a-045", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 375, "detector": "mokawa-zh", "score": 2.554426312}
+{"id": "hc3-open_qa-a-053", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 234, "detector": "mokawa-zh", "score": 8.35085535}
+{"id": "hc3-open_qa-a-060", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 203, "detector": "mokawa-zh", "score": 7.901937723}
+{"id": "hc3-open_qa-a-019", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 271, "detector": "mokawa-zh", "score": 8.631748676}
+{"id": "hc3-open_qa-a-093", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 299, "detector": "mokawa-zh", "score": 8.101070166}
+{"id": "hc3-finance-a-060", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 335, "detector": "mokawa-zh", "score": 3.922211528}
+{"id": "hc3-open_qa-a-036", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 72, "detector": "mokawa-zh", "score": -2.823417187}
+{"id": "hc3-open_qa-a-059", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 170, "detector": "mokawa-zh", "score": 6.306808472}
+{"id": "gen-zh-claude-haiku-5-5-43-myakf4fs", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "625f2128", "words": 281, "detector": "mokawa-zh", "score": 4.141625285}
+{"id": "gen-zh-claude-haiku-5-5-20-myakejf6", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "625f2128", "words": 269, "detector": "mokawa-zh", "score": 7.097507715}
+{"id": "hc3-open_qa-a-103", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 231, "detector": "mokawa-zh", "score": 8.49467802}
+{"id": "hc3-open_qa-a-091", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 115, "detector": "mokawa-zh", "score": 6.445971012}
+{"id": "gen-zh-claude-haiku-5-5-32-myakeu7j", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "0a3881e8", "words": 378, "detector": "mokawa-zh", "score": 5.579897165}
+{"id": "gen-zh-claude-haiku-5-5-12-myakecj2", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "0a3881e8", "words": 348, "detector": "mokawa-zh", "score": 6.18746233}
+{"id": "hc3-finance-a-050", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 292, "detector": "mokawa-zh", "score": 5.891154528}
+{"id": "hc3-open_qa-a-068", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 102, "detector": "mokawa-zh", "score": 5.747406721}
+{"id": "hc3-open_qa-a-096", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 60, "detector": "mokawa-zh", "score": 3.279859424}
+{"id": "hc3-finance-a-072", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 209, "detector": "mokawa-zh", "score": 5.818015575}
+{"id": "hc3-finance-a-045", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 127, "detector": "mokawa-zh", "score": 0.5652562752}
+{"id": "hc3-open_qa-a-004", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 370, "detector": "mokawa-zh", "score": 5.335553646}
+{"id": "hc3-finance-a-079", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 218, "detector": "mokawa-zh", "score": 7.480328321}
+{"id": "hc3-finance-a-007", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 378, "detector": "mokawa-zh", "score": 5.119709969}
+{"id": "hc3-finance-a-082", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 101, "detector": "mokawa-zh", "score": 3.659356236}
+{"id": "hc3-finance-a-055", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 289, "detector": "mokawa-zh", "score": -1.17354998}
+{"id": "hc3-finance-a-048", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 116, "detector": "mokawa-zh", "score": 5.3979249}
+{"id": "hc3-open_qa-a-058", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 340, "detector": "mokawa-zh", "score": 8.617281914}
+{"id": "hc3-finance-a-064", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 250, "detector": "mokawa-zh", "score": 6.473833323}
+{"id": "hc3-finance-a-033", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 118, "detector": "mokawa-zh", "score": 5.417209387}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-9-mybxibba", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 238, "detector": "mokawa-zh", "score": 0.7062288597}
+{"id": "hc3-finance-a-005", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 163, "detector": "mokawa-zh", "score": 5.390628576}
+{"id": "gen-zh-claude-haiku-5-5-27-myakepaw", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "db66d6c2", "words": 245, "detector": "mokawa-zh", "score": 2.26613605}
+{"id": "gen-zh-claude-haiku-5-5-8-myake7o2", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "db66d6c2", "words": 279, "detector": "mokawa-zh", "score": 8.282997131}
+{"id": "hc3-finance-a-076", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 291, "detector": "mokawa-zh", "score": 6.282807112}
+{"id": "hc3-open_qa-a-011", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 108, "detector": "mokawa-zh", "score": 5.003866434}
+{"id": "hc3-open_qa-a-023", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 267, "detector": "mokawa-zh", "score": 5.551421642}
+{"id": "gen-zh-openrouter/openrouter/free-11-mybxoxjz", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 388, "detector": "mokawa-zh", "score": -1.703117073}
+{"id": "hc3-open_qa-a-083", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 354, "detector": "mokawa-zh", "score": 1.484229445}
+{"id": "gen-zh-openrouter/openrouter/free-6-mybxmnqn", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 329, "detector": "mokawa-zh", "score": 2.258600295}
+{"id": "hc3-open_qa-a-105", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 172, "detector": "mokawa-zh", "score": 6.348166704}
+{"id": "hc3-finance-a-006", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 102, "detector": "mokawa-zh", "score": 1.731837511}
+{"id": "hc3-open_qa-a-110", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 242, "detector": "mokawa-zh", "score": 4.952688932}
+{"id": "gen-zh-claude-haiku-5-5-55-myakfchj", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 196, "detector": "mokawa-zh", "score": 5.800864697}
+{"id": "hc3-open_qa-a-016", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 168, "detector": "mokawa-zh", "score": 6.089241743}
+{"id": "hc3-open_qa-a-064", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 276, "detector": "mokawa-zh", "score": 7.160524607}
+{"id": "gen-zh-claude-haiku-5-5-19-myakej5q", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "13ee389a", "words": 380, "detector": "mokawa-zh", "score": 5.432126284}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-12-mybxjq2w", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "13ee389a", "words": 400, "detector": "mokawa-zh", "score": 0.1814122796}
+{"id": "gen-zh-claude-haiku-5-5-6-myake6d1", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "13ee389a", "words": 421, "detector": "mokawa-zh", "score": 6.562046289}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-11-mybxipvw", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "13ee389a", "words": 333, "detector": "mokawa-zh", "score": -3.869199634}
+{"id": "gen-zh-openrouter/openrouter/free-4-mybxlqth", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "13ee389a", "words": 267, "detector": "mokawa-zh", "score": 5.455550432}
+{"id": "hc3-open_qa-a-108", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 72, "detector": "mokawa-zh", "score": -0.0788500011}
+{"id": "hc3-finance-a-008", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 193, "detector": "mokawa-zh", "score": -1.844484389}
+{"id": "hc3-open_qa-a-030", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 135, "detector": "mokawa-zh", "score": 3.210259438}
+{"id": "hc3-open_qa-a-031", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 251, "detector": "mokawa-zh", "score": 6.045423746}
+{"id": "hc3-finance-a-038", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 214, "detector": "mokawa-zh", "score": 4.204056978}
+{"id": "gen-zh-claude-haiku-5-5-49-myakf817", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 459, "detector": "mokawa-zh", "score": -0.9093032181}
+{"id": "hc3-open_qa-a-116", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 156, "detector": "mokawa-zh", "score": 3.413208127}
+{"id": "hc3-finance-a-058", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 345, "detector": "mokawa-zh", "score": 6.139210939}
+{"id": "hc3-open_qa-a-063", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 323, "detector": "mokawa-zh", "score": 2.643817306}
+{"id": "hc3-open_qa-a-008", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 349, "detector": "mokawa-zh", "score": 5.583661079}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-2-mybxi4os", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 199, "detector": "mokawa-zh", "score": 1.077556282}
+{"id": "gen-zh-claude-haiku-5-5-63-myakfi51", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 367, "detector": "mokawa-zh", "score": 4.845765829}
+{"id": "gen-zh-claude-haiku-5-5-37-myakf1dm", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "252d936e", "words": 345, "detector": "mokawa-zh", "score": 4.193824053}
+{"id": "gen-zh-claude-haiku-5-5-17-myakehd0", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "252d936e", "words": 348, "detector": "mokawa-zh", "score": 5.446125984}
+{"id": "hc3-open_qa-a-003", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 219, "detector": "mokawa-zh", "score": 3.092531323}
+{"id": "hc3-open_qa-a-102", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 415, "detector": "mokawa-zh", "score": 3.581639886}
+{"id": "hc3-open_qa-a-043", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 344, "detector": "mokawa-zh", "score": 5.725838184}
+{"id": "hc3-finance-a-004", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 339, "detector": "mokawa-zh", "score": 0.8367175758}
+{"id": "hc3-open_qa-a-087", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 252, "detector": "mokawa-zh", "score": 4.639147282}
+{"id": "hc3-open_qa-a-009", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 233, "detector": "mokawa-zh", "score": 5.852705002}
+{"id": "hc3-open_qa-a-041", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 355, "detector": "mokawa-zh", "score": -0.7512324639}
+{"id": "hc3-open_qa-a-029", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 148, "detector": "mokawa-zh", "score": 6.845382929}
+{"id": "hc3-open_qa-a-130", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 273, "detector": "mokawa-zh", "score": 5.752647877}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-4-mybxi67u", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 80, "detector": "mokawa-zh", "score": 3.410068274}
+{"id": "hc3-open_qa-a-069", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 192, "detector": "mokawa-zh", "score": 6.049407244}
+{"id": "hc3-open_qa-a-021", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 432, "detector": "mokawa-zh", "score": 5.830049276}
+{"id": "hc3-open_qa-a-012", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 268, "detector": "mokawa-zh", "score": 5.962613821}
+{"id": "hc3-finance-a-085", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 243, "detector": "mokawa-zh", "score": 7.565729141}
+{"id": "hc3-finance-a-040", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 203, "detector": "mokawa-zh", "score": 6.223032713}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-3-mybxi5ce", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 313, "detector": "mokawa-zh", "score": 5.809150696}
+{"id": "hc3-open_qa-a-005", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 216, "detector": "mokawa-zh", "score": 6.52113533}
+{"id": "hc3-finance-a-041", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 278, "detector": "mokawa-zh", "score": 5.581300735}
+{"id": "hc3-open_qa-a-098", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 290, "detector": "mokawa-zh", "score": 7.43219471}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-6-mybxib9p", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 122, "detector": "mokawa-zh", "score": 1.674767315}
+{"id": "hc3-finance-a-010", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 131, "detector": "mokawa-zh", "score": 3.361322999}
+{"id": "hc3-open_qa-a-123", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 361, "detector": "mokawa-zh", "score": 7.201435804}
+{"id": "hc3-finance-a-078", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 226, "detector": "mokawa-zh", "score": 5.584570885}
+{"id": "hc3-finance-a-077", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 228, "detector": "mokawa-zh", "score": 3.692262411}
+{"id": "hc3-open_qa-a-048", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 374, "detector": "mokawa-zh", "score": 5.539200783}
+{"id": "gen-zh-claude-haiku-5-5-65-myakfmpd", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 2077, "detector": "mokawa-zh", "score": 0.302778706}
+{"id": "hc3-open_qa-a-055", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 383, "detector": "mokawa-zh", "score": 4.023891568}
+{"id": "gen-zh-openrouter/openrouter/free-5-mybxlveo", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 270, "detector": "mokawa-zh", "score": 5.003653765}
+{"id": "hc3-open_qa-a-066", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 353, "detector": "mokawa-zh", "score": 8.576711655}
+{"id": "hc3-open_qa-a-037", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 351, "detector": "mokawa-zh", "score": 8.579232693}
+{"id": "gen-zh-claude-haiku-5-5-34-myakeykc", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "4c417e2f", "words": 292, "detector": "mokawa-zh", "score": 4.774141788}
+{"id": "gen-zh-claude-haiku-5-5-15-myakefyk", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "4c417e2f", "words": 331, "detector": "mokawa-zh", "score": 5.311137915}
+{"id": "hc3-finance-a-013", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 326, "detector": "mokawa-zh", "score": -1.424632519}
+{"id": "gen-zh-claude-haiku-5-5-47-myakf6se", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 185, "detector": "mokawa-zh", "score": 3.816366196}
+{"id": "hc3-open_qa-a-001", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 278, "detector": "mokawa-zh", "score": 8.004286766}
+{"id": "hc3-open_qa-a-075", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 114, "detector": "mokawa-zh", "score": 2.455740273}
+{"id": "gen-zh-claude-haiku-5-5-57-myakfdpt", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 173, "detector": "mokawa-zh", "score": 4.008332372}
+{"id": "gen-zh-claude-haiku-5-5-64-myakfl0k", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 819, "detector": "mokawa-zh", "score": 1.044909805}
+{"id": "hc3-finance-a-088", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 111, "detector": "mokawa-zh", "score": 7.010408878}
+{"id": "hc3-finance-a-039", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 124, "detector": "mokawa-zh", "score": 5.781829596}
+{"id": "gen-zh-claude-haiku-5-5-30-myaker8j", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "3529ef4f", "words": 297, "detector": "mokawa-zh", "score": 3.653435588}
+{"id": "gen-zh-claude-haiku-5-5-7-myake7hm", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "3529ef4f", "words": 312, "detector": "mokawa-zh", "score": 7.592591286}
+{"id": "hc3-open_qa-a-115", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 298, "detector": "mokawa-zh", "score": 7.475034237}
+{"id": "hc3-open_qa-a-117", "lang": "zh", "label": "ai", "group": "qa", "genre": "qa", "words": 224, "detector": "mokawa-zh", "score": 5.729543686}
+{"id": "hc3-finance-a-034", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 184, "detector": "mokawa-zh", "score": 5.210221052}
+{"id": "gen-zh-openrouter/openrouter/free-10-mybxmp3l", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 123, "detector": "mokawa-zh", "score": 5.166811228}
+{"id": "hc3-finance-a-066", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 327, "detector": "mokawa-zh", "score": 5.459971666}
+{"id": "gen-zh-claude-haiku-5-5-52-myakfbl4", "lang": "zh", "label": "ai", "group": "other", "genre": "career", "words": 507, "detector": "mokawa-zh", "score": -1.673280835}
+{"id": "hc3-finance-a-073", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 239, "detector": "mokawa-zh", "score": 5.045912266}
+{"id": "gen-zh-claude-haiku-5-5-29-myakeqh2", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "f7d25152", "words": 386, "detector": "mokawa-zh", "score": 0.9599415362}
+{"id": "gen-zh-claude-haiku-5-5-10-myakebgc", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "f7d25152", "words": 320, "detector": "mokawa-zh", "score": 5.767665625}
+{"id": "hc3-finance-a-028", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 153, "detector": "mokawa-zh", "score": 1.059314772}
+{"id": "gen-zh-openrouter/openrouter/free-3-mybxlqi5", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 150, "detector": "mokawa-zh", "score": 2.928736091}
+{"id": "hc3-finance-a-009", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 230, "detector": "mokawa-zh", "score": -0.3493771013}
+{"id": "gen-zh-claude-haiku-5-5-51-myakfaam", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 376, "detector": "mokawa-zh", "score": 0.7495820001}
+{"id": "gen-zh-claude-haiku-5-5-67-myakfrz7", "lang": "zh", "label": "ai", "group": "other", "genre": "readme", "words": 3591, "detector": "mokawa-zh", "score": 2.344721854}
+{"id": "hc3-finance-a-016", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 73, "detector": "mokawa-zh", "score": 2.49539119}
+{"id": "hc3-finance-a-001", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 345, "detector": "mokawa-zh", "score": 5.648144484}
+{"id": "hc3-finance-a-057", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 320, "detector": "mokawa-zh", "score": 4.036745787}
+{"id": "hc3-finance-a-083", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 146, "detector": "mokawa-zh", "score": 4.716356993}
+{"id": "hc3-finance-a-026", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 127, "detector": "mokawa-zh", "score": 1.172892421}
+{"id": "gen-zh-claude-haiku-5-5-54-myakfch6", "lang": "zh", "label": "ai", "group": "other", "genre": "career", "words": 702, "detector": "mokawa-zh", "score": 5.996165514}
+{"id": "hc3-finance-a-020", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 150, "detector": "mokawa-zh", "score": 6.942018747}
+{"id": "gen-zh-claude-haiku-5-5-24-myakendt", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "c355cee8", "words": 328, "detector": "mokawa-zh", "score": 1.133499295}
+{"id": "gen-zh-claude-haiku-5-5-3-myake5rx", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "c355cee8", "words": 298, "detector": "mokawa-zh", "score": 7.597554207}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-8-mybxibb8", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 147, "detector": "mokawa-zh", "score": 1.224193275}
+{"id": "gen-zh-claude-haiku-5-5-44-myakf4jh", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 188, "detector": "mokawa-zh", "score": 0.7748748586}
+{"id": "hc3-finance-a-022", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 278, "detector": "mokawa-zh", "score": 6.110131025}
+{"id": "hc3-finance-a-027", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 86, "detector": "mokawa-zh", "score": 2.185562134}
+{"id": "hc3-finance-a-035", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 137, "detector": "mokawa-zh", "score": 7.84568882}
+{"id": "gen-zh-claude-haiku-5-5-61-myakfgxw", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 432, "detector": "mokawa-zh", "score": 8.597773552}
+{"id": "hc3-finance-a-053", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 90, "detector": "mokawa-zh", "score": 4.250616193}
+{"id": "hc3-finance-a-081", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 202, "detector": "mokawa-zh", "score": 8.50496912}
+{"id": "hc3-finance-a-056", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 351, "detector": "mokawa-zh", "score": 5.620805264}
+{"id": "hc3-finance-a-043", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 223, "detector": "mokawa-zh", "score": 8.448539257}
+{"id": "hc3-finance-a-012", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 169, "detector": "mokawa-zh", "score": 3.441997886}
+{"id": "gen-zh-claude-haiku-5-5-36-myakeze3", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "4fda79a1", "words": 306, "detector": "mokawa-zh", "score": 5.513693333}
+{"id": "gen-zh-claude-haiku-5-5-13-myakedgo", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "4fda79a1", "words": 350, "detector": "mokawa-zh", "score": 8.102018356}
+{"id": "gen-zh-claude-haiku-5-5-48-myakf7wx", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 429, "detector": "mokawa-zh", "score": 5.539275885}
+{"id": "hc3-finance-a-089", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 94, "detector": "mokawa-zh", "score": 5.66010499}
+{"id": "gen-zh-claude-haiku-5-5-38-myakf1p7", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "632b36ab", "words": 324, "detector": "mokawa-zh", "score": 5.554490805}
+{"id": "gen-zh-claude-haiku-5-5-16-myakeh49", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "632b36ab", "words": 341, "detector": "mokawa-zh", "score": 5.675180912}
+{"id": "hc3-finance-a-047", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 130, "detector": "mokawa-zh", "score": 3.454222798}
+{"id": "gen-zh-claude-haiku-5-5-45-myakf4qa", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 485, "detector": "mokawa-zh", "score": -3.306184053}
+{"id": "gen-zh-claude-haiku-5-5-58-myakffff", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 281, "detector": "mokawa-zh", "score": 5.88119173}
+{"id": "gen-zh-claude-haiku-5-5-33-myakeyiw", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "8431e376", "words": 245, "detector": "mokawa-zh", "score": 2.029520452}
+{"id": "gen-zh-claude-haiku-5-5-14-myakedjq", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "8431e376", "words": 323, "detector": "mokawa-zh", "score": 6.746517897}
+{"id": "hc3-finance-a-049", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 119, "detector": "mokawa-zh", "score": 1.597602904}
+{"id": "hc3-finance-a-062", "lang": "zh", "label": "ai", "group": "finance", "genre": "finance", "words": 181, "detector": "mokawa-zh", "score": 5.407261848}
+{"id": "gen-zh-claude-haiku-5-5-41-myakf33z", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "b6f6d110", "words": 245, "detector": "mokawa-zh", "score": 5.820126295}
+{"id": "gen-zh-claude-haiku-5-5-21-myakek7z", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "b6f6d110", "words": 304, "detector": "mokawa-zh", "score": 4.345953107}
+{"id": "gen-zh-opencode/deepseek-v4.1-flash-free-10-mybxili4", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 120, "detector": "mokawa-zh", "score": 3.691922307}
+{"id": "gen-zh-claude-haiku-5-5-62-myakfgy1", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 364, "detector": "mokawa-zh", "score": 7.771987677}
+{"id": "gen-zh-openrouter/openrouter/free-1-mybxlqds", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 261, "detector": "mokawa-zh", "score": 2.093723476}
+{"id": "gen-zh-openrouter/openrouter/free-2-mybxlqi0", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 156, "detector": "mokawa-zh", "score": 4.738797665}
+{"id": "gen-zh-claude-haiku-5-5-60-myakfgh0", "lang": "zh", "label": "ai", "group": "other", "genre": "academic", "words": 321, "detector": "mokawa-zh", "score": 5.933861494}
+{"id": "gen-zh-claude-haiku-5-5-25-myakenx4", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "d2125e42", "words": 384, "detector": "mokawa-zh", "score": 3.674938917}
+{"id": "gen-zh-claude-haiku-5-5-1-myake5hw", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "d2125e42", "words": 466, "detector": "mokawa-zh", "score": 5.988672972}
+{"id": "gen-zh-claude-haiku-5-5-31-myakerpm", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "ff0c012e", "words": 329, "detector": "mokawa-zh", "score": 4.252334476}
+{"id": "gen-zh-claude-haiku-5-5-9-myakealr", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "ff0c012e", "words": 286, "detector": "mokawa-zh", "score": 8.425031185}
+{"id": "gen-zh-claude-haiku-5-5-46-myakf4xl", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 146, "detector": "mokawa-zh", "score": 5.414012671}
+{"id": "gen-zh-claude-haiku-5-5-56-myakfdjf", "lang": "zh", "label": "ai", "group": "other", "genre": "email", "words": 879, "detector": "mokawa-zh", "score": 3.09390974}
+{"id": "gen-zh-claude-haiku-5-5-68-myakfv60", "lang": "zh", "label": "ai", "group": "other", "genre": "product copy", "words": 10507, "detector": "mokawa-zh", "score": 2.43157804}
+{"id": "gen-zh-openrouter/openrouter/free-9-mybxmnzv", "lang": "zh", "label": "ai", "group": "other", "genre": "caption", "words": 229, "detector": "mokawa-zh", "score": 4.898165941}
+{"id": "gen-zh-openrouter/openrouter/free-7-mybxmnzt", "lang": "zh", "label": "ai", "group": "other", "genre": "social post", "words": 212, "detector": "mokawa-zh", "score": 1.243777484}
+{"id": "gen-zh-claude-haiku-5-5-35-myakeypj", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "4de3efc4", "words": 286, "detector": "mokawa-zh", "score": 5.379819632}
+{"id": "gen-zh-claude-haiku-5-5-18-myakeho2", "lang": "zh", "label": "ai", "group": "other", "genre": "journalism", "source": "4de3efc4", "words": 366, "detector": "mokawa-zh", "score": 8.607968807}
+{"id": "gen-zh-claude-haiku-5-5-28-myakeps4", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "702c2258", "words": 317, "detector": "mokawa-zh", "score": 4.55189538}
+{"id": "gen-zh-claude-haiku-5-5-23-myakem8g", "lang": "zh", "label": "ai", "group": "encyclopedia", "genre": "encyclopedia", "source": "46b6c126", "words": 321, "detector": "mokawa-zh", "score": 0.8105149642}

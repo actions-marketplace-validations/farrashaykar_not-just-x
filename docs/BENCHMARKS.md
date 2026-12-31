@@ -41,7 +41,8 @@ published as final results.
 - English calibration: greyscope 96.0% found (AUC 0.991), tropa-mini 80.0% (0.945), vanguard 69.5% (0.896, held out), desklib 56.5% (0.870), fast-detectgpt 12.0%
   (0.533, excluded from before/after).
 - Indonesian calibration: indobert-platina 39.5%, saksara 27.0% at 5% false alarms, neither reached the 50% bar, so no Indonesian before/after table.
-- Test compute: CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM); detector calibration on an NVIDIA T4 16 GB; 30 December greyscope and vanguard rerun on an NVIDIA RTX 3090 24 GB with a 96-vCPU, 110 GB RAM host.
+- Chinese calibration (1 January 2027, balanced 200 human + 200 machine texts from `hc3-zh`, `wiki-zh` and `generated-zh`; characters used for length): `sloptotal` 63.5% found at 5% false alarms (95% interval 55.7% to 72.2%, AUC 0.909, threshold 0.69; 0.0% human flagged / 33.5% machine found at the card threshold); `mokawa-zh` 90.5% found (82.4% to 94.4%, AUC 0.976, threshold 0.67; 11.0% human flagged / 92.0% machine found at the card threshold). `mokawa-zh` fine-tuned on HC3-Chinese, so overlap with our HC3 rows may make its result optimistic; `sloptotal`'s card claims no HC3 overlap. No Chinese before/after comparison table is claimed yet.
+- Test compute: CPU-only reruns on 2 cores (Intel Core i3-7020U, 8 GB RAM); detector calibration on an NVIDIA T4 16 GB; 30 December greyscope and vanguard rerun on an NVIDIA RTX 3090 24 GB with a 96-vCPU, 110 GB RAM host; Chinese calibration on a 4-logical-core Windows CPU with torch 2.16.0+cpu and onnxruntime (about 0.4 s/text for sloptotal INT8 and 1.4 s/text for mokawa-zh).
 
 On 30 December 2026, desklib and tropa-mini were rescored on CPU and greyscope and held-out vanguard on an NVIDIA RTX 3090 (24 GB) on the 96 English texts of the 30 December 2026 held-out comparison (12 pairs per arm):
 
@@ -67,7 +68,7 @@ Detector scores show how text looks to these tools at this date; they do not pro
 
 Trigger and behaviour results for the models tested so far in Claude Code (`claude-sonnet-5-6`) and OpenCode (`deepseek-v4.1-flash-1214`,
 `kimi-k3`, `deepseek-v4-pro`, `flint-v1.1`, `particle-1`, `intellect-4`) are in [docs/MODELS.md](MODELS.md). They are single-run checks on
-28 to 30 December 2026 and do not replace the official comparison above.
+28 to 30 December 2026 and do not replace the official comparison above. A 1 January 2027 targeted probe added partial evidence for two free routes: the trigger suite on the free auto route passed 15/20 (English 11/12, Indonesian 4/8), and a 12-case behaviour subset had 6 clean runs and 102/117 checks passing; those are partial probes and no 105-case pass rate is claimed. Exact selectors and failures are in [model-probes-2027-01-01.json](../evals/results/model-probes-2027-01-01.json) and [docs/MODELS.md](MODELS.md).
 
 ## How to refresh the visuals
 

@@ -29,6 +29,8 @@ DETECTORS = {
     "greyscope": ("en", "yaoandy107/greyscope-v2-qwen3.5-4b", "93e895d425d5e7738a347a0f1036494778707a19", "Apache-2.0"),
     "indobert-platina": ("id", "PlatinaSB/indobert-ai-text-classification", "d296ab63ce4a7603a53061e1bbea3b03391c9c9d", "MIT"),
     "saksara": ("id", "saksara/ai-text-detector-onnx", "5d957203f912ad5dc04ea404bc083dc739112bc8", "Apache-2.0"),
+    "sloptotal": ("zh", "sloptotal/multilingual-fast-ai-detector", "c097a4ca9f515ab6df517685765437ba5d97e03e", "MIT"),
+    "mokawa-zh": ("zh", "mokawa3018/cmj-chinese-aigc-text-detector", "ade5833a8eae59444f6a3bb85b72417ca02da07f", "Apache-2.0"),
 }
 
 
@@ -163,6 +165,40 @@ def saksara(repo, rev):
     return score
 
 
+def sloptotal(repo, rev):
+    """Multilingual mmBERT detector, INT8 ONNX CPU path, raw AI logit. We use only weights/tokenizer files."""
+    import numpy as np, onnxruntime
+    from tokenizers import Tokenizer
+    home = Path(snapshot_download(repo, revision=rev, allow_patterns=["onnx/model_int8.onnx", "tokenizer.json", "tokenizer_config.json", "calibration.json"]))
+    tok = Tokenizer.from_file(str(home / "tokenizer.json"))
+    tok.enable_truncation(max_length=2048)
+    opts = onnxruntime.SessionOptions()
+    opts.intra_op_num_threads = 4
+    opts.inter_op_num_threads = 1
+    sess = onnxruntime.InferenceSession(str(home / "onnx/model_int8.onnx"), sess_options=opts, providers=["CPUExecutionProvider"])
+
+    def score(text):
+        enc = tok.encode(text)
+        feed = {"input_ids": np.array([enc.ids], dtype=np.int64), "attention_mask": np.array([enc.attention_mask], dtype=np.int64)}
+        return float(sess.run(None, feed)[0][0])
+    return score
+
+
+def mokawa_zh(repo, rev):
+    """Chinese BERT binary classifier: label 0 human, 1 AI; returns AI-vs-human log odds."""
+    model, tok = classifier(repo, rev, torch.float32), tokenizer(repo, rev)
+
+    def score(text):
+        z = model(**tok(text, truncation=True, max_length=512, return_tensors="pt").to(DEVICE)).logits[0].double()
+        return (z[1] - z[0]).item()
+    return score
+
+
+def word_count(text, lang):
+    """Chinese has no whitespace word split; use characters for its length bands and 50-character floor."""
+    return len(text) if lang == "zh" else len(text.split())
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("texts"); ap.add_argument("scores")
@@ -196,7 +232,7 @@ def main():
                     s = score(t["text"])
                     if not math.isfinite(s):
                         raise RuntimeError(f"score of {t['id']} is {s}")
-                    f.write(json.dumps({**{k: v for k, v in t.items() if k != "text"}, "words": len(t["text"].split()), "detector": name, "score": float(f"{s:.10g}")}, ensure_ascii=False) + "\n")
+                    f.write(json.dumps({**{k: v for k, v in t.items() if k != "text"}, "words": word_count(t["text"], t["lang"]), "detector": name, "score": float(f"{s:.10g}")}, ensure_ascii=False) + "\n")
                     f.flush()
             print(f"{name}: {len(todo)} texts, loaded in {loaded - start:.0f} s, {(time.time() - loaded) / len(todo):.2f} s per text on {DEVICE}", flush=True)
         except Exception as e:

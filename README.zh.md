@@ -239,7 +239,7 @@ humanize these three prompts without making them vague
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
 | 行为用例 | 105 个用例（英文 42，印尼文 42，中文 beta 6，日文、韩文、法文 beta 各 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
-| 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到 8.3%，tropa-mini 91.7% 到 58.3%，greyscope 91.7% 到 91.7%，vanguard 100.0% 到 41.7%（各 12 对） | [evals/detectors/README.md](evals/detectors/README.md) |
+| 检测工具基准 | 9 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到 8.3%，tropa-mini 91.7% 到 58.3%，greyscope 91.7% 到 91.7%，vanguard 100.0% 到 41.7%（各 12 对） | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
 | 路由与分类器实验 | BM25 路由、TF-IDF 分类器 | 路由已作为可选辅助工具采用；分类器因混杂审计被否定 | [experiments/README.md](experiments/README.md) |
 
@@ -279,6 +279,8 @@ humanize these three prompts without making them vague
 | vanguard (held out) | 12 月 30 日集，96 篇 | 100.0% | 41.7% | 63.6% |
 
 Desklib 和 tropa-mini 在 CPU 上、greyscope 和 vanguard（held out）在 NVIDIA RTX 3090（24 GB）上重跑了 12 月 30 日留出对比的 96 篇英文文本：对 not-just-x，desklib 超过阈值的比例从 50.0% 降到 8.3%（12 对中 5 对下降，没有上升；精确 McNemar p=0.063），tropa-mini 从 91.7% 降到 58.3%（4 对下降，没有上升；p=0.125），vanguard 从 100.0% 降到 41.7%（7 对下降，没有上升；p=0.016），greyscope 保持在 91.7%（没有升降；p=1.000，中位变化 -0.32）。纯提示词在 desklib 从 54.5% 降到 18.2%，在 tropa-mini 和 vanguard 从 90.9% 降到 63.6%，在 greyscope 保持 90.9%（各 11 对）。其他技能分支中，tropa-mini 的 no-ai-slop 和 stop-slop 为 33.3%，desklib 的 no-ai-slop 为 0.0%，低于 not-just-x；greyscope 中除 stop-slop 为 83.3% 外都保持 91.7%；vanguard 上 not-just-x 最低（其他分支 50.0% 到 66.7%）。四个主要英文检测工具现在都使用 12 月 30 日的 96 篇文本集。英文校准使用 200 篇人类和 200 篇机器文本，5% 误报时 greyscope 96.0%（AUC 0.991），tropa-mini 80.0%（0.945），vanguard 69.5%（0.896，held out），desklib 56.5%（0.870），fast-detectgpt 12.0%（0.533，未进入前后对比）。印尼文检测工具都没有达到 50% 的门槛；indobert-platina 为 39.5%，saksara 为 27.0%（5% 误报）。完整表格和局限见 [evals/detectors/README.md](evals/detectors/README.md)。
+
+中文校准（2027 年 1 月 1 日，200 篇人类 + 200 篇机器平衡集）：在 5% 误报下，sloptotal 检出 63.5% 机器文本（AUC 0.909），mokawa-zh 检出 90.5%（AUC 0.976）；mokawa-zh 在 HC3-Chinese 上微调，结果可能偏乐观。
 
 ### 已测试的模型和运行环境
 
