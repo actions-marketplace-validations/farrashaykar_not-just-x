@@ -14,7 +14,7 @@ have full paired coverage, including paired alt-text, image-prompt, slide-deck, 
 | Is the result better than no skill, and than seven other skills? | [compare/](compare/README.md) | a model that does not know who wrote what |
 | How do texts score on AI detectors, before and after? | [detectors/](detectors/README.md) | seven open detectors |
 
-The trigger and behaviour results for each model tested so far are in [docs/MODELS.md](../docs/MODELS.md).
+The trigger and behaviour results for each model tested so far are in [docs/MODELS.md](../docs/MODELS.md). The recorded matrix rows still cover the earlier 61-case suite; the refresh for the current 105 cases is tracked as T12 and was blocked on model budget and runner access on 1 January 2027. Do not quote pass rates for the newer cases until that run is recorded.
 
 ## Run it
 

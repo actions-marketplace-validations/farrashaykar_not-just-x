@@ -1,5 +1,6 @@
 {
   "read": "2026-12-28",
+  "betaRead": "2027-01-01",
   "peers": [
     {
       "name": "no-ai-slop",
@@ -92,6 +93,60 @@
       "start": { "id": "Pakai format Clean-Only." },
       "about": "edits Indonesian academic and professional prose with four modes and official spelling rules",
       "source": "README, Manual: clone the repo into the skill folder. SKILL.md, section 6: it returns only changed lines unless the user asks for Clean-Only."
+    }
+  ],
+  "beta_candidates": [
+    {
+      "name": "qu-ai-wei",
+      "repo": "LifelongLazyLearner/qu-ai-wei",
+      "commit": "ee3ec4b84ec1b3a04e105696e634f67cf2b7ff2e",
+      "version": "0.12.0 (main; latest release v0.11.0)",
+      "licence": "MIT",
+      "stars": 1261,
+      "languages": ["zh"],
+      "skills": { "qu-ai-wei": "." },
+      "start": {},
+      "about": "Simplified Chinese rewrite and humanizer skill with a pattern catalogue, editing boundaries and examples; excludes Traditional Chinese and translation",
+      "source": "README, 安装: npx skills@1.10.1 add https://github.com/LifelongLazyLearner/qu-ai-wei; SKILL.md name qu-ai-wei; README asks for the final version only."
+    },
+    {
+      "name": "japanese-humanizer",
+      "repo": "geonwoo-jeong/japanese-humanizer",
+      "commit": "09bb6c69a2f671f6c3223fab093fd023c61d5c84",
+      "version": "0.1.0",
+      "licence": "MIT",
+      "stars": 6,
+      "languages": ["ja"],
+      "skills": { "japanese-humanizer": "plugins/japanese-humanizer/skills/japanese-humanizer" },
+      "start": {},
+      "about": "Japanese-specific Agent Skill for natural Japanese prose with taxonomy, quick rules, revision playbook and an optional Node profiling script; very small adoption",
+      "source": "README, インストール: npx skills add geonwoo-jeong/japanese-humanizer or the Claude Code plugin marketplace; root skills/japanese-humanizer is a symlink, so the plugin path is used."
+    },
+    {
+      "name": "im-not-ai",
+      "repo": "epoko77-ai/im-not-ai",
+      "commit": "2b38e63cbb48ac23d2909bce6d8206e214f90b20",
+      "version": "2.5.4",
+      "licence": "MIT",
+      "stars": 7240,
+      "languages": ["ko"],
+      "skills": { "humanize-korean": "skills/humanize-korean" },
+      "start": {},
+      "about": "Korean humanizer with 86 pattern taxonomy, route hints (light/standard/heavy) and lexicon; ships optional Python scripts and deterministic gates",
+      "source": "README.en.md, Install: /plugin marketplace add epoko77-ai/im-not-ai then /plugin install humanize-korean@im-not-ai, or clone + ./install.sh; SKILL.md name humanize-korean; shell is disabled in this harness, so test without its scripts first."
+    },
+    {
+      "name": "french-humanizer",
+      "repo": "kofekod23/french-humanizer",
+      "commit": "6e0913b227639d1c89c450f1a92ed20cee7e336c",
+      "version": "0.6.0",
+      "licence": "MIT",
+      "stars": 2,
+      "languages": ["fr"],
+      "skills": { "french-humanizer": "." },
+      "start": {},
+      "about": "French adaptation of blader/humanizer with 42 register profiles, French-specific patterns, examples and optional Python scan/clean scripts; very small adoption",
+      "source": "README, Installation: git clone https://github.com/kofekod23/french-humanizer.git ~/.claude/skills/french-humanizer; Usage: /french-humanizer or ask in plain French; SKILL.md name french-humanizer. LICENSE text is MIT while the GitHub API licence field reports Other."
     }
   ],
   "words": {
