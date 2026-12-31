@@ -255,7 +255,7 @@ humanize these three prompts without making them vague
 |---|---|---|---|
 | 单元与规则测试 | `tests/`，不调用模型 | 381 项测试通过 | `npm test` |
 | 触发用例 | 20 条提示（10 条应触发，10 条应保持安静） | Claude Code 20/20，OpenCode 默认模型 20/20 | [docs/MODELS.md](docs/MODELS.md) |
-| 行为用例 | 93 个用例（英文 36，印尼文 36，中文 beta 6，日文、韩文、法文 beta 各 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
+| 行为用例 | 97 个用例（英文 38，印尼文 38，中文 beta 6，日文、韩文、法文 beta 各 5）；已记录的运行覆盖较早的 61 用例版本 | OpenCode 默认（0.21.0 文件）：英文 25/29、印尼文 22/29、中文 beta 2/3 干净运行，检查通过率 97% / 96% / 96%。Claude Code（0.19.0 文件）：22/29、22/29、3/3，96% / 96% / 100% | [docs/MODELS.md](docs/MODELS.md) |
 | 同行对比 | 24 个保留任务，英文 7 个技能、印尼文 9 个技能，评审三轮 | `not-just-x` 平均排名英文 3.5/7（7 个中第 1）、印尼文 4.3/9（9 个中第 3）；列出事实保留 100% / 100% | [evals/compare/RESULTS.md](evals/compare/RESULTS.md) |
 | 检测工具基准 | 7 个开放检测工具，5% 误报阈值 | greyscope 在 5% FPR 下为 96.0%（AUC 0.991）；12 月 30 日 96 篇重跑：desklib 修改前 50.0% 到 8.3%，tropa-mini 91.7% 到 58.3%，greyscope 91.7% 到 91.7%，vanguard 100.0% 到 41.7%（各 12 对） | [evals/detectors/README.md](evals/detectors/README.md) |
 | 模型与运行环境矩阵 | Claude Code、OpenCode、7 个模型 | 各模型的触发与行为结果 | [docs/MODELS.md](docs/MODELS.md) |
